@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import nations from "@/data/nations.json"
 import clubRows from "@/data/clubs.json"
 import playerRows from "@/data/players.json"
-import type { NationDef } from "../types"
+import type { NationDef, Player } from "../types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
 import {
   assistantOnCallup,
@@ -74,7 +74,10 @@ describe("backroom staff", () => {
     const outfield = w.pool("GER").find((p) => p.pos !== "GK")!
     expect(gkGrowthBoost(w, gk)).toBeCloseTo(3 * STAFF_TUNING.gkGrowth)
     expect(gkGrowthBoost(w, outfield)).toBe(0)
-    outfield.injury = { until: addDays(w.state.date, 50), label: "x" } as never
+    outfield.injury = {
+      until: addDays(w.state.date, 50),
+      label: "x",
+    } as unknown as Player["injury"]
     fitnessOnInjury(w, outfield)
     expect(daysBetween(w.state.date, outfield.injury!.until)).toBe(50 - Math.floor(50 * 2 * 0.06))
   })
