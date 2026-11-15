@@ -329,6 +329,7 @@ export default {
       saveExit: "Save and exit",
       saved: "Game saved",
       howToPlay: "How to play",
+      staff: "Staff",
     },
     board: {
       title: "Federation meeting",
@@ -1550,5 +1551,38 @@ export default {
       until: "Deadline {date} · {n} days left",
       forfeit: "Leaving the job ends it",
     },
+  },
+  staff: {
+    title: "Backroom staff",
+    subtitle: "The people behind the team",
+    budget: "Budget",
+    stars: "{used} / {total} ★",
+    budgetHint: "{n} ★ left to spend. A federation of more standing pays for more.",
+    role: {
+      assistant: {
+        name: "Assistant coach",
+        effect: "Every player he calls up gets a lift in morale.",
+      },
+      gk: {
+        name: "Goalkeeping coach",
+        effect: "Your goalkeepers develop faster and decline later.",
+      },
+      fitness: {
+        name: "Fitness coach",
+        effect: "Players injured on international duty come back sooner.",
+      },
+      scout: {
+        name: "Scout",
+        effect: "Sharpens the estimate of your players' potential.",
+      },
+    },
+    vacant: "Vacant",
+    candidates: "Candidates this year",
+    hire: "Hire",
+    release: "Release",
+    inPost: "In post",
+    overBudget: "Over budget",
+    replaceConfirm: "Replace {old} with {name}?",
+    releaseConfirm: "Release him? The post will be empty.",
   },
 }

@@ -16,6 +16,7 @@ import {
   Settings,
   Shield,
   Trophy,
+  UserCog,
   Users,
 } from "@lucide/vue"
 import { AppCard } from "@/components/ui"
@@ -37,7 +38,11 @@ const link = (to: string, icon: Component, key: string) => ({
 /** Grouped by what the player is after; each group is its own card. */
 const groups = [
   // My team.
-  [link("/career", Briefcase, "career"), link("/coaches", Users, "coaches")],
+  [
+    link("/career", Briefcase, "career"),
+    link("/staff", UserCog, "staff"),
+    link("/coaches", Users, "coaches"),
+  ],
   // The world around it.
   [
     link("/rankings", ListOrdered, "ranking"),

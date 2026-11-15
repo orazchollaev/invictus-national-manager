@@ -4,6 +4,7 @@ import type { Formation, MatchReport, SheetSlot, Tactics } from "../match/types"
 import type { Text } from "../text"
 import type { ClubTies } from "../clubs/ties"
 import type { ChallengeState } from "../career/challenges"
+import type { StaffMember, StaffRole } from "../career/staff"
 
 export interface RecentResult {
   fixture: string
@@ -333,6 +334,8 @@ export interface CareerState {
   talks?: { last: Record<string, ISODate>; promises: string[] }
   /** A challenge career (engine/career/challenges.ts): its goal, deadline and outcome. */
   challenge?: ChallengeState
+  /** The backroom staff of the federation he works for (engine/career/staff.ts). */
+  staff?: Partial<Record<StaffRole, StaffMember>>
 }
 
 export type PressTopic =

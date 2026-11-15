@@ -13,6 +13,7 @@ import { pickSquad } from "@/engine/ai/squad"
 import { askForMinutes, type AskOutcome } from "@/engine/clubs/dealings"
 import { talkTo, type TalkKind, type TalkOutcome } from "@/engine/players/talks"
 import { startChallenge } from "@/engine/career/challenges"
+import { hireStaff, releaseStaff, type StaffMember, type StaffRole } from "@/engine/career/staff"
 import { answerPress, assistantPress, finishPress } from "@/engine/career/press"
 import {
   acceptInvite,
@@ -551,6 +552,23 @@ export const useWorldStore = defineStore(
     }
 
     /** Ask a player's club to give him more football. */
+    /** Take on a member of the backroom staff (engine/career/staff.ts). */
+    function hire(member: StaffMember): boolean {
+      const w = world.value
+      if (!w || !hireStaff(w, member)) return false
+      touch()
+      void autoSave()
+      return true
+    }
+
+    function release(role: StaffRole) {
+      const w = world.value
+      if (!w) return
+      releaseStaff(w, role)
+      touch()
+      void autoSave()
+    }
+
     /** A word with one of his players (engine/players/talks.ts). */
     function talk(playerId: string, kind: TalkKind): TalkOutcome | null {
       const w = world.value
@@ -646,6 +664,8 @@ export const useWorldStore = defineStore(
       toggleWatch,
       askClub,
       talk,
+      hire,
+      release,
       setBid,
       markRead,
       close,

@@ -337,6 +337,7 @@ const fr: typeof en = {
       saveExit: "Sauvegarder et quitter",
       saved: "Partie sauvegardée",
       howToPlay: "Comment jouer",
+      staff: "Staff",
     },
     board: {
       title: "Réunion de la fédération",
@@ -1562,6 +1563,39 @@ const fr: typeof en = {
       until: "Échéance le {date} · {n} jours restants",
       forfeit: "Quitter le poste y met fin",
     },
+  },
+  staff: {
+    title: "Staff technique",
+    subtitle: "Les personnes derrière l’équipe",
+    budget: "Budget",
+    stars: "{used} / {total} ★",
+    budgetHint: "Il reste {n} ★. Une fédération plus prestigieuse paie davantage.",
+    role: {
+      assistant: {
+        name: "Entraîneur adjoint",
+        effect: "Chaque joueur convoqué gagne en moral.",
+      },
+      gk: {
+        name: "Entraîneur des gardiens",
+        effect: "Vos gardiens progressent plus vite et déclinent plus tard.",
+      },
+      fitness: {
+        name: "Préparateur physique",
+        effect: "Les joueurs blessés en sélection reviennent plus tôt.",
+      },
+      scout: {
+        name: "Recruteur",
+        effect: "Affine l’estimation du potentiel de vos joueurs.",
+      },
+    },
+    vacant: "Vacant",
+    candidates: "Candidats de l’année",
+    hire: "Engager",
+    release: "Libérer",
+    inPost: "En poste",
+    overBudget: "Budget dépassé",
+    replaceConfirm: "Remplacer {old} par {name} ?",
+    releaseConfirm: "Le libérer ? Le poste restera vacant.",
   },
 }
 

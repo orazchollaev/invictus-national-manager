@@ -334,6 +334,7 @@ const es: typeof en = {
       saveExit: "Guardar y salir",
       saved: "Partida guardada",
       howToPlay: "Cómo jugar",
+      staff: "Cuerpo técnico",
     },
     board: {
       title: "Reunión de la federación",
@@ -1552,6 +1553,39 @@ const es: typeof en = {
       until: "Plazo {date} · quedan {n} días",
       forfeit: "Dejar el cargo lo termina",
     },
+  },
+  staff: {
+    title: "Cuerpo técnico",
+    subtitle: "Las personas detrás del equipo",
+    budget: "Presupuesto",
+    stars: "{used} / {total} ★",
+    budgetHint: "Te quedan {n} ★. Una federación con más prestigio paga más.",
+    role: {
+      assistant: {
+        name: "Segundo entrenador",
+        effect: "Cada jugador convocado gana moral.",
+      },
+      gk: {
+        name: "Entrenador de porteros",
+        effect: "Tus porteros progresan más rápido y declinan más tarde.",
+      },
+      fitness: {
+        name: "Preparador físico",
+        effect: "Los lesionados con la selección vuelven antes.",
+      },
+      scout: {
+        name: "Ojeador",
+        effect: "Afina la estimación del potencial de tus jugadores.",
+      },
+    },
+    vacant: "Vacante",
+    candidates: "Candidatos de este año",
+    hire: "Contratar",
+    release: "Despedir",
+    inPost: "En el cargo",
+    overBudget: "Fuera de presupuesto",
+    replaceConfirm: "¿Sustituir a {old} por {name}?",
+    releaseConfirm: "¿Despedirlo? El puesto quedará vacante.",
   },
 }
 

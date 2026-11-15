@@ -334,6 +334,7 @@ const nl: typeof en = {
       saveExit: "Opslaan en afsluiten",
       saved: "Spel opgeslagen",
       howToPlay: "Zo speel je",
+      staff: "Staf",
     },
     board: {
       title: "Bondsvergadering",
@@ -1554,6 +1555,39 @@ const nl: typeof en = {
       until: "Deadline {date} · nog {n} dagen",
       forfeit: "Vertrekken beëindigt haar",
     },
+  },
+  staff: {
+    title: "Technische staf",
+    subtitle: "De mensen achter het team",
+    budget: "Budget",
+    stars: "{used} / {total} ★",
+    budgetHint: "Nog {n} ★ te besteden. Een bond met meer aanzien betaalt meer.",
+    role: {
+      assistant: {
+        name: "Assistent-trainer",
+        effect: "Elke opgeroepen speler krijgt een moraalboost.",
+      },
+      gk: {
+        name: "Keeperstrainer",
+        effect: "Je keepers ontwikkelen sneller en gaan later achteruit.",
+      },
+      fitness: {
+        name: "Fysiektrainer",
+        effect: "Spelers die interlandblessures oplopen, keren sneller terug.",
+      },
+      scout: {
+        name: "Scout",
+        effect: "Verscherpt de inschatting van het potentieel van je spelers.",
+      },
+    },
+    vacant: "Vacant",
+    candidates: "Kandidaten van dit jaar",
+    hire: "Aannemen",
+    release: "Ontslaan",
+    inPost: "In functie",
+    overBudget: "Boven budget",
+    replaceConfirm: "{old} vervangen door {name}?",
+    releaseConfirm: "Ontslaan? De functie blijft vacant.",
   },
 }
 

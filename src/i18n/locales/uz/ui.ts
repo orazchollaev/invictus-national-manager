@@ -335,6 +335,7 @@ const uz: typeof en = {
       saveExit: "Saqlab chiqish",
       saved: "O‘yin saqlandi",
       howToPlay: "Qanday o‘ynaladi",
+      staff: "Shtab",
     },
     board: {
       title: "Federatsiya yig'ilishi",
@@ -1556,6 +1557,39 @@ const uz: typeof en = {
       until: "Muddat {date} · {n} kun qoldi",
       forfeit: "Ishni tark etish uni tugatadi",
     },
+  },
+  staff: {
+    title: "Murabbiylar shtabi",
+    subtitle: "Jamoa ortidagi insonlar",
+    budget: "Byudjet",
+    stars: "{used} / {total} ★",
+    budgetHint: "Yana {n} ★ qoldi. Obro‘li federatsiya ko‘proq to‘laydi.",
+    role: {
+      assistant: {
+        name: "Yordamchi murabbiy",
+        effect: "Chaqirilgan har bir o‘yinchining kayfiyati ko‘tariladi.",
+      },
+      gk: {
+        name: "Darvozabonlar murabbiyi",
+        effect: "Darvozabonlaringiz tezroq rivojlanadi, kechroq pasayadi.",
+      },
+      fitness: {
+        name: "Jismoniy tayyorgarlik murabbiyi",
+        effect: "Terma jamoada jarohatlanganlar tezroq qaytadi.",
+      },
+      scout: {
+        name: "Skaut",
+        effect: "O‘yinchilaringiz salohiyati bahosini aniqlashtiradi.",
+      },
+    },
+    vacant: "Bo‘sh",
+    candidates: "Bu yilgi nomzodlar",
+    hire: "Ishga olish",
+    release: "Bo‘shatish",
+    inPost: "Lavozimda",
+    overBudget: "Byudjetdan oshadi",
+    replaceConfirm: "{old} o‘rniga {name} kelsinmi?",
+    releaseConfirm: "Bo‘shatilsinmi? Lavozim bo‘sh qoladi.",
   },
 }
 

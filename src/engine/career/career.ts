@@ -999,6 +999,7 @@ export function leaveJob(world: World, reason: "sacked" | "expired" | "resigned"
   nudgeReputation(world, LEAVE_REPUTATION[reason])
   world.state.pendingCallup = null
   world.state.userTeam = null
+  c.staff = {}
   world.state.pendingUltimatum = false
   world.state.pendingSacked = true
   makeOffers(world, true)
@@ -1222,6 +1223,8 @@ export function acceptOffer(world: World, nationId: string) {
   // eleven stopped every kick-off with eleven "not in squad" errors.
   world.state.pendingCallup = null
   world.state.userTeam = null
+  // The staff were the old federation's.
+  c.staff = {}
   c.confidence = 60
   c.support = SUPPORT_TUNING.start
   c.since = date

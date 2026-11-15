@@ -335,6 +335,7 @@ const de: typeof en = {
       saveExit: "Speichern und beenden",
       saved: "Spiel gespeichert",
       howToPlay: "So wird gespielt",
+      staff: "Stab",
     },
     board: {
       title: "Verbandssitzung",
@@ -1562,6 +1563,39 @@ const de: typeof en = {
       until: "Frist {date} · noch {n} Tage",
       forfeit: "Wer den Job verlässt, beendet sie",
     },
+  },
+  staff: {
+    title: "Trainerstab",
+    subtitle: "Die Menschen hinter dem Team",
+    budget: "Budget",
+    stars: "{used} / {total} ★",
+    budgetHint: "Noch {n} ★ verfügbar. Ein angesehenerer Verband zahlt mehr.",
+    role: {
+      assistant: {
+        name: "Co-Trainer",
+        effect: "Jeder nominierte Spieler bekommt einen Moralschub.",
+      },
+      gk: {
+        name: "Torwarttrainer",
+        effect: "Deine Torhüter entwickeln sich schneller und bauen später ab.",
+      },
+      fitness: {
+        name: "Fitnesstrainer",
+        effect: "Bei Länderspielen verletzte Spieler kehren früher zurück.",
+      },
+      scout: {
+        name: "Scout",
+        effect: "Schärft die Einschätzung des Potenzials deiner Spieler.",
+      },
+    },
+    vacant: "Unbesetzt",
+    candidates: "Kandidaten dieses Jahres",
+    hire: "Einstellen",
+    release: "Entlassen",
+    inPost: "Im Amt",
+    overBudget: "Über Budget",
+    replaceConfirm: "{old} durch {name} ersetzen?",
+    releaseConfirm: "Entlassen? Die Stelle bleibt unbesetzt.",
   },
 }
 

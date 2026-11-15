@@ -332,6 +332,7 @@ const id: typeof en = {
       saveExit: "Simpan dan keluar",
       saved: "Permainan disimpan",
       howToPlay: "Cara bermain",
+      staff: "Staf",
     },
     board: {
       title: "Rapat federasi",
@@ -1555,6 +1556,39 @@ const id: typeof en = {
       until: "Tenggat {date} · sisa {n} hari",
       forfeit: "Meninggalkan jabatan mengakhirinya",
     },
+  },
+  staff: {
+    title: "Staf pelatih",
+    subtitle: "Orang-orang di balik tim",
+    budget: "Anggaran",
+    stars: "{used} / {total} ★",
+    budgetHint: "Sisa {n} ★. Federasi yang lebih bergengsi membayar lebih.",
+    role: {
+      assistant: {
+        name: "Asisten pelatih",
+        effect: "Setiap pemain yang dipanggil mendapat dorongan moral.",
+      },
+      gk: {
+        name: "Pelatih kiper",
+        effect: "Kipermu berkembang lebih cepat dan menurun lebih lambat.",
+      },
+      fitness: {
+        name: "Pelatih fisik",
+        effect: "Pemain yang cedera saat membela timnas pulih lebih cepat.",
+      },
+      scout: {
+        name: "Pemandu bakat",
+        effect: "Mempertajam perkiraan potensi pemainmu.",
+      },
+    },
+    vacant: "Kosong",
+    candidates: "Kandidat tahun ini",
+    hire: "Rekrut",
+    release: "Lepas",
+    inPost: "Menjabat",
+    overBudget: "Melebihi anggaran",
+    replaceConfirm: "Ganti {old} dengan {name}?",
+    releaseConfirm: "Lepas dia? Posisinya akan kosong.",
   },
 }
 

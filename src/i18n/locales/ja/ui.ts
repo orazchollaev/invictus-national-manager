@@ -328,6 +328,7 @@ const ja: typeof en = {
       saveExit: "保存して終了",
       saved: "保存しました",
       howToPlay: "遊び方",
+      staff: "スタッフ",
     },
     board: {
       title: "協会との会議",
@@ -1547,6 +1548,39 @@ const ja: typeof en = {
       until: "期限 {date} · 残り{n}日",
       forfeit: "退任すると終了します",
     },
+  },
+  staff: {
+    title: "コーチングスタッフ",
+    subtitle: "チームを支える人たち",
+    budget: "予算",
+    stars: "{used} / {total} ★",
+    budgetHint: "残り {n} ★。格の高い協会ほど多く出してくれます。",
+    role: {
+      assistant: {
+        name: "アシスタントコーチ",
+        effect: "招集した選手全員の士気が上がる。",
+      },
+      gk: {
+        name: "GKコーチ",
+        effect: "GKの成長が早まり、衰えが遅くなる。",
+      },
+      fitness: {
+        name: "フィジカルコーチ",
+        effect: "代表活動中に負傷した選手の復帰が早まる。",
+      },
+      scout: {
+        name: "スカウト",
+        effect: "選手の潜在能力の見積もりが正確になる。",
+      },
+    },
+    vacant: "空席",
+    candidates: "今年の候補者",
+    hire: "雇う",
+    release: "解任",
+    inPost: "在任中",
+    overBudget: "予算超過",
+    replaceConfirm: "{old}に代えて{name}を雇いますか？",
+    releaseConfirm: "解任しますか？このポストは空席になります。",
   },
 }
 

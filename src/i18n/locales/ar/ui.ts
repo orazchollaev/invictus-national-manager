@@ -328,6 +328,7 @@ const ar: typeof en = {
       saveExit: "حفظ وخروج",
       saved: "تم حفظ اللعبة",
       howToPlay: "طريقة اللعب",
+      staff: "الجهاز",
     },
     board: {
       title: "اجتماع الاتحاد",
@@ -1546,6 +1547,39 @@ const ar: typeof en = {
       until: "الموعد النهائي {date} · بقي {n} يومًا",
       forfeit: "ترك المنصب ينهي التحدي",
     },
+  },
+  staff: {
+    title: "الجهاز الفني",
+    subtitle: "الأشخاص خلف الفريق",
+    budget: "الميزانية",
+    stars: "{used} / {total} ★",
+    budgetHint: "تبقّى {n} ★. الاتحاد الأعلى مكانة يدفع أكثر.",
+    role: {
+      assistant: {
+        name: "مساعد المدرب",
+        effect: "يرتفع معنوي كل لاعب تستدعيه.",
+      },
+      gk: {
+        name: "مدرب الحراس",
+        effect: "حرّاسك يتطورون أسرع ويتراجعون لاحقًا.",
+      },
+      fitness: {
+        name: "مدرب اللياقة",
+        effect: "يعود المصابون في المنتخب أسرع.",
+      },
+      scout: {
+        name: "الكشّاف",
+        effect: "يدقّق تقدير إمكانات لاعبيك.",
+      },
+    },
+    vacant: "شاغر",
+    candidates: "مرشحو هذا العام",
+    hire: "تعيين",
+    release: "إعفاء",
+    inPost: "في المنصب",
+    overBudget: "يتجاوز الميزانية",
+    replaceConfirm: "استبدال {old} بـ{name}؟",
+    releaseConfirm: "إعفاؤه؟ سيبقى المنصب شاغرًا.",
   },
 }
 

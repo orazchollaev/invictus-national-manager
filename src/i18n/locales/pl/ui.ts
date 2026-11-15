@@ -332,6 +332,7 @@ const pl: typeof en = {
       saveExit: "Zapisz i wyjdź",
       saved: "Gra zapisana",
       howToPlay: "Jak grać",
+      staff: "Sztab",
     },
     board: {
       title: "Spotkanie z federacją",
@@ -1558,6 +1559,39 @@ const pl: typeof en = {
       until: "Termin {date} · zostało {n} dni",
       forfeit: "Odejście kończy wyzwanie",
     },
+  },
+  staff: {
+    title: "Sztab szkoleniowy",
+    subtitle: "Ludzie za drużyną",
+    budget: "Budżet",
+    stars: "{used} / {total} ★",
+    budgetHint: "Zostało {n} ★. Federacja o większym prestiżu płaci więcej.",
+    role: {
+      assistant: {
+        name: "Asystent trenera",
+        effect: "Każdy powołany zawodnik zyskuje morale.",
+      },
+      gk: {
+        name: "Trener bramkarzy",
+        effect: "Twoi bramkarze rozwijają się szybciej i później słabną.",
+      },
+      fitness: {
+        name: "Trener przygotowania fizycznego",
+        effect: "Kontuzjowani na zgrupowaniu wracają szybciej.",
+      },
+      scout: {
+        name: "Skaut",
+        effect: "Precyzuje ocenę potencjału twoich zawodników.",
+      },
+    },
+    vacant: "Wakat",
+    candidates: "Kandydaci w tym roku",
+    hire: "Zatrudnij",
+    release: "Zwolnij",
+    inPost: "Na stanowisku",
+    overBudget: "Ponad budżet",
+    replaceConfirm: "Zastąpić {old} przez {name}?",
+    releaseConfirm: "Zwolnić go? Stanowisko pozostanie puste.",
   },
 }
 

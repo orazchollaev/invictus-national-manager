@@ -40,6 +40,7 @@ const router = createRouter({
       path: "/career/achievements",
       component: () => import("../modules/career/pages/AchievementsPage.vue"),
     },
+    { path: "/staff", component: () => import("../modules/career/pages/StaffPage.vue") },
     {
       path: "/career/federation",
       component: () => import("../modules/career/pages/FederationPage.vue"),

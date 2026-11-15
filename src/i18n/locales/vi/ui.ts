@@ -333,6 +333,7 @@ const vi: typeof en = {
       saveExit: "Lưu và thoát",
       saved: "Đã lưu trò chơi",
       howToPlay: "Cách chơi",
+      staff: "Ban huấn luyện",
     },
     board: {
       title: "Cuộc họp liên đoàn",
@@ -1556,6 +1557,39 @@ const vi: typeof en = {
       until: "Hạn {date} · còn {n} ngày",
       forfeit: "Rời ghế sẽ kết thúc thử thách",
     },
+  },
+  staff: {
+    title: "Ban huấn luyện",
+    subtitle: "Những người phía sau đội bóng",
+    budget: "Ngân sách",
+    stars: "{used} / {total} ★",
+    budgetHint: "Còn {n} ★. Liên đoàn có uy tín hơn chi nhiều hơn.",
+    role: {
+      assistant: {
+        name: "Trợ lý HLV",
+        effect: "Mọi cầu thủ được triệu tập đều lên tinh thần.",
+      },
+      gk: {
+        name: "HLV thủ môn",
+        effect: "Thủ môn của bạn tiến bộ nhanh hơn và sa sút muộn hơn.",
+      },
+      fitness: {
+        name: "HLV thể lực",
+        effect: "Cầu thủ chấn thương khi lên tuyển hồi phục nhanh hơn.",
+      },
+      scout: {
+        name: "Tuyển trạch viên",
+        effect: "Giúp ước lượng tiềm năng cầu thủ chính xác hơn.",
+      },
+    },
+    vacant: "Còn trống",
+    candidates: "Ứng viên năm nay",
+    hire: "Thuê",
+    release: "Cho nghỉ",
+    inPost: "Đang tại vị",
+    overBudget: "Vượt ngân sách",
+    replaceConfirm: "Thay {old} bằng {name}?",
+    releaseConfirm: "Cho nghỉ? Vị trí sẽ bị bỏ trống.",
   },
 }
 

@@ -332,6 +332,7 @@ const tr: typeof en = {
       saveExit: "Kaydet ve çık",
       saved: "Oyun kaydedildi",
       howToPlay: "Nasıl oynanır",
+      staff: "Ekip",
     },
     board: {
       title: "Federasyon toplantısı",
@@ -1556,6 +1557,39 @@ const tr: typeof en = {
       until: "Son tarih {date} · {n} gün kaldı",
       forfeit: "İşi bırakırsan sona erer",
     },
+  },
+  staff: {
+    title: "Teknik ekip",
+    subtitle: "Takımın arkasındaki insanlar",
+    budget: "Bütçe",
+    stars: "{used} / {total} ★",
+    budgetHint: "Harcayabileceğin {n} ★ kaldı. İtibarı yüksek federasyon daha fazla öder.",
+    role: {
+      assistant: {
+        name: "Yardımcı antrenör",
+        effect: "Kadroya çağırdığın her oyuncunun morali yükselir.",
+      },
+      gk: {
+        name: "Kaleci antrenörü",
+        effect: "Kalecilerin daha hızlı gelişir, daha geç düşüşe geçer.",
+      },
+      fitness: {
+        name: "Kondisyoner",
+        effect: "Milli maçta sakatlanan oyuncular daha çabuk döner.",
+      },
+      scout: {
+        name: "Gözlemci",
+        effect: "Oyuncularının potansiyel tahminini netleştirir.",
+      },
+    },
+    vacant: "Boş",
+    candidates: "Bu yılın adayları",
+    hire: "İşe al",
+    release: "Görevden al",
+    inPost: "Görevde",
+    overBudget: "Bütçe yetmiyor",
+    replaceConfirm: "{old} yerine {name} gelsin mi?",
+    releaseConfirm: "Görevden alınsın mı? Kadro boş kalacak.",
   },
 }
 

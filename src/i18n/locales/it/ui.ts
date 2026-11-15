@@ -336,6 +336,7 @@ const it: typeof en = {
       saveExit: "Salva ed esci",
       saved: "Partita salvata",
       howToPlay: "Come si gioca",
+      staff: "Staff",
     },
     board: {
       title: "Riunione di federazione",
@@ -1557,6 +1558,39 @@ const it: typeof en = {
       until: "Scadenza {date} · mancano {n} giorni",
       forfeit: "Lasciare l’incarico la chiude",
     },
+  },
+  staff: {
+    title: "Staff tecnico",
+    subtitle: "Le persone dietro la squadra",
+    budget: "Budget",
+    stars: "{used} / {total} ★",
+    budgetHint: "Restano {n} ★. Una federazione più prestigiosa paga di più.",
+    role: {
+      assistant: {
+        name: "Vice allenatore",
+        effect: "Ogni convocato guadagna morale.",
+      },
+      gk: {
+        name: "Preparatore dei portieri",
+        effect: "I tuoi portieri crescono più in fretta e calano più tardi.",
+      },
+      fitness: {
+        name: "Preparatore atletico",
+        effect: "Chi si infortuna in nazionale rientra prima.",
+      },
+      scout: {
+        name: "Osservatore",
+        effect: "Affina la stima del potenziale dei tuoi giocatori.",
+      },
+    },
+    vacant: "Vacante",
+    candidates: "Candidati di quest’anno",
+    hire: "Assumi",
+    release: "Congeda",
+    inPost: "In carica",
+    overBudget: "Oltre il budget",
+    replaceConfirm: "Sostituire {old} con {name}?",
+    releaseConfirm: "Congedarlo? Il posto resterà vacante.",
   },
 }
 

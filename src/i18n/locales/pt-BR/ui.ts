@@ -333,6 +333,7 @@ const ptBR: typeof en = {
       saveExit: "Salvar e sair",
       saved: "Jogo salvo",
       howToPlay: "Como jogar",
+      staff: "Comissão",
     },
     board: {
       title: "Reunião da federação",
@@ -1550,6 +1551,39 @@ const ptBR: typeof en = {
       until: "Prazo {date} · faltam {n} dias",
       forfeit: "Sair do cargo encerra o desafio",
     },
+  },
+  staff: {
+    title: "Comissão técnica",
+    subtitle: "As pessoas por trás do time",
+    budget: "Orçamento",
+    stars: "{used} / {total} ★",
+    budgetHint: "Restam {n} ★. Uma federação com mais prestígio paga mais.",
+    role: {
+      assistant: {
+        name: "Auxiliar técnico",
+        effect: "Todo convocado ganha moral.",
+      },
+      gk: {
+        name: "Treinador de goleiros",
+        effect: "Seus goleiros evoluem mais rápido e caem de rendimento mais tarde.",
+      },
+      fitness: {
+        name: "Preparador físico",
+        effect: "Quem se machuca na seleção volta mais cedo.",
+      },
+      scout: {
+        name: "Olheiro",
+        effect: "Afina a estimativa do potencial dos seus jogadores.",
+      },
+    },
+    vacant: "Vago",
+    candidates: "Candidatos deste ano",
+    hire: "Contratar",
+    release: "Dispensar",
+    inPost: "No cargo",
+    overBudget: "Acima do orçamento",
+    replaceConfirm: "Substituir {old} por {name}?",
+    releaseConfirm: "Dispensar? O cargo ficará vago.",
   },
 }
 

@@ -19,6 +19,7 @@ import { NationFlag } from "@/modules/nations/components/badge"
 import { PersonFace } from "@/modules/core/components/face"
 import { AskMinutes } from "@/modules/clubs/components/club"
 import { PlayerTalkCard } from "@/modules/squad/components/talk"
+import { scoutNarrowing } from "@/engine/career/staff"
 import { AttributesCard } from "@/modules/squad/components/attributes"
 import { IntlCareerCard, MatchLogCard, SeasonsCard } from "@/modules/squad/components/career"
 import { useWorldStore } from "@/modules/world/store"
@@ -39,7 +40,13 @@ const world = useWorldStore()
 const id = computed(() => String(route.params.id))
 const p = world.derive((w) => w.state.players[id.value] ?? null, null)
 const club = computed(() => (p.value ? world.world?.clubs.get(p.value.clubId) : undefined))
-const potential = computed(() => (p.value ? potentialRange(p.value, world.date) : [0, 0]))
+// His own players get the scout's sharper eye.
+const scout = world.derive((w) => scoutNarrowing(w), 0)
+const potential = computed(() =>
+  p.value
+    ? potentialRange(p.value, world.date, p.value.nationId === world.me ? scout.value : 0)
+    : [0, 0]
+)
 const injured = computed(() => !!p.value?.injury && p.value.injury.until > world.date)
 
 const badges = computed(() => (p.value ? badgesOf(p.value, world.date) : []))

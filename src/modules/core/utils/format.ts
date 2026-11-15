@@ -41,9 +41,10 @@ export function positionTone(pos: Position): string {
 }
 
 /** The manager's view of a player's ceiling: a range, narrower as he matures. */
-export function potentialRange(p: Player, on: ISODate): [number, number] {
+/** `scout`: the scout's stars, each taking a point off the spread (never below one). */
+export function potentialRange(p: Player, on: ISODate, scout = 0): [number, number] {
   const a = ageOn(p.born, on)
-  const spread = a <= 19 ? 7 : a <= 22 ? 5 : a <= 25 ? 3 : 1
+  const spread = Math.max(1, (a <= 19 ? 7 : a <= 22 ? 5 : a <= 25 ? 3 : 1) - scout)
   const seed = [...p.id].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 5
   const lo = Math.max(Math.round(p.ca), p.pa - spread + (seed % 3) - 1)
   return [lo, Math.min(99, lo + spread)]

@@ -121,6 +121,7 @@ import { finishLeaders } from "../career/awards"
 import { recordStats } from "../competition/stats"
 import { judgePromises } from "../players/talks"
 import { checkChallenge } from "../career/challenges"
+import { assistantOnCallup, fitnessOnInjury, gkGrowthBoost } from "../career/staff"
 import {
   arrangeMatchPress,
   arrangePress,
@@ -1047,6 +1048,7 @@ export class World {
     if (nationId === this.userNation) {
       this.state.pendingCallup = null
       judgePromises(this, ids)
+      assistantOnCallup(this, ids)
       arrangePress(this, key)
     }
   }
@@ -1306,7 +1308,10 @@ export class World {
       } else if (e.kind === "injury") {
         events.push({ m: e.minute, k: "i", s: side, p: e.playerId })
         const p = e.playerId ? s.players[e.playerId] : undefined
-        if (p) matchInjury(p, f.date, rng)
+        if (p) {
+          matchInjury(p, f.date, rng)
+          fitnessOnInjury(this, p)
+        }
       } else if (keepFull && e.kind === "yellow") {
         events.push({ m: e.minute, k: "y", s: side, p: e.playerId })
       }
@@ -1470,7 +1475,7 @@ export class World {
           tier,
           developmentMinutes(p),
           rng,
-          nationId === me ? USER_EDGE.growth : 0,
+          (nationId === me ? USER_EDGE.growth : 0) + gkGrowthBoost(this, p),
           this.clubs.has(p.clubId) ? this.clubProfile(p.clubId).academy : undefined
         )
         const showcase = showcased(p, age)

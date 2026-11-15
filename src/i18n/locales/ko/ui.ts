@@ -330,6 +330,7 @@ const ko: typeof en = {
       saveExit: "저장 후 나가기",
       saved: "게임이 저장되었습니다",
       howToPlay: "플레이 방법",
+      staff: "스태프",
     },
     board: {
       title: "협회 회의",
@@ -1548,6 +1549,39 @@ const ko: typeof en = {
       until: "기한 {date} · {n}일 남음",
       forfeit: "자리를 떠나면 종료됩니다",
     },
+  },
+  staff: {
+    title: "코칭 스태프",
+    subtitle: "팀을 뒷받침하는 사람들",
+    budget: "예산",
+    stars: "{used} / {total} ★",
+    budgetHint: "{n} ★ 남았습니다. 위상이 높은 협회일수록 더 많이 지원합니다.",
+    role: {
+      assistant: {
+        name: "수석코치",
+        effect: "소집한 모든 선수의 사기가 오릅니다.",
+      },
+      gk: {
+        name: "골키퍼 코치",
+        effect: "골키퍼가 더 빨리 성장하고 더 늦게 하락합니다.",
+      },
+      fitness: {
+        name: "피지컬 코치",
+        effect: "대표팀에서 다친 선수가 더 빨리 복귀합니다.",
+      },
+      scout: {
+        name: "스카우트",
+        effect: "선수 잠재력 추정을 더 정확하게 합니다.",
+      },
+    },
+    vacant: "공석",
+    candidates: "올해의 후보",
+    hire: "영입",
+    release: "해임",
+    inPost: "재직 중",
+    overBudget: "예산 초과",
+    replaceConfirm: "{old} 대신 {name}을(를) 쓸까요?",
+    releaseConfirm: "해임할까요? 자리가 비게 됩니다.",
   },
 }
 
