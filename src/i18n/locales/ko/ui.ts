@@ -180,6 +180,10 @@ const ko: typeof en = {
       yourReputation: "나의 명성",
       offersHint: "{hint} 제안은 첫날부터 도착하며, 모두 거절해도 더 많은 제안이 옵니다.",
       searchAll: "모든 국가 검색",
+      challengeMode: "도전",
+      challengeHint: "한 나라, 하나의 목표, 기한. 자리를 떠나거나 경질되면 실패입니다.",
+      pickChallenge: "도전을 선택하세요",
+      acceptChallenge: "도전 수락",
     },
     review: {
       title: "협회 평가",
@@ -1513,6 +1517,36 @@ const ko: typeof en = {
       retired: "대표팀에서 은퇴했습니다",
       notRetired: "은퇴하지 않았습니다",
       tooOld: "복귀하기엔 나이가 많습니다",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "약체의 반란",
+      goal: "{years}년 안에 {nation}로 공식전 1승을 거두세요.",
+    },
+    rise: {
+      title: "밑바닥부터",
+      goal: "세계 랭킹 최하위 {nation}를 {years}년 안에 메이저 본선에 올리세요.",
+    },
+    kiwi: {
+      title: "키위의 꿈",
+      goal: "{nation}를 2030 월드컵 본선에 올리세요.",
+    },
+    history: {
+      title: "역사의 무게",
+      goal: "{nation}로 2030 월드컵에서 우승하세요.",
+    },
+    pressure: {
+      title: "압박 속에서",
+      goal: "{nation} 감독직을 {years}년간 지키세요.",
+    },
+    card: {
+      title: "도전",
+      open: "진행 중",
+      won: "성공",
+      lost: "실패",
+      until: "기한 {date} · {n}일 남음",
+      forfeit: "자리를 떠나면 종료됩니다",
     },
   },
 }

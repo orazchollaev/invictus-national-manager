@@ -120,6 +120,7 @@ import { checkMilestones } from "../career/milestones"
 import { finishLeaders } from "../career/awards"
 import { recordStats } from "../competition/stats"
 import { judgePromises } from "../players/talks"
+import { checkChallenge } from "../career/challenges"
 import {
   arrangeMatchPress,
   arrangePress,
@@ -740,6 +741,7 @@ export class World {
       checkObjectives(this)
       refreshObjectives(this)
       rankingObjective(this)
+      checkChallenge(this)
       checkMilestones(this, true)
     }
     expireOffers(this)
@@ -1698,6 +1700,7 @@ export class World {
     if (!this.isUserFixture(f)) return
     afterUserResult(this, f)
     arrangeMatchPress(this, f)
+    checkChallenge(this, f)
   }
 
   onCompetitionDone(id: string) {

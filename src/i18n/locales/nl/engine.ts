@@ -869,6 +869,14 @@ const engine: typeof en = {
         "{name} was een plek in de selectie beloofd, maar hij werd niet opgeroepen. Hij zou woedend zijn.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Uitdaging gehaald!",
+      wonBody: "Het is je gelukt met {nation}. De uitdaging is gewonnen — de carrière gaat door.",
+      lostTitle: "Uitdaging mislukt",
+      lostBody: "De uitdaging met {nation} is verloren. De carrière gaat door.",
+    },
+  },
 }
 
 export default engine

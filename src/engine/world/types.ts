@@ -3,6 +3,7 @@ import type { CompetitionInstance, Fixture, InvitationalFormat } from "../compet
 import type { Formation, MatchReport, SheetSlot, Tactics } from "../match/types"
 import type { Text } from "../text"
 import type { ClubTies } from "../clubs/ties"
+import type { ChallengeState } from "../career/challenges"
 
 export interface RecentResult {
   fixture: string
@@ -330,6 +331,8 @@ export interface CareerState {
    * and the players promised a place in the next squad.
    */
   talks?: { last: Record<string, ISODate>; promises: string[] }
+  /** A challenge career (engine/career/challenges.ts): its goal, deadline and outcome. */
+  challenge?: ChallengeState
 }
 
 export type PressTopic =

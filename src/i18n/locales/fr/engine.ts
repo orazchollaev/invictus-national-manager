@@ -874,6 +874,14 @@ const engine: typeof en = {
         "On avait promis à {name} une place dans le groupe, mais il n’a pas été retenu. Il serait furieux.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Défi réussi !",
+      wonBody: "Vous l’avez fait avec {nation}. Le défi est gagné — la carrière continue.",
+      lostTitle: "Défi échoué",
+      lostBody: "Le défi avec {nation} est perdu. La carrière continue.",
+    },
+  },
 }
 
 export default engine

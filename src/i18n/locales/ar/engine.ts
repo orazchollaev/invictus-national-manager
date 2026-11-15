@@ -861,6 +861,14 @@ const engine: typeof en = {
       brokenBody: "وُعد {name} بمكان في القائمة لكنه استُبعد. يُقال إنه غاضب جدًا.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "اكتمل التحدي!",
+      wonBody: "نجحت مع {nation}. فزت بالتحدي، والمسيرة مستمرة.",
+      lostTitle: "فشل التحدي",
+      lostBody: "خسرت التحدي مع {nation}. المسيرة مستمرة.",
+    },
+  },
 }
 
 export default engine

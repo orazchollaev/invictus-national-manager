@@ -865,6 +865,14 @@ const engine: typeof en = {
         "{name}은(는) 대표팀 발탁을 약속받았지만 명단에서 제외됐습니다. 크게 분노했다고 합니다.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "도전 성공!",
+      wonBody: "{nation}와 해냈습니다. 도전 성공 — 커리어는 계속됩니다.",
+      lostTitle: "도전 실패",
+      lostBody: "{nation}와의 도전은 실패했습니다. 커리어는 계속됩니다.",
+    },
+  },
 }
 
 export default engine

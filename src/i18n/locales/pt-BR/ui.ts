@@ -180,6 +180,11 @@ const ptBR: typeof en = {
       yourReputation: "Sua reputação",
       offersHint: "{hint} As ofertas chegam no primeiro dia; recuse todas e virão mais.",
       searchAll: "Buscar todas as seleções",
+      challengeMode: "Desafio",
+      challengeHint:
+        "Uma seleção, um objetivo, um prazo. Sair do cargo ou ser demitido significa perder.",
+      pickChallenge: "Escolha um desafio",
+      acceptChallenge: "Aceitar o desafio",
     },
     review: {
       title: "Avaliação da federação",
@@ -1514,6 +1519,36 @@ const ptBR: typeof en = {
       retired: "Ele se aposentou da seleção",
       notRetired: "Ele não se aposentou",
       tooOld: "Está velho demais para voltar",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "O pequenino",
+      goal: "Vença um jogo oficial com {nation} em {years} anos.",
+    },
+    rise: {
+      title: "Do fundo do poço",
+      goal: "Leve {nation}, a pior seleção do ranking mundial, a um grande torneio em {years} anos.",
+    },
+    kiwi: {
+      title: "O sonho kiwi",
+      goal: "Leve {nation} à Copa do Mundo de 2030.",
+    },
+    history: {
+      title: "O peso da história",
+      goal: "Vença a Copa do Mundo de 2030 com {nation}.",
+    },
+    pressure: {
+      title: "Sob pressão",
+      goal: "Mantenha o cargo em {nation} por {years} anos.",
+    },
+    card: {
+      title: "Desafio",
+      open: "Em andamento",
+      won: "Concluído",
+      lost: "Fracassado",
+      until: "Prazo {date} · faltam {n} dias",
+      forfeit: "Sair do cargo encerra o desafio",
     },
   },
 }

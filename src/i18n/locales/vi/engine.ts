@@ -871,6 +871,14 @@ const engine: typeof en = {
         "{name} được hứa một suất lên tuyển nhưng bị gạch tên. Nghe nói cậu ấy rất tức giận.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Hoàn thành thử thách!",
+      wonBody: "Bạn đã làm được cùng {nation}. Thử thách thành công — sự nghiệp tiếp tục.",
+      lostTitle: "Thử thách thất bại",
+      lostBody: "Thử thách cùng {nation} đã thất bại. Sự nghiệp tiếp tục.",
+    },
+  },
 }
 
 export default engine

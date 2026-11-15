@@ -864,6 +864,14 @@ const engine: typeof en = {
       brokenBody: "{name} ได้รับสัญญาว่าจะติดทีม แต่ถูกตัดชื่อ มีข่าวว่าเขาโกรธมาก",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "ความท้าทายสำเร็จ!",
+      wonBody: "คุณทำได้กับ {nation} ชนะความท้าทายแล้ว อาชีพยังดำเนินต่อไป",
+      lostTitle: "ความท้าทายล้มเหลว",
+      lostBody: "ความท้าทายกับ {nation} ล้มเหลว อาชีพยังดำเนินต่อไป",
+    },
+  },
 }
 
 export default engine

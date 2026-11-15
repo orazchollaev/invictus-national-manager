@@ -23,6 +23,7 @@ import { nationName } from "@/i18n/text"
 import { useWorldStore } from "@/modules/world/store"
 import { CONFEDS, type Confed, type NationDef } from "@/engine/types"
 import { homeNation } from "@/modules/career/utils/homeNation"
+import { CHALLENGES, challengeNation } from "@/engine/career/challenges"
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -45,7 +46,9 @@ const confed = ref<Confed>(home?.confed ?? "UEFA")
 const query = ref("")
 const chosen = ref<string | null>(null)
 /** Take a job now, or start out of work and wait for offers. */
-const mode = ref<"job" | "free">("job")
+const mode = ref<"job" | "free" | "challenge">("job")
+/** The challenge picked in challenge mode (engine/career/challenges.ts). */
+const challengeId = ref<string | null>(null)
 /** The board never sacks the manager and his contract never runs out. */
 const jobSecurity = ref(false)
 
@@ -170,12 +173,29 @@ function back() {
   else router.back()
 }
 
+/** Every challenge this dataset can play, with the nation it is played with. */
+const challenges = computed(() =>
+  CHALLENGES.map((def) => ({ def, nationId: challengeNation(def, nations.value) })).filter(
+    (c): c is { def: (typeof CHALLENGES)[number]; nationId: string } => !!c.nationId
+  )
+)
+const challengeNationId = computed(
+  () => challenges.value.find((c) => c.def.id === challengeId.value)?.nationId ?? null
+)
+
 const canStart = computed(
-  () => name.value.trim().length >= 2 && (mode.value === "free" || !!chosen.value)
+  () =>
+    name.value.trim().length >= 2 &&
+    (mode.value === "free" ||
+      (mode.value === "challenge" ? !!challengeNationId.value : !!chosen.value))
 )
 
 const startLabel = computed(() => {
   if (mode.value === "free") return t("career.newGame.startFree")
+  if (mode.value === "challenge")
+    return challengeNationId.value
+      ? t("career.newGame.acceptChallenge")
+      : t("career.newGame.pickChallenge")
   return chosen.value
     ? t("career.newGame.takeCharge", { name: nationName(chosen.value) })
     : t("career.newGame.pickNation")
@@ -184,13 +204,16 @@ const startLabel = computed(() => {
 async function start() {
   if (!canStart.value || !slot.value) return
   const free = mode.value === "free"
+  const challenge = mode.value === "challenge"
   await world.newGame(slot.value, {
     managerName: name.value.trim(),
     nationality: nationality.value,
-    nationId: free ? null : chosen.value,
+    nationId: free ? null : challenge ? challengeNationId.value : chosen.value,
     reputation: free ? Number(reputation.value) : undefined,
     face: face.value,
-    jobSecurity: jobSecurity.value,
+    // A challenge is played for real: the board can sack him, and that ends it.
+    jobSecurity: challenge ? false : jobSecurity.value,
+    challenge: challenge ? (challengeId.value ?? undefined) : undefined,
     modId: dataset.value === ORIGINAL ? null : dataset.value,
   })
   router.replace("/home")
@@ -279,9 +302,34 @@ async function start() {
         :options="[
           { value: 'job', label: t('career.newGame.takeJob') },
           { value: 'free', label: t('career.newGame.startFree') },
+          { value: 'challenge', label: t('career.newGame.challengeMode') },
         ]"
-        @update:model-value="(v) => (mode = v as 'job' | 'free')"
+        @update:model-value="(v) => (mode = v as 'job' | 'free' | 'challenge')"
       />
+
+      <div v-if="mode === 'challenge'" class="challenges">
+        <p class="hint">{{ t("career.newGame.challengeHint") }}</p>
+        <button
+          v-for="c in challenges"
+          :key="c.def.id"
+          class="challenge"
+          :class="{ 'challenge--on': challengeId === c.def.id }"
+          @click="challengeId = c.def.id"
+        >
+          <NationFlag :id="c.nationId" :size="32" />
+          <span class="challenge-text">
+            <span class="challenge-title">{{ t(`challenge.${c.def.id}.title`) }}</span>
+            <span class="challenge-goal">
+              {{
+                t(`challenge.${c.def.id}.goal`, {
+                  nation: nationName(c.nationId),
+                  years: c.def.years,
+                })
+              }}
+            </span>
+          </span>
+        </button>
+      </div>
 
       <AppCard v-if="mode === 'free'" padding="md" class="form">
         <AppField :label="t('career.newGame.yourReputation')" layout="stack">
@@ -297,7 +345,7 @@ async function start() {
         </p>
       </AppCard>
 
-      <template v-else>
+      <template v-else-if="mode === 'job'">
         <AppSearchInput v-model="query" :placeholder="t('career.newGame.searchAll')" />
         <AppSubTabBar
           v-if="!query"
@@ -408,6 +456,45 @@ async function start() {
 
 .nation-row :deep(.nation) {
   flex: 1;
+}
+
+.challenges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.challenge {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+}
+
+.challenge--on {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.challenge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.challenge-title {
+  font-weight: 700;
+}
+
+.challenge-goal {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 
 .nation-row--on {

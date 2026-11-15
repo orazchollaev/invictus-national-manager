@@ -182,6 +182,11 @@ const uz: typeof en = {
       offersHint:
         "{hint} Takliflar birinchi kunning o'zida keladi; hammasini rad etsangiz, yana kelaveradi.",
       searchAll: "Barcha davlatlarni qidirish",
+      challengeMode: "Sinov",
+      challengeHint:
+        "Bitta davlat, bitta maqsad, muddat. Ishni tark etsangiz yoki ishdan bo‘shatilsangiz, sinov boy beriladi.",
+      pickChallenge: "Sinovni tanlang",
+      acceptChallenge: "Sinovni qabul qilish",
     },
     review: {
       title: "Federatsiya sharhi",
@@ -1520,6 +1525,36 @@ const uz: typeof en = {
       retired: "U terma jamoani tark etgan",
       notRetired: "U terma jamoani tark etmagan",
       tooOld: "Qaytish uchun juda keksa",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "Kichkintoy",
+      goal: "{years} yil ichida {nation} bilan rasmiy o‘yinda g‘alaba qozoning.",
+    },
+    rise: {
+      title: "Tubdan cho‘qqiga",
+      goal: "Dunyodagi eng past reytingli jamoa {nation}ni {years} yil ichida yirik turnirga olib chiqing.",
+    },
+    kiwi: {
+      title: "Kivi orzusi",
+      goal: "{nation}ni 2030 Jahon chempionatiga olib boring.",
+    },
+    history: {
+      title: "Tarix yuki",
+      goal: "{nation} bilan 2030 Jahon chempionatida g‘olib bo‘ling.",
+    },
+    pressure: {
+      title: "Bosim ostida",
+      goal: "{nation}dagi lavozimingizni {years} yil saqlang.",
+    },
+    card: {
+      title: "Sinov",
+      open: "Davom etmoqda",
+      won: "Bajarildi",
+      lost: "Muvaffaqiyatsiz",
+      until: "Muddat {date} · {n} kun qoldi",
+      forfeit: "Ishni tark etish uni tugatadi",
     },
   },
 }

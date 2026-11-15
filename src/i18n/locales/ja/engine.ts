@@ -864,6 +864,14 @@ const engine: typeof en = {
       brokenBody: "{name}は招集を約束されていたが、メンバーから外れた。激怒していると伝えられる。",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "チャレンジ達成！",
+      wonBody: "{nation}でやり遂げた。チャレンジ達成、キャリアは続きます。",
+      lostTitle: "チャレンジ失敗",
+      lostBody: "{nation}でのチャレンジは失敗。キャリアは続きます。",
+    },
+  },
 }
 
 export default engine

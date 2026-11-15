@@ -870,6 +870,14 @@ const engine = {
         "{name} was promised a place in the squad and was left out. He is said to be furious.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Challenge completed!",
+      wonBody: "You did it with {nation}. The challenge is won — the career goes on.",
+      lostTitle: "Challenge failed",
+      lostBody: "The challenge with {nation} is lost. The career goes on.",
+    },
+  },
 }
 
 export default engine

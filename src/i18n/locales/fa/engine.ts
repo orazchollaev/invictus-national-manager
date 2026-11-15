@@ -866,6 +866,14 @@ const engine: typeof en = {
         "به {name} قول جایی در فهرست داده شده بود اما دعوت نشد. گفته می‌شود بسیار عصبانی است.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "چالش انجام شد!",
+      wonBody: "با {nation} موفق شدید. چالش را بردید و مسیر حرفه‌ای ادامه دارد.",
+      lostTitle: "چالش ناموفق",
+      lostBody: "چالش با {nation} باخته شد. مسیر حرفه‌ای ادامه دارد.",
+    },
+  },
 }
 
 export default engine

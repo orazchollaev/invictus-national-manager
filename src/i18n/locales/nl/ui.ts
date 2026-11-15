@@ -181,6 +181,11 @@ const nl: typeof en = {
       offersHint:
         "{hint} Aanbiedingen komen op dag één binnen; wijs ze allemaal af en er komen er meer.",
       searchAll: "Alle landen zoeken",
+      challengeMode: "Uitdaging",
+      challengeHint:
+        "Eén land, één doel, een deadline. Wie vertrekt of ontslagen wordt, verliest haar.",
+      pickChallenge: "Kies een uitdaging",
+      acceptChallenge: "Uitdaging aannemen",
     },
     review: {
       title: "Bondsterugblik",
@@ -1518,6 +1523,36 @@ const nl: typeof en = {
       retired: "Hij is gestopt als international",
       notRetired: "Hij is niet gestopt",
       tooOld: "Hij is te oud om terug te komen",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "De underdog",
+      goal: "Win binnen {years} jaar een officiële wedstrijd met {nation}.",
+    },
+    rise: {
+      title: "Van de bodem",
+      goal: "Breng {nation}, het laagst gerangschikte land ter wereld, binnen {years} jaar naar een groot eindtoernooi.",
+    },
+    kiwi: {
+      title: "De kiwi-droom",
+      goal: "Breng {nation} naar het WK 2030.",
+    },
+    history: {
+      title: "Het gewicht van de geschiedenis",
+      goal: "Win het WK 2030 met {nation}.",
+    },
+    pressure: {
+      title: "Onder druk",
+      goal: "Houd je baan bij {nation} {years} jaar lang.",
+    },
+    card: {
+      title: "Uitdaging",
+      open: "Bezig",
+      won: "Gehaald",
+      lost: "Mislukt",
+      until: "Deadline {date} · nog {n} dagen",
+      forfeit: "Vertrekken beëindigt haar",
     },
   },
 }

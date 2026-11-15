@@ -178,6 +178,11 @@ export default {
       yourReputation: "Your reputation",
       offersHint: "{hint} Offers arrive on day one; decline them all and more will come.",
       searchAll: "Search all nations",
+      challengeMode: "Challenge",
+      challengeHint:
+        "One nation, one goal, a deadline. Leave the job or get sacked and it is lost.",
+      pickChallenge: "Pick a challenge",
+      acceptChallenge: "Accept the challenge",
     },
     review: {
       title: "Federation review",
@@ -1514,6 +1519,36 @@ export default {
       retired: "He has retired from international football",
       notRetired: "He has not retired",
       tooOld: "He is too old to come back",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "The minnow",
+      goal: "Win a competitive match with {nation} within {years} years.",
+    },
+    rise: {
+      title: "From the bottom",
+      goal: "Take {nation}, the lowest-ranked side in the world, to a major finals within {years} years.",
+    },
+    kiwi: {
+      title: "The Kiwi dream",
+      goal: "Take {nation} to the 2030 World Cup.",
+    },
+    history: {
+      title: "The weight of history",
+      goal: "Win the 2030 World Cup with {nation}.",
+    },
+    pressure: {
+      title: "Under pressure",
+      goal: "Keep your job with {nation} for {years} years.",
+    },
+    card: {
+      title: "Challenge",
+      open: "In progress",
+      won: "Completed",
+      lost: "Failed",
+      until: "Deadline {date} · {n} days left",
+      forfeit: "Leaving the job ends it",
     },
   },
 }

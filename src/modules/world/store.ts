@@ -12,6 +12,7 @@ import { acceptOffer, declineOffer, resign, setAmbition } from "@/engine/career/
 import { pickSquad } from "@/engine/ai/squad"
 import { askForMinutes, type AskOutcome } from "@/engine/clubs/dealings"
 import { talkTo, type TalkKind, type TalkOutcome } from "@/engine/players/talks"
+import { startChallenge } from "@/engine/career/challenges"
 import { answerPress, assistantPress, finishPress } from "@/engine/career/press"
 import {
   acceptInvite,
@@ -122,13 +123,15 @@ export const useWorldStore = defineStore(
         jobSecurity?: boolean
         /** Start from a mod instead of the bundled dataset. */
         modId?: string | null
+        /** A challenge career (engine/career/challenges.ts), by id. */
+        challenge?: string
       }
     ) {
       busy.value = true
       busyLabel.value = i18n.global.t("world.building")
       await nextFrame()
       try {
-        const { modId, ...rest } = opts
+        const { modId, challenge, ...rest } = opts
         // Loaded only for a mod: its parser reaches facesjs, which the app does not
         // need at startup.
         const data = modId
@@ -144,6 +147,7 @@ export const useWorldStore = defineStore(
           from ?? statics(),
           rows
         )
+        if (challenge) startChallenge(w, challenge)
         await setSlotStatics(n, from)
         adopt(w, n, from)
         await save()

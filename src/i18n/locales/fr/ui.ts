@@ -183,6 +183,11 @@ const fr: typeof en = {
       offersHint:
         "{hint} Les offres arrivent dès le premier jour ; refusez-les toutes et d'autres suivront.",
       searchAll: "Rechercher parmi toutes les nations",
+      challengeMode: "Défi",
+      challengeHint:
+        "Une sélection, un objectif, une échéance. Quitter le poste ou être limogé le fait perdre.",
+      pickChallenge: "Choisissez un défi",
+      acceptChallenge: "Relever le défi",
     },
     review: {
       title: "Bilan de la fédération",
@@ -1526,6 +1531,36 @@ const fr: typeof en = {
       retired: "Il a pris sa retraite internationale",
       notRetired: "Il n’a pas pris sa retraite",
       tooOld: "Il est trop âgé pour revenir",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "Le petit poucet",
+      goal: "Gagnez un match officiel avec {nation} en {years} ans.",
+    },
+    rise: {
+      title: "Partir de tout en bas",
+      goal: "Menez {nation}, la sélection la moins bien classée au monde, à une grande phase finale en {years} ans.",
+    },
+    kiwi: {
+      title: "Le rêve kiwi",
+      goal: "Qualifiez {nation} pour la Coupe du monde 2030.",
+    },
+    history: {
+      title: "Le poids de l’histoire",
+      goal: "Remportez la Coupe du monde 2030 avec {nation}.",
+    },
+    pressure: {
+      title: "Sous pression",
+      goal: "Restez en poste avec {nation} pendant {years} ans.",
+    },
+    card: {
+      title: "Défi",
+      open: "En cours",
+      won: "Réussi",
+      lost: "Échoué",
+      until: "Échéance le {date} · {n} jours restants",
+      forfeit: "Quitter le poste y met fin",
     },
   },
 }

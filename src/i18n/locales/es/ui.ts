@@ -181,6 +181,11 @@ const es: typeof en = {
       yourReputation: "Tu reputación",
       offersHint: "{hint} Las ofertas llegan el primer día; rechaza todas y llegarán más.",
       searchAll: "Buscar en todas las naciones",
+      challengeMode: "Desafío",
+      challengeHint:
+        "Una selección, un objetivo y un plazo. Si dejas el cargo o te destituyen, lo pierdes.",
+      pickChallenge: "Elige un desafío",
+      acceptChallenge: "Aceptar el desafío",
     },
     review: {
       title: "Balance de la federación",
@@ -1516,6 +1521,36 @@ const es: typeof en = {
       retired: "Se ha retirado de la selección",
       notRetired: "No se ha retirado",
       tooOld: "Es demasiado mayor para volver",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "El pequeño",
+      goal: "Gana un partido oficial con {nation} en {years} años.",
+    },
+    rise: {
+      title: "Desde el fondo",
+      goal: "Lleva a {nation}, la peor selección del ranking, a un gran torneo en {years} años.",
+    },
+    kiwi: {
+      title: "El sueño kiwi",
+      goal: "Lleva a {nation} al Mundial 2030.",
+    },
+    history: {
+      title: "El peso de la historia",
+      goal: "Gana el Mundial 2030 con {nation}.",
+    },
+    pressure: {
+      title: "Bajo presión",
+      goal: "Mantén tu cargo en {nation} durante {years} años.",
+    },
+    card: {
+      title: "Desafío",
+      open: "En curso",
+      won: "Superado",
+      lost: "Fallido",
+      until: "Plazo {date} · quedan {n} días",
+      forfeit: "Dejar el cargo lo termina",
     },
   },
 }

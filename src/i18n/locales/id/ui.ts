@@ -182,6 +182,10 @@ const id: typeof en = {
       offersHint:
         "{hint} Tawaran datang pada hari pertama; tolak semuanya dan akan ada lebih banyak lagi.",
       searchAll: "Cari semua negara",
+      challengeMode: "Tantangan",
+      challengeHint: "Satu negara, satu tujuan, satu tenggat. Mundur atau dipecat berarti gagal.",
+      pickChallenge: "Pilih tantangan",
+      acceptChallenge: "Terima tantangan",
     },
     review: {
       title: "Evaluasi federasi",
@@ -1520,6 +1524,36 @@ const id: typeof en = {
       retired: "Dia pensiun dari tim nasional",
       notRetired: "Dia belum pensiun",
       tooOld: "Terlalu tua untuk kembali",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "Si kecil",
+      goal: "Menangkan laga resmi bersama {nation} dalam {years} tahun.",
+    },
+    rise: {
+      title: "Dari dasar",
+      goal: "Bawa {nation}, tim dengan peringkat terendah di dunia, ke turnamen besar dalam {years} tahun.",
+    },
+    kiwi: {
+      title: "Mimpi kiwi",
+      goal: "Bawa {nation} ke Piala Dunia 2030.",
+    },
+    history: {
+      title: "Beban sejarah",
+      goal: "Juarai Piala Dunia 2030 bersama {nation}.",
+    },
+    pressure: {
+      title: "Di bawah tekanan",
+      goal: "Pertahankan jabatanmu di {nation} selama {years} tahun.",
+    },
+    card: {
+      title: "Tantangan",
+      open: "Berjalan",
+      won: "Berhasil",
+      lost: "Gagal",
+      until: "Tenggat {date} · sisa {n} hari",
+      forfeit: "Meninggalkan jabatan mengakhirinya",
     },
   },
 }

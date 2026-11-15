@@ -179,6 +179,10 @@ const ja: typeof en = {
       yourReputation: "あなたの評価",
       offersHint: "{hint} オファーは初日に届きます。すべて断ってもさらに届きます。",
       searchAll: "すべての国を検索",
+      challengeMode: "チャレンジ",
+      challengeHint: "1つの国、1つの目標、期限あり。辞任や解任でチャレンジ失敗となります。",
+      pickChallenge: "チャレンジを選ぶ",
+      acceptChallenge: "チャレンジを受ける",
     },
     review: {
       title: "協会レビュー",
@@ -1512,6 +1516,36 @@ const ja: typeof en = {
       retired: "代表から引退している",
       notRetired: "代表から引退していない",
       tooOld: "復帰するには年齢が高すぎる",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "小国の挑戦",
+      goal: "{years}年以内に{nation}で公式戦に勝利する。",
+    },
+    rise: {
+      title: "どん底から",
+      goal: "世界ランキング最下位の{nation}を{years}年以内に主要大会の本大会へ導く。",
+    },
+    kiwi: {
+      title: "キウイの夢",
+      goal: "{nation}を2030年ワールドカップへ導く。",
+    },
+    history: {
+      title: "歴史の重み",
+      goal: "{nation}で2030年ワールドカップを制する。",
+    },
+    pressure: {
+      title: "重圧の中で",
+      goal: "{nation}の監督の座を{years}年間守る。",
+    },
+    card: {
+      title: "チャレンジ",
+      open: "進行中",
+      won: "達成",
+      lost: "失敗",
+      until: "期限 {date} · 残り{n}日",
+      forfeit: "退任すると終了します",
     },
   },
 }

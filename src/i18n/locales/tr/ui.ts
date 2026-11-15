@@ -180,6 +180,11 @@ const tr: typeof en = {
       yourReputation: "İtibarın",
       offersHint: "{hint} Teklifler ilk gün gelir; hepsini reddedersen yenileri gelir.",
       searchAll: "Tüm ülkelerde ara",
+      challengeMode: "Meydan okuma",
+      challengeHint:
+        "Tek ülke, tek hedef, bir son tarih. İşi bırakırsan ya da kovulursan kaybedersin.",
+      pickChallenge: "Bir meydan okuma seç",
+      acceptChallenge: "Meydan okumayı kabul et",
     },
     review: {
       title: "Federasyon değerlendirmesi",
@@ -1520,6 +1525,36 @@ const tr: typeof en = {
       retired: "Milli takımı bıraktı",
       notRetired: "Milli takımı bırakmadı",
       tooOld: "Geri dönmek için çok yaşlı",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "Ezilenlerin zaferi",
+      goal: "{years} yıl içinde {nation} ile resmi bir maç kazan.",
+    },
+    rise: {
+      title: "Dipten zirveye",
+      goal: "Dünyanın en düşük sıralı takımı {nation}'ı {years} yıl içinde büyük bir turnuvaya taşı.",
+    },
+    kiwi: {
+      title: "Kivi rüyası",
+      goal: "{nation}'ı 2030 Dünya Kupası'na götür.",
+    },
+    history: {
+      title: "Tarihin yükü",
+      goal: "{nation} ile 2030 Dünya Kupası'nı kazan.",
+    },
+    pressure: {
+      title: "Baskı altında",
+      goal: "{nation}'daki görevini {years} yıl koru.",
+    },
+    card: {
+      title: "Meydan okuma",
+      open: "Devam ediyor",
+      won: "Başarıldı",
+      lost: "Başarısız",
+      until: "Son tarih {date} · {n} gün kaldı",
+      forfeit: "İşi bırakırsan sona erer",
     },
   },
 }

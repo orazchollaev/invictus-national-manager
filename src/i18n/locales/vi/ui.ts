@@ -182,6 +182,11 @@ const vi: typeof en = {
       offersHint:
         "{hint} Lời mời sẽ đến ngay ngày đầu tiên; từ chối tất cả thì sẽ còn nhiều lời mời khác.",
       searchAll: "Tìm tất cả quốc gia",
+      challengeMode: "Thử thách",
+      challengeHint:
+        "Một đội tuyển, một mục tiêu, một thời hạn. Rời ghế hoặc bị sa thải là thất bại.",
+      pickChallenge: "Chọn một thử thách",
+      acceptChallenge: "Nhận thử thách",
     },
     review: {
       title: "Tổng kết của liên đoàn",
@@ -1520,6 +1525,36 @@ const vi: typeof en = {
       retired: "Cậu ấy đã giã từ đội tuyển",
       notRetired: "Cậu ấy chưa giã từ",
       tooOld: "Đã quá tuổi để trở lại",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "Kẻ yếu thế",
+      goal: "Thắng một trận chính thức cùng {nation} trong {years} năm.",
+    },
+    rise: {
+      title: "Từ đáy đi lên",
+      goal: "Đưa {nation}, đội xếp hạng thấp nhất thế giới, tới một vòng chung kết lớn trong {years} năm.",
+    },
+    kiwi: {
+      title: "Giấc mơ Kiwi",
+      goal: "Đưa {nation} tới World Cup 2030.",
+    },
+    history: {
+      title: "Sức nặng lịch sử",
+      goal: "Vô địch World Cup 2030 cùng {nation}.",
+    },
+    pressure: {
+      title: "Dưới áp lực",
+      goal: "Giữ ghế ở {nation} trong {years} năm.",
+    },
+    card: {
+      title: "Thử thách",
+      open: "Đang diễn ra",
+      won: "Hoàn thành",
+      lost: "Thất bại",
+      until: "Hạn {date} · còn {n} ngày",
+      forfeit: "Rời ghế sẽ kết thúc thử thách",
     },
   },
 }

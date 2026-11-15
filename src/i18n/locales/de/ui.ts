@@ -181,6 +181,11 @@ const de: typeof en = {
       offersHint:
         "{hint} Die Angebote treffen am ersten Tag ein; lehnst du alle ab, kommen weitere.",
       searchAll: "Alle Nationen durchsuchen",
+      challengeMode: "Herausforderung",
+      challengeHint:
+        "Eine Nation, ein Ziel, eine Frist. Wer den Job verlässt oder entlassen wird, verliert sie.",
+      pickChallenge: "Wähle eine Herausforderung",
+      acceptChallenge: "Herausforderung annehmen",
     },
     review: {
       title: "Verbandsrückblick",
@@ -1526,6 +1531,36 @@ const de: typeof en = {
       retired: "Er ist aus der Nationalmannschaft zurückgetreten",
       notRetired: "Er ist nicht zurückgetreten",
       tooOld: "Er ist zu alt für ein Comeback",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "Der Underdog",
+      goal: "Gewinne mit {nation} innerhalb von {years} Jahren ein Pflichtspiel.",
+    },
+    rise: {
+      title: "Von ganz unten",
+      goal: "Führe {nation}, das am schlechtesten platzierte Team der Welt, innerhalb von {years} Jahren zu einem großen Turnier.",
+    },
+    kiwi: {
+      title: "Der Kiwi-Traum",
+      goal: "Führe {nation} zur WM 2030.",
+    },
+    history: {
+      title: "Die Last der Geschichte",
+      goal: "Gewinne mit {nation} die WM 2030.",
+    },
+    pressure: {
+      title: "Unter Druck",
+      goal: "Behalte deinen Job bei {nation} {years} Jahre lang.",
+    },
+    card: {
+      title: "Herausforderung",
+      open: "Läuft",
+      won: "Geschafft",
+      lost: "Gescheitert",
+      until: "Frist {date} · noch {n} Tage",
+      forfeit: "Wer den Job verlässt, beendet sie",
     },
   },
 }

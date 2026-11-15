@@ -870,6 +870,14 @@ const engine: typeof en = {
         "{name}'e kadroda yer sözü verilmişti ama listede yer almadı. Çok öfkeli olduğu söyleniyor.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Meydan okuma tamamlandı!",
+      wonBody: "{nation} ile başardın. Meydan okuma kazanıldı; kariyer devam ediyor.",
+      lostTitle: "Meydan okuma başarısız",
+      lostBody: "{nation} ile meydan okuma kaybedildi. Kariyer devam ediyor.",
+    },
+  },
 }
 
 export default engine

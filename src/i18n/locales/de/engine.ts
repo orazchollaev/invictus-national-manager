@@ -873,6 +873,15 @@ const engine: typeof en = {
         "{name} wurde ein Kaderplatz versprochen, doch er wurde nicht nominiert. Er soll wütend sein.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Herausforderung geschafft!",
+      wonBody:
+        "Du hast es mit {nation} geschafft. Die Herausforderung ist gewonnen – die Karriere geht weiter.",
+      lostTitle: "Herausforderung gescheitert",
+      lostBody: "Die Herausforderung mit {nation} ist verloren. Die Karriere geht weiter.",
+    },
+  },
 }
 
 export default engine

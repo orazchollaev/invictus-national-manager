@@ -179,6 +179,10 @@ const ar: typeof en = {
       yourReputation: "سمعتك",
       offersHint: "{hint} تصل العروض في اليوم الأول؛ ارفضها جميعًا وستأتيك عروض أخرى.",
       searchAll: "ابحث في كل المنتخبات",
+      challengeMode: "تحدٍّ",
+      challengeHint: "منتخب واحد وهدف واحد وموعد نهائي. إن تركت المنصب أو أُقلت خسرت التحدي.",
+      pickChallenge: "اختر تحديًا",
+      acceptChallenge: "قبول التحدي",
     },
     review: {
       title: "مراجعة الاتحاد",
@@ -1511,6 +1515,36 @@ const ar: typeof en = {
       retired: "اعتزل اللعب الدولي",
       notRetired: "لم يعتزل",
       tooOld: "كبير في السن على العودة",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "الصغير",
+      goal: "حقق فوزًا رسميًا مع {nation} خلال {years} سنوات.",
+    },
+    rise: {
+      title: "من القاع",
+      goal: "قُد {nation}، صاحب أدنى تصنيف في العالم، إلى بطولة كبرى خلال {years} سنوات.",
+    },
+    kiwi: {
+      title: "حلم الكيوي",
+      goal: "قُد {nation} إلى كأس العالم 2030.",
+    },
+    history: {
+      title: "ثقل التاريخ",
+      goal: "اربح كأس العالم 2030 مع {nation}.",
+    },
+    pressure: {
+      title: "تحت الضغط",
+      goal: "حافظ على منصبك مع {nation} لمدة {years} سنوات.",
+    },
+    card: {
+      title: "التحدي",
+      open: "جارٍ",
+      won: "مكتمل",
+      lost: "فاشل",
+      until: "الموعد النهائي {date} · بقي {n} يومًا",
+      forfeit: "ترك المنصب ينهي التحدي",
     },
   },
 }

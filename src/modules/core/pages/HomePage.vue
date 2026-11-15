@@ -16,7 +16,12 @@ import {
 } from "@lucide/vue"
 import { AppButton, AppButtonGroup, AppSectionHeader } from "@/components/ui"
 import { GuideSheet, PageShell, StickyCta } from "@/modules/core/components"
-import { GroupSnapshot, MatchStrip, NextMatchCard } from "@/modules/core/components/home"
+import {
+  ChallengeCard,
+  GroupSnapshot,
+  MatchStrip,
+  NextMatchCard,
+} from "@/modules/core/components/home"
 import { useNotices } from "@/modules/core/composables/useNotices"
 import { useWorldStore } from "@/modules/world/store"
 import { useSettingsStore, type AdvanceStep } from "@/modules/settings/store"
@@ -206,6 +211,8 @@ const cta = computed(() => {
       </div>
       <ChevronRight :size="18" class="muted" />
     </section>
+
+    <ChallengeCard />
 
     <NextMatchCard v-if="me" />
     <template v-if="me">

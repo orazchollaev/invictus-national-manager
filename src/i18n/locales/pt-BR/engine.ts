@@ -868,6 +868,14 @@ const engine: typeof en = {
         "{name} tinha a promessa de uma vaga na convocação e ficou de fora. Dizem que está furioso.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Desafio concluído!",
+      wonBody: "Você conseguiu com {nation}. Desafio vencido — a carreira continua.",
+      lostTitle: "Desafio fracassado",
+      lostBody: "O desafio com {nation} foi perdido. A carreira continua.",
+    },
+  },
 }
 
 export default engine

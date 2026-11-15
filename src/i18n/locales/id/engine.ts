@@ -871,6 +871,14 @@ const engine: typeof en = {
         "{name} dijanjikan tempat di skuad tapi tidak dipanggil. Kabarnya dia sangat marah.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Tantangan berhasil!",
+      wonBody: "Kamu berhasil bersama {nation}. Tantangan dimenangkan — karier berlanjut.",
+      lostTitle: "Tantangan gagal",
+      lostBody: "Tantangan bersama {nation} gagal. Karier berlanjut.",
+    },
+  },
 }
 
 export default engine

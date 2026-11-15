@@ -182,6 +182,11 @@ const it: typeof en = {
       offersHint:
         "{hint} Le offerte arrivano il primo giorno; rifiutale tutte e ne arriveranno altre.",
       searchAll: "Cerca tra tutte le nazioni",
+      challengeMode: "Sfida",
+      challengeHint:
+        "Una nazionale, un obiettivo, una scadenza. Se lasci l’incarico o vieni esonerato, è persa.",
+      pickChallenge: "Scegli una sfida",
+      acceptChallenge: "Accetta la sfida",
     },
     review: {
       title: "Bilancio della federazione",
@@ -1521,6 +1526,36 @@ const it: typeof en = {
       retired: "Si è ritirato dalla nazionale",
       notRetired: "Non si è ritirato",
       tooOld: "È troppo anziano per tornare",
+    },
+  },
+  challenge: {
+    minnow: {
+      title: "La piccola",
+      goal: "Vinci una partita ufficiale con {nation} entro {years} anni.",
+    },
+    rise: {
+      title: "Dal fondo",
+      goal: "Porta {nation}, la nazionale più in basso nel ranking, a una grande fase finale entro {years} anni.",
+    },
+    kiwi: {
+      title: "Il sogno kiwi",
+      goal: "Porta {nation} ai Mondiali 2030.",
+    },
+    history: {
+      title: "Il peso della storia",
+      goal: "Vinci i Mondiali 2030 con {nation}.",
+    },
+    pressure: {
+      title: "Sotto pressione",
+      goal: "Mantieni il posto con {nation} per {years} anni.",
+    },
+    card: {
+      title: "Sfida",
+      open: "In corso",
+      won: "Riuscita",
+      lost: "Fallita",
+      until: "Scadenza {date} · mancano {n} giorni",
+      forfeit: "Lasciare l’incarico la chiude",
     },
   },
 }

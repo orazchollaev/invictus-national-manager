@@ -870,6 +870,14 @@ const engine: typeof en = {
         "{name} obiecano miejsce w kadrze, ale nie został powołany. Podobno jest wściekły.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Wyzwanie ukończone!",
+      wonBody: "Udało ci się z {nation}. Wyzwanie wygrane — kariera trwa dalej.",
+      lostTitle: "Wyzwanie nieudane",
+      lostBody: "Wyzwanie z {nation} przegrane. Kariera trwa dalej.",
+    },
+  },
 }
 
 export default engine

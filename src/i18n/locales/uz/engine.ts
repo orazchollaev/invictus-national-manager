@@ -873,6 +873,14 @@ const engine: typeof en = {
         "{name}ga tarkibdan joy va’da qilingandi, lekin u chaqirilmadi. Aytishlaricha, u juda g‘azablangan.",
     },
   },
+  challenge: {
+    news: {
+      wonTitle: "Sinov bajarildi!",
+      wonBody: "{nation} bilan uddaladingiz. Sinov yutildi — karyera davom etadi.",
+      lostTitle: "Sinov muvaffaqiyatsiz",
+      lostBody: "{nation} bilan sinov boy berildi. Karyera davom etadi.",
+    },
+  },
 }
 
 export default engine
