@@ -832,6 +832,42 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} sorri. "Valeu, professor. Significa muito."',
+        ok: '{name} concorda. "Vou seguir trabalhando."',
+        bad: '{name} dá de ombros. "Falar é fácil."',
+      },
+      encourage: {
+        good: '{name} está motivado. "Não vou te decepcionar."',
+        ok: '{name} escuta. "Vou continuar brigando."',
+        bad: "{name} não parece convencido.",
+      },
+      promise: {
+        good: '{name} não esconde a alegria. "Vou estar pronto."',
+        ok: '{name} sorri. "Vou cobrar."',
+        bad: '{name} desconfia. "Vamos ver."',
+      },
+      warn: {
+        good: '{name} aceita. "Você vai ver outro jogador."',
+        ok: "{name} não diz nada.",
+        bad: "{name} sai irritado. Não gostou nada.",
+      },
+      comeback: {
+        good: '{name} aceita voltar. "Pelo meu país, sempre."',
+        ok: "{name} vai pensar.",
+        bad: "{name} recusa. Já decidiu.",
+      },
+    },
+    news: {
+      backTitle: "{name} volta à seleção",
+      backBody: "{name} aceitou voltar a jogar pela seleção depois de uma conversa com o técnico.",
+      brokenTitle: "{name} se sente traído",
+      brokenBody:
+        "{name} tinha a promessa de uma vaga na convocação e ficou de fora. Dizem que está furioso.",
+    },
+  },
 }
 
 export default engine

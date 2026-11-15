@@ -1494,6 +1494,29 @@ const pt: typeof en = {
       onlyGoals: "Só gols e cartões são guardados das partidas que você não jogou.",
     },
   },
+  talk: {
+    title: "Uma conversa com ele",
+    hint: "O que disser mexe com a moral dele. Uma conversa por mês.",
+    wait: "Pode voltar a falar com ele a partir de {date}.",
+    morale: "Moral {n}",
+    promised: "Prometido",
+    kind: {
+      praise: "Elogiar a forma",
+      encourage: '"Estou de olho em ti"',
+      promise: "Prometer-lhe um lugar",
+      warn: "Avisá-lo: sobe de nível",
+      comeback: "Pedir-lhe que volte",
+    },
+    block: {
+      inSquad: "Já está convocado",
+      notInSquad: "Só para um jogador convocado",
+      promised: "Já tem um lugar prometido",
+      tooMany: "Já tem três promessas em aberto",
+      retired: "Retirou-se da seleção",
+      notRetired: "Não se retirou",
+      tooOld: "É velho demais para voltar",
+    },
+  },
 }
 
 export default pt

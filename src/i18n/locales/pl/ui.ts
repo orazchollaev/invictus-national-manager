@@ -1501,6 +1501,29 @@ const pl: typeof en = {
       onlyGoals: "W meczach, w których nie grałeś, zapisywane są tylko gole i kartki.",
     },
   },
+  talk: {
+    title: "Rozmowa z nim",
+    hint: "Twoje słowa wpływają na jego morale. Jedna rozmowa w miesiącu.",
+    wait: "Ponownie porozmawiasz z nim od {date}.",
+    morale: "Morale {n}",
+    promised: "Obiecane",
+    kind: {
+      praise: "Pochwal jego formę",
+      encourage: '"Obserwuję cię"',
+      promise: "Obiecaj mu miejsce",
+      warn: "Ostrzeż: podnieś poziom",
+      comeback: "Poproś o powrót",
+    },
+    block: {
+      inSquad: "Jest już w kadrze",
+      notInSquad: "Tylko dla zawodnika z kadry",
+      promised: "Już obiecano mu miejsce",
+      tooMany: "Masz już trzy otwarte obietnice",
+      retired: "Zakończył karierę reprezentacyjną",
+      notRetired: "Nie zakończył kariery",
+      tooOld: "Jest za stary na powrót",
+    },
+  },
 }
 
 export default pl

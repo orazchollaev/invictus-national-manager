@@ -833,6 +833,43 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} gülümsüyor. "Teşekkürler hocam, çok şey ifade ediyor."',
+        ok: '{name} başını sallıyor. "Çalışmaya devam edeceğim."',
+        bad: '{name} omuz silkiyor. "Söz kolay."',
+      },
+      encourage: {
+        good: '{name} gaza geldi. "Sizi mahcup etmeyeceğim."',
+        ok: '{name} dinliyor. "Zorlamaya devam edeceğim."',
+        bad: "{name} pek ikna olmuş görünmüyor.",
+      },
+      promise: {
+        good: '{name} sevincini gizleyemiyor. "Hazır olacağım."',
+        ok: '{name} gülümsüyor. "Bu sözünüzü unutmayacağım."',
+        bad: '{name} kuşkulu. "Göreceğiz."',
+      },
+      warn: {
+        good: '{name} eleştiriyi kabul ediyor. "Bambaşka bir oyuncu göreceksiniz."',
+        ok: "{name} hiçbir şey söylemiyor.",
+        bad: "{name} hışımla çıkıp gidiyor. Hiç iyi karşılamadı.",
+      },
+      comeback: {
+        good: '{name} geri dönmeyi kabul ediyor. "Ülkem için her zaman."',
+        ok: "{name} düşüneceğini söylüyor.",
+        bad: "{name} teklifi geri çeviriyor. Kararını vermiş.",
+      },
+    },
+    news: {
+      backTitle: "{name} milli takıma geri dönüyor",
+      backBody:
+        "{name}, teknik direktörle yaptığı görüşmenin ardından yeniden milli takımda oynamayı kabul etti.",
+      brokenTitle: "{name} hayal kırıklığında",
+      brokenBody:
+        "{name}'e kadroda yer sözü verilmişti ama listede yer almadı. Çok öfkeli olduğu söyleniyor.",
+    },
+  },
 }
 
 export default engine

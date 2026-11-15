@@ -834,6 +834,42 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} promienieje. "Dziękuję, trenerze. To wiele znaczy."',
+        ok: '{name} kiwa głową. "Będę dalej pracował."',
+        bad: '{name} wzrusza ramionami. "Słowa są łatwe."',
+      },
+      encourage: {
+        good: '{name} jest nakręcony. "Nie zawiodę pana."',
+        ok: '{name} słucha. "Będę naciskał."',
+        bad: "{name} nie wygląda na przekonanego.",
+      },
+      promise: {
+        good: '{name} nie kryje radości. "Będę gotowy."',
+        ok: '{name} się uśmiecha. "Trzymam pana za słowo."',
+        bad: '{name} wątpi. "Zobaczymy."',
+      },
+      warn: {
+        good: '{name} przyjmuje to. "Zobaczy pan innego zawodnika."',
+        ok: "{name} nic nie mówi.",
+        bad: "{name} wychodzi wściekły. Źle to przyjął.",
+      },
+      comeback: {
+        good: '{name} zgadza się wrócić. "Dla kraju zawsze."',
+        ok: "{name} zastanowi się.",
+        bad: "{name} odmawia. Podjął decyzję.",
+      },
+    },
+    news: {
+      backTitle: "{name} wraca do reprezentacji",
+      backBody: "{name} po rozmowie z selekcjonerem zgodził się ponownie grać w reprezentacji.",
+      brokenTitle: "{name} czuje się zawiedziony",
+      brokenBody:
+        "{name} obiecano miejsce w kadrze, ale nie został powołany. Podobno jest wściekły.",
+    },
+  },
 }
 
 export default engine

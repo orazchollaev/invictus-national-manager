@@ -1505,6 +1505,29 @@ const de: typeof en = {
       onlyGoals: "Bei Spielen, die du nicht gespielt hast, werden nur Tore und Karten gespeichert.",
     },
   },
+  talk: {
+    title: "Ein Gespräch mit ihm",
+    hint: "Was du sagst, beeinflusst seine Moral. Ein Gespräch pro Monat.",
+    wait: "Ab {date} kannst du wieder mit ihm sprechen.",
+    morale: "Moral {n}",
+    promised: "Versprochen",
+    kind: {
+      praise: "Seine Form loben",
+      encourage: '"Ich beobachte dich"',
+      promise: "Einen Kaderplatz versprechen",
+      warn: "Warnen: Steigere dein Niveau",
+      comeback: "Um Rückkehr bitten",
+    },
+    block: {
+      inSquad: "Er ist bereits im Kader",
+      notInSquad: "Nur für einen Spieler im Kader",
+      promised: "Bereits versprochen",
+      tooMany: "Du hast schon drei offene Versprechen",
+      retired: "Er ist aus der Nationalmannschaft zurückgetreten",
+      notRetired: "Er ist nicht zurückgetreten",
+      tooOld: "Er ist zu alt für ein Comeback",
+    },
+  },
 }
 
 export default de

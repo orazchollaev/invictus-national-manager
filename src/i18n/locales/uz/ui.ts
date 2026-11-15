@@ -1499,6 +1499,29 @@ const uz: typeof en = {
       onlyGoals: "O'ynamagan o'yinlaringiz uchun faqat gollar va kartochkalar saqlanadi.",
     },
   },
+  talk: {
+    title: "U bilan suhbat",
+    hint: "Gaplaringiz uning kayfiyatiga ta’sir qiladi. Oyiga bir suhbat.",
+    wait: "{date}dan boshlab u bilan yana gaplasha olasiz.",
+    morale: "Kayfiyat {n}",
+    promised: "Va’da berilgan",
+    kind: {
+      praise: "Formasini maqtash",
+      encourage: '"Seni kuzatyapman"',
+      promise: "Tarkibdan joy va’da qilish",
+      warn: "Ogohlantirish: darajangni ko‘tar",
+      comeback: "Qaytishini so‘rash",
+    },
+    block: {
+      inSquad: "U allaqachon tarkibda",
+      notInSquad: "Faqat tarkibdagi o‘yinchi uchun",
+      promised: "Allaqachon va’da berilgan",
+      tooMany: "Sizda allaqachon uchta ochiq va’da bor",
+      retired: "U terma jamoani tark etgan",
+      notRetired: "U terma jamoani tark etmagan",
+      tooOld: "Qaytish uchun juda keksa",
+    },
+  },
 }
 
 export default uz

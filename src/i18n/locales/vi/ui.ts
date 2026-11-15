@@ -1499,6 +1499,29 @@ const vi: typeof en = {
       onlyGoals: "Với các trận bạn không thi đấu, chỉ lưu lại bàn thắng và thẻ phạt.",
     },
   },
+  talk: {
+    title: "Nói chuyện với cậu ấy",
+    hint: "Lời bạn nói ảnh hưởng tinh thần cậu ấy. Mỗi tháng một lần.",
+    wait: "Bạn có thể nói chuyện lại từ {date}.",
+    morale: "Tinh thần {n}",
+    promised: "Đã hứa",
+    kind: {
+      praise: "Khen phong độ",
+      encourage: '"Tôi đang theo dõi cậu"',
+      promise: "Hứa một suất lên tuyển",
+      warn: "Cảnh báo: hãy nâng tầm",
+      comeback: "Mời cậu ấy trở lại",
+    },
+    block: {
+      inSquad: "Cậu ấy đã có trong đội",
+      notInSquad: "Chỉ cho cầu thủ trong đội",
+      promised: "Đã được hứa một suất",
+      tooMany: "Bạn đã có ba lời hứa đang chờ",
+      retired: "Cậu ấy đã giã từ đội tuyển",
+      notRetired: "Cậu ấy chưa giã từ",
+      tooOld: "Đã quá tuổi để trở lại",
+    },
+  },
 }
 
 export default vi

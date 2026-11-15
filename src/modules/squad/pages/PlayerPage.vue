@@ -18,6 +18,7 @@ import { PageShell, ProfileHero, StatTiles } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { PersonFace } from "@/modules/core/components/face"
 import { AskMinutes } from "@/modules/clubs/components/club"
+import { PlayerTalkCard } from "@/modules/squad/components/talk"
 import { AttributesCard } from "@/modules/squad/components/attributes"
 import { IntlCareerCard, MatchLogCard, SeasonsCard } from "@/modules/squad/components/career"
 import { useWorldStore } from "@/modules/world/store"
@@ -222,6 +223,8 @@ onBeforeUnmount(() => chart?.destroy())
         </dd>
       </dl>
     </AppCard>
+
+    <PlayerTalkCard v-if="p.nationId === world.me" :player="p" />
 
     <AskMinutes v-if="club && p.nationId === world.me" :player="p" />
 

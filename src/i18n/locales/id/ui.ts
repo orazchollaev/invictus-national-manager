@@ -1499,6 +1499,29 @@ const id: typeof en = {
       onlyGoals: "Hanya gol dan kartu yang disimpan untuk laga yang tidak Anda mainkan.",
     },
   },
+  talk: {
+    title: "Berbicara dengannya",
+    hint: "Ucapanmu memengaruhi moralnya. Satu obrolan sebulan.",
+    wait: "Kamu bisa berbicara lagi dengannya mulai {date}.",
+    morale: "Moral {n}",
+    promised: "Dijanjikan",
+    kind: {
+      praise: "Puji performanya",
+      encourage: '"Aku memperhatikanmu"',
+      promise: "Janjikan tempat di skuad",
+      warn: "Peringatkan: tingkatkan levelmu",
+      comeback: "Minta dia kembali",
+    },
+    block: {
+      inSquad: "Dia sudah di skuad",
+      notInSquad: "Hanya untuk pemain di skuad",
+      promised: "Sudah dijanjikan tempat",
+      tooMany: "Kamu sudah punya tiga janji terbuka",
+      retired: "Dia pensiun dari tim nasional",
+      notRetired: "Dia belum pensiun",
+      tooOld: "Terlalu tua untuk kembali",
+    },
+  },
 }
 
 export default id

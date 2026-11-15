@@ -1493,6 +1493,29 @@ const ptBR: typeof en = {
       onlyGoals: "Só gols e cartões são guardados das partidas que você não jogou.",
     },
   },
+  talk: {
+    title: "Uma conversa com ele",
+    hint: "O que você diz mexe com o moral dele. Uma conversa por mês.",
+    wait: "Você pode falar com ele de novo a partir de {date}.",
+    morale: "Moral {n}",
+    promised: "Prometido",
+    kind: {
+      praise: "Elogiar a fase",
+      encourage: '"Estou de olho em você"',
+      promise: "Prometer uma vaga",
+      warn: "Cobrar: suba o nível",
+      comeback: "Pedir que volte",
+    },
+    block: {
+      inSquad: "Já está convocado",
+      notInSquad: "Só para um jogador convocado",
+      promised: "Já tem uma vaga prometida",
+      tooMany: "Você já tem três promessas em aberto",
+      retired: "Ele se aposentou da seleção",
+      notRetired: "Ele não se aposentou",
+      tooOld: "Está velho demais para voltar",
+    },
+  },
 }
 
 export default ptBR

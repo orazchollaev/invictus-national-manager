@@ -829,6 +829,41 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: "{name}は顔をほころばせた。「ありがとうございます、監督。励みになります」",
+        ok: "{name}はうなずいた。「練習を続けます」",
+        bad: "{name}は肩をすくめた。「言葉だけなら簡単です」",
+      },
+      encourage: {
+        good: "{name}は燃えている。「期待を裏切りません」",
+        ok: "{name}は耳を傾けた。「努力を続けます」",
+        bad: "{name}は納得していない様子だ。",
+      },
+      promise: {
+        good: "{name}は喜びを隠せない。「準備しておきます」",
+        ok: "{name}は笑みを浮かべた。「その言葉、覚えておきます」",
+        bad: "{name}は半信半疑だ。「どうでしょうね」",
+      },
+      warn: {
+        good: "{name}は受け止めた。「別人のようなプレーを見せます」",
+        ok: "{name}は何も言わない。",
+        bad: "{name}は怒って部屋を出ていった。快く思わなかったようだ。",
+      },
+      comeback: {
+        good: "{name}は復帰を承諾した。「国のためなら、いつでも」",
+        ok: "{name}は考えてみると言った。",
+        bad: "{name}は断った。決意は固い。",
+      },
+    },
+    news: {
+      backTitle: "{name}が代表引退を撤回",
+      backBody: "{name}が監督との話し合いを経て、代表に復帰することを決めた。",
+      brokenTitle: "{name}は失望している",
+      brokenBody: "{name}は招集を約束されていたが、メンバーから外れた。激怒していると伝えられる。",
+    },
+  },
 }
 
 export default engine

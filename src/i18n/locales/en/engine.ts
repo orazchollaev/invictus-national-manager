@@ -833,6 +833,43 @@ const engine = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} beams. "Thank you, coach. That means a lot."',
+        ok: '{name} nods. "I\'ll keep working."',
+        bad: '{name} shrugs. "Words are easy."',
+      },
+      encourage: {
+        good: '{name} is fired up. "I won\'t let you down."',
+        ok: '{name} listens. "I\'ll keep pushing."',
+        bad: "{name} seems unconvinced.",
+      },
+      promise: {
+        good: "{name} can't hide his joy. \"I'll be ready.\"",
+        ok: '{name} smiles. "I\'ll hold you to that."',
+        bad: '{name} looks doubtful. "We\'ll see."',
+      },
+      warn: {
+        good: '{name} takes it on the chin. "You\'ll see a different player."',
+        ok: "{name} says nothing.",
+        bad: "{name} storms out. He did not take that well.",
+      },
+      comeback: {
+        good: '{name} agrees to come back. "For my country, always."',
+        ok: "{name} will think about it.",
+        bad: "{name} turns you down. His mind is made up.",
+      },
+    },
+    news: {
+      backTitle: "{name} comes out of international retirement",
+      backBody:
+        "{name} has agreed to play for the national team again after a word with the manager.",
+      brokenTitle: "{name} feels let down",
+      brokenBody:
+        "{name} was promised a place in the squad and was left out. He is said to be furious.",
+    },
+  },
 }
 
 export default engine

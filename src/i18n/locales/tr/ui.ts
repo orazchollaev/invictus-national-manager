@@ -1499,6 +1499,29 @@ const tr: typeof en = {
       onlyGoals: "Oynamadığınız maçlar için yalnızca goller ve kartlar tutulur.",
     },
   },
+  talk: {
+    title: "Onunla bir konuşma",
+    hint: "Söyledikleriniz moralini etkiler. Ayda bir görüşme.",
+    wait: "{date} tarihinden itibaren yeniden konuşabilirsin.",
+    morale: "Moral {n}",
+    promised: "Söz verildi",
+    kind: {
+      praise: "Formunu öv",
+      encourage: '"Seni izliyorum"',
+      promise: "Kadroda yer sözü ver",
+      warn: "Uyar: seviyeni yükselt",
+      comeback: "Geri dönmesini iste",
+    },
+    block: {
+      inSquad: "Zaten kadroda",
+      notInSquad: "Sadece kadrodaki bir oyuncu için",
+      promised: "Zaten söz verildi",
+      tooMany: "Zaten üç açık sözün var",
+      retired: "Milli takımı bıraktı",
+      notRetired: "Milli takımı bırakmadı",
+      tooOld: "Geri dönmek için çok yaşlı",
+    },
+  },
 }
 
 export default tr

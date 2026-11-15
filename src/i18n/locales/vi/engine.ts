@@ -835,6 +835,42 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} cười rạng rỡ. "Cảm ơn thầy, điều đó rất ý nghĩa."',
+        ok: '{name} gật đầu. "Em sẽ tiếp tục cố gắng."',
+        bad: '{name} nhún vai. "Nói thì dễ."',
+      },
+      encourage: {
+        good: '{name} đầy quyết tâm. "Em sẽ không làm thầy thất vọng."',
+        ok: '{name} lắng nghe. "Em sẽ tiếp tục nỗ lực."',
+        bad: "{name} có vẻ chưa bị thuyết phục.",
+      },
+      promise: {
+        good: '{name} không giấu được niềm vui. "Em sẽ sẵn sàng."',
+        ok: '{name} mỉm cười. "Em sẽ nhớ lời hứa này."',
+        bad: '{name} hoài nghi. "Để xem."',
+      },
+      warn: {
+        good: '{name} chấp nhận. "Thầy sẽ thấy một cầu thủ khác."',
+        ok: "{name} im lặng.",
+        bad: "{name} tức giận bỏ ra ngoài. Cậu ấy không vui.",
+      },
+      comeback: {
+        good: '{name} đồng ý trở lại. "Vì Tổ quốc, luôn luôn."',
+        ok: "{name} sẽ suy nghĩ thêm.",
+        bad: "{name} từ chối. Cậu ấy đã quyết.",
+      },
+    },
+    news: {
+      backTitle: "{name} trở lại đội tuyển",
+      backBody: "{name} đồng ý khoác áo đội tuyển trở lại sau cuộc trò chuyện với HLV.",
+      brokenTitle: "{name} thất vọng",
+      brokenBody:
+        "{name} được hứa một suất lên tuyển nhưng bị gạch tên. Nghe nói cậu ấy rất tức giận.",
+    },
+  },
 }
 
 export default engine

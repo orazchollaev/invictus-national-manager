@@ -1497,6 +1497,29 @@ const nl: typeof en = {
       onlyGoals: "Van wedstrijden die je niet speelde worden alleen doelpunten en kaarten bewaard.",
     },
   },
+  talk: {
+    title: "Een gesprek met hem",
+    hint: "Wat je zegt raakt zijn moraal. Eén gesprek per maand.",
+    wait: "Vanaf {date} kun je weer met hem praten.",
+    morale: "Moraal {n}",
+    promised: "Beloofd",
+    kind: {
+      praise: "Zijn vorm prijzen",
+      encourage: '"Ik houd je in de gaten"',
+      promise: "Een plek beloven",
+      warn: "Waarschuwen: verhoog je niveau",
+      comeback: "Vragen om terug te komen",
+    },
+    block: {
+      inSquad: "Hij zit al in de selectie",
+      notInSquad: "Alleen voor een speler in de selectie",
+      promised: "Al een plek beloofd",
+      tooMany: "Je hebt al drie open beloftes",
+      retired: "Hij is gestopt als international",
+      notRetired: "Hij is niet gestopt",
+      tooOld: "Hij is te oud om terug te komen",
+    },
+  },
 }
 
 export default nl

@@ -33,6 +33,11 @@ const compId = computed(() =>
 )
 
 const selected = ref<Set<string>>(new Set())
+/** Players promised a place in this squad (see engine/players/talks.ts). */
+const promised = world.derive(
+  (w) => new Set(w.state.career.talks?.promises ?? []),
+  new Set<string>()
+)
 const group = ref("GK")
 
 // Start from the previous squad, keeping whoever is still available.
@@ -42,6 +47,11 @@ watch(
     if (selected.value.size || !world.world || !world.me) return
     const prev = world.world.state.nations[world.me].squad
     const picked = new Set(prev.filter((id) => list.some((p) => p.id === id && canPick(p))))
+    // Players he was promised a place start in it, if they can come.
+    for (const id of promised.value) {
+      const p = list.find((x) => x.id === id)
+      if (p && canPick(p) && picked.size < 26) picked.add(id)
+    }
     // Sent from the under-21s with a player to bring up: he starts in the squad.
     const add = list.find((p) => p.id === route.query.add)
     if (add && canPick(add) && picked.size < 26) {
@@ -115,7 +125,16 @@ function toggle(p: Player) {
 
 function suggest() {
   if (!world.world) return
-  selected.value = new Set(pickSquad(pool.value, world.date, 26, [...selected.value], released))
+  selected.value = new Set(
+    pickSquad(
+      pool.value,
+      world.date,
+      26,
+      [...selected.value],
+      released,
+      world.world.state.career.talks?.promises ?? []
+    )
+  )
 }
 
 /**
@@ -216,6 +235,9 @@ async function confirm() {
             <div v-else-if="p.banned" class="reason">{{ t("squad.callup.suspendedNext") }}</div>
           </template>
           <template #trailing>
+            <AppChip v-if="promised.has(p.id)" variant="accent" size="xs">
+              {{ t("talk.promised") }}
+            </AppChip>
             <StatPill :value="Math.round(p.ca)" :tone="abilityTone(p.ca)" />
             <span class="check"><Check v-if="selected.has(p.id)" :size="16" /></span>
           </template>
@@ -224,7 +246,7 @@ async function confirm() {
     </div>
 
     <StickyCta>
-      <AppButton variant="filled" block :disabled="selected.size < 23" @click="confirm">
+      <AppButton variant="filled" block :disabled="selected.size < minSquad" @click="confirm">
         {{ t("squad.callup.announce") }}
       </AppButton>
     </StickyCta>

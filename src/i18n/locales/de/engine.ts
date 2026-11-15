@@ -836,6 +836,43 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} strahlt. "Danke, Trainer. Das bedeutet mir viel."',
+        ok: '{name} nickt. "Ich arbeite weiter."',
+        bad: '{name} zuckt mit den Schultern. "Worte sind leicht."',
+      },
+      encourage: {
+        good: '{name} brennt. "Ich enttäusche Sie nicht."',
+        ok: '{name} hört zu. "Ich bleibe dran."',
+        bad: "{name} wirkt nicht überzeugt.",
+      },
+      promise: {
+        good: '{name} kann seine Freude nicht verbergen. "Ich werde bereit sein."',
+        ok: '{name} lächelt. "Ich nehme Sie beim Wort."',
+        bad: '{name} zweifelt. "Wir werden sehen."',
+      },
+      warn: {
+        good: '{name} nimmt es hin. "Sie werden einen anderen Spieler sehen."',
+        ok: "{name} sagt nichts.",
+        bad: "{name} stürmt hinaus. Das kam nicht gut an.",
+      },
+      comeback: {
+        good: '{name} kehrt zurück. "Für mein Land, immer."',
+        ok: "{name} will darüber nachdenken.",
+        bad: "{name} lehnt ab. Seine Entscheidung steht.",
+      },
+    },
+    news: {
+      backTitle: "{name} beendet seinen Rücktritt aus der Nationalmannschaft",
+      backBody:
+        "{name} spielt nach einem Gespräch mit dem Trainer wieder für die Nationalmannschaft.",
+      brokenTitle: "{name} ist enttäuscht",
+      brokenBody:
+        "{name} wurde ein Kaderplatz versprochen, doch er wurde nicht nominiert. Er soll wütend sein.",
+    },
+  },
 }
 
 export default engine

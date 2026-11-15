@@ -1493,4 +1493,27 @@ export default {
       onlyGoals: "Only goals and cards are kept for matches you did not play.",
     },
   },
+  talk: {
+    title: "A word with him",
+    hint: "What you say moves his morale. One talk a month.",
+    wait: "You can speak to him again from {date}.",
+    morale: "Morale {n}",
+    promised: "Promised",
+    kind: {
+      praise: "Praise his form",
+      encourage: '"I\'m watching you"',
+      promise: "Promise him a place",
+      warn: "Warn him: raise your level",
+      comeback: "Ask him to come back",
+    },
+    block: {
+      inSquad: "He is already in the squad",
+      notInSquad: "Only for a player in the squad",
+      promised: "Already promised a place",
+      tooMany: "You already have three promises open",
+      retired: "He has retired from international football",
+      notRetired: "He has not retired",
+      tooOld: "He is too old to come back",
+    },
+  },
 }

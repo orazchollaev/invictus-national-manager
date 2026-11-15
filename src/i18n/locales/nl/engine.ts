@@ -833,6 +833,42 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} straalt. "Dank je, trainer. Dat betekent veel."',
+        ok: '{name} knikt. "Ik blijf werken."',
+        bad: '{name} haalt zijn schouders op. "Woorden zijn makkelijk."',
+      },
+      encourage: {
+        good: '{name} is gebrand. "Ik laat u niet in de steek."',
+        ok: '{name} luistert. "Ik blijf doorgaan."',
+        bad: "{name} lijkt niet overtuigd.",
+      },
+      promise: {
+        good: '{name} kan zijn vreugde niet verbergen. "Ik zal klaar zijn."',
+        ok: '{name} glimlacht. "Ik houd u eraan."',
+        bad: '{name} twijfelt. "We zullen zien."',
+      },
+      warn: {
+        good: '{name} slikt het. "U ziet een andere speler."',
+        ok: "{name} zegt niets.",
+        bad: "{name} loopt kwaad weg. Dat viel niet goed.",
+      },
+      comeback: {
+        good: '{name} komt terug. "Voor mijn land, altijd."',
+        ok: "{name} denkt erover na.",
+        bad: "{name} weigert. Zijn besluit staat vast.",
+      },
+    },
+    news: {
+      backTitle: "{name} komt terug uit interlandpensioen",
+      backBody: "{name} speelt na een gesprek met de bondscoach weer voor het nationale team.",
+      brokenTitle: "{name} voelt zich in de steek gelaten",
+      brokenBody:
+        "{name} was een plek in de selectie beloofd, maar hij werd niet opgeroepen. Hij zou woedend zijn.",
+    },
+  },
 }
 
 export default engine

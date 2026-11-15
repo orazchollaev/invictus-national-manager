@@ -325,6 +325,11 @@ export interface CareerState {
   bids?: ("world-cup" | "continental" | "regional")[]
   /** Tournaments (competition ids) the press has already been called for. */
   pressed?: string[]
+  /**
+   * His words with players (engine/players/talks.ts): when he last spoke to each,
+   * and the players promised a place in the next squad.
+   */
+  talks?: { last: Record<string, ISODate>; promises: string[] }
 }
 
 export type PressTopic =

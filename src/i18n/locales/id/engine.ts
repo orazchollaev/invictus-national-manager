@@ -834,6 +834,43 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} tersenyum lebar. "Terima kasih, pelatih. Itu sangat berarti."',
+        ok: '{name} mengangguk. "Saya akan terus bekerja."',
+        bad: '{name} mengangkat bahu. "Kata-kata itu mudah."',
+      },
+      encourage: {
+        good: '{name} bersemangat. "Saya tidak akan mengecewakan Anda."',
+        ok: '{name} mendengarkan. "Saya akan terus berusaha."',
+        bad: "{name} tampak tidak yakin.",
+      },
+      promise: {
+        good: '{name} tak bisa menyembunyikan kegembiraannya. "Saya akan siap."',
+        ok: '{name} tersenyum. "Saya pegang janji Anda."',
+        bad: '{name} ragu. "Kita lihat saja."',
+      },
+      warn: {
+        good: '{name} menerimanya. "Anda akan melihat pemain yang berbeda."',
+        ok: "{name} diam saja.",
+        bad: "{name} keluar dengan marah. Dia tidak terima.",
+      },
+      comeback: {
+        good: '{name} setuju kembali. "Untuk negara saya, selalu."',
+        ok: "{name} akan memikirkannya.",
+        bad: "{name} menolak. Keputusannya sudah bulat.",
+      },
+    },
+    news: {
+      backTitle: "{name} kembali ke tim nasional",
+      backBody:
+        "{name} setuju kembali bermain untuk tim nasional setelah berbicara dengan pelatih.",
+      brokenTitle: "{name} merasa dikecewakan",
+      brokenBody:
+        "{name} dijanjikan tempat di skuad tapi tidak dipanggil. Kabarnya dia sangat marah.",
+    },
+  },
 }
 
 export default engine

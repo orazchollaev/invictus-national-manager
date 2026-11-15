@@ -1492,6 +1492,29 @@ const ko: typeof en = {
       onlyGoals: "직접 치르지 않은 경기는 골과 카드만 기록됩니다.",
     },
   },
+  talk: {
+    title: "그와의 대화",
+    hint: "당신의 말은 그의 사기에 영향을 줍니다. 한 달에 한 번.",
+    wait: "{date}부터 다시 대화할 수 있습니다.",
+    morale: "사기 {n}",
+    promised: "약속함",
+    kind: {
+      praise: "폼을 칭찬하기",
+      encourage: '"지켜보고 있다"',
+      promise: "발탁을 약속하기",
+      warn: "경고하기: 수준을 끌어올려라",
+      comeback: "복귀를 요청하기",
+    },
+    block: {
+      inSquad: "이미 명단에 있습니다",
+      notInSquad: "명단에 있는 선수만 가능",
+      promised: "이미 약속했습니다",
+      tooMany: "이미 세 개의 약속이 남아 있습니다",
+      retired: "대표팀에서 은퇴했습니다",
+      notRetired: "은퇴하지 않았습니다",
+      tooOld: "복귀하기엔 나이가 많습니다",
+    },
+  },
 }
 
 export default ko

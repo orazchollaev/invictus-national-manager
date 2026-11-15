@@ -1505,6 +1505,29 @@ const fr: typeof en = {
         "Seuls les buts et les cartons sont conservés pour les matchs que vous n'avez pas joués.",
     },
   },
+  talk: {
+    title: "Un mot avec lui",
+    hint: "Ce que vous dites change son moral. Un échange par mois.",
+    wait: "Vous pourrez lui reparler à partir du {date}.",
+    morale: "Moral {n}",
+    promised: "Promis",
+    kind: {
+      praise: "Saluer sa forme",
+      encourage: "« Je te surveille »",
+      promise: "Lui promettre une place",
+      warn: "L’avertir : élève ton niveau",
+      comeback: "Lui demander de revenir",
+    },
+    block: {
+      inSquad: "Il est déjà dans le groupe",
+      notInSquad: "Seulement pour un joueur du groupe",
+      promised: "Une place lui est déjà promise",
+      tooMany: "Vous avez déjà trois promesses en cours",
+      retired: "Il a pris sa retraite internationale",
+      notRetired: "Il n’a pas pris sa retraite",
+      tooOld: "Il est trop âgé pour revenir",
+    },
+  },
 }
 
 export default fr

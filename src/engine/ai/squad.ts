@@ -35,13 +35,20 @@ export function pickSquad(
   date: ISODate,
   size = 26,
   previous: string[] = [],
-  isReleased: (p: Player) => boolean = () => true
+  isReleased: (p: Player) => boolean = () => true,
+  /** Players the manager promised a place: in, if they can come at all. */
+  promised: readonly string[] = []
 ): string[] {
   const candidates = pool.filter((p) => available(p, date, isReleased(p)))
   // Worked out once per player, not on every comparison of the sorts below.
   const before = new Set(previous)
+  const owed = new Set(promised)
   const values = new Map<Player, number>()
-  for (const p of candidates) values.set(p, selectionValue(p, date) + (before.has(p.id) ? 1.5 : 0))
+  for (const p of candidates)
+    values.set(
+      p,
+      selectionValue(p, date) + (before.has(p.id) ? 1.5 : 0) + (owed.has(p.id) ? 100 : 0)
+    )
   const value = (p: Player) => values.get(p)!
   const byGroup = new Map<string, Player[]>()
   for (const p of candidates) {

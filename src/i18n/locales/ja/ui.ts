@@ -1491,6 +1491,29 @@ const ja: typeof en = {
       onlyGoals: "自分が指揮しなかった試合では、ゴールとカードのみ記録されます。",
     },
   },
+  talk: {
+    title: "個別に話す",
+    hint: "あなたの言葉が彼の士気を左右します。話せるのは月に1回です。",
+    wait: "{date}から再び話せます。",
+    morale: "士気 {n}",
+    promised: "約束済み",
+    kind: {
+      praise: "調子を褒める",
+      encourage: "「君を見ているぞ」",
+      promise: "招集を約束する",
+      warn: "警告：レベルを上げろ",
+      comeback: "復帰を頼む",
+    },
+    block: {
+      inSquad: "すでにメンバー入りしている",
+      notInSquad: "メンバー入りしている選手のみ",
+      promised: "すでに約束済み",
+      tooMany: "未決の約束がすでに3つある",
+      retired: "代表から引退している",
+      notRetired: "代表から引退していない",
+      tooOld: "復帰するには年齢が高すぎる",
+    },
+  },
 }
 
 export default ja

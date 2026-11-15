@@ -837,6 +837,42 @@ const engine: typeof en = {
       },
     },
   },
+  talk: {
+    react: {
+      praise: {
+        good: '{name} jilmayadi. "Rahmat, murabbiy. Bu men uchun ko‘p narsani anglatadi."',
+        ok: '{name} bosh irg‘aydi. "Ishlashda davom etaman."',
+        bad: '{name} yelka qisadi. "Gapirish oson."',
+      },
+      encourage: {
+        good: '{name} ruhlandi. "Sizni uyaltirmayman."',
+        ok: '{name} tinglaydi. "Harakat qilaveraman."',
+        bad: "{name} ishonmaganga o‘xshaydi.",
+      },
+      promise: {
+        good: '{name} quvonchini yashira olmaydi. "Tayyor bo‘laman."',
+        ok: '{name} jilmayadi. "So‘zingizni eslab qolaman."',
+        bad: '{name} ikkilanadi. "Ko‘ramiz."',
+      },
+      warn: {
+        good: '{name} tanqidni qabul qiladi. "Boshqacha o‘yinchini ko‘rasiz."',
+        ok: "{name} hech narsa demaydi.",
+        bad: "{name} jahl bilan chiqib ketadi. Buni yaxshi qabul qilmadi.",
+      },
+      comeback: {
+        good: '{name} qaytishga rozi. "Vatanim uchun doim."',
+        ok: "{name} o‘ylab ko‘rishini aytadi.",
+        bad: "{name} rad etadi. Qarori qat’iy.",
+      },
+    },
+    news: {
+      backTitle: "{name} terma jamoaga qaytmoqda",
+      backBody: "{name} murabbiy bilan suhbatdan keyin yana terma jamoada o‘ynashga rozi bo‘ldi.",
+      brokenTitle: "{name} hafsalasi pir bo‘ldi",
+      brokenBody:
+        "{name}ga tarkibdan joy va’da qilingandi, lekin u chaqirilmadi. Aytishlaricha, u juda g‘azablangan.",
+    },
+  },
 }
 
 export default engine

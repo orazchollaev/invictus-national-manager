@@ -119,6 +119,7 @@ import {
 import { checkMilestones } from "../career/milestones"
 import { finishLeaders } from "../career/awards"
 import { recordStats } from "../competition/stats"
+import { judgePromises } from "../players/talks"
 import {
   arrangeMatchPress,
   arrangePress,
@@ -1043,6 +1044,7 @@ export class World {
     this.strengthCache.delete(nationId)
     if (nationId === this.userNation) {
       this.state.pendingCallup = null
+      judgePromises(this, ids)
       arrangePress(this, key)
     }
   }

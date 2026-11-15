@@ -11,6 +11,7 @@ import type { MatchReport } from "@/engine/match/types"
 import { acceptOffer, declineOffer, resign, setAmbition } from "@/engine/career/career"
 import { pickSquad } from "@/engine/ai/squad"
 import { askForMinutes, type AskOutcome } from "@/engine/clubs/dealings"
+import { talkTo, type TalkKind, type TalkOutcome } from "@/engine/players/talks"
 import { answerPress, assistantPress, finishPress } from "@/engine/career/press"
 import {
   acceptInvite,
@@ -345,7 +346,9 @@ export const useWorldStore = defineStore(
         w.state.date,
         26,
         w.state.nations[pending.nationId].squad,
-        (p) => w.released(p, compId, pending.squadFor)
+        (p) => w.released(p, compId, pending.squadFor),
+        // The assistant keeps the manager's word.
+        w.state.career.talks?.promises ?? []
       )
       w.setSquad(pending.nationId, pending.squadFor, ids)
       attendPress(w)
@@ -544,6 +547,18 @@ export const useWorldStore = defineStore(
     }
 
     /** Ask a player's club to give him more football. */
+    /** A word with one of his players (engine/players/talks.ts). */
+    function talk(playerId: string, kind: TalkKind): TalkOutcome | null {
+      const w = world.value
+      if (!w) return null
+      const out = talkTo(w, playerId, kind)
+      if (out) {
+        touch()
+        void autoSave()
+      }
+      return out
+    }
+
     function askClub(playerId: string): AskOutcome {
       const w = world.value
       if (!w) return { status: "blocked", why: "club" }
@@ -626,6 +641,7 @@ export const useWorldStore = defineStore(
       seenInvitation,
       toggleWatch,
       askClub,
+      talk,
       setBid,
       markRead,
       close,
