@@ -17,6 +17,7 @@ import { cultureOf, nameFrom } from "../players/lifecycle"
 import { clamp, pickWeighted, shuffle, streamFor } from "../rng"
 import { compText, msg, nationText, type Msg } from "../text"
 import { rivalry } from "../world/rivals"
+import { expectedResult } from "../ranking"
 import type { PressAnswer, PressQuestion, PressTone, PressTopic, Reporter } from "../world/types"
 import type { World } from "../world/world"
 import { nudgeConfidence } from "./career"
@@ -46,7 +47,18 @@ export const PRESS_TUNING = {
   /** …and a starter rated this low (who played at least `judgedMinutes`) as the culprit. */
   culpritRating: 5.8,
   judgedMinutes: 30,
+  /** A result this far from what the ranking expected (0–1 scale) is a surprise worth asking about. */
+  surprise: 0.45,
 } as const
+
+/** Matches that call the press afterwards whatever the result: the big stages. */
+const AFTER_IMPORTANCE = new Set([
+  "world-cup",
+  "world-cup-ko",
+  "continental",
+  "continental-ko",
+  "nations-league-finals",
+])
 
 const T = PRESS_TUNING
 
@@ -220,8 +232,8 @@ export function arrangePress(world: World, key: string) {
 }
 
 /**
- * After one of his matches that mattered — anything but a friendly, or a friendly
- * against a rival — the press wants his reaction: the result first, then the best
+ * After one of his matches that mattered — a big tournament stage, a rival, or a
+ * result nobody expected — the press wants his reaction: the result first, then the best
  * of his players and, on a bad night, the one who let the side down. Three
  * questions at most, so a match day ends without a long sitting.
  */
@@ -231,12 +243,18 @@ export function arrangeMatchPress(world: World, f: Fixture) {
   if (!me || !f.result || (f.home !== me && f.away !== me)) return
   const home = f.home === me
   const opp = home ? f.away : f.home
-  if (f.importance === "friendly" && !rivalry(me, opp)) return
   const gf = home ? f.result.h : f.result.a
   const ga = home ? f.result.a : f.result.h
   const won = f.result.pens ? f.result.w === (home ? "home" : "away") : gf > ga
   const lost = f.result.pens ? !won : gf < ga
   const outcome = won ? "win" : lost ? "loss" : "draw"
+  // Not after every qualifier: only the big stages, a rival, or a result nobody expected.
+  // Asking after every match made a run of fixtures a run of press rooms.
+  const expected = expectedResult(world.nation(me).points, world.nation(opp).points)
+  const surprise = Math.abs((won ? 1 : lost ? 0 : 0.5) - expected) >= T.surprise
+  const rival = rivalry(me, opp) > 0
+  if (!AFTER_IMPORTANCE.has(f.importance) && !rival && !(surprise && f.importance !== "friendly"))
+    return
 
   const side = home ? "home" : "away"
   const lines = (s.reports[f.id]?.lines ?? []).filter(

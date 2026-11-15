@@ -686,7 +686,8 @@ export class World {
     dropStalePress(this)
     if (quiet) return null
     if (s.pendingHosting) return { kind: "hosting", compId: s.pendingHosting }
-    if (s.pendingPress) return { kind: "press" }
+    // The press after a match waits on the home screen: it never stops the calendar.
+    if (s.pendingPress && !s.pendingPress.after) return { kind: "press" }
     const board = s.career.objectives.find((o) => o.agreed === false)
     if (board) return { kind: "board", objectiveId: board.id }
     if (s.pendingIntake) return { kind: "intake" }
@@ -778,8 +779,8 @@ export class World {
     fillVacancies(this)
     if (m === 1 && d === 1) {
       this.yearTurn()
-      pruneOldFixtures(this)
       rivalsCourt(this)
+      pruneOldFixtures(this)
     }
     if (m === 7 && d === 1) this.seasonRollover()
     if (new Date(date + "T00:00:00Z").getUTCDay() === 1) this.clubWeek()
@@ -1355,8 +1356,8 @@ export class World {
     for (const line of report.lines) {
       const p = s.players[line.playerId]
       if (!p) continue
-      p.caps++
       tieAfterMatch(p, f.importance !== "friendly")
+      p.caps++
       p.goals += line.goals
       p.assists += line.assists
       p.morale = Math.min(100, p.morale + (line.rating >= 7.5 ? 4 : line.rating < 5.5 ? -3 : 1))
@@ -1624,8 +1625,8 @@ export class World {
           this.clubIndex,
           rng
         )
-        s.players[id] = p
         assignHeritage(p, def, this.cultures(), rng)
+        s.players[id] = p
         this.playerCache = null
         remaining.push(p)
         if (nationId === me) {

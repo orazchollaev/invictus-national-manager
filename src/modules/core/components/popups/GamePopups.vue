@@ -44,6 +44,8 @@ const board = world.derive(
   null
 )
 const press = world.derive((w) => !!w.state.pendingPress, false)
+/** The press after a match only opens from Home, never by itself. */
+const afterPress = world.derive((w) => !!w.state.pendingPress?.after, false)
 const intake = world.derive((w) => !!w.state.pendingIntake, false)
 // Quiet or not, an invitation not yet answered stays in the inbox; only the popup waits on `seen`.
 const invite = world.derive(
@@ -78,7 +80,11 @@ function shown(key: string) {
       @close="notices.close()"
     />
     <PressConferenceSheet
-      v-else-if="press && !settings.assistantPress && shown('press')"
+      v-else-if="
+        press &&
+        !settings.assistantPress &&
+        (afterPress ? notices.opened.value === 'press' : shown('press'))
+      "
       key="press"
       @close="notices.close()"
     />

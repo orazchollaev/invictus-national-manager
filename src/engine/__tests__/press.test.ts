@@ -180,7 +180,7 @@ function played(w: World, opp: string, h: number, a: number, importance: Fixture
 describe("press conference after a match", () => {
   it("asks about the result, the hero and the culprit after a match that mattered", () => {
     const w = newWorld("KOR")
-    const { f, hero, culprit } = played(w, "JPN", 2, 1, "qualifier")
+    const { f, hero, culprit } = played(w, "JPN", 2, 1, "world-cup")
     arrangeMatchPress(w, f)
     const conf = w.state.pendingPress!
     expect(conf.after).toEqual({ opp: "JPN", gf: 2, ga: 1 })
@@ -188,6 +188,21 @@ describe("press conference after a match", () => {
     expect(conf.questions[0].outcome).toBe("win")
     expect(conf.questions[1].playerId).toBe(hero.id)
     expect(conf.questions[2].playerId).toBe(culprit.id)
+  })
+
+  it("leaves an ordinary qualifier with the expected result alone", () => {
+    const w = newWorld("KOR")
+    const { f } = played(w, "SGP", 3, 0, "qualifier")
+    arrangeMatchPress(w, f)
+    expect(w.state.pendingPress ?? null).toBeNull()
+  })
+
+  it("never stops the calendar: it waits on the home screen", () => {
+    const w = newWorld("KOR")
+    const { f } = played(w, "JPN", 2, 1, "world-cup")
+    arrangeMatchPress(w, f)
+    expect(w.state.pendingPress?.after).toBeTruthy()
+    expect(w.pendingInterrupt(false)?.kind).not.toBe("press")
   })
 
   it("leaves an ordinary friendly alone", () => {
@@ -199,7 +214,7 @@ describe("press conference after a match", () => {
 
   it("moves the player's morale by the answer about him", () => {
     const w = newWorld("KOR")
-    const { f, culprit } = played(w, "JPN", 0, 1, "qualifier")
+    const { f, culprit } = played(w, "JPN", 0, 1, "world-cup")
     arrangeMatchPress(w, f)
     const i = w.state.pendingPress!.questions.findIndex((q) => q.topic === "culprit")
     const before = culprit.morale
@@ -209,7 +224,7 @@ describe("press conference after a match", () => {
 
   it("ends with the fans' reaction in the news", () => {
     const w = newWorld("KOR")
-    const { f } = played(w, "JPN", 1, 1, "qualifier")
+    const { f } = played(w, "JPN", 1, 1, "world-cup")
     arrangeMatchPress(w, f)
     const before = w.state.news.length
     assistantPress(w)

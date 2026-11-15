@@ -59,7 +59,7 @@ const popup = world.derive(
       (w.state.pendingOffer && !(settings.quietNotices && w.state.career.nationId)) ||
       (!settings.quietNotices &&
         (w.state.pendingHosting ||
-          (!settings.assistantPress && w.state.pendingPress) ||
+          (!settings.assistantPress && w.state.pendingPress && !w.state.pendingPress.after) ||
           (!settings.assistantBoard && w.state.career.objectives.some((o) => o.agreed === false)) ||
           (settings.showIntake && w.state.pendingIntake)))
     ),
@@ -67,6 +67,13 @@ const popup = world.derive(
 )
 /** News and choices that can wait, opened one by one (see useNotices). */
 const notices = useNotices()
+/** What waits on Home: everything with quiet notices on, and the post-match press always. */
+const afterPress = world.derive((w) => !!w.state.pendingPress?.after, false)
+const waiting = computed(() =>
+  settings.quietNotices
+    ? notices.items.value
+    : notices.items.value.filter((n) => n.kind === "press" && afterPress.value)
+)
 const NOTICE_ICONS = {
   offer: Briefcase,
   hosting: Landmark,
@@ -220,10 +227,10 @@ const cta = computed(() => {
       <GroupSnapshot />
     </template>
 
-    <section v-if="settings.quietNotices && notices.items.value.length" class="panel waiting">
+    <section v-if="waiting.length" class="panel waiting">
       <AppSectionHeader :title="t('core.home.waiting')" />
       <button
-        v-for="n in notices.items.value"
+        v-for="n in waiting"
         :key="n.key"
         type="button"
         class="waiting-row"
