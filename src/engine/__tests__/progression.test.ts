@@ -480,6 +480,38 @@ describe("starting out of work", () => {
     expect(rank(high)).toBeLessThan(rank(low) - 50)
   })
 
+  it("drops the old nation's call-up and line-up on a move", () => {
+    const w = newWorld("TUR")
+    // Quiet, so an offer arriving on the way waits instead of stopping the clock.
+    let next = w.advance(30, true)
+    while (next.kind !== "callup") next = w.advance(30, true)
+    w.state.userTeam = { tactics: w.state.userTeam?.tactics, xi: ["x"], bench: [] } as never
+    const other = w
+      .ctx()
+      .ranked()
+      .find((id) => id !== "TUR")!
+    acceptOffer(w, other)
+    expect(w.state.pendingCallup).toBeNull()
+    expect(w.state.userTeam).toBeNull()
+    // The calendar moves again; any call-up now is for the new nation.
+    const after = w.advance(1, true)
+    if (after.kind === "callup") expect(after.nationId).toBe(other)
+  })
+
+  it("lets go of a call-up for a nation he no longer manages", () => {
+    const w = newWorld("TUR")
+    w.state.pendingCallup = {
+      kind: "callup",
+      nationId: "BRA",
+      squadFor: "x",
+      label: { key: "fx.window" } as never,
+      deadline: w.state.date,
+      size: 26,
+    }
+    expect(w.pendingInterrupt(true)?.kind).not.toBe("callup")
+    expect(w.state.pendingCallup).toBeNull()
+  })
+
   it("keeps the calendar going until a job is taken", () => {
     const w = unemployed(50)
     const offer = w.state.career.offers[0].nationId

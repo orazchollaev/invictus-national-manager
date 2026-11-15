@@ -944,6 +944,7 @@ export function leaveJob(world: World, reason: "sacked" | "expired" | "resigned"
   c.contractFor = undefined
   nudgeReputation(world, LEAVE_REPUTATION[reason])
   world.state.pendingCallup = null
+  world.state.userTeam = null
   world.state.pendingUltimatum = false
   world.state.pendingSacked = true
   makeOffers(world, true)
@@ -1161,6 +1162,12 @@ export function acceptOffer(world: World, nationId: string) {
   c.offers = []
   world.state.pendingOffer = null
   world.state.pendingUltimatum = false
+  // The old nation's open call-up and line-up belong to the job he is leaving.
+  // Left in place, the call-up blocked the calendar (it is the first interrupt,
+  // and confirming it named the new nation's players to the old squad) and the
+  // eleven stopped every kick-off with eleven "not in squad" errors.
+  world.state.pendingCallup = null
+  world.state.userTeam = null
   c.confidence = 60
   c.support = SUPPORT_TUNING.start
   c.since = date

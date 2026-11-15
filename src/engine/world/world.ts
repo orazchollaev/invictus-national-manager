@@ -633,6 +633,11 @@ export class World {
    */
   pendingInterrupt(quiet = false): Interrupt | null {
     const s = this.state
+    // A call-up for a nation he no longer manages can never be answered; saves
+    // made before acceptOffer cleared it would otherwise stay stuck on it.
+    if (s.pendingCallup?.kind === "callup" && s.pendingCallup.nationId !== this.userNation) {
+      s.pendingCallup = null
+    }
     if (s.pendingCallup) return s.pendingCallup
     if (s.pendingDraw) return { kind: "draw", ...s.pendingDraw }
     if (s.pendingReview) return { kind: "review", id: s.pendingReview }
