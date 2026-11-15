@@ -7,8 +7,10 @@ defineProps<{
 
 <template>
   <!-- The spacer keeps the last card clear of the bar instead of hiding under it. -->
-  <div class="cta-spacer" aria-hidden="true"></div>
+  <div class="cta-spacer" :class="{ 'cta-spacer--tall': $slots.top }" aria-hidden="true"></div>
   <div class="cta-bar" :class="{ 'cta-bar--nav': aboveNav }">
+    <!-- An optional row above the action: a setting that shapes what it does. -->
+    <div v-if="$slots.top" class="cta-top"><slot name="top" /></div>
     <div class="cta-inner"><slot /></div>
   </div>
 </template>
@@ -17,6 +19,9 @@ defineProps<{
 .cta-spacer {
   height: 64px;
   flex-shrink: 0;
+}
+.cta-spacer--tall {
+  height: 108px;
 }
 
 .cta-bar {
@@ -32,6 +37,11 @@ defineProps<{
 .cta-bar--nav {
   bottom: var(--mobile-nav-offset);
   padding-bottom: var(--sp-2);
+}
+
+.cta-top {
+  max-width: 760px;
+  margin: 0 auto var(--sp-2);
 }
 
 .cta-inner {

@@ -37,8 +37,19 @@ import { useSettingsStore } from "@/modules/settings/store"
 import { daysBetween } from "@/engine/calendar/dates"
 import { i18n } from "@/i18n"
 
-/** Pause between simulated days, so a multi-day advance is seen to tick over. */
-const DAY_DELAY_MS = 25
+/**
+ * A multi-day advance gives the screen a frame at least this often, so the
+ * calendar is seen to turn. It used to wait a fixed 25 ms after every day on
+ * top of the day itself: three months to the next match sat through over two
+ * seconds of pure waiting.
+ */
+const FRAME_BUDGET_MS = 16
+const nextPaint = () =>
+  new Promise<void>((resolve) =>
+    typeof requestAnimationFrame === "function"
+      ? requestAnimationFrame(() => resolve())
+      : setTimeout(resolve, 0)
+  )
 
 const nextFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
@@ -271,6 +282,7 @@ export const useWorldStore = defineStore(
       let result: Interrupt = { kind: "none" }
       try {
         const settings = useSettingsStore()
+        let frameStart = performance.now()
         for (let i = 0; i < days; i++) {
           result = w.advance(1, settings.quietNotices)
           if (settings.quietNotices) settleForAssistant(w, settings)
@@ -290,7 +302,10 @@ export const useWorldStore = defineStore(
           busyLabel.value = w.state.date
           touch()
           if (result.kind !== "none") break
-          if (days > 1) await new Promise<void>((r) => setTimeout(r, DAY_DELAY_MS))
+          if (days > 1 && performance.now() - frameStart >= FRAME_BUDGET_MS) {
+            await nextPaint()
+            frameStart = performance.now()
+          }
         }
         interrupt.value = result
         touch()

@@ -14,12 +14,12 @@ import {
   Trophy,
   Users,
 } from "@lucide/vue"
-import { AppButton, AppSectionHeader } from "@/components/ui"
+import { AppButton, AppButtonGroup, AppSectionHeader } from "@/components/ui"
 import { PageShell, StickyCta } from "@/modules/core/components"
 import { GroupSnapshot, MatchStrip, NextMatchCard } from "@/modules/core/components/home"
 import { useNotices } from "@/modules/core/composables/useNotices"
 import { useWorldStore } from "@/modules/world/store"
-import { useSettingsStore } from "@/modules/settings/store"
+import { useSettingsStore, type AdvanceStep } from "@/modules/settings/store"
 import { formatDate, formatShort } from "@/i18n/dates"
 import { compName, stageLabel } from "@/i18n/text"
 import type { Interrupt } from "@/engine/world/types"
@@ -109,6 +109,25 @@ async function proceed() {
   if (today.value) return router.push(`/match/${today.value.id}`)
   go(await world.proceed(settings.advanceStep))
 }
+
+/**
+ * How far Continue goes, picked right above it. It used to live only in Settings,
+ * so the first match took a dozen single-day taps unless the user went looking.
+ * Shown only when the button is Continue: for a call-up or a match it does nothing.
+ */
+const canPickStep = computed(
+  () =>
+    !careerPage.value &&
+    !(pending.value && !settings.assistantPicks) &&
+    !drawReady.value &&
+    !today.value
+)
+const stepOptions = computed(() => [
+  { value: "1", label: t("settings.oneDay") },
+  { value: "7", label: t("settings.sevenDays") },
+  { value: "30", label: t("settings.thirtyDays") },
+  { value: "match", label: t("settings.nextMatch") },
+])
 
 const cta = computed(() => {
   if (careerPage.value?.startsWith("/career/review"))
@@ -221,6 +240,18 @@ const cta = computed(() => {
     </section>
 
     <StickyCta above-nav>
+      <template v-if="canPickStep" #top>
+        <AppButtonGroup
+          :model-value="String(settings.advanceStep)"
+          :options="stepOptions"
+          size="sm"
+          block
+          :aria-label="t('settings.advance')"
+          @update:model-value="
+            (v) => (settings.advanceStep = v === 'match' ? 'match' : (Number(v) as AdvanceStep))
+          "
+        />
+      </template>
       <AppButton variant="filled" block :disabled="world.busy" @click="proceed">
         <component :is="cta.icon" :size="18" />
         {{ cta.label }}
