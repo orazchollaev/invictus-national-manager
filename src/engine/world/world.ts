@@ -12,6 +12,7 @@ import {
   lower,
   msg,
   nationText,
+  numText,
   stageText,
   type Msg,
   type Text,
@@ -1432,7 +1433,7 @@ export class World {
     const me = this.userNation
     const rng = streamFor(s.seed, "season", season)
     const watched = new Set(s.career.watchlist ?? [])
-    const progress: string[] = []
+    const progress: Msg[] = []
     for (const [nationId, players] of this.playersByNation()) {
       const def = this.def(nationId)
       for (const p of players) {
@@ -1475,7 +1476,12 @@ export class World {
           )
         }
         if (nationId === me && watched.has(p.id))
-          progress.push(`${fullName(p)} ${gained >= 0 ? "+" : ""}${gained.toFixed(1)}`)
+          progress.push(
+            msg("news.prospects.line", {
+              name: fullName(p),
+              gain: numText(gained, { digits: 1, signed: true }),
+            })
+          )
         delete p.intlMin
         delete p.intlRating
         delete p.u21Min
@@ -1486,7 +1492,7 @@ export class World {
       this.news(
         "wonderkid",
         msg("news.prospects.title"),
-        msg("news.prospects.body", { list: progress.join("; ") }),
+        msg("news.prospects.body", { list: progress }),
         true,
         "/squad/prospects"
       )
@@ -1609,7 +1615,7 @@ export class World {
         streamFor(s.seed, "stadiums", nationId, year)
       )
       if (started && nationId === me) {
-        const seats = started.capacity.toLocaleString("en")
+        const seats = numText(started.capacity)
         const key = started.kind === "build" ? "build" : "expand"
         const params = { stadium: started.name, city: started.city, seats, date: started.done }
         this.news(
@@ -1664,7 +1670,7 @@ export class World {
           msg("news.stadium.opened.body", {
             stadium: p.name,
             city: p.city,
-            seats: p.capacity.toLocaleString("en"),
+            seats: numText(p.capacity),
             ready: forComp
               ? msg("news.stadium.readyFor", { comp: compText(forComp.defId, forComp.year) })
               : "",

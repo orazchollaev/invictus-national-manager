@@ -5,7 +5,7 @@ import playerRows from "@/data/players.json"
 import { COMPETITION_DEFS } from "@/engine/competition/defs"
 import type { NationDef } from "@/engine/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/engine/world/create"
-import type { Msg, Text } from "@/engine/text"
+import { numText, type Msg, type Text } from "@/engine/text"
 import { i18n, loadLocale, LOCALES, setLocale } from "@/i18n"
 import { resolveText } from "@/i18n/text"
 
@@ -124,6 +124,21 @@ describe("stage names", () => {
         (n) => !same.has(n) && resolveText({ k: "@stage", p: { name: n } }) === n
       )
       expect(missing).toEqual([])
+    } finally {
+      await setLocale("en")
+    }
+  })
+})
+
+describe("numbers in engine text", () => {
+  it("are written the way the language being played writes them", async () => {
+    try {
+      await setLocale("tr")
+      expect(resolveText(numText(60000))).toBe("60.000")
+      expect(resolveText(numText(1.25, { digits: 1, signed: true }))).toBe("+1,3")
+      await setLocale("en")
+      expect(resolveText(numText(60000))).toBe("60,000")
+      expect(resolveText(numText(-0.4, { digits: 1, signed: true }))).toBe("-0.4")
     } finally {
       await setLocale("en")
     }

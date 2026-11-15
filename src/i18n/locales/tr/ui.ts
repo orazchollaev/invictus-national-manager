@@ -1309,6 +1309,8 @@ const tr: typeof en = {
       penMissed: "{who} (penaltı kaçtı)",
       secondYellow: "{who} (2. sarı)",
       none: "Henüz gol ya da kart yok.",
+      penTag: "(pen.)",
+      ogTag: "(k.k.)",
     },
     waiting: "Başlama vuruşu bekleniyor…",
     tactics: {

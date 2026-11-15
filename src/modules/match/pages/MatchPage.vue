@@ -479,7 +479,7 @@ const pitchSlots = computed(() => {
         <StatPill
           v-for="r in oppForm"
           :key="r.fixture"
-          :value="resultLetter(r.gf, r.ga, r.pens)"
+          :value="t(`competitions.table.${resultLetter(r.gf, r.ga, r.pens).toLowerCase()}`)"
           :tone="
             resultLetter(r.gf, r.ga, r.pens) === 'W'
               ? 'var(--success)'

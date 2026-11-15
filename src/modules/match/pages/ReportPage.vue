@@ -57,9 +57,9 @@ const moments = computed(() => {
       e.k === "g"
         ? "⚽"
         : e.k === "pg"
-          ? "⚽ (p)"
+          ? `⚽ ${t("match.events.penTag")}`
           : e.k === "og"
-            ? "⚽ (og)"
+            ? `⚽ ${t("match.events.ogTag")}`
             : e.k === "r"
               ? "🟥"
               : "✚"

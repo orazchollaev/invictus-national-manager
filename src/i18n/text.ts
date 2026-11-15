@@ -69,7 +69,14 @@ export function resolveText(text: Text | null | undefined): string {
   const p = m.p ?? {}
   if (m.k === "@stage") out = stageName(String(p.name))
   else if (m.k === "@nation") out = nationName(String(p.id))
-  else if (m.k === "@join")
+  else if (m.k === "@num") {
+    const digits = Number(p.digits ?? 0)
+    out = new Intl.NumberFormat(i18n.global.locale.value, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      signDisplay: p.signed ? "always" : "auto",
+    }).format(Number(p.v))
+  } else if (m.k === "@join")
     out = ((p.items ?? []) as Msg[]).map((x) => resolveText(x)).join(String(p.sep ?? ", "))
   else if (m.k === "@comp") {
     const year = Number(p.year)

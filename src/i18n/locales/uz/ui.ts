@@ -635,7 +635,7 @@ const uz: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Muxlislar tomonidan yaratilgan norasmiy simulyator. FIFA, ilovada tilga olingan biror konfederatsiya, federatsiya, klub yoki musobaqa bilan bog‘liq emas va ular tomonidan tasdiqlanmagan.",
   },
   coaches: {
     title: "Murabbiylar",
@@ -1309,6 +1309,8 @@ const uz: typeof en = {
       penMissed: "{who} (penalti o'tkazib yuborildi)",
       secondYellow: "{who} (2-sariq)",
       none: "Hozircha gol ham, kartochka ham yo'q.",
+      penTag: "(pen.)",
+      ogTag: "(o‘z darvozasiga)",
     },
     waiting: "O'yin boshlanishi kutilmoqda…",
     tactics: {

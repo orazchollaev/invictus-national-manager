@@ -632,7 +632,7 @@ const id: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Simulator tidak resmi buatan penggemar. Tidak berafiliasi, didukung, atau terkait dengan FIFA, konfederasi, federasi, klub, atau kompetisi apa pun yang disebut di aplikasi.",
   },
   coaches: {
     title: "Pelatih",
@@ -1309,6 +1309,8 @@ const id: typeof en = {
       penMissed: "{who} (penalti gagal)",
       secondYellow: "{who} (kuning ke-2)",
       none: "Belum ada gol atau kartu.",
+      penTag: "(p)",
+      ogTag: "(bd)",
     },
     waiting: "Menunggu kick-off…",
     tactics: {

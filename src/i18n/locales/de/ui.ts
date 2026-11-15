@@ -635,7 +635,7 @@ const de: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Inoffizieller, von Fans erstellter Simulator. Nicht mit der FIFA, einer Konföderation, einem Verband, Verein oder Wettbewerb aus der App verbunden, von ihnen unterstützt oder ihnen zugehörig.",
   },
   coaches: {
     title: "Trainer",
@@ -1315,6 +1315,8 @@ const de: typeof en = {
       penMissed: "{who} (Elfmeter verschossen)",
       secondYellow: "{who} (Gelb-Rot)",
       none: "Noch keine Tore oder Karten.",
+      penTag: "(Elfm.)",
+      ogTag: "(ET)",
     },
     waiting: "Warten auf den Anpfiff …",
     tactics: {

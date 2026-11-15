@@ -634,7 +634,7 @@ const nl: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Onofficiële simulator gemaakt door fans. Niet verbonden aan, goedgekeurd door of gelieerd aan de FIFA of een confederatie, bond, club of competitie die in de app voorkomt.",
   },
   coaches: {
     title: "Trainers",
@@ -1306,6 +1306,8 @@ const nl: typeof en = {
       penMissed: "{who} (strafschop gemist)",
       secondYellow: "{who} (2e geel)",
       none: "Nog geen doelpunten of kaarten.",
+      penTag: "(pen.)",
+      ogTag: "(e.d.)",
     },
     waiting: "Wachten op de aftrap…",
     tactics: {

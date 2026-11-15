@@ -227,6 +227,7 @@ const engine: typeof en = {
     prospects: {
       title: "이번 시즌 유망주",
       body: "지켜보던 유망주들의 성장 결과입니다: {list}.",
+      line: "{name} {gain}",
     },
     season: {
       title: "{from}–{to} 시즌 개막",

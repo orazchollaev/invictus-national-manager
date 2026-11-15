@@ -634,7 +634,7 @@ const fa: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "شبیه‌ساز غیررسمی ساخته‌شده توسط هواداران. هیچ وابستگی، تأیید یا ارتباطی با فیفا یا هیچ کنفدراسیون، فدراسیون، باشگاه یا رقابتی که در برنامه آمده ندارد.",
   },
   coaches: {
     title: "مربیان",
@@ -1309,6 +1309,8 @@ const fa: typeof en = {
       penMissed: "{who} (پنالتی از دست رفته)",
       secondYellow: "{who} (کارت زرد دوم)",
       none: "هنوز گل یا کارتی نیست.",
+      penTag: "(پ)",
+      ogTag: "(گل‌به‌خودی)",
     },
     waiting: "در انتظار سوت شروع…",
     tactics: {

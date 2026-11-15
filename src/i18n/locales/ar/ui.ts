@@ -628,7 +628,7 @@ const ar: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "محاكٍ غير رسمي من صنع المشجعين. غير تابع للفيفا أو لأي اتحاد قاري أو وطني أو نادٍ أو بطولة مذكورة في التطبيق، ولا يحظى بتأييدها ولا يرتبط بها.",
   },
   coaches: {
     title: "المدربون",
@@ -1301,6 +1301,8 @@ const ar: typeof en = {
       penMissed: "{who} (ضاعت ركلة الجزاء)",
       secondYellow: "{who} (الإنذار الثاني)",
       none: "لا أهداف ولا بطاقات بعد.",
+      penTag: "(ج)",
+      ogTag: "(ع)",
     },
     waiting: "في انتظار صافرة البداية…",
     tactics: {

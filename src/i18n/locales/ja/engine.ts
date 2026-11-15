@@ -227,6 +227,7 @@ const engine: typeof en = {
     prospects: {
       title: "今シーズンの有望株",
       body: "注目していた若手の成長ぶり: {list}。",
+      line: "{name} {gain}",
     },
     season: {
       title: "{from}–{to}シーズン開幕",

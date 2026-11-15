@@ -227,6 +227,7 @@ const engine: typeof en = {
     prospects: {
       title: "مواهبك هذا الموسم",
       body: "كيف تطور الناشئون الذين تتابعهم: {list}.",
+      line: "{name} {gain}",
     },
     season: {
       title: "بداية موسم {from}–{to}",

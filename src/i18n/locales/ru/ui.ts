@@ -633,7 +633,7 @@ const ru: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Неофициальный симулятор, созданный фанатами. Не связан с ФИФА, конфедерациями, федерациями, клубами и турнирами, упомянутыми в приложении, и не одобрен ими.",
   },
   coaches: {
     title: "Тренеры",
@@ -1309,6 +1309,8 @@ const ru: typeof en = {
       penMissed: "{who} (пенальти не реализован)",
       secondYellow: "{who} (вторая жёлтая)",
       none: "Голов и карточек пока нет.",
+      penTag: "(пен.)",
+      ogTag: "(автогол)",
     },
     waiting: "Ожидание стартового свистка…",
     tactics: {

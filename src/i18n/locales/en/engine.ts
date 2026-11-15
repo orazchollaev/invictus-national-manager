@@ -227,6 +227,7 @@ const engine = {
     prospects: {
       title: "Your prospects this season",
       body: "How the youngsters you are watching developed: {list}.",
+      line: "{name} {gain}",
     },
     season: {
       title: "Season {from}–{to} begins",

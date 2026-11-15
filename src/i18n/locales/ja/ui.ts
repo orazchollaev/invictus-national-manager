@@ -627,7 +627,7 @@ const ja: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "ファンが制作した非公式シミュレーターです。FIFA、およびアプリ内に登場する連盟・協会・クラブ・大会とは一切関係がなく、承認も受けていません。",
   },
   coaches: {
     title: "監督",
@@ -1302,6 +1302,8 @@ const ja: typeof en = {
       penMissed: "{who}（PK失敗）",
       secondYellow: "{who}（2枚目の警告）",
       none: "まだゴールもカードもありません。",
+      penTag: "(PK)",
+      ogTag: "(OG)",
     },
     waiting: "キックオフを待っています…",
     tactics: {

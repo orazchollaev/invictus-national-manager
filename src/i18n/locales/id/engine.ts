@@ -228,6 +228,7 @@ const engine: typeof en = {
     prospects: {
       title: "Pemain muda Anda musim ini",
       body: "Perkembangan para pemain muda yang Anda pantau: {list}.",
+      line: "{name} {gain}",
     },
     season: {
       title: "Musim {from}–{to} dimulai",

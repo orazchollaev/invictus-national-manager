@@ -42,6 +42,15 @@ export function nationText(id: string): Msg {
 }
 
 /** Several texts run together with a separator. */
+/**
+ * A number, written the way the language being played writes it (60.000 or
+ * 60,000; 1,2 or 1.2). The engine must not format numbers itself: it does not
+ * know the language. `digits` fixes the decimals; `signed` always shows + or -.
+ */
+export function numText(v: number, opts: { digits?: number; signed?: boolean } = {}): Msg {
+  return msg("@num", { v, digits: opts.digits ?? 0, signed: opts.signed ? 1 : 0 })
+}
+
 export function joinText(items: Msg[], sep = ", "): Msg {
   return msg("@join", { items, sep })
 }

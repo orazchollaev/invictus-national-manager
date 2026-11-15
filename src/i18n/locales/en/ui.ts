@@ -1303,6 +1303,8 @@ export default {
       penMissed: "{who} (pen missed)",
       secondYellow: "{who} (2nd yellow)",
       none: "No goals or cards yet.",
+      penTag: "(p)",
+      ogTag: "(og)",
     },
     waiting: "Waiting for kick-off…",
     tactics: {

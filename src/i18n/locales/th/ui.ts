@@ -628,7 +628,7 @@ const th: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "เกมจำลองอย่างไม่เป็นทางการที่แฟนสร้างขึ้น ไม่มีส่วนเกี่ยวข้อง ไม่ได้รับการรับรอง และไม่ได้เชื่อมโยงกับฟีฟ่าหรือสมาพันธ์ สมาคม สโมสร หรือรายการแข่งขันใดที่ปรากฏในแอป",
   },
   coaches: {
     title: "ผู้ฝึกสอน",
@@ -1301,6 +1301,8 @@ const th: typeof en = {
       penMissed: "{who} (จุดโทษพลาด)",
       secondYellow: "{who} (ใบเหลืองใบที่สอง)",
       none: "ยังไม่มีประตูหรือใบเตือน",
+      penTag: "(จุดโทษ)",
+      ogTag: "(ทำเข้าประตูตัวเอง)",
     },
     waiting: "รอเริ่มการแข่งขัน…",
     tactics: {

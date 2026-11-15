@@ -228,6 +228,7 @@ const engine: typeof en = {
     prospects: {
       title: "ستاره‌های آینده در این فصل",
       body: "پیشرفت جوانانی که زیر نظر دارید: {list}.",
+      line: "{name} {gain}",
     },
     season: {
       title: "فصل {from}–{to} آغاز شد",

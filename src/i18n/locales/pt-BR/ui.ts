@@ -633,7 +633,7 @@ const ptBR: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Simulador não oficial feito por fãs. Não é afiliado, endossado nem ligado à FIFA nem a qualquer confederação, federação, clube ou competição citados no app.",
   },
   coaches: {
     title: "Técnicos",
@@ -1304,6 +1304,8 @@ const ptBR: typeof en = {
       penMissed: "{who} (pênalti perdido)",
       secondYellow: "{who} (2º amarelo)",
       none: "Nenhum gol ou cartão ainda.",
+      penTag: "(pên.)",
+      ogTag: "(contra)",
     },
     waiting: "Aguardando o apito inicial…",
     tactics: {

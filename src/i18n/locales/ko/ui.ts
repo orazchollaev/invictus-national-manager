@@ -629,7 +629,7 @@ const ko: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "팬이 만든 비공식 시뮬레이터입니다. FIFA 및 앱에 언급된 어떤 연맹, 협회, 클럽, 대회와도 제휴·보증·관련이 없습니다.",
   },
   coaches: {
     title: "감독",
@@ -1303,6 +1303,8 @@ const ko: typeof en = {
       penMissed: "{who} (PK 실축)",
       secondYellow: "{who} (경고 누적)",
       none: "아직 골이나 카드가 없습니다.",
+      penTag: "(PK)",
+      ogTag: "(자책골)",
     },
     waiting: "킥오프 대기 중…",
     tactics: {

@@ -633,7 +633,7 @@ const vi: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "Trình mô phỏng không chính thức do người hâm mộ làm. Không liên kết, được bảo trợ hay có quan hệ với FIFA hoặc bất kỳ liên đoàn, hiệp hội, câu lạc bộ hay giải đấu nào được nhắc đến trong ứng dụng.",
   },
   coaches: {
     title: "Huấn luyện viên",
@@ -1310,6 +1310,8 @@ const vi: typeof en = {
       penMissed: "{who} (hỏng phạt đền)",
       secondYellow: "{who} (thẻ vàng thứ hai)",
       none: "Chưa có bàn thắng hay thẻ phạt nào.",
+      penTag: "(pen)",
+      ogTag: "(phản lưới)",
     },
     waiting: "Đang chờ trận đấu bắt đầu…",
     tactics: {

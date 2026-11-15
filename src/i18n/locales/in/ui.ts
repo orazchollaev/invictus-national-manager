@@ -632,7 +632,7 @@ const hi: typeof en = {
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
-      "Unofficial fan-made simulator. Not affiliated with, endorsed by, or connected to FIFA, any confederation, federation, club or competition referenced in the app.",
+      "प्रशंसकों द्वारा बनाया गया अनौपचारिक सिम्युलेटर। यह FIFA या ऐप में बताए गए किसी परिसंघ, महासंघ, क्लब या प्रतियोगिता से संबद्ध, समर्थित या जुड़ा नहीं है।",
   },
   coaches: {
     title: "कोच",
@@ -1306,6 +1306,8 @@ const hi: typeof en = {
       penMissed: "{who} (पेनल्टी चूकी)",
       secondYellow: "{who} (दूसरा येलो)",
       none: "अभी तक कोई गोल या कार्ड नहीं।",
+      penTag: "(पे.)",
+      ogTag: "(आत्मघाती)",
     },
     waiting: "किक-ऑफ़ का इंतज़ार…",
     tactics: {
