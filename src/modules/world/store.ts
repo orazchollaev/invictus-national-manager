@@ -169,17 +169,35 @@ export const useWorldStore = defineStore(
     /** Game date of the last save, for weekly/monthly autosave. */
     let savedOn = ""
 
-    async function write() {
-      if (!world.value || slot.value === null) return
+    /**
+     * Whether the last write failed. A failure is said once, not on every autosave
+     * after it: with the disk full every Continue would otherwise raise the same alert.
+     */
+    let saveFailing = false
+
+    /** True when the world is on disk. Never throws: a failed save is reported, not lost. */
+    async function write(): Promise<boolean> {
+      if (!world.value || slot.value === null) return false
       const def = nationDef(world.value.state.career.nationId)
       const date = world.value.state.date
-      await saveSlot(
-        slot.value,
-        world.value.state,
-        mod.value?.modName,
-        def && { name: def.name, flag: def.flag }
-      )
+      try {
+        await saveSlot(
+          slot.value,
+          world.value.state,
+          mod.value?.modName,
+          def && { name: def.name, flag: def.flag }
+        )
+      } catch (e) {
+        console.error(e)
+        if (!saveFailing) {
+          saveFailing = true
+          void showAlert(i18n.global.t("world.saveFailed"))
+        }
+        return false
+      }
+      saveFailing = false
       savedOn = date
+      return true
     }
 
     /**
@@ -188,9 +206,9 @@ export const useWorldStore = defineStore(
      * the meantime collapse into one that writes the world as it is when it starts, and
      * an older world can never land on top of a newer one.
      */
-    let inFlight: Promise<void> | null = null
-    let queued: Promise<void> | null = null
-    function save(): Promise<void> {
+    let inFlight: Promise<boolean> | null = null
+    let queued: Promise<boolean> | null = null
+    function save(): Promise<boolean> {
       if (!inFlight) {
         inFlight = write().finally(() => {
           inFlight = null
@@ -198,12 +216,23 @@ export const useWorldStore = defineStore(
         return inFlight
       }
       queued ??= inFlight
-        .catch(() => {})
+        .catch(() => false)
         .then(() => {
           queued = null
           return save()
         })
       return queued
+    }
+
+    /**
+     * Save whatever the weekly or monthly rhythm says, because the app is going
+     * away: to the background, where Android may kill it, or closed outright.
+     * Before, those modes skipped this save and up to a month of play was lost.
+     * Only "off" means off.
+     */
+    async function saveOnLeave() {
+      if (!world.value || useSettingsStore().autoSave === "off") return
+      await save()
     }
 
     /** Save if the autosave setting says it is time. */
@@ -545,6 +574,7 @@ export const useWorldStore = defineStore(
       resume,
       save,
       autoSave,
+      saveOnLeave,
       assistantCallup,
       finishDraw,
       discard,

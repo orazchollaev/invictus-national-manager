@@ -251,6 +251,8 @@ const ptBR: typeof en = {
     loading: "Carregando…",
     loadFailed:
       "Não foi possível abrir este jogo salvo. Ele pode estar corrompido ou ter sido criado por outra versão do jogo.",
+    saveFailed:
+      "Não foi possível salvar o jogo. O aparelho pode estar sem espaço. Seu progresso continua aqui: libere espaço e salve de novo.",
   },
   core: {
     notFound: "Página não encontrada",
@@ -316,6 +318,7 @@ const ptBR: typeof en = {
       saveGame: "Salvar jogo",
       exitNoSave: "Sair sem salvar",
       saveExit: "Salvar e sair",
+      saved: "Jogo salvo",
     },
     board: {
       title: "Reunião da federação",

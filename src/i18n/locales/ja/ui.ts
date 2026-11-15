@@ -248,6 +248,8 @@ const ja: typeof en = {
     loading: "読み込み中…",
     loadFailed:
       "このセーブデータを開けませんでした。破損しているか、別のバージョンで作成された可能性があります。",
+    saveFailed:
+      "ゲームを保存できませんでした。端末の空き容量が不足している可能性があります。進行状況は残っているので、空き容量を確保してもう一度保存してください。",
   },
   core: {
     notFound: "ページが見つかりません",
@@ -312,6 +314,7 @@ const ja: typeof en = {
       saveGame: "ゲームをセーブ",
       exitNoSave: "保存せずに終了",
       saveExit: "保存して終了",
+      saved: "保存しました",
     },
     board: {
       title: "協会との会議",

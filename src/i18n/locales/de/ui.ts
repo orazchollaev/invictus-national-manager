@@ -252,6 +252,8 @@ const de: typeof en = {
     loading: "Lädt …",
     loadFailed:
       "Dieser Spielstand konnte nicht geöffnet werden. Er ist möglicherweise beschädigt oder stammt aus einer anderen Version des Spiels.",
+    saveFailed:
+      "Das Spiel konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Dein Fortschritt ist noch da – schaffe Platz und speichere erneut.",
   },
   core: {
     notFound: "Seite nicht gefunden",
@@ -318,6 +320,7 @@ const de: typeof en = {
       saveGame: "Spiel speichern",
       exitNoSave: "Beenden ohne Speichern",
       saveExit: "Speichern und beenden",
+      saved: "Spiel gespeichert",
     },
     board: {
       title: "Verbandssitzung",

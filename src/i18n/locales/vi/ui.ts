@@ -252,6 +252,8 @@ const vi: typeof en = {
     loading: "Đang tải…",
     loadFailed:
       "Không thể mở bản lưu này. Có thể nó bị hỏng hoặc được tạo bởi phiên bản khác của trò chơi.",
+    saveFailed:
+      "Không thể lưu trò chơi. Thiết bị có thể đã hết dung lượng. Tiến trình của bạn vẫn còn — hãy giải phóng dung lượng rồi lưu lại.",
   },
   core: {
     notFound: "Không tìm thấy trang",
@@ -316,6 +318,7 @@ const vi: typeof en = {
       saveGame: "Lưu game",
       exitNoSave: "Thoát không lưu",
       saveExit: "Lưu và thoát",
+      saved: "Đã lưu trò chơi",
     },
     board: {
       title: "Cuộc họp liên đoàn",

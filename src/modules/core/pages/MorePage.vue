@@ -19,6 +19,7 @@ import {
 } from "@lucide/vue"
 import { AppCard } from "@/components/ui"
 import { showConfirm } from "@/composables/useDialog"
+import { showToast } from "@/composables/useToast"
 import { PageShell } from "@/modules/core/components"
 import { useWorldStore } from "@/modules/world/store"
 
@@ -59,8 +60,14 @@ async function exitWithoutSaving() {
   router.replace("/menu")
 }
 
+async function saveGame() {
+  // A failed save explains itself (see the store); only success needs saying here.
+  if (await world.save()) showToast(t("core.more.saved"))
+}
+
+/** Leaves only once the game is on disk: a failed save keeps him in it. */
 async function saveAndExit() {
-  await world.save()
+  if (!(await world.save())) return
   world.close()
   router.replace("/menu")
 }
@@ -77,7 +84,7 @@ async function saveAndExit() {
       </RouterLink>
     </AppCard>
     <AppCard padding="none" class="menu">
-      <button class="item" @click="world.save()">
+      <button class="item" @click="saveGame">
         <Save :size="20" class="icon" />
         <span class="text">
           <span class="label">{{ t("core.more.saveGame") }}</span>

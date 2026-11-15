@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, watch } from "vue"
 import { useRouter } from "vue-router"
 import { App } from "@capacitor/app"
 import { AppHeader, AppMobileBottomNav, ErrorBoundary } from "@/components/layout"
-import { AppDialog } from "@/components/ui"
+import { AppDialog, AppToast } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useWorldStore } from "@/modules/world/store"
 import { useStatusBar } from "@/composables/useStatusBar"
@@ -35,11 +35,9 @@ const hideNav = computed(
 
 // With the header showing, it pads the status bar itself (so it is painted
 // under it from the start); <html> pads it only on header-less screens.
-watch(
-  hideNav,
-  (hidden) => document.documentElement.classList.toggle("header-pads", !hidden),
-  { immediate: true }
-)
+watch(hideNav, (hidden) => document.documentElement.classList.toggle("header-pads", !hidden), {
+  immediate: true,
+})
 
 let backButtonListener: (() => void) | null = null
 
@@ -76,6 +74,7 @@ onUnmounted(() => backButtonListener?.())
       </ErrorBoundary>
     </main>
     <AppDialog />
+    <AppToast />
     <GamePopups />
     <BusyOverlay />
     <AppMobileBottomNav v-if="!hideNav" />

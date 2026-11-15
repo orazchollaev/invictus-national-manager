@@ -252,6 +252,8 @@ const pt: typeof en = {
     loading: "Carregando…",
     loadFailed:
       "Não foi possível abrir este jogo guardado. Pode estar danificado ou ter sido criado por outra versão do jogo.",
+    saveFailed:
+      "Não foi possível guardar o jogo. O dispositivo pode estar sem espaço. O seu progresso continua aqui: liberte espaço e guarde de novo.",
   },
   core: {
     notFound: "Página não encontrada",
@@ -317,6 +319,7 @@ const pt: typeof en = {
       saveGame: "Salvar jogo",
       exitNoSave: "Sair sem salvar",
       saveExit: "Salvar e sair",
+      saved: "Jogo guardado",
     },
     board: {
       title: "Reunião da federação",

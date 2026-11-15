@@ -250,6 +250,8 @@ const ko: typeof en = {
     loading: "불러오는 중…",
     loadFailed:
       "이 저장 데이터를 열 수 없습니다. 손상되었거나 다른 버전의 게임에서 만들어졌을 수 있습니다.",
+    saveFailed:
+      "게임을 저장하지 못했습니다. 기기 저장 공간이 부족할 수 있습니다. 진행 상황은 그대로 있으니 공간을 확보한 뒤 다시 저장하세요.",
   },
   core: {
     notFound: "페이지를 찾을 수 없습니다",
@@ -314,6 +316,7 @@ const ko: typeof en = {
       saveGame: "게임 저장",
       exitNoSave: "저장하지 않고 나가기",
       saveExit: "저장 후 나가기",
+      saved: "게임이 저장되었습니다",
     },
     board: {
       title: "협회 회의",

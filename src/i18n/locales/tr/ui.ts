@@ -250,6 +250,8 @@ const tr: typeof en = {
     loading: "Yükleniyor…",
     loadFailed:
       "Bu kayıt açılamadı. Hasarlı olabilir ya da oyunun farklı bir sürümüyle yapılmış olabilir.",
+    saveFailed:
+      "Oyun kaydedilemedi. Cihazda yer kalmamış olabilir. İlerlemen hâlâ duruyor; biraz yer açıp tekrar kaydet.",
   },
   core: {
     notFound: "Sayfa bulunamadı",
@@ -315,6 +317,7 @@ const tr: typeof en = {
       saveGame: "Oyunu kaydet",
       exitNoSave: "Kaydetmeden çık",
       saveExit: "Kaydet ve çık",
+      saved: "Oyun kaydedildi",
     },
     board: {
       title: "Federasyon toplantısı",

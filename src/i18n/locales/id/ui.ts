@@ -252,6 +252,8 @@ const id: typeof en = {
     loading: "Memuat…",
     loadFailed:
       "Simpanan ini tidak dapat dibuka. Mungkin rusak atau dibuat oleh versi game yang berbeda.",
+    saveFailed:
+      "Permainan tidak dapat disimpan. Ruang perangkat mungkin penuh. Progresmu masih ada — kosongkan ruang lalu simpan lagi.",
   },
   core: {
     notFound: "Halaman tidak ditemukan",
@@ -316,6 +318,7 @@ const id: typeof en = {
       saveGame: "Simpan permainan",
       exitNoSave: "Keluar tanpa menyimpan",
       saveExit: "Simpan dan keluar",
+      saved: "Permainan disimpan",
     },
     board: {
       title: "Rapat federasi",

@@ -254,6 +254,8 @@ const fr: typeof en = {
     loading: "Chargement…",
     loadFailed:
       "Cette sauvegarde n'a pas pu être ouverte. Elle est peut-être endommagée ou créée par une autre version du jeu.",
+    saveFailed:
+      "La partie n’a pas pu être sauvegardée. L’appareil manque peut-être d’espace. Votre progression est toujours là : libérez de l’espace et sauvegardez à nouveau.",
   },
   core: {
     notFound: "Page introuvable",
@@ -320,6 +322,7 @@ const fr: typeof en = {
       saveGame: "Sauvegarder la partie",
       exitNoSave: "Quitter sans sauvegarder",
       saveExit: "Sauvegarder et quitter",
+      saved: "Partie sauvegardée",
     },
     board: {
       title: "Réunion de la fédération",

@@ -251,6 +251,8 @@ const pl: typeof en = {
     loading: "Wczytywanie…",
     loadFailed:
       "Nie udało się otworzyć tego zapisu. Może być uszkodzony albo utworzony w innej wersji gry.",
+    saveFailed:
+      "Nie udało się zapisać gry. Urządzeniu może brakować miejsca. Twój postęp nadal tu jest — zwolnij miejsce i zapisz ponownie.",
   },
   core: {
     notFound: "Nie znaleziono strony",
@@ -315,6 +317,7 @@ const pl: typeof en = {
       saveGame: "Zapisz grę",
       exitNoSave: "Wyjdź bez zapisywania",
       saveExit: "Zapisz i wyjdź",
+      saved: "Gra zapisana",
     },
     board: {
       title: "Spotkanie z federacją",

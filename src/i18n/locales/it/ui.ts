@@ -254,6 +254,8 @@ const it: typeof en = {
     loading: "Caricamento…",
     loadFailed:
       "Impossibile aprire questo salvataggio. Potrebbe essere danneggiato o creato da un'altra versione del gioco.",
+    saveFailed:
+      "Impossibile salvare la partita. Il dispositivo potrebbe essere pieno. I tuoi progressi sono ancora qui: libera spazio e salva di nuovo.",
   },
   core: {
     notFound: "Pagina non trovata",
@@ -319,6 +321,7 @@ const it: typeof en = {
       saveGame: "Salva partita",
       exitNoSave: "Esci senza salvare",
       saveExit: "Salva ed esci",
+      saved: "Partita salvata",
     },
     board: {
       title: "Riunione di federazione",

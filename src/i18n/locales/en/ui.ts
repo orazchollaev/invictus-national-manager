@@ -248,6 +248,8 @@ export default {
     loading: "Loading…",
     loadFailed:
       "This save could not be opened. It may be damaged or made by a different version of the game.",
+    saveFailed:
+      "The game could not be saved. The device may be out of space. Your progress is still here — free some space and save again.",
   },
   core: {
     notFound: "Page not found",
@@ -312,6 +314,7 @@ export default {
       saveGame: "Save game",
       exitNoSave: "Exit without saving",
       saveExit: "Save and exit",
+      saved: "Game saved",
     },
     board: {
       title: "Federation meeting",

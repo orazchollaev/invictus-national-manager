@@ -252,6 +252,8 @@ const nl: typeof en = {
     loading: "Laden…",
     loadFailed:
       "Dit opslagbestand kon niet worden geopend. Het is mogelijk beschadigd of gemaakt met een andere versie van het spel.",
+    saveFailed:
+      "Het spel kon niet worden opgeslagen. Misschien is het apparaat vol. Je voortgang is er nog: maak ruimte vrij en sla opnieuw op.",
   },
   core: {
     notFound: "Pagina niet gevonden",
@@ -317,6 +319,7 @@ const nl: typeof en = {
       saveGame: "Spel opslaan",
       exitNoSave: "Afsluiten zonder opslaan",
       saveExit: "Opslaan en afsluiten",
+      saved: "Spel opgeslagen",
     },
     board: {
       title: "Bondsvergadering",

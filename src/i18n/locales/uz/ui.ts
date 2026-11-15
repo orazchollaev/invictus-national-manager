@@ -254,6 +254,8 @@ const uz: typeof en = {
     loading: "Yuklanmoqda…",
     loadFailed:
       "Bu saqlanma ochilmadi. U shikastlangan yoki o'yinning boshqa versiyasida yaratilgan bo'lishi mumkin.",
+    saveFailed:
+      "O‘yinni saqlab bo‘lmadi. Qurilmada joy qolmagan bo‘lishi mumkin. Jarayoningiz joyida — joy bo‘shatib, qayta saqlang.",
   },
   core: {
     notFound: "Sahifa topilmadi",
@@ -318,6 +320,7 @@ const uz: typeof en = {
       saveGame: "O'yinni saqlash",
       exitNoSave: "Saqlamasdan chiqish",
       saveExit: "Saqlab chiqish",
+      saved: "O‘yin saqlandi",
     },
     board: {
       title: "Federatsiya yig'ilishi",
