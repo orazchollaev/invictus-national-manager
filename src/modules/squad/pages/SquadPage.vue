@@ -2,7 +2,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
-import { ClipboardList, Shirt, Sprout, Users } from "@lucide/vue"
+import { ClipboardList, Globe, Shirt, Sprout, Users } from "@lucide/vue"
 import { AppButton, AppEmptyState, AppSearchInput, AppSubTabBar } from "@/components/ui"
 import { PageShell } from "@/modules/core/components"
 import { PlayerRow } from "@/modules/squad/components/list"
@@ -70,6 +70,15 @@ const list = computed(() => {
         @click="router.push('/squad/prospects')"
       >
         <Sprout :size="16" />
+      </AppButton>
+      <AppButton
+        v-if="me"
+        variant="tonal"
+        :aria-label="t('heritage.title')"
+        :title="t('heritage.title')"
+        @click="router.push('/squad/eligible')"
+      >
+        <Globe :size="16" />
       </AppButton>
       <AppButton v-if="me" variant="tonal" @click="router.push('/u21')">
         <Shirt :size="16" />

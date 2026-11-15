@@ -1591,6 +1591,17 @@ const tr: typeof en = {
     replaceConfirm: "{old} yerine {name} gelsin mi?",
     releaseConfirm: "Görevden alınsın mı? Kadro boş kalacak.",
   },
+  heritage: {
+    title: "Uygun oyuncular",
+    subtitle: "Hâlâ senin ülkeni seçebilecek çifte vatandaşlar",
+    empty: "Şu an yurt dışında senin ülkeni seçebilecek oyuncu yok.",
+    playsFor: "{nation} için oynuyor",
+    approach: "İkna etmeye çalış",
+    retry: "{date} tarihinden itibaren tekrar dene",
+    yes: "{name} kabul etti: artık {nation} için oynayacak!",
+    no: "{name} teşekkür etti ama {from} ile devam ediyor.",
+    dual: "Hâlâ {nation}'ı seçebilir",
+  },
 }
 
 export default tr

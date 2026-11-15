@@ -123,6 +123,13 @@ import { judgePromises } from "../players/talks"
 import { checkChallenge } from "../career/challenges"
 import { assistantOnCallup, fitnessOnInjury, gkGrowthBoost } from "../career/staff"
 import {
+  assignHeritage,
+  ensureHeritage,
+  primaryCultures,
+  rivalsCourt,
+  tieAfterMatch,
+} from "../players/heritage"
+import {
   arrangeMatchPress,
   arrangePress,
   assistantPress,
@@ -216,6 +223,7 @@ export class World {
     ensureCareer(this)
     ensureU21(this)
     ensureClubTies(this)
+    ensureHeritage(this)
     this.settleHeldFriendlies()
   }
 
@@ -281,6 +289,25 @@ export class World {
     const list = this.poolIndex.get(p.nationId)
     if (list) list.push(p.id)
     else this.poolIndex.set(p.nationId, [p.id])
+  }
+
+  private primaryCache: Map<string, string[]> | null = null
+  /** Culture → the nations it is the main culture of (for dual nationals). */
+  cultures(): Map<string, string[]> {
+    return (this.primaryCache ??= primaryCultures(this.defs.values()))
+  }
+
+  /** A dual national changes allegiance: out of one pool, into the other. */
+  movePlayer(p: Player, to: string) {
+    const list = this.poolIndex.get(p.nationId)
+    if (list) {
+      const i = list.indexOf(p.id)
+      if (i >= 0) list.splice(i, 1)
+    }
+    this.strengthCache.delete(p.nationId)
+    p.nationId = to
+    this.addToPool(p)
+    this.strengthCache.delete(to)
   }
 
   pool(nationId: string): Player[] {
@@ -752,6 +779,7 @@ export class World {
     if (m === 1 && d === 1) {
       this.yearTurn()
       pruneOldFixtures(this)
+      rivalsCourt(this)
     }
     if (m === 7 && d === 1) this.seasonRollover()
     if (new Date(date + "T00:00:00Z").getUTCDay() === 1) this.clubWeek()
@@ -1328,6 +1356,7 @@ export class World {
       const p = s.players[line.playerId]
       if (!p) continue
       p.caps++
+      tieAfterMatch(p, f.importance !== "friendly")
       p.goals += line.goals
       p.assists += line.assists
       p.morale = Math.min(100, p.morale + (line.rating >= 7.5 ? 4 : line.rating < 5.5 ? -3 : 1))
@@ -1596,6 +1625,7 @@ export class World {
           rng
         )
         s.players[id] = p
+        assignHeritage(p, def, this.cultures(), rng)
         this.playerCache = null
         remaining.push(p)
         if (nationId === me) {

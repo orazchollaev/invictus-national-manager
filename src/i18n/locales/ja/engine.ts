@@ -872,6 +872,14 @@ const engine: typeof en = {
       lostBody: "{nation}でのチャレンジは失敗。キャリアは続きます。",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name}が我々を選択",
+      joinedBody: "これまで{from}の候補だった{name}が、我々の代表を選んだ。",
+      lostTitle: "{name}が{to}を選択",
+      lostBody: "{name}は{to}でプレーすることを決めた。公式戦に出していれば残っていた。",
+    },
+  },
 }
 
 export default engine

@@ -1581,6 +1581,17 @@ const ar: typeof en = {
     replaceConfirm: "استبدال {old} بـ{name}؟",
     releaseConfirm: "إعفاؤه؟ سيبقى المنصب شاغرًا.",
   },
+  heritage: {
+    title: "لاعبون مؤهلون",
+    subtitle: "مزدوجو الجنسية الذين ما زال بإمكانهم اختيار بلدك",
+    empty: "لا يوجد حاليًا لاعب في الخارج يمكنه اختيار بلدك.",
+    playsFor: "يلعب لـ{nation}",
+    approach: "حاول إقناعه",
+    retry: "حاول مجددًا ابتداءً من {date}",
+    yes: "{name} يوافق: سيلعب لـ{nation}!",
+    no: "{name} يشكرك لكنه يبقى مع {from}.",
+    dual: "ما زال يستطيع اختيار {nation}",
+  },
 }
 
 export default ar

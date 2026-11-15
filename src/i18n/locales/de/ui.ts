@@ -1597,6 +1597,17 @@ const de: typeof en = {
     replaceConfirm: "{old} durch {name} ersetzen?",
     releaseConfirm: "Entlassen? Die Stelle bleibt unbesetzt.",
   },
+  heritage: {
+    title: "Spielberechtigte Spieler",
+    subtitle: "Doppelstaatler, die sich noch für dein Land entscheiden können",
+    empty: "Derzeit kann sich kein Spieler im Ausland mehr für dein Land entscheiden.",
+    playsFor: "Spielt für {nation}",
+    approach: "Überzeugen",
+    retry: "Neuer Versuch ab {date}",
+    yes: "{name} sagt zu: Er spielt künftig für {nation}!",
+    no: "{name} bedankt sich, bleibt aber bei {from}.",
+    dual: "Kann noch {nation} wählen",
+  },
 }
 
 export default de

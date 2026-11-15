@@ -879,6 +879,15 @@ const engine: typeof en = {
       lostBody: "Thử thách cùng {nation} đã thất bại. Sự nghiệp tiếp tục.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} chọn chúng ta",
+      joinedBody:
+        "{name}, vốn trong diện của {from}, đã quyết định khoác áo đội tuyển của chúng ta.",
+      lostTitle: "{name} chọn {to}",
+      lostBody: "{name} đã quyết định chơi cho {to}. Một trận chính thức đã có thể giữ cậu ấy lại.",
+    },
+  },
 }
 
 export default engine

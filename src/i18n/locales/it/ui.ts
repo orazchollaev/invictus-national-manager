@@ -1592,6 +1592,17 @@ const it: typeof en = {
     replaceConfirm: "Sostituire {old} con {name}?",
     releaseConfirm: "Congedarlo? Il posto resterà vacante.",
   },
+  heritage: {
+    title: "Giocatori convocabili",
+    subtitle: "Doppi passaporti che possono ancora scegliere il tuo paese",
+    empty: "Al momento nessun giocatore all’estero può scegliere il tuo paese.",
+    playsFor: "Gioca per {nation}",
+    approach: "Convincilo",
+    retry: "Riprova dal {date}",
+    yes: "{name} accetta: giocherà per {nation}!",
+    no: "{name} ringrazia ma resta con {from}.",
+    dual: "Può ancora scegliere {nation}",
+  },
 }
 
 export default it

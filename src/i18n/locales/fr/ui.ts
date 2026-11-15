@@ -1597,6 +1597,17 @@ const fr: typeof en = {
     replaceConfirm: "Remplacer {old} par {name} ?",
     releaseConfirm: "Le libérer ? Le poste restera vacant.",
   },
+  heritage: {
+    title: "Joueurs sélectionnables",
+    subtitle: "Binationaux qui peuvent encore choisir votre pays",
+    empty: "Aucun joueur à l’étranger ne peut encore choisir votre pays pour l’instant.",
+    playsFor: "Joue pour {nation}",
+    approach: "Le convaincre",
+    retry: "Nouvel essai à partir du {date}",
+    yes: "{name} accepte : il jouera pour {nation} !",
+    no: "{name} vous remercie mais reste avec {from}.",
+    dual: "Peut encore choisir {nation}",
+  },
 }
 
 export default fr

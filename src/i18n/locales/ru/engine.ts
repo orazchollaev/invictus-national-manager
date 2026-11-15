@@ -877,6 +877,14 @@ const engine: typeof en = {
       lostBody: "Испытание со сборной {nation} проиграно. Карьера продолжается.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} выбирает нас",
+      joinedBody: "{name}, до сих пор в резерве {from}, решил выступать за нас.",
+      lostTitle: "{name} выбирает {to}",
+      lostBody: "{name} решил играть за {to}. Официальный матч удержал бы его.",
+    },
+  },
 }
 
 export default engine

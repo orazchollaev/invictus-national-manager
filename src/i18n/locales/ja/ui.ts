@@ -1582,6 +1582,17 @@ const ja: typeof en = {
     replaceConfirm: "{old}に代えて{name}を雇いますか？",
     releaseConfirm: "解任しますか？このポストは空席になります。",
   },
+  heritage: {
+    title: "招集可能な選手",
+    subtitle: "まだあなたの国を選べる二重国籍の選手",
+    empty: "現在、あなたの国を選べる海外の選手はいません。",
+    playsFor: "{nation}代表",
+    approach: "説得する",
+    retry: "{date}から再挑戦できます",
+    yes: "{name}が承諾！今後は{nation}でプレーします。",
+    no: "{name}は感謝しつつも{from}に残ります。",
+    dual: "まだ{nation}を選べる",
+  },
 }
 
 export default ja

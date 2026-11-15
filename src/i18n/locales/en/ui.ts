@@ -1585,4 +1585,15 @@ export default {
     replaceConfirm: "Replace {old} with {name}?",
     releaseConfirm: "Release him? The post will be empty.",
   },
+  heritage: {
+    title: "Eligible players",
+    subtitle: "Dual nationals who could still choose your country",
+    empty: "No player abroad can still choose your country right now.",
+    playsFor: "Plays for {nation}",
+    approach: "Make your case",
+    retry: "Try again from {date}",
+    yes: "{name} says yes: he will play for {nation}!",
+    no: "{name} thanks you, but stays with {from}.",
+    dual: "Can still choose {nation}",
+  },
 }

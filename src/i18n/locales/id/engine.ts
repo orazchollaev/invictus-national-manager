@@ -879,6 +879,14 @@ const engine: typeof en = {
       lostBody: "Tantangan bersama {nation} gagal. Karier berlanjut.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} memilih kita",
+      joinedBody: "{name}, sebelumnya dalam radar {from}, memutuskan membela kita.",
+      lostTitle: "{name} memilih {to}",
+      lostBody: "{name} memutuskan bermain untuk {to}. Laga resmi akan membuatnya bertahan.",
+    },
+  },
 }
 
 export default engine

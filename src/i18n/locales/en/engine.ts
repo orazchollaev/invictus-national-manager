@@ -878,6 +878,14 @@ const engine = {
       lostBody: "The challenge with {nation} is lost. The career goes on.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} chooses us",
+      joinedBody: "{name}, until now in the {from} pool, has decided to represent us.",
+      lostTitle: "{name} chooses {to}",
+      lostBody: "{name} has decided to play for {to}. A competitive cap would have kept him.",
+    },
+  },
 }
 
 export default engine

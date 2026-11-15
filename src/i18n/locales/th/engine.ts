@@ -872,6 +872,14 @@ const engine: typeof en = {
       lostBody: "ความท้าทายกับ {nation} ล้มเหลว อาชีพยังดำเนินต่อไป",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} เลือกเรา",
+      joinedBody: "{name} ที่เคยอยู่ในตัวเลือกของ {from} ตัดสินใจเล่นให้เรา",
+      lostTitle: "{name} เลือก {to}",
+      lostBody: "{name} ตัดสินใจเล่นให้ {to} ถ้าได้ลงเกมทางการคงรั้งไว้ได้",
+    },
+  },
 }
 
 export default engine

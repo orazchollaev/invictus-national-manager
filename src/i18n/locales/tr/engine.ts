@@ -878,6 +878,14 @@ const engine: typeof en = {
       lostBody: "{nation} ile meydan okuma kaybedildi. Kariyer devam ediyor.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} bizi seçti",
+      joinedBody: "Şimdiye kadar {from} havuzunda olan {name}, bizim için oynamaya karar verdi.",
+      lostTitle: "{name}, {to}'ı seçti",
+      lostBody: "{name}, {to} için oynamaya karar verdi. Resmi bir maçta oynatsaydın kalırdı.",
+    },
+  },
 }
 
 export default engine

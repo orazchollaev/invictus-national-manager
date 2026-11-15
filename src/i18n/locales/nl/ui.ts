@@ -1589,6 +1589,17 @@ const nl: typeof en = {
     replaceConfirm: "{old} vervangen door {name}?",
     releaseConfirm: "Ontslaan? De functie blijft vacant.",
   },
+  heritage: {
+    title: "Speelgerechtigde spelers",
+    subtitle: "Spelers met een dubbele nationaliteit die nog voor jouw land kunnen kiezen",
+    empty: "Op dit moment kan geen speler in het buitenland nog voor jouw land kiezen.",
+    playsFor: "Speelt voor {nation}",
+    approach: "Overtuigen",
+    retry: "Opnieuw proberen vanaf {date}",
+    yes: "{name} zegt ja: hij gaat voor {nation} spelen!",
+    no: "{name} bedankt je, maar blijft bij {from}.",
+    dual: "Kan nog voor {nation} kiezen",
+  },
 }
 
 export default nl

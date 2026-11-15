@@ -877,6 +877,14 @@ const engine: typeof en = {
       lostBody: "De uitdaging met {nation} is verloren. De carrière gaat door.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} kiest voor ons",
+      joinedBody: "{name}, tot nu toe in de spelersgroep van {from}, kiest voor ons.",
+      lostTitle: "{name} kiest voor {to}",
+      lostBody: "{name} gaat voor {to} spelen. Een officiële interland had hem behouden.",
+    },
+  },
 }
 
 export default engine

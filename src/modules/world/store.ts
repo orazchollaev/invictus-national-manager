@@ -13,6 +13,7 @@ import { pickSquad } from "@/engine/ai/squad"
 import { askForMinutes, type AskOutcome } from "@/engine/clubs/dealings"
 import { talkTo, type TalkKind, type TalkOutcome } from "@/engine/players/talks"
 import { startChallenge } from "@/engine/career/challenges"
+import { approach } from "@/engine/players/heritage"
 import { hireStaff, releaseStaff, type StaffMember, type StaffRole } from "@/engine/career/staff"
 import { answerPress, assistantPress, finishPress } from "@/engine/career/press"
 import {
@@ -552,6 +553,18 @@ export const useWorldStore = defineStore(
     }
 
     /** Ask a player's club to give him more football. */
+    /** Make the case to a dual national eligible for his nation (engine/players/heritage.ts). */
+    function approachPlayer(playerId: string): { yes: boolean } | null {
+      const w = world.value
+      if (!w) return null
+      const out = approach(w, playerId)
+      if (out) {
+        touch()
+        void autoSave()
+      }
+      return out
+    }
+
     /** Take on a member of the backroom staff (engine/career/staff.ts). */
     function hire(member: StaffMember): boolean {
       const w = world.value
@@ -666,6 +679,7 @@ export const useWorldStore = defineStore(
       talk,
       hire,
       release,
+      approachPlayer,
       setBid,
       markRead,
       close,

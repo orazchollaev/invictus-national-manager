@@ -20,10 +20,12 @@ import { PersonFace } from "@/modules/core/components/face"
 import { AskMinutes } from "@/modules/clubs/components/club"
 import { PlayerTalkCard } from "@/modules/squad/components/talk"
 import { scoutNarrowing } from "@/engine/career/staff"
+import { canSwitchTo } from "@/engine/players/heritage"
 import { AttributesCard } from "@/modules/squad/components/attributes"
 import { IntlCareerCard, MatchLogCard, SeasonsCard } from "@/modules/squad/components/career"
 import { useWorldStore } from "@/modules/world/store"
 import { formatDate } from "@/i18n/dates"
+import { nationName } from "@/i18n/text"
 import {
   abilityTone,
   age,
@@ -40,6 +42,13 @@ const world = useWorldStore()
 const id = computed(() => String(route.params.id))
 const p = world.derive((w) => w.state.players[id.value] ?? null, null)
 const club = computed(() => (p.value ? world.world?.clubs.get(p.value.clubId) : undefined))
+/** The other nation he could still choose, while no competitive match ties him. */
+const otherNation = computed(() => {
+  const pl = p.value
+  const to = pl?.eligible?.[0]
+  return pl && to && canSwitchTo(pl, to) ? to : null
+})
+
 // His own players get the scout's sharper eye.
 const scout = world.derive((w) => scoutNarrowing(w), 0)
 const potential = computed(() =>
@@ -134,6 +143,10 @@ onBeforeUnmount(() => chart?.destroy())
         <AppChip v-if="injured" variant="danger" size="sm">{{ t("squad.player.fitness") }}</AppChip>
         <AppChip v-if="p.banned" variant="danger" size="sm">
           {{ t("squad.player.suspended") }}
+        </AppChip>
+        <!-- A dual national not yet tied: a competitive cap keeps him; none, and he may go. -->
+        <AppChip v-if="otherNation" variant="warning" size="sm">
+          {{ t("heritage.dual", { nation: nationName(otherNation) }) }}
         </AppChip>
       </div>
       <RouterLink v-if="club" :to="`/club/${club.id}`" class="club-link">

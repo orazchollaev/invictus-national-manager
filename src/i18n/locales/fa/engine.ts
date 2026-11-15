@@ -874,6 +874,14 @@ const engine: typeof en = {
       lostBody: "چالش با {nation} باخته شد. مسیر حرفه‌ای ادامه دارد.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} ما را انتخاب کرد",
+      joinedBody: "{name} که تاکنون در فهرست {from} بود، تصمیم گرفت برای ما بازی کند.",
+      lostTitle: "{name} {to} را انتخاب کرد",
+      lostBody: "{name} تصمیم گرفت برای {to} بازی کند. یک بازی رسمی او را نگه می‌داشت.",
+    },
+  },
 }
 
 export default engine

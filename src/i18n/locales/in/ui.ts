@@ -1587,6 +1587,17 @@ const hi: typeof en = {
     replaceConfirm: "{old} की जगह {name} को रखें?",
     releaseConfirm: "उन्हें हटाएँ? पद खाली रहेगा।",
   },
+  heritage: {
+    title: "योग्य खिलाड़ी",
+    subtitle: "दोहरी नागरिकता वाले खिलाड़ी जो अब भी आपका देश चुन सकते हैं",
+    empty: "अभी विदेश में कोई खिलाड़ी आपका देश नहीं चुन सकता।",
+    playsFor: "{nation} के लिए खेलते हैं",
+    approach: "उन्हें मनाएँ",
+    retry: "{date} से फिर कोशिश करें",
+    yes: "{name} मान गए: वे {nation} के लिए खेलेंगे!",
+    no: "{name} शुक्रिया कहते हैं, पर {from} के साथ रहेंगे।",
+    dual: "अब भी {nation} चुन सकते हैं",
+  },
 }
 
 export default hi

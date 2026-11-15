@@ -1590,6 +1590,17 @@ const id: typeof en = {
     replaceConfirm: "Ganti {old} dengan {name}?",
     releaseConfirm: "Lepas dia? Posisinya akan kosong.",
   },
+  heritage: {
+    title: "Pemain yang memenuhi syarat",
+    subtitle: "Pemain berkewarganegaraan ganda yang masih bisa memilih negaramu",
+    empty: "Saat ini tidak ada pemain di luar negeri yang masih bisa memilih negaramu.",
+    playsFor: "Bermain untuk {nation}",
+    approach: "Bujuk dia",
+    retry: "Coba lagi mulai {date}",
+    yes: "{name} setuju: dia akan bermain untuk {nation}!",
+    no: "{name} berterima kasih, tapi tetap bersama {from}.",
+    dual: "Masih bisa memilih {nation}",
+  },
 }
 
 export default id

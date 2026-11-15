@@ -877,6 +877,14 @@ const engine: typeof en = {
       lostBody: "O desafio com {nation} foi perdido. A carreira continua.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} escolhe-nos",
+      joinedBody: "{name}, até agora no lote de {from}, decidiu representar-nos.",
+      lostTitle: "{name} escolhe {to}",
+      lostBody: "{name} decidiu jogar por {to}. Um jogo oficial tê-lo-ia segurado.",
+    },
+  },
 }
 
 export default engine

@@ -1583,6 +1583,17 @@ const ko: typeof en = {
     replaceConfirm: "{old} 대신 {name}을(를) 쓸까요?",
     releaseConfirm: "해임할까요? 자리가 비게 됩니다.",
   },
+  heritage: {
+    title: "선발 가능 선수",
+    subtitle: "아직 당신의 나라를 선택할 수 있는 이중국적 선수",
+    empty: "현재 당신의 나라를 선택할 수 있는 해외 선수가 없습니다.",
+    playsFor: "{nation} 소속",
+    approach: "설득하기",
+    retry: "{date}부터 다시 시도",
+    yes: "{name}이(가) 수락했습니다: {nation}에서 뛰게 됩니다!",
+    no: "{name}은(는) 감사하지만 {from}에 남습니다.",
+    dual: "아직 {nation} 선택 가능",
+  },
 }
 
 export default ko

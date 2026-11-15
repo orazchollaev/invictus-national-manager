@@ -1591,6 +1591,17 @@ const uz: typeof en = {
     replaceConfirm: "{old} o‘rniga {name} kelsinmi?",
     releaseConfirm: "Bo‘shatilsinmi? Lavozim bo‘sh qoladi.",
   },
+  heritage: {
+    title: "Mos o‘yinchilar",
+    subtitle: "Hali sizning davlatingizni tanlashi mumkin bo‘lgan qo‘sh fuqarolar",
+    empty: "Hozircha chet eldagi hech bir o‘yinchi davlatingizni tanlay olmaydi.",
+    playsFor: "{nation} uchun o‘ynaydi",
+    approach: "Ishontirish",
+    retry: "{date}dan qayta urinib ko‘ring",
+    yes: "{name} rozi: endi {nation} uchun o‘ynaydi!",
+    no: "{name} rahmat aytdi, lekin {from} bilan qoladi.",
+    dual: "Hali {nation}ni tanlashi mumkin",
+  },
 }
 
 export default uz

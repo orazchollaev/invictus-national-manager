@@ -1593,6 +1593,17 @@ const pl: typeof en = {
     replaceConfirm: "Zastąpić {old} przez {name}?",
     releaseConfirm: "Zwolnić go? Stanowisko pozostanie puste.",
   },
+  heritage: {
+    title: "Uprawnieni zawodnicy",
+    subtitle: "Zawodnicy z podwójnym obywatelstwem, którzy wciąż mogą wybrać twój kraj",
+    empty: "Obecnie żaden zawodnik za granicą nie może już wybrać twojego kraju.",
+    playsFor: "Gra dla {nation}",
+    approach: "Przekonaj go",
+    retry: "Spróbuj ponownie od {date}",
+    yes: "{name} się zgadza: zagra dla {nation}!",
+    no: "{name} dziękuje, ale zostaje przy {from}.",
+    dual: "Wciąż może wybrać {nation}",
+  },
 }
 
 export default pl

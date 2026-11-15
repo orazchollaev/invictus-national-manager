@@ -881,6 +881,14 @@ const engine: typeof en = {
       lostBody: "{nation} bilan sinov boy berildi. Karyera davom etadi.",
     },
   },
+  heritage: {
+    news: {
+      joinedTitle: "{name} bizni tanladi",
+      joinedBody: "Shu paytgacha {from} zaxirasida bo‘lgan {name} biz uchun o‘ynashga qaror qildi.",
+      lostTitle: "{name} {to}ni tanladi",
+      lostBody: "{name} {to} uchun o‘ynashga qaror qildi. Rasmiy o‘yin uni ushlab qolardi.",
+    },
+  },
 }
 
 export default engine

@@ -1581,6 +1581,17 @@ const th: typeof en = {
     replaceConfirm: "เปลี่ยน {old} เป็น {name}?",
     releaseConfirm: "ปลดเขาไหม? ตำแหน่งจะว่าง",
   },
+  heritage: {
+    title: "ผู้เล่นที่มีสิทธิ์",
+    subtitle: "ผู้เล่นสองสัญชาติที่ยังเลือกประเทศของคุณได้",
+    empty: "ตอนนี้ไม่มีผู้เล่นในต่างประเทศที่ยังเลือกประเทศของคุณได้",
+    playsFor: "เล่นให้ {nation}",
+    approach: "โน้มน้าว",
+    retry: "ลองใหม่ได้ตั้งแต่ {date}",
+    yes: "{name} ตกลง: จะเล่นให้ {nation}!",
+    no: "{name} ขอบคุณแต่จะอยู่กับ {from}",
+    dual: "ยังเลือก {nation} ได้",
+  },
 }
 
 export default th

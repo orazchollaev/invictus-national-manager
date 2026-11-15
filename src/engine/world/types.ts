@@ -334,6 +334,8 @@ export interface CareerState {
   talks?: { last: Record<string, ISODate>; promises: string[] }
   /** A challenge career (engine/career/challenges.ts): its goal, deadline and outcome. */
   challenge?: ChallengeState
+  /** Dual nationals he has approached, and when (engine/players/heritage.ts). */
+  approaches?: Record<string, ISODate>
   /** The backroom staff of the federation he works for (engine/career/staff.ts). */
   staff?: Partial<Record<StaffRole, StaffMember>>
 }
@@ -439,6 +441,8 @@ export interface WorldState {
   nations: Record<string, NationState>
   players: Record<string, Player>
   nextId: number
+  /** Set once every player has his heritage (engine/players/heritage.ts). */
+  heritage?: number
   competitions: Record<string, CompetitionInstance>
   fixtures: Record<string, Fixture>
   reports: Record<string, MatchReport>

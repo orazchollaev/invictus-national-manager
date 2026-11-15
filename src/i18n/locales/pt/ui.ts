@@ -1586,6 +1586,17 @@ const pt: typeof en = {
     replaceConfirm: "Substituir {old} por {name}?",
     releaseConfirm: "Dispensá-lo? O cargo ficará vago.",
   },
+  heritage: {
+    title: "Jogadores elegíveis",
+    subtitle: "Dupla nacionalidade que ainda podem escolher o seu país",
+    empty: "Neste momento nenhum jogador no estrangeiro pode escolher o seu país.",
+    playsFor: "Joga por {nation}",
+    approach: "Convencê-lo",
+    retry: "Tentar de novo a partir de {date}",
+    yes: "{name} aceita: vai jogar por {nation}!",
+    no: "{name} agradece, mas fica com {from}.",
+    dual: "Ainda pode escolher {nation}",
+  },
 }
 
 export default pt

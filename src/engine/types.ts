@@ -122,6 +122,10 @@ export interface Player {
   intlRetired?: boolean
   /** Last time he was named in a national squad. */
   lastCall?: ISODate
+  /** Other nations he could still choose to represent (engine/players/heritage.ts). */
+  eligible?: string[]
+  /** Played a senior competitive match: he can no longer change nation. */
+  tied?: boolean
   /** Matches still to serve for a red card. */
   banned?: number
   yellows?: number

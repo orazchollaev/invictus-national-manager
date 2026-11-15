@@ -1591,6 +1591,17 @@ const vi: typeof en = {
     replaceConfirm: "Thay {old} bằng {name}?",
     releaseConfirm: "Cho nghỉ? Vị trí sẽ bị bỏ trống.",
   },
+  heritage: {
+    title: "Cầu thủ đủ điều kiện",
+    subtitle: "Cầu thủ hai quốc tịch vẫn có thể chọn đất nước bạn",
+    empty: "Hiện chưa có cầu thủ nào ở nước ngoài có thể chọn đất nước bạn.",
+    playsFor: "Đang chơi cho {nation}",
+    approach: "Thuyết phục",
+    retry: "Thử lại từ {date}",
+    yes: "{name} đồng ý: cậu ấy sẽ khoác áo {nation}!",
+    no: "{name} cảm ơn nhưng vẫn ở lại với {from}.",
+    dual: "Vẫn có thể chọn {nation}",
+  },
 }
 
 export default vi
