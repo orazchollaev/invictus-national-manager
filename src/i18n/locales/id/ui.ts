@@ -256,6 +256,8 @@ const id: typeof en = {
       "Simpanan ini tidak dapat dibuka. Mungkin rusak atau dibuat oleh versi game yang berbeda.",
     saveFailed:
       "Permainan tidak dapat disimpan. Ruang perangkat mungkin penuh. Progresmu masih ada — kosongkan ruang lalu simpan lagi.",
+    deleteAsk: "Hapus untuk mengosongkan slot?",
+    deleteSave: "Hapus simpanan",
   },
   core: {
     notFound: "Halaman tidak ditemukan",

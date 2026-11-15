@@ -256,6 +256,8 @@ const de: typeof en = {
       "Dieser Spielstand konnte nicht geöffnet werden. Er ist möglicherweise beschädigt oder stammt aus einer anderen Version des Spiels.",
     saveFailed:
       "Das Spiel konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Dein Fortschritt ist noch da – schaffe Platz und speichere erneut.",
+    deleteAsk: "Löschen, um den Platz freizugeben?",
+    deleteSave: "Spielstand löschen",
   },
   core: {
     notFound: "Seite nicht gefunden",

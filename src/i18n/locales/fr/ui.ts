@@ -258,6 +258,8 @@ const fr: typeof en = {
       "Cette sauvegarde n'a pas pu être ouverte. Elle est peut-être endommagée ou créée par une autre version du jeu.",
     saveFailed:
       "La partie n’a pas pu être sauvegardée. L’appareil manque peut-être d’espace. Votre progression est toujours là : libérez de l’espace et sauvegardez à nouveau.",
+    deleteAsk: "La supprimer pour libérer l’emplacement ?",
+    deleteSave: "Supprimer la sauvegarde",
   },
   core: {
     notFound: "Page introuvable",

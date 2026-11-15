@@ -252,6 +252,8 @@ export default {
       "This save could not be opened. It may be damaged or made by a different version of the game.",
     saveFailed:
       "The game could not be saved. The device may be out of space. Your progress is still here — free some space and save again.",
+    deleteAsk: "Delete it to free the slot?",
+    deleteSave: "Delete save",
   },
   core: {
     notFound: "Page not found",

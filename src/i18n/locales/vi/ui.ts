@@ -256,6 +256,8 @@ const vi: typeof en = {
       "Không thể mở bản lưu này. Có thể nó bị hỏng hoặc được tạo bởi phiên bản khác của trò chơi.",
     saveFailed:
       "Không thể lưu trò chơi. Thiết bị có thể đã hết dung lượng. Tiến trình của bạn vẫn còn — hãy giải phóng dung lượng rồi lưu lại.",
+    deleteAsk: "Xóa để giải phóng ô lưu?",
+    deleteSave: "Xóa bản lưu",
   },
   core: {
     notFound: "Không tìm thấy trang",

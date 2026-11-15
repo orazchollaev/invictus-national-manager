@@ -256,6 +256,8 @@ const es: typeof en = {
       "No se pudo abrir esta partida guardada. Puede estar dañada o haberse creado con otra versión del juego.",
     saveFailed:
       "No se pudo guardar la partida. Puede que el dispositivo no tenga espacio. Tu progreso sigue aquí: libera espacio y vuelve a guardar.",
+    deleteAsk: "¿Borrarla para liberar la ranura?",
+    deleteSave: "Borrar partida",
   },
   core: {
     notFound: "Página no encontrada",

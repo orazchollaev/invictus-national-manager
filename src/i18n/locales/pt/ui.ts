@@ -256,6 +256,8 @@ const pt: typeof en = {
       "Não foi possível abrir este jogo guardado. Pode estar danificado ou ter sido criado por outra versão do jogo.",
     saveFailed:
       "Não foi possível guardar o jogo. O dispositivo pode estar sem espaço. O seu progresso continua aqui: liberte espaço e guarde de novo.",
+    deleteAsk: "Apagá-lo para libertar a ranhura?",
+    deleteSave: "Apagar jogo guardado",
   },
   core: {
     notFound: "Página não encontrada",

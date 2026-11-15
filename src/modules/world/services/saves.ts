@@ -94,14 +94,22 @@ export async function saveSlot(
 export async function loadSlot(n: number): Promise<WorldState | null> {
   const raw = (await get(dataKey(n))) as Stored | undefined
   if (!raw) return null
+  // Parsed first, marked active after: a slot that cannot be read must not become
+  // the one every screen tries to resume (the router guard resumes the active slot).
+  const state = JSON.parse(await unpack(raw)) as WorldState
   await set(ACTIVE_KEY, n)
-  return JSON.parse(await unpack(raw)) as WorldState
+  return state
 }
 
 export async function deleteSlot(n: number): Promise<void> {
   await del(dataKey(n))
   await del(metaKey(n))
   await del(staticsKey(n))
+  if ((await get(ACTIVE_KEY)) === n) await del(ACTIVE_KEY)
+}
+
+/** Stop resuming slot n by default (it could not be read). */
+export async function forgetActive(n: number): Promise<void> {
   if ((await get(ACTIVE_KEY)) === n) await del(ACTIVE_KEY)
 }
 

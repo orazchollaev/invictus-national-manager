@@ -258,6 +258,8 @@ const it: typeof en = {
       "Impossibile aprire questo salvataggio. Potrebbe essere danneggiato o creato da un'altra versione del gioco.",
     saveFailed:
       "Impossibile salvare la partita. Il dispositivo potrebbe essere pieno. I tuoi progressi sono ancora qui: libera spazio e salva di nuovo.",
+    deleteAsk: "Eliminarlo per liberare lo slot?",
+    deleteSave: "Elimina salvataggio",
   },
   core: {
     notFound: "Pagina non trovata",

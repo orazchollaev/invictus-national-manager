@@ -256,6 +256,8 @@ const nl: typeof en = {
       "Dit opslagbestand kon niet worden geopend. Het is mogelijk beschadigd of gemaakt met een andere versie van het spel.",
     saveFailed:
       "Het spel kon niet worden opgeslagen. Misschien is het apparaat vol. Je voortgang is er nog: maak ruimte vrij en sla opnieuw op.",
+    deleteAsk: "Verwijderen om het slot vrij te maken?",
+    deleteSave: "Opslag verwijderen",
   },
   core: {
     notFound: "Pagina niet gevonden",

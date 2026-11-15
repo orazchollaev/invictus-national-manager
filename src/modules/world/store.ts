@@ -3,7 +3,7 @@ import { markRaw, ref, shallowRef, computed } from "vue"
 import { World } from "@/engine/world/world"
 import { applyEdits, type EditData } from "@/engine/world/edit"
 import { createWorld } from "@/engine/world/create"
-import { showAlert } from "@/composables/useDialog"
+import { showAlert, showConfirm } from "@/composables/useDialog"
 import type { Interrupt, PressTone, UserTeam, WorldState } from "@/engine/world/types"
 import type { HostLevel } from "@/engine/world/stadiums"
 import type { Fixture, InvitationalFormat } from "@/engine/competition/types"
@@ -25,6 +25,8 @@ import {
   loadSlot,
   saveSlot,
   activeSlot,
+  deleteSlot,
+  forgetActive,
   loadSlotStatics,
   setSlotStatics,
   type SlotStatics,
@@ -150,10 +152,18 @@ export const useWorldStore = defineStore(
         savedOn = s.date
         return true
       } catch (e) {
-        // A damaged save, or one this version cannot read: say so rather than hang.
+        // A damaged save, or one this version cannot read: say so rather than hang,
+        // stop resuming it on every screen, and offer to clear the slot. Keeping it is
+        // allowed: a newer version of the game may still read it.
         console.error(e)
         busy.value = false
-        await showAlert(i18n.global.t("world.loadFailed"))
+        await forgetActive(n)
+        const ask = `${i18n.global.t("world.loadFailed")} ${i18n.global.t("world.deleteAsk")}`
+        const remove = await showConfirm(ask, {
+          confirmLabel: i18n.global.t("world.deleteSave"),
+          dangerous: true,
+        })
+        if (remove) await deleteSlot(n)
         return false
       } finally {
         busy.value = false

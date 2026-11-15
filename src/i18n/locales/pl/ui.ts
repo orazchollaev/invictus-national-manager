@@ -255,6 +255,8 @@ const pl: typeof en = {
       "Nie udało się otworzyć tego zapisu. Może być uszkodzony albo utworzony w innej wersji gry.",
     saveFailed:
       "Nie udało się zapisać gry. Urządzeniu może brakować miejsca. Twój postęp nadal tu jest — zwolnij miejsce i zapisz ponownie.",
+    deleteAsk: "Usunąć, aby zwolnić miejsce?",
+    deleteSave: "Usuń zapis",
   },
   core: {
     notFound: "Nie znaleziono strony",

@@ -258,6 +258,8 @@ const uz: typeof en = {
       "Bu saqlanma ochilmadi. U shikastlangan yoki o'yinning boshqa versiyasida yaratilgan bo'lishi mumkin.",
     saveFailed:
       "O‘yinni saqlab bo‘lmadi. Qurilmada joy qolmagan bo‘lishi mumkin. Jarayoningiz joyida — joy bo‘shatib, qayta saqlang.",
+    deleteAsk: "Joyni bo‘shatish uchun o‘chirilsinmi?",
+    deleteSave: "Saqlanganini o‘chirish",
   },
   core: {
     notFound: "Sahifa topilmadi",

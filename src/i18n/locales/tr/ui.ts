@@ -254,6 +254,8 @@ const tr: typeof en = {
       "Bu kayıt açılamadı. Hasarlı olabilir ya da oyunun farklı bir sürümüyle yapılmış olabilir.",
     saveFailed:
       "Oyun kaydedilemedi. Cihazda yer kalmamış olabilir. İlerlemen hâlâ duruyor; biraz yer açıp tekrar kaydet.",
+    deleteAsk: "Slotu boşaltmak için silinsin mi?",
+    deleteSave: "Kaydı sil",
   },
   core: {
     notFound: "Sayfa bulunamadı",

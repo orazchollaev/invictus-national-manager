@@ -255,6 +255,8 @@ const ptBR: typeof en = {
       "Não foi possível abrir este jogo salvo. Ele pode estar corrompido ou ter sido criado por outra versão do jogo.",
     saveFailed:
       "Não foi possível salvar o jogo. O aparelho pode estar sem espaço. Seu progresso continua aqui: libere espaço e salve de novo.",
+    deleteAsk: "Excluir para liberar o espaço?",
+    deleteSave: "Excluir jogo salvo",
   },
   core: {
     notFound: "Página não encontrada",

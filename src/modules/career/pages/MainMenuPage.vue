@@ -18,12 +18,13 @@ const world = useWorldStore()
 const last = ref<SlotMeta | null>(null)
 const hasSaves = ref(false)
 
-onMounted(async () => {
+async function refresh() {
   const slots = await listSlots()
   hasSaves.value = slots.some(Boolean)
   const n = await activeSlot()
   last.value = (n && slots[n - 1]) || slots.find(Boolean) || null
-})
+}
+onMounted(refresh)
 
 const lastNation = computed(() => nationDef(last.value?.nationId))
 
@@ -31,6 +32,8 @@ async function resume() {
   if (!last.value) return
   if (world.slot === last.value.slot && world.world) return router.push("/home")
   if (await world.load(last.value.slot)) router.replace("/home")
+  // It could not be opened (and may have been deleted): show what is left.
+  else await refresh()
 }
 </script>
 
