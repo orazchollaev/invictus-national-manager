@@ -289,16 +289,28 @@ function resume() {
   loop()
 }
 
-function finish() {
-  const f = fixture.value
-  if (!match.value || !f) return
-  const id = f.id
+/**
+ * Hand the result to the world, once. Both ways out of the page come here: the
+ * Report button, and leaving any other way (back button included) once the
+ * final whistle has gone. Leaving after the whistle used to drop the result,
+ * so the fixture was still due and a defeat could be played again.
+ */
+let committed = false
+function commit(m: NonNullable<typeof match.value>, f: NonNullable<typeof fixture.value>) {
+  if (committed) return
+  committed = true
   try {
-    world.finishUserMatch(f, buildReport(match.value))
+    world.finishUserMatch(f, buildReport(m))
   } catch (e) {
     console.error(e)
   }
-  router.replace(`/report/${id}`)
+}
+
+function finish() {
+  const f = fixture.value
+  if (!match.value || !f) return
+  commit(match.value, f)
+  router.replace(`/report/${f.id}`)
 }
 
 onBeforeUnmount(() => {
@@ -310,15 +322,15 @@ onBeforeUnmount(() => {
 onBeforeRouteLeave(async () => {
   const m = match.value
   const f = fixture.value
-  if (!m || !f || m.phase === "done") return true
+  if (!m || !f || committed) return true
+  if (m.phase === "done") {
+    commit(m, f)
+    return true
+  }
   running.value = false
   if (!(await showConfirm(t("match.page.leaveLive"), { dangerous: true }))) return false
   playToEnd(m)
-  try {
-    world.finishUserMatch(f, buildReport(m))
-  } catch (e) {
-    console.error(e)
-  }
+  commit(m, f)
   return true
 })
 
