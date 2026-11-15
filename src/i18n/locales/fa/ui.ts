@@ -218,6 +218,10 @@ const fa: typeof en = {
       startHere: "از اینجا شروع کنید",
       noSave: "بدون ذخیره",
       deleteSave: "حذف ذخیره",
+      export: "خروجی گرفتن از ذخیره",
+      import: "وارد کردن ذخیره در این جایگاه",
+      imported: "ذخیره وارد شد",
+      importFailed: "این فایل ذخیره Invictus National Manager نیست.",
     },
   },
   u21: {

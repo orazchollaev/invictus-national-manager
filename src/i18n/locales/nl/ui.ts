@@ -217,6 +217,10 @@ const nl: typeof en = {
       startHere: "Begin hier",
       noSave: "Geen opslag",
       deleteSave: "Opslag verwijderen",
+      export: "Opslag exporteren",
+      import: "Opslag in dit slot importeren",
+      imported: "Opslag geïmporteerd",
+      importFailed: "Dit bestand is geen opslag van Invictus National Manager.",
     },
   },
   u21: {

@@ -215,6 +215,10 @@ const ja: typeof en = {
       startHere: "ここから開始",
       noSave: "セーブなし",
       deleteSave: "セーブを削除",
+      export: "セーブを書き出す",
+      import: "このスロットにセーブを読み込む",
+      imported: "セーブを読み込みました",
+      importFailed: "このファイルは Invictus National Manager のセーブではありません。",
     },
   },
   u21: {

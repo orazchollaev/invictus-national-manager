@@ -217,6 +217,10 @@ const es: typeof en = {
       startHere: "Empezar aquí",
       noSave: "Sin partida",
       deleteSave: "Eliminar partida",
+      export: "Exportar partida",
+      import: "Importar una partida en esta ranura",
+      imported: "Partida importada",
+      importFailed: "Este archivo no es una partida de Invictus National Manager.",
     },
   },
   u21: {

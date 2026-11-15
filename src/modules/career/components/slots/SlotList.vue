@@ -1,15 +1,24 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { Plus, Trash2 } from "@lucide/vue"
+import { Download, Plus, Trash2, Upload } from "@lucide/vue"
 import { AppButton } from "@/components/ui"
 import { NationFlag } from "@/modules/nations/components/badge"
-import { deleteSlot, listSlots, SLOT_COUNT, type SlotMeta } from "@/modules/world/services/saves"
+import {
+  deleteSlot,
+  exportSlot,
+  importSlot,
+  listSlots,
+  SLOT_COUNT,
+  type SlotMeta,
+} from "@/modules/world/services/saves"
+import { exportTextFile, pickTextFile } from "@/lib/files"
+import { showToast } from "@/composables/useToast"
 import { useWorldStore } from "@/modules/world/store"
 import { flagUrl } from "@/lib/flags"
 import { nationName } from "@/i18n/text"
 import { formatDate } from "@/i18n/dates"
-import { showConfirm } from "@/composables/useDialog"
+import { showAlert, showConfirm } from "@/composables/useDialog"
 
 const props = defineProps<{
   /** load: open a save. new: pick a slot for a new career (overwrite asks first). */
@@ -54,6 +63,42 @@ async function remove(n: number) {
   if (world.slot === n) world.close()
   await refresh()
 }
+
+/**
+ * A save as a file, for a backup or another phone. The open game is saved first,
+ * so the file is the career as it stands rather than as of the last autosave.
+ */
+const working = ref(false)
+async function exportSave(n: number) {
+  if (working.value) return
+  working.value = true
+  try {
+    if (world.slot === n && world.world && !(await world.save())) return
+    const file = await exportSlot(n)
+    if (file) await exportTextFile(file.name, file.text)
+  } catch (e) {
+    console.error(e)
+  } finally {
+    working.value = false
+  }
+}
+
+async function importSave(n: number) {
+  if (working.value) return
+  const text = await pickTextFile()
+  if (!text) return
+  working.value = true
+  try {
+    if (!(await importSlot(n, text))) {
+      await showAlert(t("career.slots.importFailed"))
+      return
+    }
+    showToast(t("career.slots.imported"))
+    await refresh()
+  } finally {
+    working.value = false
+  }
+}
 </script>
 
 <template>
@@ -89,15 +134,39 @@ async function remove(n: number) {
           </span>
         </template>
       </button>
-      <AppButton
-        v-if="meta && mode === 'load'"
-        variant="text"
-        icon-only
-        :aria-label="t('career.slots.deleteSave')"
-        @click="remove(i + 1)"
-      >
-        <Trash2 :size="18" />
-      </AppButton>
+      <template v-if="mode === 'load'">
+        <template v-if="meta">
+          <AppButton
+            variant="text"
+            icon-only
+            :disabled="working"
+            :aria-label="t('career.slots.export')"
+            :title="t('career.slots.export')"
+            @click="exportSave(i + 1)"
+          >
+            <Download :size="18" />
+          </AppButton>
+          <AppButton
+            variant="text"
+            icon-only
+            :aria-label="t('career.slots.deleteSave')"
+            @click="remove(i + 1)"
+          >
+            <Trash2 :size="18" />
+          </AppButton>
+        </template>
+        <AppButton
+          v-else
+          variant="text"
+          icon-only
+          :disabled="working"
+          :aria-label="t('career.slots.import')"
+          :title="t('career.slots.import')"
+          @click="importSave(i + 1)"
+        >
+          <Upload :size="18" />
+        </AppButton>
+      </template>
     </div>
   </div>
 </template>

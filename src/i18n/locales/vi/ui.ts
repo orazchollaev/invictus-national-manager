@@ -218,6 +218,10 @@ const vi: typeof en = {
       startHere: "Bắt đầu tại đây",
       noSave: "Chưa có bản lưu",
       deleteSave: "Xóa bản lưu",
+      export: "Xuất bản lưu",
+      import: "Nhập bản lưu vào ô này",
+      imported: "Đã nhập bản lưu",
+      importFailed: "Tệp này không phải bản lưu của Invictus National Manager.",
     },
   },
   u21: {

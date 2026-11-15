@@ -216,6 +216,10 @@ const pt: typeof en = {
       startHere: "Começar aqui",
       noSave: "Sem save",
       deleteSave: "Excluir save",
+      export: "Exportar jogo guardado",
+      import: "Importar um jogo guardado para esta ranhura",
+      imported: "Jogo guardado importado",
+      importFailed: "Este ficheiro não é um jogo guardado do Invictus National Manager.",
     },
   },
   u21: {

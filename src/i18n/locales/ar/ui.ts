@@ -215,6 +215,10 @@ const ar: typeof en = {
       startHere: "ابدأ هنا",
       noSave: "لا يوجد حفظ",
       deleteSave: "حذف الحفظ",
+      export: "تصدير الحفظ",
+      import: "استيراد حفظ إلى هذه الخانة",
+      imported: "تم استيراد الحفظ",
+      importFailed: "هذا الملف ليس حفظًا من Invictus National Manager.",
     },
   },
   u21: {

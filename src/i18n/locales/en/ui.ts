@@ -214,6 +214,10 @@ export default {
       startHere: "Start here",
       noSave: "No save",
       deleteSave: "Delete save",
+      export: "Export save",
+      import: "Import a save into this slot",
+      imported: "Save imported",
+      importFailed: "This file is not an Invictus National Manager save.",
     },
   },
   u21: {

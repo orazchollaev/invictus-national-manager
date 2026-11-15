@@ -217,6 +217,10 @@ const pl: typeof en = {
       startHere: "Zacznij tutaj",
       noSave: "Brak zapisu",
       deleteSave: "Usuń zapis",
+      export: "Eksportuj zapis",
+      import: "Importuj zapis do tego miejsca",
+      imported: "Zapis zaimportowany",
+      importFailed: "Ten plik nie jest zapisem Invictus National Manager.",
     },
   },
   u21: {

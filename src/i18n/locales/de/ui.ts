@@ -217,6 +217,10 @@ const de: typeof en = {
       startHere: "Hier starten",
       noSave: "Kein Spielstand",
       deleteSave: "Spielstand löschen",
+      export: "Spielstand exportieren",
+      import: "Spielstand in diesen Platz importieren",
+      imported: "Spielstand importiert",
+      importFailed: "Diese Datei ist kein Spielstand von Invictus National Manager.",
     },
   },
   u21: {

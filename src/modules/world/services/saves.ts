@@ -135,3 +135,58 @@ export async function loadSlotStatics(n: number): Promise<SlotStatics | null> {
   const raw = (await get(staticsKey(n))) as Stored | undefined
   return raw ? (JSON.parse(await unpack(raw)) as SlotStatics) : null
 }
+
+// ─── Export and import ─────────────────────────────────────────────
+
+/** Marks an exported save, so a stray JSON file is refused rather than half-read. */
+const EXPORT_FORMAT = "invictus-national-manager-save"
+
+interface ExportedSave {
+  format: typeof EXPORT_FORMAT
+  meta: SlotMeta
+  state: WorldState
+  statics: SlotStatics | null
+}
+
+/** Slot n as one JSON file: the world, its meta, and the mod dataset if it runs on one. */
+export async function exportSlot(n: number): Promise<{ name: string; text: string } | null> {
+  const raw = (await get(dataKey(n))) as Stored | undefined
+  const meta = (await get(metaKey(n))) as SlotMeta | undefined
+  if (!raw || !meta) return null
+  const state = JSON.parse(await unpack(raw)) as WorldState
+  const file: ExportedSave = {
+    format: EXPORT_FORMAT,
+    meta,
+    state,
+    statics: await loadSlotStatics(n),
+  }
+  const who = meta.managerName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "save"
+  return { name: `invictus-${who}-${meta.date}.json`, text: JSON.stringify(file) }
+}
+
+/**
+ * Write an exported save into slot n. False when the text is not one: checked for
+ * the marker and the parts a world cannot do without, before anything is written.
+ */
+export async function importSlot(n: number, text: string): Promise<boolean> {
+  let file: ExportedSave
+  try {
+    file = JSON.parse(text) as ExportedSave
+  } catch {
+    return false
+  }
+  const st = file?.state
+  if (
+    file?.format !== EXPORT_FORMAT ||
+    !st ||
+    typeof st.date !== "string" ||
+    typeof st.career !== "object" ||
+    typeof st.nations !== "object" ||
+    typeof st.players !== "object"
+  )
+    return false
+  await set(dataKey(n), await pack(JSON.stringify(st)))
+  await setSlotStatics(n, file.statics ?? null)
+  await set(metaKey(n), { ...file.meta, slot: n, savedAt: Date.now() })
+  return true
+}

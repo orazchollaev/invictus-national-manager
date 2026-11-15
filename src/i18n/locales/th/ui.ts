@@ -215,6 +215,10 @@ const th: typeof en = {
       startHere: "เริ่มที่นี่",
       noSave: "ไม่มีการบันทึก",
       deleteSave: "ลบการบันทึก",
+      export: "ส่งออกเซฟ",
+      import: "นำเข้าเซฟลงช่องนี้",
+      imported: "นำเข้าเซฟแล้ว",
+      importFailed: "ไฟล์นี้ไม่ใช่เซฟของ Invictus National Manager",
     },
   },
   u21: {

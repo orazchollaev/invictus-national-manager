@@ -12,12 +12,14 @@ vi.mock("idb-keyval", () => ({
   }),
 }))
 
-const { loadSlot, pack, saveSlot, unpack } = await import("../saves")
+const { activeSlot, exportSlot, importSlot, loadSlot, pack, saveSlot, unpack } =
+  await import("../saves")
 
 const state = {
   version: 1,
   date: "2027-03-01",
   career: { managerName: "Ana Lima", nationId: "BRA" },
+  nations: {},
   players: { p1: { id: "p1", first: "Jôão", last: "Müller-Çelik" } },
 } as unknown as WorldState
 
@@ -40,5 +42,33 @@ describe("save slots", () => {
   it("round-trips text through pack and unpack", async () => {
     const text = JSON.stringify({ s: "ü".repeat(10000) })
     expect(await unpack(await pack(text))).toBe(text)
+  })
+})
+
+describe("a save that cannot be read", () => {
+  it("is not made the slot to resume", async () => {
+    db.set("ntm:slot:3", "{ not json")
+    await expect(loadSlot(3)).rejects.toThrow()
+    expect(await activeSlot()).toBeNull()
+  })
+})
+
+describe("export and import", () => {
+  it("moves a career to another slot unchanged", async () => {
+    await saveSlot(1, state)
+    const file = await exportSlot(1)
+    expect(file?.name).toBe("invictus-Ana-Lima-2027-03-01.json")
+    expect(await importSlot(3, file!.text)).toBe(true)
+    expect(await loadSlot(3)).toEqual(state)
+    expect((db.get("ntm:slot:3:meta") as { slot: number }).slot).toBe(3)
+  })
+
+  it("refuses a file that is not a save, and writes nothing", async () => {
+    expect(await importSlot(2, "{}")).toBe(false)
+    expect(await importSlot(2, "not json")).toBe(false)
+    expect(await importSlot(2, JSON.stringify({ format: "invictus-national-manager-save" }))).toBe(
+      false
+    )
+    expect(db.has("ntm:slot:2")).toBe(false)
   })
 })

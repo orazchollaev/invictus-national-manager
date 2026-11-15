@@ -216,6 +216,10 @@ const ptBR: typeof en = {
       startHere: "Começar aqui",
       noSave: "Sem save",
       deleteSave: "Excluir save",
+      export: "Exportar jogo salvo",
+      import: "Importar um jogo salvo neste espaço",
+      imported: "Jogo salvo importado",
+      importFailed: "Este arquivo não é um jogo salvo do Invictus National Manager.",
     },
   },
   u21: {

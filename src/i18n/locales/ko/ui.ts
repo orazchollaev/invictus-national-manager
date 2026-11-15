@@ -216,6 +216,10 @@ const ko: typeof en = {
       startHere: "여기서 시작",
       noSave: "저장 없음",
       deleteSave: "저장 삭제",
+      export: "저장 내보내기",
+      import: "이 슬롯으로 저장 가져오기",
+      imported: "저장을 가져왔습니다",
+      importFailed: "이 파일은 Invictus National Manager 저장 파일이 아닙니다.",
     },
   },
   u21: {

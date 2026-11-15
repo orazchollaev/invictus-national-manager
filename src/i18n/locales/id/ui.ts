@@ -218,6 +218,10 @@ const id: typeof en = {
       startHere: "Mulai di sini",
       noSave: "Tidak ada simpanan",
       deleteSave: "Hapus simpanan",
+      export: "Ekspor simpanan",
+      import: "Impor simpanan ke slot ini",
+      imported: "Simpanan diimpor",
+      importFailed: "File ini bukan simpanan Invictus National Manager.",
     },
   },
   u21: {

@@ -216,6 +216,10 @@ const ru: typeof en = {
       startHere: "Начать здесь",
       noSave: "Нет сохранения",
       deleteSave: "Удалить сохранение",
+      export: "Экспорт сохранения",
+      import: "Импортировать сохранение в эту ячейку",
+      imported: "Сохранение импортировано",
+      importFailed: "Этот файл не является сохранением Invictus National Manager.",
     },
   },
   u21: {

@@ -218,6 +218,10 @@ const uz: typeof en = {
       startHere: "Shu yerdan boshlash",
       noSave: "Saqlanma yo'q",
       deleteSave: "Saqlanmani o'chirish",
+      export: "Saqlanganini eksport qilish",
+      import: "Bu joyga saqlanganni import qilish",
+      imported: "Saqlangan import qilindi",
+      importFailed: "Bu fayl Invictus National Manager saqlanmasi emas.",
     },
   },
   u21: {

@@ -218,6 +218,10 @@ const it: typeof en = {
       startHere: "Inizia qui",
       noSave: "Nessun salvataggio",
       deleteSave: "Elimina salvataggio",
+      export: "Esporta salvataggio",
+      import: "Importa un salvataggio in questo slot",
+      imported: "Salvataggio importato",
+      importFailed: "Questo file non è un salvataggio di Invictus National Manager.",
     },
   },
   u21: {

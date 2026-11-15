@@ -216,6 +216,10 @@ const tr: typeof en = {
       startHere: "Buradan başla",
       noSave: "Kayıt yok",
       deleteSave: "Kaydı sil",
+      export: "Kaydı dışa aktar",
+      import: "Bu slota kayıt içe aktar",
+      imported: "Kayıt içe aktarıldı",
+      importFailed: "Bu dosya bir Invictus National Manager kaydı değil.",
     },
   },
   u21: {

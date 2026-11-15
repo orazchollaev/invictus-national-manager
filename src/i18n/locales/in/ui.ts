@@ -217,6 +217,10 @@ const hi: typeof en = {
       startHere: "यहाँ से शुरू करें",
       noSave: "कोई सेव नहीं",
       deleteSave: "सेव हटाएँ",
+      export: "सेव एक्सपोर्ट करें",
+      import: "इस स्लॉट में सेव इम्पोर्ट करें",
+      imported: "सेव इम्पोर्ट हो गया",
+      importFailed: "यह फ़ाइल Invictus National Manager का सेव नहीं है।",
     },
   },
   u21: {

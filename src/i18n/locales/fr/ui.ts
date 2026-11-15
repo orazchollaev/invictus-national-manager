@@ -219,6 +219,10 @@ const fr: typeof en = {
       startHere: "Commencer ici",
       noSave: "Aucune sauvegarde",
       deleteSave: "Supprimer la sauvegarde",
+      export: "Exporter la sauvegarde",
+      import: "Importer une sauvegarde dans cet emplacement",
+      imported: "Sauvegarde importée",
+      importFailed: "Ce fichier n’est pas une sauvegarde d’Invictus National Manager.",
     },
   },
   u21: {
