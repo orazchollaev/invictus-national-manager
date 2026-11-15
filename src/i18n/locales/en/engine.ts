@@ -17,6 +17,7 @@ const engine = {
       "Rewards ×{reward}; falling short costs {cost} confidence, then the original target stands",
     lowerNote: "Costs {cost} confidence now; rewards halved",
     lowerNeeds: "The board will only listen with confidence of {n}% or more",
+    ranking: "Reach #{rank} in the FIFA ranking by {date}",
   },
   clubLog: {
     played: "{name} played {minutes} minutes for the national team",

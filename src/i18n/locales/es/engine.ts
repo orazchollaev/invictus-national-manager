@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Recompensas ×{reward}; quedarse corto cuesta {cost} de confianza y el objetivo original vuelve a regir",
     lowerNote: "Cuesta {cost} de confianza ahora; recompensas a la mitad",
     lowerNeeds: "La directiva solo escuchará con una confianza del {n}% o más",
+    ranking: "Llegar al puesto {rank} del ranking FIFA antes del {date}",
   },
   clubLog: {
     played: "{name} jugó {minutes} minutos con la selección",

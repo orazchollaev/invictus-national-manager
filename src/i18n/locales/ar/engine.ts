@@ -17,6 +17,7 @@ const engine: typeof en = {
     raiseNote: "المكافآت ×{reward}؛ والإخفاق يكلف {cost} من الثقة، ثم يعود الهدف الأصلي",
     lowerNote: "يكلف {cost} من الثقة الآن؛ والمكافآت تُخفَّض إلى النصف",
     lowerNeeds: "لن يستمع المجلس إلا إذا بلغت الثقة {n}% أو أكثر",
+    ranking: "الوصول إلى المركز {rank} في تصنيف الفيفا بحلول {date}",
   },
   clubLog: {
     played: "لعب {name} {minutes} دقيقة مع المنتخب",

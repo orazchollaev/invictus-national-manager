@@ -114,6 +114,7 @@ import {
   refreshObjectives,
   setAmbition,
   youthObjective,
+  rankingObjective,
 } from "../career/career"
 import { checkMilestones } from "../career/milestones"
 import { finishLeaders } from "../career/awards"
@@ -731,6 +732,7 @@ export class World {
       // Objectives with a deadline (debuts by the year's end) are judged by date.
       checkObjectives(this)
       refreshObjectives(this)
+      rankingObjective(this)
       checkMilestones(this, true)
     }
     expireOffers(this)

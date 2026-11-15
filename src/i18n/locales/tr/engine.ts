@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Ödüller ×{reward}; hedefin altında kalmak {cost} güven kaybettirir, ardından asıl hedef geçerli olur",
     lowerNote: "Şimdi {cost} güven kaybettirir; ödüller yarıya iner",
     lowerNeeds: "Yönetim yalnızca %{n} ve üzeri güvenle dinler",
+    ranking: "{date} tarihine kadar FIFA sıralamasında {rank}. sıraya yüksel",
   },
   clubLog: {
     played: "{name}, A Milli Takım için {minutes} dakika oynadı",

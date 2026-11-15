@@ -17,6 +17,7 @@ const engine: typeof en = {
     raiseNote: "보상 ×{reward}; 달성하지 못하면 신임도 {cost} 하락, 이후 원래 목표가 적용됩니다",
     lowerNote: "지금 신임도 {cost} 하락; 보상 절반",
     lowerNeeds: "협회는 신임도가 {n}% 이상일 때만 요청을 들어줍니다",
+    ranking: "{date}까지 FIFA 랭킹 {rank}위에 오르기",
   },
   clubLog: {
     played: "{name} 선수가 대표팀에서 {minutes}분 뛰었습니다",

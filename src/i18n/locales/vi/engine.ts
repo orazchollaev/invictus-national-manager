@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Phần thưởng ×{reward}; nếu không đạt sẽ mất {cost} tín nhiệm, sau đó mục tiêu ban đầu được áp dụng lại",
     lowerNote: "Mất {cost} tín nhiệm ngay bây giờ; phần thưởng giảm một nửa",
     lowerNeeds: "Ban lãnh đạo chỉ lắng nghe khi mức tín nhiệm từ {n}% trở lên",
+    ranking: "Lên hạng {rank} trên bảng xếp hạng FIFA trước {date}",
   },
   clubLog: {
     played: "{name} đã thi đấu {minutes} phút cho đội tuyển quốc gia",

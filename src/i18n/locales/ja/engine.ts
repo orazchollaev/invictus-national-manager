@@ -17,6 +17,7 @@ const engine: typeof en = {
     raiseNote: "報酬×{reward}。届かなければ信頼度が{cost}下がり、元の目標に戻ります",
     lowerNote: "今すぐ信頼度が{cost}下がり、報酬は半分になります",
     lowerNeeds: "協会は信頼度が{n}%以上ある場合にのみ耳を傾けます",
+    ranking: "{date}までにFIFAランキング{rank}位に到達する",
   },
   clubLog: {
     played: "{name}が代表で{minutes}分プレーした",

@@ -29,6 +29,11 @@ const statusTone = (s: string) =>
         v-if="o.kind === 'debuts' && o.status === 'open'"
         :value="`${o.progress ?? 0}/${o.count}`"
       />
+      <!-- Where the team stands now, against the place the board asked for. -->
+      <StatPill
+        v-if="o.kind === 'ranking' && o.status === 'open'"
+        :value="`#${o.progress ?? '-'}`"
+      />
       <StatPill v-if="o.critical" :value="t('career.key')" tone="var(--danger)" />
       <StatPill :value="t(`career.status.${o.status}`)" :tone="statusTone(o.status)" wide />
     </div>

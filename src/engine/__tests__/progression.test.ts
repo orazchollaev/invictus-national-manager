@@ -27,6 +27,7 @@ import {
   setContract,
   shiftObjective,
   youthObjective,
+  rankingObjective,
 } from "../career/career"
 import { achievementList, award, checkMilestones } from "../career/milestones"
 
@@ -775,5 +776,60 @@ describe("old saves", () => {
     w.state.career.contractUntil = undefined
     setContract(w)
     expect(w.state.career.contractUntil).toBeTruthy()
+  })
+})
+
+describe("a spell with nothing at stake", () => {
+  it("gets a FIFA ranking objective while no competition objective is open", () => {
+    const w = newWorld("NZL")
+    const c = w.state.career
+    c.objectives = c.objectives.filter((o) => o.kind === "debuts")
+    rankingObjective(w)
+    const obj = c.objectives.find((o) => o.kind === "ranking")
+    expect(obj).toBeDefined()
+    const place = w.ctx().ranked().indexOf("NZL") + 1
+    expect(obj!.progress).toBe(place)
+    expect(obj!.count).toBeLessThan(place)
+    expect(obj!.until! > w.state.date).toBe(true)
+    // Only one at a time.
+    rankingObjective(w)
+    expect(c.objectives.filter((o) => o.kind === "ranking")).toHaveLength(1)
+  })
+
+  it("is not set while a competition objective is open", () => {
+    const w = newWorld("NZL")
+    const c = w.state.career
+    c.objectives = [
+      {
+        id: "x:qualify",
+        comp: "x",
+        compInstance: "x-2027",
+        kind: "qualify",
+        text: "",
+        status: "open",
+        critical: false,
+      },
+    ]
+    rankingObjective(w)
+    expect(c.objectives.some((o) => o.kind === "ranking")).toBe(false)
+  })
+
+  it("is met once the place is reached, and missed after the deadline", () => {
+    const w = newWorld("NZL")
+    const c = w.state.career
+    c.objectives = []
+    rankingObjective(w)
+    const obj = c.objectives.find((o) => o.kind === "ranking")!
+    obj.count = 9999
+    checkObjectives(w)
+    expect(obj.status).toBe("met")
+
+    c.objectives = []
+    rankingObjective(w)
+    const hard = c.objectives.find((o) => o.kind === "ranking")!
+    hard.count = 1
+    hard.until = addDays(w.state.date, -1)
+    checkObjectives(w)
+    expect(hard.status).toBe("failed")
   })
 })

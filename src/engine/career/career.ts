@@ -126,6 +126,8 @@ export function objectiveText(o: BoardObjective): Msg {
       return msg(`obj.reach.${(o.stage ?? "knockout").toLowerCase()}`, { comp })
     case "debuts":
       return msg("obj.debuts", { count: o.count ?? 0, year: (o.until ?? "").slice(0, 4) })
+    case "ranking":
+      return msg("obj.ranking", { rank: o.count ?? 0, date: o.until ?? "" })
   }
 }
 
@@ -352,6 +354,46 @@ export function youthObjective(world: World) {
   )
 }
 
+/** How long the board gives a ranking objective. */
+const RANKING_MONTHS = 6
+
+/**
+ * A spell with nothing at stake: no competition objective open. South America
+ * waits a year for its next qualifiers, Oceania longer, and with only friendlies
+ * to play the board had nothing to judge and the manager nothing to play for.
+ * The federation then asks for progress in the FIFA ranking instead: a top-ten
+ * side to hold its place, anyone else to climb a few. Checked on the first of
+ * each month, so a quiet spell is noticed within weeks.
+ */
+export function rankingObjective(world: World) {
+  const c = world.state.career
+  const me = c.nationId
+  if (!me || world.def(me).nonFifa) return
+  const busy = c.objectives.some(
+    (o) => o.status === "open" && o.kind !== "debuts" && o.kind !== "ranking"
+  )
+  if (busy || c.objectives.some((o) => o.kind === "ranking" && o.status === "open")) return
+  const place = rankOverall(world, me)
+  if (place <= 0) return
+  const climb = place <= 10 ? 0 : Math.max(2, Math.round(place * 0.08))
+  const date = world.state.date
+  const until = addDays(date, RANKING_MONTHS * 30)
+  c.objectives.push(
+    withText({
+      id: `ranking-${date}:ranking`,
+      comp: "ranking",
+      compInstance: `ranking-${date}`,
+      kind: "ranking",
+      count: Math.max(1, place - climb),
+      progress: place,
+      until,
+      text: "",
+      status: "open",
+      critical: false,
+    })
+  )
+}
+
 // ── Agreeing objectives with the board ──────────────────────────────────────
 
 /** The rungs a finals objective climbs: reach the knockouts, … the final, win it. */
@@ -543,8 +585,19 @@ function evaluate(
       return now && now > letter ? "failed" : "met"
     }
     case "debuts":
+    case "ranking":
       return "open"
   }
+}
+
+/** Judged on the ranking as it stands: met the moment the place is reached. */
+function evaluateRanking(world: World, obj: BoardObjective): "met" | "failed" | "open" {
+  const me = world.state.career.nationId
+  if (!me) return "open"
+  const place = rankOverall(world, me)
+  obj.progress = place
+  if (place > 0 && place <= (obj.count ?? 0)) return "met"
+  return world.state.date > (obj.until ?? world.state.date) ? "failed" : "open"
 }
 
 function evaluateDebuts(world: World, obj: BoardObjective): "met" | "failed" | "open" {
@@ -574,6 +627,7 @@ export function checkObjectives(world: World) {
   let criticalMissed = false
   const judge = (obj: BoardObjective): "met" | "failed" | "open" | null => {
     if (obj.kind === "debuts") return evaluateDebuts(world, obj)
+    if (obj.kind === "ranking") return evaluateRanking(world, obj)
     const inst = world.state.competitions[obj.compInstance]
     return inst ? evaluate(world, obj, inst) : null
   }

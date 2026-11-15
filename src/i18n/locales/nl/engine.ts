@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Beloningen ×{reward}; tekortschieten kost {cost} vertrouwen, daarna geldt weer het oorspronkelijke doel",
     lowerNote: "Kost nu {cost} vertrouwen; beloningen gehalveerd",
     lowerNeeds: "De bond luistert pas bij een vertrouwen van {n}% of meer",
+    ranking: "Uiterlijk {date} plaats {rank} op de FIFA-ranking halen",
   },
   clubLog: {
     played: "{name} speelde {minutes} minuten voor het nationale team",

@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Nagrody ×{reward}; niepowodzenie kosztuje {cost} zaufania, a potem obowiązuje pierwotny cel",
     lowerNote: "Kosztuje teraz {cost} zaufania; nagrody o połowę mniejsze",
     lowerNeeds: "Zarząd wysłucha Cię tylko przy zaufaniu na poziomie co najmniej {n}%",
+    ranking: "Do {date} awansować na {rank}. miejsce w rankingu FIFA",
   },
   clubLog: {
     played: "{name} rozegrał {minutes} minut w reprezentacji",

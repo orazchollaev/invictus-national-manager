@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Premi ×{reward}; fallire costa {cost} di fiducia, poi torna valido l'obiettivo originale",
     lowerNote: "Costa {cost} di fiducia ora; premi dimezzati",
     lowerNeeds: "La dirigenza ascolta solo con una fiducia del {n}% o superiore",
+    ranking: "Raggiungere il {rank}º posto nel ranking FIFA entro il {date}",
   },
   clubLog: {
     played: "{name} ha giocato {minutes} minuti con la nazionale",

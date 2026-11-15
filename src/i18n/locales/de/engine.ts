@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Belohnung ×{reward}; bei Verfehlen kostet es {cost} Vertrauen, danach gilt wieder das ursprüngliche Ziel",
     lowerNote: "Kostet jetzt {cost} Vertrauen; Belohnung halbiert",
     lowerNeeds: "Der Vorstand hört nur zu, wenn das Vertrauen bei mindestens {n} % liegt",
+    ranking: "Bis {date} Platz {rank} der FIFA-Weltrangliste erreichen",
   },
   clubLog: {
     played: "{name} hat {minutes} Minuten für die Nationalmannschaft gespielt",

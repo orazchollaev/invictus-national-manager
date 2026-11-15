@@ -190,14 +190,18 @@ export interface BoardObjective {
   /** Competition definition this is about ("youth" for a debuts objective). */
   comp: string
   compInstance: string
-  kind: "qualify" | "reach" | "win" | "avoid-relegation" | "promotion" | "debuts"
+  kind: "qualify" | "reach" | "win" | "avoid-relegation" | "promotion" | "debuts" | "ranking"
   /** For "reach": the knockout round to get to ("knockout", "Quarter-finals"…). */
   stage?: string
   /** For "qualify": qualification for another event than the usual one. */
   target?: "asian-cup" | "gold-cup"
   /** For "qualify": the manager promised to get there without losing. */
   unbeaten?: boolean
-  /** For "debuts": how many youngsters to blood, how many so far, and by when. */
+  /**
+   * For "debuts": how many youngsters to blood, how many so far, and by when.
+   * For "ranking": the FIFA ranking place to reach (count), the place at the last
+   * monthly check (progress), and by when.
+   */
   count?: number
   progress?: number
   until?: ISODate

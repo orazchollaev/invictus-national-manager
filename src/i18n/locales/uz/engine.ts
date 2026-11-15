@@ -19,6 +19,7 @@ const engine: typeof en = {
       "Mukofotlar ×{reward}; uddalay olmasangiz ishonch {cost} ga kamayadi, so'ng dastlabki vazifa qayta kuchga kiradi",
     lowerNote: "Hozir ishonch {cost} ga kamayadi; mukofotlar ikki baravar kamayadi",
     lowerNeeds: "Rahbariyat faqat ishonch {n}% yoki undan yuqori bo'lsa quloq soladi",
+    ranking: "{date}gacha FIFA reytingida {rank}-o‘ringa ko‘tarilish",
   },
   clubLog: {
     played: "{name} terma jamoada {minutes} daqiqa o'ynadi",

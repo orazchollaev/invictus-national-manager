@@ -18,6 +18,7 @@ const engine: typeof en = {
       "Hadiah ×{reward}; jika gagal, kepercayaan berkurang {cost}, lalu target awal kembali berlaku",
     lowerNote: "Mengurangi kepercayaan {cost} sekarang; hadiah dipotong setengah",
     lowerNeeds: "Dewan hanya akan mendengar jika kepercayaan {n}% atau lebih",
+    ranking: "Mencapai peringkat {rank} FIFA paling lambat {date}",
   },
   clubLog: {
     played: "{name} bermain {minutes} menit untuk tim nasional",

@@ -17,6 +17,7 @@ const engine: typeof en = {
     raiseNote: "इनाम ×{reward}; चूकने पर {cost} भरोसा घटेगा, फिर मूल लक्ष्य ही लागू रहेगा",
     lowerNote: "अभी {cost} भरोसा घटेगा; इनाम आधे",
     lowerNeeds: "बोर्ड तभी सुनेगा जब भरोसा {n}% या उससे ज़्यादा हो",
+    ranking: "{date} तक FIFA रैंकिंग में {rank}वें स्थान पर पहुँचें",
   },
   clubLog: {
     played: "{name} ने राष्ट्रीय टीम के लिए {minutes} मिनट खेले",
