@@ -349,6 +349,7 @@ const ko: typeof en = {
       finish: "마치기",
       leave: "회견장 나가기",
       leaveNote: "답하지 않은 질문마다 신뢰를 조금씩 잃습니다.",
+      leadAfter: "{opp}전이 {score}로 끝났고, 기자들이 이야기를 듣고 싶어 합니다.",
     },
     hosting: {
       title: "대회 개최지 선정",

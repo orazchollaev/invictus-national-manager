@@ -410,6 +410,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w) return
       w.applyReport(f, report, true)
+      attendPress(w)
       interrupt.value = { kind: "none" }
       touch()
       void autoSave()

@@ -735,6 +735,11 @@ const engine: typeof en = {
       fans: "Para suporter berharap banyak. Apa yang Anda katakan kepada mereka?",
       formGood: "Tim sedang dalam performa terbaik. Bisakah itu dipertahankan?",
       formBad: "Hasil belakangan ini kurang baik. Apakah Anda merasakan tekanan?",
+      win: "Kemenangan atas {opp}. Apa yang membedakan?",
+      draw: "Imbang melawan {opp}. Puas?",
+      loss: "Kalah dari {opp}. Apa yang salah?",
+      hero: "{name} tampil luar biasa malam ini. Penilaian Anda?",
+      culprit: "{name} melewati malam yang sulit. Apakah itu salahnya?",
     },
     a: {
       goal: {
@@ -782,6 +787,31 @@ const engine: typeof en = {
         calm: "Setiap pelatih pernah mengalaminya. Kami terus bekerja.",
         blunt: "Kritik itu wajar dan saya bertanggung jawab.",
       },
+      win: {
+        bold: "Kami tim yang lebih baik, dan ini baru permulaan.",
+        calm: "Para pemain menjalankan rencana. Saya puas.",
+        blunt: "Kami menang, tapi belum cukup baik. Banyak yang harus diperbaiki.",
+      },
+      draw: {
+        bold: "Seharusnya kami menang. Lain kali kami akan menang.",
+        calm: "Satu poin yang adil. Kami ambil dan melangkah.",
+        blunt: "Hasil imbang ini terasa seperti kekalahan. Itu bukan standar kami.",
+      },
+      loss: {
+        bold: "Satu malam buruk tidak mengubah apa pun. Kami akan bangkit lebih kuat.",
+        calm: "Kami akan menganalisisnya dengan tenang dan belajar.",
+        blunt: "Itu belum cukup, dan semuanya dimulai dari saya.",
+      },
+      hero: {
+        bold: "Dia kelas dunia. Penampilan yang bersejarah.",
+        calm: "Malam yang bagus baginya, tapi ini kerja tim.",
+        blunt: "Dia menjalankan tugasnya. Untuk itulah dia di sini.",
+      },
+      culprit: {
+        bold: "Saya mendukungnya sepenuhnya. Semua orang pernah mengalami malam seperti itu.",
+        calm: "Kami menang dan kalah sebagai tim.",
+        blunt: "Dia tahu dia bisa jauh lebih baik. Itu tidak bisa diterima.",
+      },
     },
     react: {
       good0: "Gumaman setuju menjalar di ruangan.",
@@ -796,6 +826,12 @@ const engine: typeof en = {
       warm: "Media pulang dengan kesan baik terhadap pelatih sebelum {comp}.",
       mixed: "Ruang pers terbelah setelah konferensi sebelum {comp}.",
       cold: "Media tidak menyukai konferensi sebelum {comp}. Bersiaplah untuk judul yang tajam.",
+      afterTitle: "Reaksi setelah laga melawan {opp}",
+      after: {
+        warm: "Ucapan pelatih setelah laga melawan {opp} disambut baik suporter.",
+        mixed: "Suporter terbelah soal ucapan pelatih setelah laga melawan {opp}.",
+        cold: "Komentar pelatih setelah laga melawan {opp} membuat suporter marah.",
+      },
     },
   },
 }

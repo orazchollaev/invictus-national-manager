@@ -735,6 +735,11 @@ const engine: typeof en = {
       fans: "I tifosi sperano molto. Cosa dice loro?",
       formGood: "La squadra è in grande forma. Riuscirete a mantenerla?",
       formBad: "I risultati non sono stati buoni ultimamente. Sente la pressione?",
+      win: "Vittoria contro {opp}. Cosa ha fatto la differenza?",
+      draw: "Pareggio con {opp}. È soddisfatto?",
+      loss: "Sconfitta contro {opp}. Cosa non ha funzionato?",
+      hero: "{name} stasera è stato straordinario. Il suo giudizio?",
+      culprit: "{name} ha vissuto una serata difficile. È colpa sua?",
     },
     a: {
       goal: {
@@ -782,6 +787,31 @@ const engine: typeof en = {
         calm: "Ogni allenatore ci passa. Continuiamo a lavorare.",
         blunt: "La critica è giusta e mi prendo la responsabilità.",
       },
+      win: {
+        bold: "Siamo stati superiori, ed è solo l’inizio.",
+        calm: "I giocatori hanno seguito il piano. Sono soddisfatto.",
+        blunt: "Abbiamo vinto, ma non abbastanza bene. C’è molto da migliorare.",
+      },
+      draw: {
+        bold: "Dovevamo vincere. La prossima volta lo faremo.",
+        calm: "Un punto giusto. Lo prendiamo e andiamo avanti.",
+        blunt: "Questo pareggio sa di sconfitta. Non è il nostro livello.",
+      },
+      loss: {
+        bold: "Una brutta serata non cambia nulla. Torneremo più forti.",
+        calm: "Analizzeremo con calma e impareremo.",
+        blunt: "Non siamo stati all’altezza, e la responsabilità è mia.",
+      },
+      hero: {
+        bold: "È stato di livello mondiale. Una prestazione da ricordare.",
+        calm: "Una grande serata per lui, ma è stato un lavoro di squadra.",
+        blunt: "Ha fatto il suo lavoro. È qui per questo.",
+      },
+      culprit: {
+        bold: "Lo sostengo completamente. Capitano a tutti serate così.",
+        calm: "Si vince e si perde come squadra.",
+        blunt: "Sa di poter fare molto meglio. Non è stato accettabile.",
+      },
     },
     react: {
       good0: "Un mormorio di approvazione attraversa la sala.",
@@ -796,6 +826,12 @@ const engine: typeof en = {
       warm: "La stampa è uscita con una buona impressione del ct prima della {comp}.",
       mixed: "La sala stampa era divisa dopo la conferenza che precede la {comp}.",
       cold: "La stampa non ha gradito la conferenza che precede la {comp}. Aspettatevi titoli duri.",
+      afterTitle: "Reazioni dopo la partita con {opp}",
+      after: {
+        warm: "Le parole del ct dopo la partita con {opp} sono piaciute ai tifosi.",
+        mixed: "I tifosi sono divisi su quanto detto dal ct dopo la partita con {opp}.",
+        cold: "Le dichiarazioni del ct dopo la partita con {opp} hanno irritato i tifosi.",
+      },
     },
   },
 }

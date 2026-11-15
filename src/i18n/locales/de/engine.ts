@@ -736,6 +736,11 @@ const engine: typeof en = {
       fans: "Die Fans erwarten viel. Was sagen Sie ihnen?",
       formGood: "Die Mannschaft ist in glänzender Form. Können Sie das halten?",
       formBad: "Die Ergebnisse waren zuletzt nicht gut. Spüren Sie den Druck?",
+      win: "Ein Sieg gegen {opp}. Was hat den Unterschied gemacht?",
+      draw: "Ein Remis gegen {opp}. Sind Sie zufrieden?",
+      loss: "Niederlage gegen {opp}. Was lief schief?",
+      hero: "{name} war heute überragend. Ihr Urteil?",
+      culprit: "{name} hatte einen schweren Abend. Lag es an ihm?",
     },
     a: {
       goal: {
@@ -784,6 +789,31 @@ const engine: typeof en = {
         calm: "Jeder Trainer erlebt das. Wir arbeiten weiter.",
         blunt: "Die Kritik ist berechtigt, und ich übernehme die Verantwortung.",
       },
+      win: {
+        bold: "Wir waren das bessere Team, und das ist erst der Anfang.",
+        calm: "Die Spieler haben den Plan umgesetzt. Ich bin zufrieden.",
+        blunt: "Wir haben gewonnen, aber das war nicht gut genug. Es gibt viel zu verbessern.",
+      },
+      draw: {
+        bold: "Wir hätten gewinnen müssen. Nächstes Mal tun wir es.",
+        calm: "Ein gerechter Punkt. Wir nehmen ihn mit und schauen nach vorn.",
+        blunt: "Ein Remis fühlt sich wie eine Niederlage an. Das ist nicht unser Anspruch.",
+      },
+      loss: {
+        bold: "Ein schlechter Abend ändert nichts. Wir kommen stärker zurück.",
+        calm: "Wir analysieren es in Ruhe und lernen daraus.",
+        blunt: "Das war nicht gut genug, und das fängt bei mir an.",
+      },
+      hero: {
+        bold: "Er war Weltklasse. Eine Leistung für die Geschichtsbücher.",
+        calm: "Ein guter Abend für ihn, aber es war Teamarbeit.",
+        blunt: "Er hat seinen Job gemacht. Dafür ist er hier.",
+      },
+      culprit: {
+        bold: "Ich stehe voll hinter ihm. Solche Abende hat jeder.",
+        calm: "Wir gewinnen und verlieren als Team.",
+        blunt: "Er weiß, dass er viel mehr kann. Das war nicht akzeptabel.",
+      },
     },
     react: {
       good0: "Ein zustimmendes Raunen geht durch den Raum.",
@@ -798,6 +828,12 @@ const engine: typeof en = {
       warm: "Die Presse verließ den Raum vor der {comp} mit einem guten Eindruck vom Trainer.",
       mixed: "Der Presseraum war nach der Konferenz vor der {comp} gespalten.",
       cold: "Der Presse gefiel die Konferenz vor der {comp} nicht. Erwarten Sie scharfe Schlagzeilen.",
+      afterTitle: "Reaktionen nach dem Spiel gegen {opp}",
+      after: {
+        warm: "Die Worte des Trainers nach dem Spiel gegen {opp} kamen bei den Fans gut an.",
+        mixed: "Die Fans sind uneins über die Aussagen des Trainers nach dem Spiel gegen {opp}.",
+        cold: "Die Aussagen des Trainers nach dem Spiel gegen {opp} haben die Fans verärgert.",
+      },
     },
   },
 }

@@ -735,6 +735,11 @@ const engine: typeof en = {
       fans: "Kibice liczą na wiele. Co im Pan powie?",
       formGood: "Drużyna jest w świetnej formie. Czy uda się ją utrzymać?",
       formBad: "Ostatnio wyniki nie były dobre. Czuje Pan presję?",
+      win: "Wygrana z {opp}. Co zdecydowało?",
+      draw: "Remis z {opp}. Jest pan zadowolony?",
+      loss: "Porażka z {opp}. Co poszło nie tak?",
+      hero: "{name} był dziś znakomity. Pana ocena?",
+      culprit: "{name} miał trudny wieczór. To jego wina?",
     },
     a: {
       goal: {
@@ -782,6 +787,31 @@ const engine: typeof en = {
         calm: "Każdy trener przez to przechodzi. Dalej pracujemy.",
         blunt: "Krytyka jest słuszna i biorę odpowiedzialność na siebie.",
       },
+      win: {
+        bold: "Byliśmy lepsi, a to dopiero początek.",
+        calm: "Zawodnicy realizowali plan. Jestem zadowolony.",
+        blunt: "Wygraliśmy, ale nie było dobrze. Jest wiele do poprawy.",
+      },
+      draw: {
+        bold: "Powinniśmy wygrać. Następnym razem wygramy.",
+        calm: "Sprawiedliwy punkt. Bierzemy go i idziemy dalej.",
+        blunt: "Ten remis smakuje jak porażka. To nie nasz poziom.",
+      },
+      loss: {
+        bold: "Jeden zły wieczór niczego nie zmienia. Wrócimy silniejsi.",
+        calm: "Spokojnie to przeanalizujemy i wyciągniemy wnioski.",
+        blunt: "To było za mało, i zaczyna się to ode mnie.",
+      },
+      hero: {
+        bold: "Był klasą światową. Występ do historii.",
+        calm: "Dobry wieczór dla niego, ale to praca całej drużyny.",
+        blunt: "Zrobił swoje. Po to tu jest.",
+      },
+      culprit: {
+        bold: "W pełni go wspieram. Każdy ma takie wieczory.",
+        calm: "Wygrywamy i przegrywamy razem.",
+        blunt: "Wie, że stać go na dużo więcej. To było nie do przyjęcia.",
+      },
     },
     react: {
       good0: "Po sali przechodzi pomruk aprobaty.",
@@ -796,6 +826,12 @@ const engine: typeof en = {
       warm: "Prasa wyszła z dobrym wrażeniem o selekcjonerze przed turniejem {comp}.",
       mixed: "Sala prasowa była podzielona po konferencji przed turniejem {comp}.",
       cold: "Prasie nie spodobała się konferencja przed turniejem {comp}. Spodziewaj się ostrych nagłówków.",
+      afterTitle: "Reakcje po meczu z {opp}",
+      after: {
+        warm: "Słowa selekcjonera po meczu z {opp} spodobały się kibicom.",
+        mixed: "Kibice są podzieleni po wypowiedzi selekcjonera po meczu z {opp}.",
+        cold: "Wypowiedź selekcjonera po meczu z {opp} rozzłościła kibiców.",
+      },
     },
   },
 }

@@ -347,6 +347,7 @@ const ja: typeof en = {
       finish: "終了",
       leave: "退室する",
       leaveNote: "答えなかった質問ごとに、少し信頼を失います。",
+      leadAfter: "{opp}戦は{score}で終わり、記者たちが話を聞きたがっています。",
     },
     hosting: {
       title: "開催権を獲得",

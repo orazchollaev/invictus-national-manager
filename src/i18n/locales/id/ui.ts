@@ -351,6 +351,7 @@ const id: typeof en = {
       finish: "Selesai",
       leave: "Tinggalkan ruangan",
       leaveNote: "Setiap pertanyaan yang tidak dijawab mengurangi sedikit niat baik.",
+      leadAfter: "Laga melawan {opp} berakhir {score}, dan para wartawan ingin bicara.",
     },
     hosting: {
       title: "Tuan rumah turnamen ditetapkan",

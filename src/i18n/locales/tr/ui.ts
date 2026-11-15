@@ -350,6 +350,7 @@ const tr: typeof en = {
       finish: "Bitir",
       leave: "Salondan ayrıl",
       leaveNote: "Cevaplanmayan her soru biraz itibar kaybettirir.",
+      leadAfter: "{opp} maçı {score} bitti ve gazeteciler konuşmak istiyor.",
     },
     hosting: {
       title: "Turnuva verildi",

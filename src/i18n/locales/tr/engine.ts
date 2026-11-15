@@ -733,6 +733,11 @@ const engine: typeof en = {
       fans: "Taraftarın beklentisi çok yüksek. Onlara ne söylersiniz?",
       formGood: "Takım harika bir formda. Bunu sürdürebilecek misiniz?",
       formBad: "Son dönemde sonuçlar iyi değil. Baskıyı hissediyor musunuz?",
+      win: "{opp} karşısında galibiyet. Farkı ne yarattı?",
+      draw: "{opp} ile beraberlik. Memnun musunuz?",
+      loss: "{opp} karşısında yenilgi. Ne ters gitti?",
+      hero: "{name} bu akşam muhteşemdi. Değerlendirmeniz?",
+      culprit: "{name} zor bir gece geçirdi. Suç onda mıydı?",
     },
     a: {
       goal: {
@@ -780,6 +785,31 @@ const engine: typeof en = {
         calm: "Her teknik adam bunu yaşar. Çalışmaya devam ediyoruz.",
         blunt: "Eleştiri haklı ve sorumluluğu üstleniyorum.",
       },
+      win: {
+        bold: "Daha iyi taraf bizdik ve bu sadece başlangıç.",
+        calm: "Oyuncular plana uydu. Ortaya konan işten memnunum.",
+        blunt: "Kazandık ama yeterince iyi değildik. Geliştirecek çok şey var.",
+      },
+      draw: {
+        bold: "Kazanmalıydık. Bir dahakine kazanacağız.",
+        calm: "Adil bir puan. Alıp yolumuza bakıyoruz.",
+        blunt: "Bu beraberlik yenilgi gibi. Bizim standardımız bu değil.",
+      },
+      loss: {
+        bold: "Tek bir kötü gece hiçbir şeyi değiştirmez. Daha güçlü döneceğiz.",
+        calm: "Sakin bir şekilde bakıp ders çıkaracağız.",
+        blunt: "Yeterince iyi değildi ve bu benimle başlıyor.",
+      },
+      hero: {
+        bold: "Dünya klasındaydı. Tarihe geçecek bir performans.",
+        calm: "Onun için iyi bir geceydi ama bu bir takım işiydi.",
+        blunt: "İşini yaptı. Bunun için burada.",
+      },
+      culprit: {
+        bold: "Tamamen arkasındayım. Herkesin böyle geceleri olur.",
+        calm: "Birlikte kazanır, birlikte kaybederiz.",
+        blunt: "Çok daha iyisini yapabileceğini biliyor. Kabul edilemezdi.",
+      },
     },
     react: {
       good0: "Salonda onaylayan bir mırıltı dolaşıyor.",
@@ -794,6 +824,13 @@ const engine: typeof en = {
       warm: "Basın, {comp} öncesi teknik adamdan iyi bir izlenimle ayrıldı.",
       mixed: "{comp} öncesi toplantının ardından basın salonu ikiye bölündü.",
       cold: "Basın, {comp} öncesi toplantıdan hoşnut kalmadı. Sert manşetler bekleyin.",
+      afterTitle: "{opp} maçı sonrası tepkiler",
+      after: {
+        warm: "Teknik direktörün {opp} maçı sonrası sözleri taraftarlardan olumlu karşılandı.",
+        mixed:
+          "Taraftarlar, teknik direktörün {opp} maçı sonrası söyledikleri konusunda ikiye bölündü.",
+        cold: "Teknik direktörün {opp} maçı sonrası açıklamaları taraftarları kızdırdı.",
+      },
     },
   },
 }

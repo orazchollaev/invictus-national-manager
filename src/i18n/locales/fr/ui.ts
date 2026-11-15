@@ -355,6 +355,8 @@ const fr: typeof en = {
       finish: "Terminer",
       leave: "Quitter la salle",
       leaveNote: "Chaque question sans réponse coûte un peu de crédit.",
+      leadAfter:
+        "Le match contre {opp} s’est terminé {score}, et les journalistes veulent vous parler.",
     },
     hosting: {
       title: "Tournoi attribué",

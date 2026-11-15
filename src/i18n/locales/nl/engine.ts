@@ -734,6 +734,11 @@ const engine: typeof en = {
       fans: "De supporters verwachten veel. Wat zeg je tegen hen?",
       formGood: "Het team is in topvorm. Kun je dat vasthouden?",
       formBad: "De resultaten waren de laatste tijd niet goed. Voel je de druk?",
+      win: "Een zege op {opp}. Wat maakte het verschil?",
+      draw: "Gelijkspel tegen {opp}. Bent u tevreden?",
+      loss: "Nederlaag tegen {opp}. Wat ging er mis?",
+      hero: "{name} was vanavond geweldig. Uw oordeel?",
+      culprit: "{name} had een moeilijke avond. Lag het aan hem?",
     },
     a: {
       goal: {
@@ -781,6 +786,31 @@ const engine: typeof en = {
         calm: "Elke trainer maakt dit mee. We blijven werken.",
         blunt: "De kritiek is terecht en ik neem de verantwoordelijkheid.",
       },
+      win: {
+        bold: "Wij waren de betere ploeg, en dit is pas het begin.",
+        calm: "De spelers volgden het plan. Ik ben tevreden.",
+        blunt: "We wonnen, maar het was niet goed genoeg. Er is veel te verbeteren.",
+      },
+      draw: {
+        bold: "We hadden moeten winnen. Volgende keer wel.",
+        calm: "Een terecht punt. We nemen het mee en gaan verder.",
+        blunt: "Dit gelijkspel voelt als een nederlaag. Dat is niet ons niveau.",
+      },
+      loss: {
+        bold: "Eén slechte avond verandert niets. We komen sterker terug.",
+        calm: "We bekijken het rustig en leren ervan.",
+        blunt: "Het was niet goed genoeg, en dat begint bij mij.",
+      },
+      hero: {
+        bold: "Hij was wereldklasse. Een prestatie voor de geschiedenisboeken.",
+        calm: "Een mooie avond voor hem, maar het was teamwerk.",
+        blunt: "Hij deed zijn werk. Daarvoor is hij hier.",
+      },
+      culprit: {
+        bold: "Ik sta volledig achter hem. Iedereen heeft zulke avonden.",
+        calm: "We winnen en verliezen als team.",
+        blunt: "Hij weet dat hij veel beter kan. Dit was niet acceptabel.",
+      },
     },
     react: {
       good0: "Een instemmend gemompel gaat door de zaal.",
@@ -795,6 +825,12 @@ const engine: typeof en = {
       warm: "De pers vertrok met een goede indruk van de bondscoach voor het {comp}.",
       mixed: "De perszaal was verdeeld na de persconferentie voor het {comp}.",
       cold: "De pers vond de persconferentie voor het {comp} niet prettig. Verwacht scherpe koppen.",
+      afterTitle: "Reacties na de wedstrijd tegen {opp}",
+      after: {
+        warm: "De woorden van de bondscoach na de wedstrijd tegen {opp} vielen goed bij de fans.",
+        mixed: "De fans zijn verdeeld over wat de bondscoach zei na de wedstrijd tegen {opp}.",
+        cold: "De uitspraken van de bondscoach na de wedstrijd tegen {opp} hebben de fans boos gemaakt.",
+      },
     },
   },
 }

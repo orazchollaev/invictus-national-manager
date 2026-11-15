@@ -737,6 +737,11 @@ const engine: typeof en = {
       fans: "Muxlislar katta umid qilmoqda. Ularga nima deysiz?",
       formGood: "Jamoa a'lo darajada. Buni saqlab qola olasizmi?",
       formBad: "So'nggi paytda natijalar yaxshi emas. Bosimni his qilyapsizmi?",
+      win: "{opp} ustidan g‘alaba. Farqni nima hal qildi?",
+      draw: "{opp} bilan durang. Mamnunmisiz?",
+      loss: "{opp}ga mag‘lubiyat. Nima noto‘g‘ri ketdi?",
+      hero: "{name} bugun ajoyib o‘ynadi. Bahoingiz?",
+      culprit: "{name} uchun og‘ir kecha bo‘ldi. Aybi unda bormi?",
     },
     a: {
       goal: {
@@ -785,6 +790,31 @@ const engine: typeof en = {
         calm: "Har bir murabbiy bundan o'tadi. Ishlashda davom etamiz.",
         blunt: "Tanqid o'rinli va mas'uliyatni o'z zimmamga olaman.",
       },
+      win: {
+        bold: "Biz kuchliroq edik, bu hali boshlanishi.",
+        calm: "O‘yinchilar rejaga amal qildi. Ishdan mamnunman.",
+        blunt: "G‘alaba qozondik, lekin yetarli darajada emas. Ko‘p narsani yaxshilash kerak.",
+      },
+      draw: {
+        bold: "Biz yutishimiz kerak edi. Keyingi safar yutamiz.",
+        calm: "Adolatli bir ochko. Olib, oldinga qaraymiz.",
+        blunt: "Bu durang mag‘lubiyatdek. Bu bizning darajamiz emas.",
+      },
+      loss: {
+        bold: "Bitta yomon kecha hech narsani o‘zgartirmaydi. Kuchliroq qaytamiz.",
+        calm: "Xotirjam tahlil qilib, xulosa chiqaramiz.",
+        blunt: "Bu yetarli emas edi, va bu mendan boshlanadi.",
+      },
+      hero: {
+        bold: "U jahon darajasida o‘ynadi. Tarixga kiradigan o‘yin.",
+        calm: "Uning uchun yaxshi kecha, lekin bu jamoa mehnati.",
+        blunt: "U o‘z ishini qildi. Shu uchun u shu yerda.",
+      },
+      culprit: {
+        bold: "Uni to‘liq qo‘llab-quvvatlayman. Hammada shunday kechalar bo‘ladi.",
+        calm: "Biz birga yutamiz va birga yutqazamiz.",
+        blunt: "U ancha yaxshiroq o‘ynay olishini biladi. Bu qabul qilinmas edi.",
+      },
     },
     react: {
       good0: "Zalda ma'qullash shivirlari yangraydi.",
@@ -799,6 +829,12 @@ const engine: typeof en = {
       warm: "Matbuot {comp} oldidan murabbiy haqida yaxshi taassurot bilan ketdi.",
       mixed: "{comp} oldidan anjumandan keyin matbuot xonasida fikrlar bo'linib ketdi.",
       cold: "Matbuotga {comp} oldidan anjuman yoqmadi. Keskin sarlavhalarni kuting.",
+      afterTitle: "{opp} o‘yinidan keyingi munosabat",
+      after: {
+        warm: "Murabbiyning {opp} o‘yinidan keyingi so‘zlari muxlislarga yoqdi.",
+        mixed: "Muxlislar murabbiyning {opp} o‘yinidan keyingi gaplari borasida ikkiga bo‘lindi.",
+        cold: "Murabbiyning {opp} o‘yinidan keyingi bayonotlari muxlislarning g‘azabini qo‘zg‘adi.",
+      },
     },
   },
 }

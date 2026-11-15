@@ -354,6 +354,7 @@ const it: typeof en = {
       finish: "Concludi",
       leave: "Lascia la sala",
       leaveNote: "Ogni domanda senza risposta costa un po' di credito.",
+      leadAfter: "La partita con {opp} è finita {score} e i giornalisti vogliono parlarle.",
     },
     hosting: {
       title: "Torneo assegnato",

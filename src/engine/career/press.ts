@@ -10,6 +10,7 @@
  * and the fans' support, and the morale of the player it was about. Leaving the
  * room costs a little of both for every question left.
  */
+import type { Fixture } from "../competition/types"
 import type { Player } from "../types"
 import { ageOn } from "../players/ability"
 import { cultureOf, nameFrom } from "../players/lifecycle"
@@ -40,6 +41,11 @@ export const PRESS_TUNING = {
   /** Net effect (board + 0.7 × fans) at which the press warms or cools. */
   warm: 2,
   cool: -1.5,
+  /** After a match: a player rated this high is asked about as the hero… */
+  heroRating: 7.5,
+  /** …and a starter rated this low (who played at least `judgedMinutes`) as the culprit. */
+  culpritRating: 5.8,
+  judgedMinutes: 30,
 } as const
 
 const T = PRESS_TUNING
@@ -99,6 +105,8 @@ export function questionText(q: PressQuestion, world?: World): Msg {
       return msg(q.good ? "press.q.formGood" : "press.q.formBad")
     case "opponent":
       return msg("press.q.opponent", { opp: nationText(q.opp ?? "") })
+    case "result":
+      return msg(`press.q.${q.outcome ?? "draw"}`, { opp: nationText(q.opp ?? "") })
     default:
       return msg(`press.q.${q.topic}`, { name })
   }
@@ -106,7 +114,14 @@ export function questionText(q: PressQuestion, world?: World): Msg {
 
 /** What the manager could say. */
 export function answerText(q: PressQuestion, tone: PressTone): Msg {
-  const key = q.topic === "form" ? (q.good ? "formGood" : "formBad") : q.topic
+  const key =
+    q.topic === "form"
+      ? q.good
+        ? "formGood"
+        : "formBad"
+      : q.topic === "result"
+        ? (q.outcome ?? "draw")
+        : q.topic
   return msg(`press.a.${key}.${tone}`)
 }
 
@@ -204,6 +219,52 @@ export function arrangePress(world: World, key: string) {
   }
 }
 
+/**
+ * After one of his matches that mattered — anything but a friendly, or a friendly
+ * against a rival — the press wants his reaction: the result first, then the best
+ * of his players and, on a bad night, the one who let the side down. Three
+ * questions at most, so a match day ends without a long sitting.
+ */
+export function arrangeMatchPress(world: World, f: Fixture) {
+  const s = world.state
+  const me = s.career.nationId
+  if (!me || !f.result || (f.home !== me && f.away !== me)) return
+  const home = f.home === me
+  const opp = home ? f.away : f.home
+  if (f.importance === "friendly" && !rivalry(me, opp)) return
+  const gf = home ? f.result.h : f.result.a
+  const ga = home ? f.result.a : f.result.h
+  const won = f.result.pens ? f.result.w === (home ? "home" : "away") : gf > ga
+  const lost = f.result.pens ? !won : gf < ga
+  const outcome = won ? "win" : lost ? "loss" : "draw"
+
+  const side = home ? "home" : "away"
+  const lines = (s.reports[f.id]?.lines ?? []).filter(
+    (l) => l.side === side && l.minutes >= T.judgedMinutes && s.players[l.playerId]
+  )
+  const byRating = [...lines].sort((a, b) => b.rating - a.rating)
+  const hero = byRating[0] && byRating[0].rating >= T.heroRating ? byRating[0] : undefined
+  const worst = byRating.filter((l) => l.started).at(-1)
+  const culprit = worst && worst !== hero && worst.rating <= T.culpritRating ? worst : undefined
+
+  const topics: Omit<PressQuestion, "reporter">[] = [{ topic: "result", outcome, opp }]
+  if (hero) topics.push({ topic: "hero", playerId: hero.playerId })
+  if (culprit) topics.push({ topic: "culprit", playerId: culprit.playerId })
+  if (topics.length < 2) topics.push({ topic: "fans" })
+
+  const rng = streamFor(s.seed, "press-after", f.id)
+  const corps = shuffle(rng, pressCorps(world, me))
+  // A conference still open is closed first, so ignoring it is not a way out of its cost.
+  if (s.pendingPress) finishPress(world)
+  s.pendingPress = {
+    compId: f.compId,
+    nationId: me,
+    date: s.date,
+    after: { opp, gf, ga },
+    questions: topics.map((q, i) => ({ ...q, reporter: corps[i % corps.length] })),
+  }
+}
+
 interface Situation {
   /** The nation's standing: 0 (the best) to 1. */
   s: number
@@ -249,6 +310,26 @@ function effect(q: PressQuestion, tone: PressTone, x: Situation): [number, numbe
       return pick([0, 0.5, 5], [0.5, 0, 0], [0.5, x.star ? -2 : -1, -7])
     case "newcomer":
       return pick([0.5, 1.5, 7], [0.5, 0, 3], [0, -0.5, -4])
+    // After a match. Bold is the big statement, calm the measured one, blunt the
+    // hard truth — and whether it lands depends on who the opponent was.
+    case "result":
+      if (q.outcome === "win")
+        return pick([0.5, x.oppStronger ? 3.5 : 2.5, 0], [1, 1, 0], [0.5, -1, 0])
+      if (q.outcome === "loss")
+        return pick(
+          [x.oppStronger ? 0 : -1.5, 1.5, 0],
+          [1, 0, 0],
+          [0.5, x.oppStronger ? 0.5 : 1.5, 0]
+        )
+      return pick(
+        [x.oppStronger ? 0.5 : -0.5, 1.5, 0],
+        [0.5, 0.5, 0],
+        [x.oppStronger ? -1 : 0.5, x.oppStronger ? -1 : 1, 0]
+      )
+    case "hero":
+      return pick([0, 1.5, 6], [0, 0.5, 2], [0.5, -0.5, -3])
+    case "culprit":
+      return pick([0, -0.5, 5], [0.5, 0, 0], [0.5, 1, -8])
   }
 }
 
@@ -315,12 +396,23 @@ export function finishPress(world: World) {
   }
   const net = board + 0.7 * fans
   const mood = net >= T.warm * 2 ? "warm" : net <= T.cool * 2 ? "cold" : "mixed"
-  world.news(
-    "career",
-    msg("press.news.title", { comp: compInst(world, conf.compId) }),
-    msg(`press.news.${mood}`, { comp: compInst(world, conf.compId) }),
-    true
-  )
+  if (conf.after) {
+    // After a match the papers speak for the fans: how they took his words.
+    const opp = nationText(conf.after.opp)
+    world.news(
+      "career",
+      msg("press.news.afterTitle", { opp }),
+      msg(`press.news.after.${mood}`, { opp }),
+      true
+    )
+  } else {
+    world.news(
+      "career",
+      msg("press.news.title", { comp: compInst(world, conf.compId) }),
+      msg(`press.news.${mood}`, { comp: compInst(world, conf.compId) }),
+      true
+    )
+  }
   world.state.pendingPress = null
 }
 

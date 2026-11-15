@@ -351,6 +351,7 @@ const ptBR: typeof en = {
       finish: "Concluir",
       leave: "Sair da sala",
       leaveNote: "Cada pergunta sem resposta custa um pouco de boa vontade.",
+      leadAfter: "O jogo contra {opp} terminou {score} e os jornalistas querem falar com você.",
     },
     hosting: {
       title: "Torneio concedido",

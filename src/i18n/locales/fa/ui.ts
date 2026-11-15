@@ -352,6 +352,7 @@ const fa: typeof en = {
       finish: "پایان",
       leave: "ترک سالن",
       leaveNote: "هر سؤال بی‌پاسخ کمی از حسن نیت را می‌برد.",
+      leadAfter: "بازی با {opp} {score} تمام شد و خبرنگاران می‌خواهند صحبت کنند.",
     },
     hosting: {
       title: "میزبانی اعطا شد",

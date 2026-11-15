@@ -352,6 +352,7 @@ const es: typeof en = {
       finish: "Terminar",
       leave: "Salir de la sala",
       leaveNote: "Cada pregunta sin responder cuesta algo de buena voluntad.",
+      leadAfter: "El partido contra {opp} terminó {score} y los periodistas quieren hablar.",
     },
     hosting: {
       title: "Torneo concedido",

@@ -733,6 +733,11 @@ const engine: typeof en = {
       fans: "A torcida espera muito. O que você diz a ela?",
       formGood: "O time está em grande fase. Dá para manter?",
       formBad: "Os resultados não têm sido bons. Você sente a pressão?",
+      win: "Vitória sobre {opp}. O que fez a diferença?",
+      draw: "Empate com {opp}. Está satisfeito?",
+      loss: "Derrota para {opp}. O que deu errado?",
+      hero: "{name} foi fantástico hoje. Sua avaliação?",
+      culprit: "{name} teve uma noite difícil. A culpa foi dele?",
     },
     a: {
       goal: {
@@ -780,6 +785,31 @@ const engine: typeof en = {
         calm: "Todo treinador passa por isso. Seguimos trabalhando.",
         blunt: "A crítica é justa e assumo a responsabilidade.",
       },
+      win: {
+        bold: "Fomos melhores, e isso é só o começo.",
+        calm: "Os jogadores seguiram o plano. Estou satisfeito.",
+        blunt: "Vencemos, mas não jogamos bem. Há muito a melhorar.",
+      },
+      draw: {
+        bold: "Devíamos ter vencido. Da próxima vez venceremos.",
+        calm: "Um ponto justo. Somamos e seguimos.",
+        blunt: "Esse empate tem gosto de derrota. Não é o nosso nível.",
+      },
+      loss: {
+        bold: "Uma noite ruim não muda nada. Vamos voltar mais fortes.",
+        calm: "Vamos analisar com calma e aprender.",
+        blunt: "Não foi suficiente, e isso começa por mim.",
+      },
+      hero: {
+        bold: "Foi de nível mundial. Uma atuação para a história.",
+        calm: "Uma grande noite para ele, mas foi um trabalho do time.",
+        blunt: "Fez o trabalho dele. É para isso que está aqui.",
+      },
+      culprit: {
+        bold: "Tem todo o meu apoio. Todo mundo tem noites assim.",
+        calm: "Ganhamos e perdemos como time.",
+        blunt: "Ele sabe que pode fazer muito mais. Não foi aceitável.",
+      },
     },
     react: {
       good0: "Um murmúrio de aprovação percorre a sala.",
@@ -794,6 +824,12 @@ const engine: typeof en = {
       warm: "A imprensa saiu com boa impressão do técnico antes da {comp}.",
       mixed: "A sala de imprensa ficou dividida após a coletiva antes da {comp}.",
       cold: "A imprensa não gostou da coletiva antes da {comp}. Esperem manchetes duras.",
+      afterTitle: "Repercussão do jogo contra {opp}",
+      after: {
+        warm: "As palavras do técnico após o jogo contra {opp} agradaram à torcida.",
+        mixed: "A torcida está dividida sobre o que o técnico disse após o jogo contra {opp}.",
+        cold: "As declarações do técnico após o jogo contra {opp} irritaram a torcida.",
+      },
     },
   },
 }

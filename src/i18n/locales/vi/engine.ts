@@ -736,6 +736,11 @@ const engine: typeof en = {
       fans: "Cổ động viên hy vọng rất nhiều. Ông nói gì với họ?",
       formGood: "Đội đang có phong độ cao. Ông có giữ được nó không?",
       formBad: "Kết quả gần đây không tốt. Ông có cảm thấy áp lực không?",
+      win: "Thắng {opp}. Điều gì tạo nên khác biệt?",
+      draw: "Hòa {opp}. Ông có hài lòng?",
+      loss: "Thua {opp}. Điều gì đã sai?",
+      hero: "{name} chơi xuất sắc tối nay. Ông đánh giá sao?",
+      culprit: "{name} có một đêm khó khăn. Lỗi tại cậu ấy?",
     },
     a: {
       goal: {
@@ -783,6 +788,31 @@ const engine: typeof en = {
         calm: "Huấn luyện viên nào cũng trải qua điều này. Chúng tôi tiếp tục làm việc.",
         blunt: "Lời chỉ trích là công bằng và tôi nhận trách nhiệm.",
       },
+      win: {
+        bold: "Chúng tôi là đội chơi tốt hơn, và đây mới chỉ là khởi đầu.",
+        calm: "Các cầu thủ đã làm đúng kế hoạch. Tôi hài lòng.",
+        blunt: "Chúng tôi thắng nhưng chưa đủ tốt. Còn nhiều điều phải cải thiện.",
+      },
+      draw: {
+        bold: "Lẽ ra chúng tôi phải thắng. Lần sau sẽ thắng.",
+        calm: "Một điểm xứng đáng. Nhận lấy và đi tiếp.",
+        blunt: "Trận hòa này như một trận thua. Đó không phải chuẩn mực của chúng tôi.",
+      },
+      loss: {
+        bold: "Một đêm tồi tệ không thay đổi gì. Chúng tôi sẽ trở lại mạnh mẽ hơn.",
+        calm: "Chúng tôi sẽ bình tĩnh xem lại và rút kinh nghiệm.",
+        blunt: "Như vậy là chưa đủ, và trách nhiệm bắt đầu từ tôi.",
+      },
+      hero: {
+        bold: "Cậu ấy chơi đẳng cấp thế giới. Một màn trình diễn đáng nhớ.",
+        calm: "Một đêm tuyệt vời với cậu ấy, nhưng đó là công sức cả đội.",
+        blunt: "Cậu ấy đã làm tròn nhiệm vụ. Đó là lý do cậu ấy ở đây.",
+      },
+      culprit: {
+        bold: "Tôi hoàn toàn ủng hộ cậu ấy. Ai cũng có những đêm như vậy.",
+        calm: "Chúng tôi thắng và thua cùng nhau.",
+        blunt: "Cậu ấy biết mình có thể làm tốt hơn nhiều. Như vậy là không chấp nhận được.",
+      },
     },
     react: {
       good0: "Tiếng xì xào tán thành lan khắp phòng.",
@@ -797,6 +827,12 @@ const engine: typeof en = {
       warm: "Báo chí ra về với ấn tượng tốt về huấn luyện viên trước {comp}.",
       mixed: "Phòng báo chí chia rẽ sau buổi họp báo trước {comp}.",
       cold: "Báo chí không hài lòng với buổi họp báo trước {comp}. Hãy chuẩn bị cho những tít báo gay gắt.",
+      afterTitle: "Phản ứng sau trận gặp {opp}",
+      after: {
+        warm: "Phát biểu của HLV sau trận gặp {opp} được người hâm mộ đón nhận.",
+        mixed: "Người hâm mộ chia rẽ về phát biểu của HLV sau trận gặp {opp}.",
+        cold: "Phát biểu của HLV sau trận gặp {opp} khiến người hâm mộ tức giận.",
+      },
     },
   },
 }

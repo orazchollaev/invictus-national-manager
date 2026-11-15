@@ -5,8 +5,11 @@ import playerRows from "@/data/players.json"
 import type { NationDef } from "../types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
 import type { World } from "../world/world"
+import type { Fixture } from "../competition/types"
+import type { MatchReport, PlayerLine } from "../match/types"
 import {
   answerPress,
+  arrangeMatchPress,
   assistantPress,
   expirePress,
   finishPress,
@@ -150,5 +153,67 @@ describe("press conference", () => {
       if (i.kind === "callup") w.aiCallUp(i.nationId, i.squadFor)
       else if (i.kind === "match") w.state.fixtures[i.fixtureId].result = { h: 1, a: 1 }
     }
+  })
+})
+
+/** A finished match of the user against `opp`, with a report rating two of his players. */
+function played(w: World, opp: string, h: number, a: number, importance: Fixture["importance"]) {
+  const me = w.state.career.nationId!
+  const squad = w.pool(me).slice(0, 2)
+  const line = (id: string, rating: number): PlayerLine =>
+    ({ playerId: id, side: "home", started: true, minutes: 90, rating }) as PlayerLine
+  const f = {
+    id: "test:after",
+    compId: importance === "friendly" ? "friendly" : "wc-2030",
+    date: w.state.date,
+    home: me,
+    away: opp,
+    atHome: true,
+    importance,
+    result: { h, a },
+  } as unknown as Fixture
+  w.state.fixtures[f.id] = f
+  w.state.reports[f.id] = { lines: [line(squad[0].id, 8.4), line(squad[1].id, 5.1)] } as MatchReport
+  return { f, hero: squad[0], culprit: squad[1] }
+}
+
+describe("press conference after a match", () => {
+  it("asks about the result, the hero and the culprit after a match that mattered", () => {
+    const w = newWorld("KOR")
+    const { f, hero, culprit } = played(w, "JPN", 2, 1, "qualifier")
+    arrangeMatchPress(w, f)
+    const conf = w.state.pendingPress!
+    expect(conf.after).toEqual({ opp: "JPN", gf: 2, ga: 1 })
+    expect(conf.questions.map((q) => q.topic)).toEqual(["result", "hero", "culprit"])
+    expect(conf.questions[0].outcome).toBe("win")
+    expect(conf.questions[1].playerId).toBe(hero.id)
+    expect(conf.questions[2].playerId).toBe(culprit.id)
+  })
+
+  it("leaves an ordinary friendly alone", () => {
+    const w = newWorld("KOR")
+    const { f } = played(w, "NZL", 0, 3, "friendly")
+    arrangeMatchPress(w, f)
+    expect(w.state.pendingPress ?? null).toBeNull()
+  })
+
+  it("moves the player's morale by the answer about him", () => {
+    const w = newWorld("KOR")
+    const { f, culprit } = played(w, "JPN", 0, 1, "qualifier")
+    arrangeMatchPress(w, f)
+    const i = w.state.pendingPress!.questions.findIndex((q) => q.topic === "culprit")
+    const before = culprit.morale
+    answerPress(w, i, "blunt")
+    expect(culprit.morale).toBeLessThan(before)
+  })
+
+  it("ends with the fans' reaction in the news", () => {
+    const w = newWorld("KOR")
+    const { f } = played(w, "JPN", 1, 1, "qualifier")
+    arrangeMatchPress(w, f)
+    const before = w.state.news.length
+    assistantPress(w)
+    expect(w.state.pendingPress).toBeNull()
+    expect(w.state.news.length).toBe(before + 1)
   })
 })

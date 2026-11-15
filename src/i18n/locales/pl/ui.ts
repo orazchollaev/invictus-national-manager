@@ -350,6 +350,7 @@ const pl: typeof en = {
       finish: "Zakończ",
       leave: "Opuść salę",
       leaveNote: "Każde pytanie bez odpowiedzi kosztuje trochę dobrej woli.",
+      leadAfter: "Mecz z {opp} zakończył się wynikiem {score}, a dziennikarze chcą porozmawiać.",
     },
     hosting: {
       title: "Turniej przyznany",

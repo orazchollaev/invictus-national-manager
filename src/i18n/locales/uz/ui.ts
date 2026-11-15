@@ -353,6 +353,7 @@ const uz: typeof en = {
       finish: "Tugatish",
       leave: "Zalni tark etish",
       leaveNote: "Javobsiz qolgan har bir savol bir oz ishonchni kamaytiradi.",
+      leadAfter: "{opp} bilan o‘yin {score} hisobida tugadi, jurnalistlar suhbatlashmoqchi.",
     },
     hosting: {
       title: "Turnir berildi",

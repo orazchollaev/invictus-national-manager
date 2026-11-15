@@ -347,6 +347,7 @@ export default {
       finish: "Finish",
       leave: "Leave the room",
       leaveNote: "Every unanswered question costs a little goodwill.",
+      leadAfter: "The match against {opp} ended {score}, and the journalists want a word.",
     },
     hosting: {
       title: "Tournament awarded",

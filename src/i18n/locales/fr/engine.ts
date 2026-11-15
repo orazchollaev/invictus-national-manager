@@ -735,6 +735,11 @@ const engine: typeof en = {
       fans: "Les supporters attendent beaucoup. Que leur dites-vous ?",
       formGood: "L'équipe est en grande forme. Pouvez-vous la maintenir ?",
       formBad: "Les résultats ne sont pas bons ces derniers temps. Sentez-vous la pression ?",
+      win: "Victoire contre {opp}. Qu’est-ce qui a fait la différence ?",
+      draw: "Match nul face à {opp}. Êtes-vous satisfait ?",
+      loss: "Défaite contre {opp}. Qu’est-ce qui n’a pas marché ?",
+      hero: "{name} a été exceptionnel ce soir. Votre avis ?",
+      culprit: "{name} a vécu une soirée difficile. Est-ce sa faute ?",
     },
     a: {
       goal: {
@@ -784,6 +789,31 @@ const engine: typeof en = {
         calm: "Tous les entraîneurs passent par là. Nous continuons à travailler.",
         blunt: "La critique est juste et j'en assume la responsabilité.",
       },
+      win: {
+        bold: "Nous étions meilleurs, et ce n’est que le début.",
+        calm: "Les joueurs ont suivi le plan. Je suis satisfait du travail.",
+        blunt: "Nous avons gagné, mais ce n’était pas assez bon. Il y a beaucoup à améliorer.",
+      },
+      draw: {
+        bold: "Nous aurions dû gagner. La prochaine fois, ce sera le cas.",
+        calm: "Un point mérité. On le prend et on avance.",
+        blunt: "Ce nul a un goût de défaite. Ce n’est pas notre niveau.",
+      },
+      loss: {
+        bold: "Une mauvaise soirée ne change rien. Nous reviendrons plus forts.",
+        calm: "Nous allons analyser calmement et apprendre.",
+        blunt: "Ce n’était pas assez bon, et cela commence par moi.",
+      },
+      hero: {
+        bold: "Il a été de classe mondiale. Une performance historique.",
+        calm: "Une belle soirée pour lui, mais c’est un travail d’équipe.",
+        blunt: "Il a fait son travail. C’est pour ça qu’il est là.",
+      },
+      culprit: {
+        bold: "Je le soutiens totalement. Tout le monde a des soirs comme ça.",
+        calm: "Nous gagnons et perdons ensemble.",
+        blunt: "Il sait qu’il peut faire beaucoup mieux. Ce n’était pas acceptable.",
+      },
     },
     react: {
       good0: "Un murmure d'approbation traverse la salle.",
@@ -798,6 +828,13 @@ const engine: typeof en = {
       warm: "La presse est repartie avec une bonne impression du sélectionneur avant la {comp}.",
       mixed: "La salle de presse était partagée après la conférence précédant la {comp}.",
       cold: "La presse n'a pas apprécié la conférence précédant la {comp}. Attendez-vous à des titres sévères.",
+      afterTitle: "Réactions après le match contre {opp}",
+      after: {
+        warm: "Les mots du sélectionneur après le match contre {opp} ont plu aux supporters.",
+        mixed:
+          "Les supporters sont partagés sur les propos du sélectionneur après le match contre {opp}.",
+        cold: "Les déclarations du sélectionneur après le match contre {opp} ont agacé les supporters.",
+      },
     },
   },
 }

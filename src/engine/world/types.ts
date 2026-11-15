@@ -328,7 +328,18 @@ export interface CareerState {
 }
 
 export type PressTopic =
-  "goal" | "federation" | "leftOut" | "star" | "newcomer" | "opponent" | "fans" | "form"
+  | "goal"
+  | "federation"
+  | "leftOut"
+  | "star"
+  | "newcomer"
+  | "opponent"
+  | "fans"
+  | "form"
+  // After a match: the result, the best of his players, the one who had a bad night.
+  | "result"
+  | "hero"
+  | "culprit"
 
 /** How an answer is put: warmly and boldly, carefully, or bluntly. */
 export type PressTone = "bold" | "calm" | "blunt"
@@ -363,6 +374,8 @@ export interface PressQuestion {
   opp?: string
   /** For the question about form: a good run (true) or a bad one. */
   good?: boolean
+  /** For the question about the result: how the match went for the manager's side. */
+  outcome?: "win" | "draw" | "loss"
   answer?: PressAnswer
 }
 
@@ -373,6 +386,8 @@ export interface PressConference {
   nationId: string
   date: ISODate
   questions: PressQuestion[]
+  /** Set for the conference after a match: who it was against and the score, his side first. */
+  after?: { opp: string; gf: number; ga: number }
 }
 
 /** Where the loop stopped and why: the UI's cue to take over. */

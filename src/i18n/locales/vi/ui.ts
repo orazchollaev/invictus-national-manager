@@ -351,6 +351,7 @@ const vi: typeof en = {
       finish: "Kết thúc",
       leave: "Rời phòng",
       leaveNote: "Mỗi câu hỏi không trả lời làm mất đi chút thiện cảm.",
+      leadAfter: "Trận gặp {opp} kết thúc {score}, và các phóng viên muốn trao đổi.",
     },
     hosting: {
       title: "Đã được trao quyền đăng cai",

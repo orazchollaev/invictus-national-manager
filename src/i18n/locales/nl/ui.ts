@@ -352,6 +352,8 @@ const nl: typeof en = {
       finish: "Afronden",
       leave: "De zaal verlaten",
       leaveNote: "Elke onbeantwoorde vraag kost wat goodwill.",
+      leadAfter:
+        "De wedstrijd tegen {opp} eindigde in {score}, en de journalisten willen u spreken.",
     },
     hosting: {
       title: "Toernooi toegewezen",

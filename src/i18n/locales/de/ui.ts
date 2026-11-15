@@ -353,6 +353,7 @@ const de: typeof en = {
       finish: "Beenden",
       leave: "Raum verlassen",
       leaveNote: "Jede unbeantwortete Frage kostet etwas Wohlwollen.",
+      leadAfter: "Das Spiel gegen {opp} endete {score}, und die Journalisten wollen ein Wort.",
     },
     hosting: {
       title: "Turnier vergeben",

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * The press room after the squad for a tournament is named: one journalist at a
+ * The press room after the squad for a tournament is named, or after a match that
+ * mattered (see arrangeMatchPress): one journalist at a
  * time asks a question, the manager answers boldly, carefully or bluntly, and sees
  * at once what it did to the federation, the fans and the player concerned. Leaving
  * early (or closing the sheet) costs a little goodwill for every question left.
@@ -14,7 +15,7 @@ import { PersonFace } from "@/modules/core/components/face"
 import { useWorldStore } from "@/modules/world/store"
 import { answerText, PRESS_TONES, questionText } from "@/engine/career/press"
 import type { PressAnswer, PressTone, Reporter } from "@/engine/world/types"
-import { compText, msg, type Text } from "@/engine/text"
+import { compText, msg, nationText, type Text } from "@/engine/text"
 
 const { t } = useI18n()
 const world = useWorldStore()
@@ -47,6 +48,9 @@ const info = world.derive((w) => {
   return {
     nationId: conf.nationId,
     comp: inst ? compText(inst.defId, inst.year) : msg("fx.window"),
+    after: conf.after
+      ? { opp: nationText(conf.after.opp), score: `${conf.after.gf}–${conf.after.ga}` }
+      : null,
     rows,
   }
 }, null)
@@ -93,7 +97,15 @@ function onClose() {
       </div>
       <div class="head">
         <NationFlag :id="info.nationId" :size="32" />
-        <i18n-t keypath="core.press.lead" tag="p" class="lead">
+        <i18n-t v-if="info.after" keypath="core.press.leadAfter" tag="p" class="lead">
+          <template #opp>
+            <strong>{{ $tx(info.after.opp) }}</strong>
+          </template>
+          <template #score>
+            <strong>{{ info.after.score }}</strong>
+          </template>
+        </i18n-t>
+        <i18n-t v-else keypath="core.press.lead" tag="p" class="lead">
           <template #comp>
             <strong>{{ $tx(info.comp) }}</strong>
           </template>

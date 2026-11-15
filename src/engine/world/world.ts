@@ -119,7 +119,13 @@ import {
 import { checkMilestones } from "../career/milestones"
 import { finishLeaders } from "../career/awards"
 import { recordStats } from "../competition/stats"
-import { arrangePress, assistantPress, dropStalePress, expirePress } from "../career/press"
+import {
+  arrangeMatchPress,
+  arrangePress,
+  assistantPress,
+  dropStalePress,
+  expirePress,
+} from "../career/press"
 import {
   coachesMonthly,
   coachesSeason,
@@ -1687,7 +1693,9 @@ export class World {
   // ── Hooks and news ────────────────────────────────────────────────────────
 
   onResult(f: Fixture) {
-    if (this.isUserFixture(f)) afterUserResult(this, f)
+    if (!this.isUserFixture(f)) return
+    afterUserResult(this, f)
+    arrangeMatchPress(this, f)
   }
 
   onCompetitionDone(id: string) {

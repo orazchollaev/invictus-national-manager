@@ -734,6 +734,11 @@ const engine = {
       fans: "The fans are hoping for a lot. What do you say to them?",
       formGood: "The team is in great form. Can you keep it going?",
       formBad: "Results have not been good lately. Are you feeling the pressure?",
+      win: "A win against {opp}. What made the difference?",
+      draw: "A draw with {opp}. Are you satisfied?",
+      loss: "Defeat against {opp}. What went wrong?",
+      hero: "{name} was outstanding tonight. Your verdict?",
+      culprit: "{name} had a difficult night. Was it on him?",
     },
     a: {
       goal: {
@@ -781,6 +786,31 @@ const engine = {
         calm: "Every coach goes through this. We keep working.",
         blunt: "The criticism is fair and I take the responsibility.",
       },
+      win: {
+        bold: "We were the better side, and this is only the start.",
+        calm: "The players followed the plan. I'm pleased with the work.",
+        blunt: "We won, but we were not good enough. There is a lot to improve.",
+      },
+      draw: {
+        bold: "We should have won. Next time we will.",
+        calm: "A fair point. We take it and move on.",
+        blunt: "A draw feels like a defeat. That is not our standard.",
+      },
+      loss: {
+        bold: "One bad night changes nothing. We will come back stronger.",
+        calm: "We look at it calmly and learn from it.",
+        blunt: "It was not good enough, and that starts with me.",
+      },
+      hero: {
+        bold: "He was world class. A performance for the history books.",
+        calm: "A good night for him, but it was a team effort.",
+        blunt: "He did his job. That is what he is here for.",
+      },
+      culprit: {
+        bold: "I back him completely. Everyone has nights like that.",
+        calm: "We win and lose as a team.",
+        blunt: "He knows he can do much better. It was not acceptable.",
+      },
     },
     react: {
       good0: "A murmur of approval runs through the room.",
@@ -795,6 +825,12 @@ const engine = {
       warm: "The press left with a good impression of the manager before the {comp}.",
       mixed: "The press room was divided after the conference before the {comp}.",
       cold: "The press did not enjoy the conference before the {comp}. Expect sharp headlines.",
+      afterTitle: "Reaction to the match against {opp}",
+      after: {
+        warm: "The manager's words after the match against {opp} went down well with the fans.",
+        mixed: "The fans are divided over what the manager said after the match against {opp}.",
+        cold: "The manager's comments after the match against {opp} have angered the fans.",
+      },
     },
   },
 }
