@@ -1125,6 +1125,8 @@ export default {
       suggest: "Suggest",
       suspendedNext: "Suspended for the next match",
       announce: "Announce squad",
+      atLeastAvailable: "Only {n} players are available: name all of them.",
+      gkAvailable: "Only {n} goalkeepers are available: name all of them.",
     },
     player: {
       notFound: "Player not found",

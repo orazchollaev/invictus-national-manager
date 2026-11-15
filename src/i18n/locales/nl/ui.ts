@@ -1127,6 +1127,8 @@ const nl: typeof en = {
       suggest: "Voorstel",
       suspendedNext: "Geschorst voor de volgende wedstrijd",
       announce: "Selectie bekendmaken",
+      atLeastAvailable: "Er zijn maar {n} spelers beschikbaar: selecteer ze allemaal.",
+      gkAvailable: "Er zijn maar {n} keepers beschikbaar: selecteer ze allemaal.",
     },
     player: {
       notFound: "Speler niet gevonden",

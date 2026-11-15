@@ -1131,6 +1131,8 @@ const tr: typeof en = {
       suggest: "Öner",
       suspendedNext: "Sonraki maçta cezalı",
       announce: "Kadroyu açıkla",
+      atLeastAvailable: "Yalnızca {n} oyuncu uygun: hepsini kadroya al.",
+      gkAvailable: "Yalnızca {n} kaleci uygun: hepsini kadroya al.",
     },
     player: {
       notFound: "Oyuncu bulunamadı",

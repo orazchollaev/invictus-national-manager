@@ -1132,6 +1132,8 @@ const vi: typeof en = {
       suggest: "Gợi ý",
       suspendedNext: "Bị treo giò trận kế tiếp",
       announce: "Công bố đội hình",
+      atLeastAvailable: "Chỉ có {n} cầu thủ sẵn sàng: hãy triệu tập tất cả.",
+      gkAvailable: "Chỉ có {n} thủ môn sẵn sàng: hãy triệu tập tất cả.",
     },
     player: {
       notFound: "Không tìm thấy cầu thủ",

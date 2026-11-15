@@ -1130,6 +1130,8 @@ const uz: typeof en = {
       suggest: "Taklif qilish",
       suspendedNext: "Keyingi o'yinda diskvalifikatsiya",
       announce: "Tarkibni e'lon qilish",
+      atLeastAvailable: "Faqat {n} nafar o‘yinchi mavjud: hammasini chaqiring.",
+      gkAvailable: "Faqat {n} nafar darvozabon mavjud: hammasini chaqiring.",
     },
     player: {
       notFound: "O'yinchi topilmadi",

@@ -1131,6 +1131,8 @@ const fa: typeof en = {
       suggest: "پیشنهاد",
       suspendedNext: "محروم از بازی بعدی",
       announce: "اعلام ترکیب",
+      atLeastAvailable: "فقط {n} بازیکن در دسترس است: همه را دعوت کنید.",
+      gkAvailable: "فقط {n} دروازه‌بان در دسترس است: همه را دعوت کنید.",
     },
     player: {
       notFound: "بازیکن پیدا نشد",

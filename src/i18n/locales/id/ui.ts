@@ -1131,6 +1131,8 @@ const id: typeof en = {
       suggest: "Sarankan",
       suspendedNext: "Diskors untuk laga berikutnya",
       announce: "Umumkan skuad",
+      atLeastAvailable: "Hanya {n} pemain yang tersedia: panggil semuanya.",
+      gkAvailable: "Hanya {n} kiper yang tersedia: panggil semuanya.",
     },
     player: {
       notFound: "Pemain tidak ditemukan",

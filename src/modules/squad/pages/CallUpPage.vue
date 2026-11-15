@@ -65,8 +65,12 @@ function released(p: Player) {
   return block(p) === null
 }
 
+/**
+ * Named only if he can actually join up. The injured used to be pre-filled from
+ * the last squad and selectable, only for Confirm to refuse them afterwards.
+ */
 function canPick(p: Player) {
-  return !p.intlRetired && released(p)
+  return released(p) && available(p, world.date)
 }
 
 function unavailableReason(p: Player): string | null {
@@ -114,9 +118,30 @@ function suggest() {
   selected.value = new Set(pickSquad(pool.value, world.date, 26, [...selected.value], released))
 }
 
+/**
+ * The rules ask for 23 players and three goalkeepers. A small nation, or one in a
+ * mod, may not have that many fit and released; it then names everyone it has
+ * rather than being stuck in front of a squad it can never confirm.
+ */
+const pickable = computed(() => pool.value.filter(canPick))
+const minSquad = computed(() => Math.min(23, pickable.value.length))
+const minGk = computed(() =>
+  Math.min(3, pickable.value.filter((p) => positionGroup(p.pos) === "GK").length)
+)
+
 async function confirm() {
-  if (selected.value.size < 23) return showAlert(t("squad.callup.atLeast"))
-  if (counts.value.GK < 3) return showAlert(t("squad.callup.threeGk"))
+  if (selected.value.size < minSquad.value)
+    return showAlert(
+      minSquad.value < 23
+        ? t("squad.callup.atLeastAvailable", { n: minSquad.value })
+        : t("squad.callup.atLeast")
+    )
+  if (counts.value.GK < minGk.value)
+    return showAlert(
+      minGk.value < 3
+        ? t("squad.callup.gkAvailable", { n: minGk.value })
+        : t("squad.callup.threeGk")
+    )
   // Suspended players may be named: they sit out the match, not the squad.
   const blocked = unavailableIn(
     [...selected.value].map((id) => world.world?.state.players[id]),

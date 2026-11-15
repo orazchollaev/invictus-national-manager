@@ -1124,6 +1124,8 @@ const th: typeof en = {
       suggest: "แนะนำ",
       suspendedNext: "ติดโทษแบนในแมตช์ถัดไป",
       announce: "ประกาศรายชื่อทีม",
+      atLeastAvailable: "มีผู้เล่นพร้อมเพียง {n} คน: เรียกทั้งหมด",
+      gkAvailable: "มีผู้รักษาประตูพร้อมเพียง {n} คน: เรียกทั้งหมด",
     },
     player: {
       notFound: "ไม่พบนักเตะ",

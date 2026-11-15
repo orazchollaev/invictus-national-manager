@@ -1124,6 +1124,8 @@ const ar: typeof en = {
       suggest: "اقتراح",
       suspendedNext: "موقوف عن المباراة القادمة",
       announce: "أعلن التشكيلة",
+      atLeastAvailable: "لا يتوفر سوى {n} لاعبين: استدعِهم جميعًا.",
+      gkAvailable: "لا يتوفر سوى {n} حراس مرمى: استدعِهم جميعًا.",
     },
     player: {
       notFound: "اللاعب غير موجود",

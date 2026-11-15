@@ -1124,6 +1124,8 @@ const ja: typeof en = {
       suggest: "おすすめ",
       suspendedNext: "次の試合は出場停止",
       announce: "メンバーを発表",
+      atLeastAvailable: "出場可能な選手は {n} 人だけです。全員を招集してください。",
+      gkAvailable: "出場可能なGKは {n} 人だけです。全員を招集してください。",
     },
     player: {
       notFound: "選手が見つかりません",

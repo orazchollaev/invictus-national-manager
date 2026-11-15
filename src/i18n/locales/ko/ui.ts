@@ -1126,6 +1126,8 @@ const ko: typeof en = {
       suggest: "추천",
       suspendedNext: "다음 경기 출전 정지",
       announce: "스쿼드 발표",
+      atLeastAvailable: "출전 가능한 선수가 {n}명뿐입니다. 모두 소집하세요.",
+      gkAvailable: "출전 가능한 골키퍼가 {n}명뿐입니다. 모두 소집하세요.",
     },
     player: {
       notFound: "선수를 찾을 수 없습니다",

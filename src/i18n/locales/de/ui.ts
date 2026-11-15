@@ -1135,6 +1135,8 @@ const de: typeof en = {
       suggest: "Vorschlag",
       suspendedNext: "Für das nächste Spiel gesperrt",
       announce: "Kader bekanntgeben",
+      atLeastAvailable: "Nur {n} Spieler sind verfügbar: Nominiere alle.",
+      gkAvailable: "Nur {n} Torhüter sind verfügbar: Nominiere alle.",
     },
     player: {
       notFound: "Spieler nicht gefunden",

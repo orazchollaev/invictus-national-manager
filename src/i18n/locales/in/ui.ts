@@ -1128,6 +1128,8 @@ const hi: typeof en = {
       suggest: "सुझाव",
       suspendedNext: "अगले मैच के लिए निलंबित",
       announce: "स्क्वाड घोषित करें",
+      atLeastAvailable: "सिर्फ़ {n} खिलाड़ी उपलब्ध हैं: सभी को बुलाएँ।",
+      gkAvailable: "सिर्फ़ {n} गोलकीपर उपलब्ध हैं: सभी को बुलाएँ।",
     },
     player: {
       notFound: "खिलाड़ी नहीं मिला",

@@ -1131,6 +1131,8 @@ const it: typeof en = {
       suggest: "Suggerisci",
       suspendedNext: "Squalificato per la prossima partita",
       announce: "Annuncia la rosa",
+      atLeastAvailable: "Solo {n} giocatori sono disponibili: convocali tutti.",
+      gkAvailable: "Solo {n} portieri sono disponibili: convocali tutti.",
     },
     player: {
       notFound: "Giocatore non trovato",
