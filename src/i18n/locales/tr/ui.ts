@@ -326,6 +326,7 @@ const tr: typeof en = {
       exitNoSave: "Kaydetmeden çık",
       saveExit: "Kaydet ve çık",
       saved: "Oyun kaydedildi",
+      howToPlay: "Nasıl oynanır",
     },
     board: {
       title: "Federasyon toplantısı",
@@ -396,6 +397,32 @@ const tr: typeof en = {
       heading: "{name} federasyonunun sabrı tükeniyor",
       body: "Güven {confidence} seviyesine düştü. Önümüzdeki {matches} resmî maç içinde onu %{lifted} seviyesine çıkarın, yoksa görevden alınacaksınız. Bundan önce %{sack} altına düşerseniz o kadar beklemezler.",
       understood: "Anlaşıldı",
+    },
+    guide: {
+      title: "Nasıl oynanır",
+      done: "Başlayalım",
+      steps: {
+        welcome: {
+          title: "Hoş geldin hocam",
+          body: "Eylül 2026'dan itibaren bir milli takımı yönetiyorsun: oyuncuları seç, taktiği belirle ve federasyonu memnun tut.",
+        },
+        calendar: {
+          title: "Zaman senin elinde",
+          body: "Takvimi ilerletmek için Devam'a dokun. Hemen üstündeki seçici ne kadar ilerleyeceğini belirler: bir gün, bir hafta, bir ay ya da doğrudan sonraki maçın. Sana ihtiyaç olduğunda kendiliğinden durur.",
+        },
+        callup: {
+          title: "Kadronu belirle",
+          body: "Her milli maç arasından on gün önce 23 ile 26 arası oyuncu çağırırsın. Öner butonu senin için dengeli bir kadro kurar; sakatlar ve kulübünün izin vermediği oyuncular gelemez.",
+        },
+        match: {
+          title: "Maç günü",
+          body: "İlk 11'ini ve taktiğini Kadro → Taktik ekranından kur. Maçı canlı izle, devre arasında değişiklik yap ya da hızlı sonucu al.",
+        },
+        board: {
+          title: "Yönetim seni izliyor",
+          body: "Federasyon her turnuva için hedef koyar; bunları Kariyer sayfasında görürsün. Hedefleri tutturdukça güven artar, çok sık kaçırırsan görevden alınırsın.",
+        },
+      },
     },
   },
   form: {

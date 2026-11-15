@@ -327,6 +327,7 @@ const vi: typeof en = {
       exitNoSave: "Thoát không lưu",
       saveExit: "Lưu và thoát",
       saved: "Đã lưu trò chơi",
+      howToPlay: "Cách chơi",
     },
     board: {
       title: "Cuộc họp liên đoàn",
@@ -397,6 +398,32 @@ const vi: typeof en = {
       heading: "Liên đoàn {name} đang mất kiên nhẫn",
       body: "Mức tín nhiệm đã tụt xuống {confidence}. Hãy nâng lên {lifted}% trong {matches} trận chính thức tới, nếu không bạn sẽ bị thay thế. Nếu tụt xuống dưới {sack}% trước đó, họ sẽ không chờ lâu đến vậy.",
       understood: "Đã hiểu",
+    },
+    guide: {
+      title: "Cách chơi",
+      done: "Bắt đầu",
+      steps: {
+        welcome: {
+          title: "Chào mừng HLV",
+          body: "Từ tháng 9/2026 bạn dẫn dắt một đội tuyển quốc gia: chọn cầu thủ, đặt chiến thuật và giữ liên đoàn hài lòng.",
+        },
+        calendar: {
+          title: "Thời gian trôi khi bạn muốn",
+          body: "Chạm Tiếp tục để lật lịch. Lựa chọn phía trên quyết định bao xa: một ngày, một tuần, một tháng hoặc thẳng tới trận kế tiếp. Lịch tự dừng khi cần bạn.",
+        },
+        callup: {
+          title: "Chọn đội hình triệu tập",
+          body: "Mười ngày trước mỗi đợt FIFA Days bạn triệu tập 23 đến 26 cầu thủ. Gợi ý sẽ chọn giúp một đội cân bằng; cầu thủ chấn thương và người CLB không nhả không thể lên tuyển.",
+        },
+        match: {
+          title: "Ngày thi đấu",
+          body: "Đặt đội hình và chiến thuật ở Đội hình → Chiến thuật. Xem trực tiếp, điều chỉnh giữa hiệp hoặc lấy kết quả nhanh.",
+        },
+        board: {
+          title: "Liên đoàn đang theo dõi",
+          body: "Liên đoàn đặt mục tiêu cho từng giải, xem ở trang Sự nghiệp. Đạt được thì niềm tin tăng; thất bại quá nhiều bạn sẽ mất ghế.",
+        },
+      },
     },
   },
   form: {

@@ -331,6 +331,7 @@ const fr: typeof en = {
       exitNoSave: "Quitter sans sauvegarder",
       saveExit: "Sauvegarder et quitter",
       saved: "Partie sauvegardée",
+      howToPlay: "Comment jouer",
     },
     board: {
       title: "Réunion de la fédération",
@@ -401,6 +402,32 @@ const fr: typeof en = {
       heading: "La fédération de {name} perd patience",
       body: "La confiance est tombée à {confidence}. Remontez-la à {lifted} % en {matches} matchs officiels, ou vous serez remplacé. Si elle passe sous {sack} % avant, ils n'attendront pas aussi longtemps.",
       understood: "Compris",
+    },
+    guide: {
+      title: "Comment jouer",
+      done: "C'est parti",
+      steps: {
+        welcome: {
+          title: "Bienvenue, coach",
+          body: "Vous dirigez une sélection nationale dès septembre 2026 : choisissez les joueurs, réglez la tactique et gardez la fédération satisfaite.",
+        },
+        calendar: {
+          title: "Le temps avance quand vous le décidez",
+          body: "Touchez Continuer pour faire avancer le calendrier. Le sélecteur juste au-dessus choisit de combien : un jour, une semaine, un mois ou jusqu’au prochain match. Il s’arrête seul quand on a besoin de vous.",
+        },
+        callup: {
+          title: "Convoquez votre groupe",
+          body: "Dix jours avant chaque fenêtre internationale, vous convoquez 23 à 26 joueurs. Suggérer compose un groupe équilibré ; les blessés et ceux que leur club ne libère pas ne peuvent pas venir.",
+        },
+        match: {
+          title: "Jour de match",
+          body: "Réglez votre onze et votre tactique dans Effectif → Tactique. Suivez le match en direct, changez des choses à la mi-temps ou prenez le résultat rapide.",
+        },
+        board: {
+          title: "La fédération vous observe",
+          body: "La fédération fixe des objectifs pour chaque compétition, visibles sur la page Carrière. Atteignez-les et sa confiance grandit ; échouez trop souvent et vous perdez votre poste.",
+        },
+      },
     },
   },
   form: {

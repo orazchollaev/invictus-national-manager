@@ -328,6 +328,7 @@ const nl: typeof en = {
       exitNoSave: "Afsluiten zonder opslaan",
       saveExit: "Opslaan en afsluiten",
       saved: "Spel opgeslagen",
+      howToPlay: "Zo speel je",
     },
     board: {
       title: "Bondsvergadering",
@@ -398,6 +399,32 @@ const nl: typeof en = {
       heading: "De bond van {name} verliest zijn geduld",
       body: "Het vertrouwen is gedaald tot {confidence}. Breng het binnen je volgende {matches} officiële wedstrijden naar {lifted}%, anders word je vervangen. Zakt het eerder onder {sack}%, dan wachten ze niet zo lang.",
       understood: "Begrepen",
+    },
+    guide: {
+      title: "Zo speel je",
+      done: "Aan de slag",
+      steps: {
+        welcome: {
+          title: "Welkom, trainer",
+          body: "Vanaf september 2026 leid je een nationaal team: kies de spelers, bepaal de tactiek en houd de bond tevreden.",
+        },
+        calendar: {
+          title: "De tijd loopt als jij dat wilt",
+          body: "Tik op Doorgaan om de kalender vooruit te zetten. De keuze erboven bepaalt hoe ver: een dag, een week, een maand of meteen naar je volgende wedstrijd. Hij stopt vanzelf als je nodig bent.",
+        },
+        callup: {
+          title: "Kies je selectie",
+          body: "Tien dagen voor elke interlandperiode roep je 23 tot 26 spelers op. Voorstel stelt een evenwichtige selectie samen; geblesseerden en spelers die hun club niet vrijgeeft kunnen niet komen.",
+        },
+        match: {
+          title: "Wedstrijddag",
+          body: "Stel je elftal en tactiek in bij Selectie → Tactiek. Volg de wedstrijd live, wissel in de rust of neem de snelle uitslag.",
+        },
+        board: {
+          title: "De bond kijkt mee",
+          body: "De bond stelt doelen voor elk toernooi; je ziet ze op de Carrièrepagina. Haal ze en het vertrouwen groeit; faal je te vaak, dan ben je je baan kwijt.",
+        },
+      },
     },
   },
   form: {

@@ -327,6 +327,7 @@ const ptBR: typeof en = {
       exitNoSave: "Sair sem salvar",
       saveExit: "Salvar e sair",
       saved: "Jogo salvo",
+      howToPlay: "Como jogar",
     },
     board: {
       title: "Reunião da federação",
@@ -397,6 +398,32 @@ const ptBR: typeof en = {
       heading: "A federação de {name} está perdendo a paciência",
       body: "A confiança caiu para {confidence}. Eleve-a a {lifted}% nas suas próximas {matches} partidas oficiais, ou você será substituído. Se cair abaixo de {sack}% antes disso, eles não esperarão tanto.",
       understood: "Entendido",
+    },
+    guide: {
+      title: "Como jogar",
+      done: "Vamos lá",
+      steps: {
+        welcome: {
+          title: "Bem-vindo, professor",
+          body: "Você comanda uma seleção a partir de setembro de 2026: escolha os jogadores, defina a tática e mantenha a federação satisfeita.",
+        },
+        calendar: {
+          title: "O tempo anda quando você quiser",
+          body: "Toque em Continuar para avançar o calendário. O seletor acima decide quanto: um dia, uma semana, um mês ou direto para o próximo jogo. Ele para sozinho quando você é necessário.",
+        },
+        callup: {
+          title: "Monte sua convocação",
+          body: "Dez dias antes de cada data FIFA você convoca de 23 a 26 jogadores. Sugerir monta um grupo equilibrado; lesionados e quem o clube não libera não podem vir.",
+        },
+        match: {
+          title: "Dia de jogo",
+          body: "Defina o time titular e a tática em Elenco → Tática. Assista ao vivo, mexa no intervalo ou pegue o resultado rápido.",
+        },
+        board: {
+          title: "A federação está de olho",
+          body: "A federação define metas para cada competição; veja na página Carreira. Cumpra e a confiança cresce; falhe demais e você perde o emprego.",
+        },
+      },
     },
   },
   form: {

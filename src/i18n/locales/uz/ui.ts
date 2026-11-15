@@ -329,6 +329,7 @@ const uz: typeof en = {
       exitNoSave: "Saqlamasdan chiqish",
       saveExit: "Saqlab chiqish",
       saved: "O‘yin saqlandi",
+      howToPlay: "Qanday o‘ynaladi",
     },
     board: {
       title: "Federatsiya yig'ilishi",
@@ -399,6 +400,32 @@ const uz: typeof en = {
       heading: "{name} federatsiyasining sabri tugamoqda",
       body: "Ishonch {confidence} ga tushdi. Uni keyingi {matches} ta rasmiy o'yin ichida {lifted}% ga ko'taring, aks holda o'rningizga boshqasi keladi. Bundan oldin {sack}% dan pastga tushsangiz, kutib o'tirishmaydi.",
       understood: "Tushundim",
+    },
+    guide: {
+      title: "Qanday o‘ynaladi",
+      done: "Boshladik",
+      steps: {
+        welcome: {
+          title: "Xush kelibsiz, murabbiy",
+          body: "2026-yil sentyabridan milliy jamoani boshqarasiz: o‘yinchilarni tanlang, taktikani belgilang va federatsiyani mamnun qiling.",
+        },
+        calendar: {
+          title: "Vaqt siz xohlaganda yuradi",
+          body: "Kalendarni oldinga surish uchun Davom etish tugmasini bosing. Uning ustidagi tanlov qancha surilishini belgilaydi: bir kun, bir hafta, bir oy yoki keyingi o‘yiningizgacha. Siz kerak bo‘lganda o‘zi to‘xtaydi.",
+        },
+        callup: {
+          title: "Tarkibni tuzing",
+          body: "Har bir xalqaro tanaffusdan o‘n kun oldin 23 dan 26 gacha o‘yinchi chaqirasiz. Taklif qilish muvozanatli tarkib tuzadi; jarohatlanganlar va klubi ruxsat bermaganlar kela olmaydi.",
+        },
+        match: {
+          title: "O‘yin kuni",
+          body: "Asosiy tarkib va taktikani Tarkib → Taktika bo‘limida belgilang. O‘yinni jonli kuzating, tanaffusda o‘zgartiring yoki tezkor natijani oling.",
+        },
+        board: {
+          title: "Federatsiya kuzatmoqda",
+          body: "Federatsiya har bir musobaqa uchun maqsad qo‘yadi — ular Karyera sahifasida. Bajarsangiz ishonch ortadi; tez-tez bajarmasangiz, ishdan ketasiz.",
+        },
+      },
     },
   },
   form: {

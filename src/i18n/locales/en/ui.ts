@@ -323,6 +323,7 @@ export default {
       exitNoSave: "Exit without saving",
       saveExit: "Save and exit",
       saved: "Game saved",
+      howToPlay: "How to play",
     },
     board: {
       title: "Federation meeting",
@@ -393,6 +394,32 @@ export default {
       heading: "The {name} federation is losing patience",
       body: "Confidence has fallen to {confidence}. Lift it to {lifted}% within your next {matches} competitive matches, or you will be replaced. Drop below {sack}% before then and they will not wait that long.",
       understood: "Understood",
+    },
+    guide: {
+      title: "How to play",
+      done: "Let's go",
+      steps: {
+        welcome: {
+          title: "Welcome, coach",
+          body: "You manage a national team from September 2026: pick the players, set the tactics and keep the federation happy.",
+        },
+        calendar: {
+          title: "Time moves when you say so",
+          body: "Tap Continue to move the calendar. The picker above it chooses how far: one day, a week, a month or straight to your next match. It stops by itself whenever you are needed.",
+        },
+        callup: {
+          title: "Name your squad",
+          body: "Ten days before each international window you call up 23 to 26 players. Suggest picks a balanced squad for you; injured players and those whose clubs refuse cannot come.",
+        },
+        match: {
+          title: "Match day",
+          body: "Set your eleven and tactics under Squad → Tactics. Watch the match live, change things at half-time, or take the quick result.",
+        },
+        board: {
+          title: "The board is watching",
+          body: "The federation sets objectives for every competition — see them on the Career page. Meet them and its confidence grows; fail too often and you are out of a job.",
+        },
+      },
     },
   },
   form: {

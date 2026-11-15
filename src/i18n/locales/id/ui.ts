@@ -327,6 +327,7 @@ const id: typeof en = {
       exitNoSave: "Keluar tanpa menyimpan",
       saveExit: "Simpan dan keluar",
       saved: "Permainan disimpan",
+      howToPlay: "Cara bermain",
     },
     board: {
       title: "Rapat federasi",
@@ -396,6 +397,32 @@ const id: typeof en = {
       heading: "Federasi {name} mulai kehilangan kesabaran",
       body: "Kepercayaan telah turun menjadi {confidence}. Naikkan hingga {lifted}% dalam {matches} laga kompetitif berikutnya, atau Anda akan digantikan. Jika turun di bawah {sack}% sebelum itu, mereka tidak akan menunggu selama itu.",
       understood: "Mengerti",
+    },
+    guide: {
+      title: "Cara bermain",
+      done: "Ayo mulai",
+      steps: {
+        welcome: {
+          title: "Selamat datang, pelatih",
+          body: "Kamu menangani tim nasional sejak September 2026: pilih pemain, atur taktik, dan jaga federasi tetap puas.",
+        },
+        calendar: {
+          title: "Waktu berjalan saat kamu mau",
+          body: "Ketuk Lanjutkan untuk memajukan kalender. Pilihan di atasnya menentukan seberapa jauh: sehari, seminggu, sebulan, atau langsung ke laga berikutnya. Kalender berhenti sendiri saat kamu dibutuhkan.",
+        },
+        callup: {
+          title: "Tentukan skuadmu",
+          body: "Sepuluh hari sebelum setiap jeda internasional kamu memanggil 23 sampai 26 pemain. Sarankan menyusun skuad yang seimbang; pemain cedera dan yang tidak dilepas klubnya tidak bisa datang.",
+        },
+        match: {
+          title: "Hari pertandingan",
+          body: "Atur susunan pemain dan taktik di Skuad → Taktik. Tonton laga secara langsung, ubah saat jeda, atau ambil hasil cepat.",
+        },
+        board: {
+          title: "Federasi mengawasi",
+          body: "Federasi memasang target untuk setiap kompetisi; lihat di halaman Karier. Penuhi dan kepercayaan naik; terlalu sering gagal dan kamu kehilangan pekerjaan.",
+        },
+      },
     },
   },
   form: {

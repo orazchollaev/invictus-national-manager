@@ -326,6 +326,7 @@ const pl: typeof en = {
       exitNoSave: "Wyjdź bez zapisywania",
       saveExit: "Zapisz i wyjdź",
       saved: "Gra zapisana",
+      howToPlay: "Jak grać",
     },
     board: {
       title: "Spotkanie z federacją",
@@ -396,6 +397,32 @@ const pl: typeof en = {
       heading: "Federacja reprezentacji {name} traci cierpliwość",
       body: "Zaufanie spadło do {confidence}. Podnieś je do {lifted}% w ciągu najbliższych {matches} meczów o stawkę, bo zostaniesz zastąpiony. Jeśli wcześniej spadnie poniżej {sack}%, nie będą czekać tak długo.",
       understood: "Rozumiem",
+    },
+    guide: {
+      title: "Jak grać",
+      done: "Zaczynamy",
+      steps: {
+        welcome: {
+          title: "Witaj, trenerze",
+          body: "Od września 2026 prowadzisz reprezentację: wybierasz zawodników, ustalasz taktykę i dbasz o zadowolenie federacji.",
+        },
+        calendar: {
+          title: "Czas płynie, kiedy chcesz",
+          body: "Dotknij Kontynuuj, aby przesunąć kalendarz. Wybór nad przyciskiem decyduje, o ile: dzień, tydzień, miesiąc albo prosto do następnego meczu. Zatrzymuje się sam, gdy jesteś potrzebny.",
+        },
+        callup: {
+          title: "Wybierz kadrę",
+          body: "Dziesięć dni przed każdym oknem reprezentacyjnym powołujesz od 23 do 26 zawodników. Zaproponuj ułoży zrównoważoną kadrę; kontuzjowani i niezwolnieni przez klub nie mogą przyjechać.",
+        },
+        match: {
+          title: "Dzień meczowy",
+          body: "Ustal skład i taktykę w Kadra → Taktyka. Oglądaj mecz na żywo, zmieniaj w przerwie albo weź szybki wynik.",
+        },
+        board: {
+          title: "Federacja patrzy",
+          body: "Federacja wyznacza cele na każde rozgrywki — znajdziesz je na stronie Kariera. Realizuj je, a zaufanie rośnie; zawodź zbyt często, a stracisz posadę.",
+        },
+      },
     },
   },
   form: {

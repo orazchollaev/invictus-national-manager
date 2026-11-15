@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Component } from "vue"
+import { ref, type Component } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import {
+  BookOpen,
   Briefcase,
   Mail,
   FolderOpen,
@@ -20,7 +21,7 @@ import {
 import { AppCard } from "@/components/ui"
 import { showConfirm } from "@/composables/useDialog"
 import { showToast } from "@/composables/useToast"
-import { PageShell } from "@/modules/core/components"
+import { GuideSheet, PageShell } from "@/modules/core/components"
 import { useWorldStore } from "@/modules/world/store"
 
 const { t } = useI18n()
@@ -60,6 +61,8 @@ async function exitWithoutSaving() {
   router.replace("/menu")
 }
 
+const guideOpen = ref(false)
+
 async function saveGame() {
   // A failed save explains itself (see the store); only success needs saying here.
   if (await world.save()) showToast(t("core.more.saved"))
@@ -84,6 +87,12 @@ async function saveAndExit() {
       </RouterLink>
     </AppCard>
     <AppCard padding="none" class="menu">
+      <button class="item" @click="guideOpen = true">
+        <BookOpen :size="20" class="icon" />
+        <span class="text">
+          <span class="label">{{ t("core.more.howToPlay") }}</span>
+        </span>
+      </button>
       <button class="item" @click="saveGame">
         <Save :size="20" class="icon" />
         <span class="text">
@@ -103,6 +112,7 @@ async function saveAndExit() {
         </span>
       </button>
     </AppCard>
+    <GuideSheet v-if="guideOpen" @close="guideOpen = false" />
   </PageShell>
 </template>
 

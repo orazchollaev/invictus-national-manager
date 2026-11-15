@@ -329,6 +329,7 @@ const de: typeof en = {
       exitNoSave: "Beenden ohne Speichern",
       saveExit: "Speichern und beenden",
       saved: "Spiel gespeichert",
+      howToPlay: "So wird gespielt",
     },
     board: {
       title: "Verbandssitzung",
@@ -399,6 +400,32 @@ const de: typeof en = {
       heading: "Dem Verband von {name} reißt der Geduldsfaden",
       body: "Das Vertrauen ist auf {confidence} gefallen. Steigere es innerhalb deiner nächsten {matches} Pflichtspiele auf {lifted} %, sonst wirst du ersetzt. Fällt es vorher unter {sack} %, warten sie nicht so lange.",
       understood: "Verstanden",
+    },
+    guide: {
+      title: "So wird gespielt",
+      done: "Los geht's",
+      steps: {
+        welcome: {
+          title: "Willkommen, Trainer",
+          body: "Ab September 2026 führst du eine Nationalmannschaft: Wähle die Spieler, lege die Taktik fest und halte den Verband bei Laune.",
+        },
+        calendar: {
+          title: "Die Zeit läuft, wenn du willst",
+          body: "Tippe auf Fortfahren, um den Kalender voranzubringen. Die Auswahl darüber bestimmt, wie weit: ein Tag, eine Woche, ein Monat oder direkt bis zum nächsten Spiel. Er hält von selbst an, wenn du gebraucht wirst.",
+        },
+        callup: {
+          title: "Stelle deinen Kader auf",
+          body: "Zehn Tage vor jedem Länderspielfenster nominierst du 23 bis 26 Spieler. Vorschlag stellt einen ausgewogenen Kader zusammen; Verletzte und Spieler, die ihr Verein nicht abstellt, können nicht kommen.",
+        },
+        match: {
+          title: "Spieltag",
+          body: "Lege Startelf und Taktik unter Kader → Taktik fest. Verfolge das Spiel live, ändere zur Pause etwas oder nimm das schnelle Ergebnis.",
+        },
+        board: {
+          title: "Der Verband schaut zu",
+          body: "Der Verband setzt für jeden Wettbewerb Ziele – du findest sie auf der Karriereseite. Erfüllst du sie, wächst das Vertrauen; scheiterst du zu oft, bist du den Job los.",
+        },
+      },
     },
   },
   form: {

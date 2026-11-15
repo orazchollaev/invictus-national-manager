@@ -70,6 +70,8 @@ export const useSettingsStore = defineStore("settings", () => {
   const showIntake = ref(true)
   /** News and optional choices wait on the home screen instead of stopping the calendar. */
   const quietNotices = ref(true)
+  /** The How to play guide has been through once (it opens by itself until then). */
+  const guideSeen = ref(false)
   /** Stop the commentary on goals and red cards so they are not scrolled past. */
   const pauseOnKeyEvents = ref(true)
   /** Show the minor commentary lines (fouls, corners, offsides) in the feed. */
@@ -134,6 +136,7 @@ export const useSettingsStore = defineStore("settings", () => {
   }
 
   return {
+    guideSeen,
     theme,
     locale,
     liveMatchSpeed,

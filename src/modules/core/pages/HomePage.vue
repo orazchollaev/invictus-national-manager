@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue"
+import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import {
@@ -15,7 +15,7 @@ import {
   Users,
 } from "@lucide/vue"
 import { AppButton, AppButtonGroup, AppSectionHeader } from "@/components/ui"
-import { PageShell, StickyCta } from "@/modules/core/components"
+import { GuideSheet, PageShell, StickyCta } from "@/modules/core/components"
 import { GroupSnapshot, MatchStrip, NextMatchCard } from "@/modules/core/components/home"
 import { useNotices } from "@/modules/core/composables/useNotices"
 import { useWorldStore } from "@/modules/world/store"
@@ -109,6 +109,14 @@ async function proceed() {
   if (draw) return router.push(`/draw/${draw.compId}/${draw.stageKey}`)
   if (today.value) return router.push(`/match/${today.value.id}`)
   go(await world.proceed(settings.advanceStep))
+}
+
+// The guide opens by itself the first time a career reaches Home — after any
+// popup waiting there, so the two never stack. From then on it is in More.
+const guideOpen = ref(!settings.guideSeen)
+function closeGuide() {
+  guideOpen.value = false
+  settings.guideSeen = true
 }
 
 // The one place the notification permission is asked for: a career is open, so
@@ -243,6 +251,8 @@ const cta = computed(() => {
         <div class="news-body">{{ $tx(n.body) }}</div>
       </RouterLink>
     </section>
+
+    <GuideSheet v-if="guideOpen && !popup && me" @close="closeGuide" />
 
     <StickyCta above-nav>
       <template v-if="canPickStep" #top>
