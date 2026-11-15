@@ -178,6 +178,26 @@ function round1(v: number) {
   return Math.round(v * 10) / 10
 }
 
+/**
+ * Whether the nation hosts a finals tournament ("euro-2032"), and so is in it
+ * without qualifying. The finals' own hosts once it exists; before that, what its
+ * definition says (the hosts already awarded at the start, or the in-game pick).
+ */
+function hostsFinals(world: World, finalsId: string, nationId: string): boolean {
+  const inst = world.state.competitions[finalsId]
+  if (inst) return inst.hosts.includes(nationId)
+  const { defId, year } = splitId(finalsId)
+  const def = COMPETITION_DEFS.find((d) => d.id === defId)
+  return !!def?.hosts?.(year, world.ctx()).includes(nationId)
+}
+
+/** The finals a "qualify" objective is about: its own, or the other event it names. */
+function qualifyFinals(o: BoardObjective): string | undefined {
+  const { defId, year } = splitId(o.compInstance)
+  if (o.target) return `${o.target}-${year + 1}`
+  return COMPETITION_DEFS.find((d) => d.id === defId)?.finals?.(year)
+}
+
 /** Objectives for every competition the nation is in or about to enter. */
 export function refreshObjectives(world: World) {
   const career = world.state.career
@@ -188,6 +208,13 @@ export function refreshObjectives(world: World) {
   career.objectives = career.objectives.filter(
     (o) => o.status === "open" || !o.resolved || o.resolved >= cutoff
   )
+  // A host is in the finals already: asking him to qualify for them made no sense.
+  // Saves from before this check may hold one; it goes, without a word.
+  career.objectives = career.objectives.filter((o) => {
+    if (o.status !== "open" || o.kind !== "qualify") return true
+    const finals = qualifyFinals(o)
+    return !finals || !hostsFinals(world, finals, me)
+  })
   const have = new Set(career.objectives.map((o) => o.compInstance))
   const { rank } = rankInConfed(world, me)
   const overall = rankOverall(world, me)
@@ -202,7 +229,9 @@ export function refreshObjectives(world: World) {
     if (inst.defId === "cnl" && inst.stages.every((s) => s.status === "waiting")) continue
     const target = competitionDef(inst.defId).finals?.(inst.year)
     let obj: BoardObjective | null = null
-    if (target) {
+    if (target && hostsFinals(world, target, me)) {
+      // The hosts qualify by right; the finals bring their own objective once drawn.
+    } else if (target) {
       const finalsDef = target.split("-").slice(0, -1).join("-")
       const places = inst.defId.startsWith("wcq")
         ? ({ UEFA: 16, CAF: 9, AFC: 8, CONCACAF: 6, CONMEBOL: 6, OFC: 1 } as const)[
@@ -289,7 +318,11 @@ export function refreshObjectives(world: World) {
       ;(career.snapshots ??= {})[inst.id] ??= snapshotOf(world, me)
     }
     // Asia's World Cup qualifying second round also decides the next Asian Cup.
-    if (inst.defId === "wcq-afc" && rank <= 26) {
+    if (
+      inst.defId === "wcq-afc" &&
+      rank <= 26 &&
+      !hostsFinals(world, `asian-cup-${inst.year + 1}`, me)
+    ) {
       career.objectives.push(
         withText({
           id: `${inst.id}:asian-cup`,
@@ -304,7 +337,11 @@ export function refreshObjectives(world: World) {
       )
     }
     // CONCACAF's Nations League is also the way into the next Gold Cup.
-    if (inst.defId === "cnl" && rank <= 20) {
+    if (
+      inst.defId === "cnl" &&
+      rank <= 20 &&
+      !hostsFinals(world, `gold-cup-${inst.year + 1}`, me)
+    ) {
       career.objectives.push(
         withText({
           id: `${inst.id}:gold-cup`,

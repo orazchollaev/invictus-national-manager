@@ -10,6 +10,8 @@ import type { BoardObjective, WorldState } from "../world/types"
 import type { CompetitionInstance, Fixture } from "../competition/types"
 import type { MatchReport, PlayerLine } from "../match/types"
 import { playMatch } from "../match/engine"
+import { COMPETITION_DEFS } from "../competition/defs"
+import { AWARDED_HOSTS } from "@/data/start"
 import { ageOn } from "../players/ability"
 import { addDays } from "../calendar/dates"
 import {
@@ -28,6 +30,7 @@ import {
   shiftObjective,
   youthObjective,
   rankingObjective,
+  refreshObjectives,
 } from "../career/career"
 import { achievementList, award, checkMilestones } from "../career/milestones"
 
@@ -831,5 +834,53 @@ describe("a spell with nothing at stake", () => {
     hard.until = addDays(w.state.date, -1)
     checkObjectives(w)
     expect(hard.status).toBe("failed")
+  })
+})
+
+describe("a host nation", () => {
+  /** Every qualifying competition whose finals already have hosts at the start, on every continent. */
+  function hostedQualifiers() {
+    const out: { quals: string; finals: string; host: string }[] = []
+    for (const d of COMPETITION_DEFS)
+      for (let y = 2025; y <= 2034; y++) {
+        const finals = d.finals?.(y)
+        const host = finals ? AWARDED_HOSTS[finals]?.[0] : undefined
+        if (finals && host && !out.some((o) => o.finals === finals))
+          out.push({ quals: `${d.id}-${y}`, finals, host })
+      }
+    return out
+  }
+
+  const qualify = (quals: string): BoardObjective => ({
+    id: `${quals}:qualify`,
+    comp: quals.slice(0, quals.lastIndexOf("-")),
+    compInstance: quals,
+    kind: "qualify",
+    text: "",
+    status: "open",
+    critical: false,
+  })
+
+  it("is never asked to qualify for finals it hosts, on any continent", () => {
+    const cases = hostedQualifiers()
+    // World Cup, Euro, AFCON, Asian Cup and more: not one confederation only.
+    expect(new Set(cases.map((c) => c.finals.split("-")[0])).size).toBeGreaterThanOrEqual(3)
+    for (const c of cases) {
+      const w = newWorld(c.host)
+      w.state.career.objectives = [qualify(c.quals)]
+      refreshObjectives(w)
+      expect(
+        w.state.career.objectives.some((o) => o.compInstance === c.quals && o.kind === "qualify"),
+        `${c.host} hosts ${c.finals}`
+      ).toBe(false)
+    }
+  })
+
+  it("still asks a nation that does not host them", () => {
+    const euro = hostedQualifiers().find((c) => c.finals === "euro-2032")!
+    const w = newWorld("GER")
+    w.state.career.objectives = [qualify(euro.quals)]
+    refreshObjectives(w)
+    expect(w.state.career.objectives.some((o) => o.compInstance === euro.quals)).toBe(true)
   })
 })
