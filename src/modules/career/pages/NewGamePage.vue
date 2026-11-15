@@ -22,8 +22,9 @@ import type { ModMeta } from "@/modules/mods/utils/format"
 import { nationName } from "@/i18n/text"
 import { useWorldStore } from "@/modules/world/store"
 import { CONFEDS, type Confed, type NationDef } from "@/engine/types"
+import { homeNation } from "@/modules/career/utils/homeNation"
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const world = useWorldStore()
@@ -32,8 +33,15 @@ const slot = ref<number | null>(route.query.slot ? Number(route.query.slot) : nu
 /** 0: save slot, 1: the manager, 2: the nation. */
 const step = ref<0 | 1 | 2>(slot.value ? 1 : 0)
 const name = ref("")
-const nationality = ref("TUR")
-const confed = ref<Confed>("UEFA")
+// Open on the player's own country, read from the device's languages (the app's
+// own language last), and on its confederation in the nation picker.
+const deviceTags = [
+  ...(typeof navigator !== "undefined" ? (navigator.languages ?? [navigator.language]) : []),
+  String(locale.value),
+]
+const home = NATION_DEFS.find((n) => n.id === (homeNation(deviceTags, NATION_DEFS) ?? "TUR"))
+const nationality = ref(home?.id ?? "TUR")
+const confed = ref<Confed>(home?.confed ?? "UEFA")
 const query = ref("")
 const chosen = ref<string | null>(null)
 /** Take a job now, or start out of work and wait for offers. */
