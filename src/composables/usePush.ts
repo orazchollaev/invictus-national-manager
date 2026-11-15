@@ -22,18 +22,55 @@ function openLink(url: string): void {
   window.location.assign(url)
 }
 
-export async function initPush(): Promise<void> {
-  if (!Capacitor.isNativePlatform()) return
+/** Set once the permission has been asked for, so it is asked for once. */
+const ASKED_KEY = "ntm:push-asked"
+let registered = false
+
+function hasAsked(): boolean {
+  try {
+    return localStorage.getItem(ASKED_KEY) === "1"
+  } catch {
+    return true
+  }
+}
+
+function markAsked(): void {
+  try {
+    localStorage.setItem(ASKED_KEY, "1")
+  } catch {}
+}
+
+/**
+ * Register for broadcasts. At launch (`ask` false) this only registers a device
+ * that already gave permission: asking on the very first screen, before the game
+ * had shown anything, was a permission prompt with no reason behind it. The game
+ * asks once, with `ask`, when a career is under way (see HomePage).
+ */
+export function initPush(ask = false): Promise<void> {
+  // One at a time: the launch call and Home's may overlap, and two registrations
+  // would wire every listener twice.
+  chain = chain.then(() => start(ask))
+  return chain
+}
+
+let chain: Promise<void> = Promise.resolve()
+
+async function start(ask: boolean): Promise<void> {
+  if (!Capacitor.isNativePlatform() || registered) return
 
   try {
     const { PushNotifications } = await import("@capacitor/push-notifications")
 
     let perm = await PushNotifications.checkPermissions()
-    if (perm.receive === "prompt" || perm.receive === "prompt-with-rationale") {
+    const canAsk = perm.receive === "prompt" || perm.receive === "prompt-with-rationale"
+    if (canAsk) {
+      if (!ask || hasAsked()) return
+      markAsked()
       perm = await PushNotifications.requestPermissions()
     }
     if (perm.receive !== "granted") return
 
+    registered = true
     await PushNotifications.register()
 
     // A device's FCM token identifies that install, and a notification payload

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, onMounted } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import {
@@ -23,6 +23,7 @@ import { useSettingsStore, type AdvanceStep } from "@/modules/settings/store"
 import { formatDate, formatShort } from "@/i18n/dates"
 import { compName, stageLabel } from "@/i18n/text"
 import type { Interrupt } from "@/engine/world/types"
+import { initPush } from "@/composables/usePush"
 
 const { t } = useI18n()
 const router = useRouter()
@@ -109,6 +110,10 @@ async function proceed() {
   if (today.value) return router.push(`/match/${today.value.id}`)
   go(await world.proceed(settings.advanceStep))
 }
+
+// The one place the notification permission is asked for: a career is open, so
+// the player knows what the app is before it asks to reach him. Asked once.
+onMounted(() => void initPush(true))
 
 /**
  * How far Continue goes, picked right above it. It used to live only in Settings,
