@@ -4,6 +4,8 @@ const fr: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Quitter le jeu ? Votre progression sera sauvegardée.",
+    exit: "Quitter",
   },
   nav: {
     home: "Accueil",

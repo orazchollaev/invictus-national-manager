@@ -4,6 +4,8 @@ const ja: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "ゲームを終了しますか？進行状況は保存されます。",
+    exit: "終了",
   },
   nav: {
     home: "ホーム",

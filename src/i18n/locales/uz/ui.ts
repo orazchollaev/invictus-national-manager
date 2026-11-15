@@ -4,6 +4,8 @@ const uz: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "Milliy murabbiy",
+    exitConfirm: "O‘yin yopilsinmi? Jarayoningiz saqlanadi.",
+    exit: "Yopish",
   },
   nav: {
     home: "Bosh sahifa",

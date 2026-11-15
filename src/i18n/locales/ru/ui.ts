@@ -4,6 +4,8 @@ const ru: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Закрыть игру? Прогресс будет сохранён.",
+    exit: "Закрыть",
   },
   nav: {
     home: "Главная",

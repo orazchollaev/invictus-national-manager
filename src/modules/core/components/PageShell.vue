@@ -2,8 +2,9 @@
 import { ChevronLeft } from "@lucide/vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
+import { useBackButton } from "@/composables/useBackButton"
 
-defineProps<{
+const props = defineProps<{
   title?: string
   subtitle?: string
   /** Show a back button in the title row. */
@@ -14,6 +15,14 @@ defineProps<{
 
 const { t } = useI18n()
 const router = useRouter()
+
+// A page with its own back step (a wizard) gets the Android back button too,
+// not just the arrow in its title row.
+useBackButton(() => {
+  if (!props.onBack) return false
+  props.onBack()
+  return true
+})
 </script>
 
 <template>

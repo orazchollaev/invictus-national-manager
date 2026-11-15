@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, watch } from "vue"
 import { useRouter } from "vue-router"
+import { useI18n } from "vue-i18n"
 import { App } from "@capacitor/app"
 import { AppHeader, AppMobileBottomNav, ErrorBoundary } from "@/components/layout"
 import { AppDialog, AppToast } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useWorldStore } from "@/modules/world/store"
 import { useStatusBar } from "@/composables/useStatusBar"
+import { handleBackPress } from "@/composables/useBackButton"
+import { showConfirm } from "@/composables/useDialog"
 import { BusyOverlay } from "@/modules/core/components"
 import { GamePopups } from "@/modules/core/components/popups"
 
@@ -16,6 +19,7 @@ const { setTheme } = useStatusBar()
 watch(() => settings.theme, setTheme, { immediate: true })
 
 const router = useRouter()
+const { t } = useI18n()
 const ROOT_PATHS = ["/home", "/squad", "/competitions", "/fixtures", "/more", "/menu"]
 
 /** Full-screen flows hide the bottom navigation. */
@@ -41,17 +45,36 @@ watch(hideNav, (hidden) => document.documentElement.classList.toggle("header-pad
 
 let backButtonListener: (() => void) | null = null
 
+/**
+ * Back on a root tab used to close the app on the spot, with nothing saved
+ * under a weekly or monthly autosave. Now it asks, and saves before it goes.
+ */
+let exiting = false
+async function confirmExit() {
+  if (exiting) return
+  exiting = true
+  try {
+    const ok = await showConfirm(t("app.exitConfirm"), { confirmLabel: t("app.exit") })
+    if (!ok) return
+    await world.saveOnLeave()
+    await App.exitApp()
+  } finally {
+    exiting = false
+  }
+}
+
 onMounted(async () => {
   const handle = await App.addListener("backButton", () => {
-    const path = router.currentRoute.value.path
-    if (ROOT_PATHS.includes(path)) App.exitApp()
+    // An open sheet, menu or dialog first, then the page's own step back.
+    if (handleBackPress()) return
+    if (ROOT_PATHS.includes(router.currentRoute.value.path)) void confirmExit()
     else router.back()
   })
   backButtonListener = () => handle.remove()
 
   // Save when the app goes to the background: Android may kill it there.
   const state = await App.addListener("appStateChange", ({ isActive }) => {
-    if (!isActive) void world.autoSave()
+    if (!isActive) void world.saveOnLeave()
   })
   const prev = backButtonListener
   backButtonListener = () => {

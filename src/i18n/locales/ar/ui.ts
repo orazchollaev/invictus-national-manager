@@ -4,6 +4,8 @@ const ar: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "إغلاق اللعبة؟ سيتم حفظ تقدّمك.",
+    exit: "إغلاق",
   },
   nav: {
     home: "الرئيسية",

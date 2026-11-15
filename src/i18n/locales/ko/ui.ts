@@ -4,6 +4,8 @@ const ko: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "게임을 종료할까요? 진행 상황은 저장됩니다.",
+    exit: "종료",
   },
   nav: {
     home: "홈",

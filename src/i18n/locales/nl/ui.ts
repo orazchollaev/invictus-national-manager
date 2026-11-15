@@ -4,6 +4,8 @@ const nl: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Het spel sluiten? Je voortgang wordt opgeslagen.",
+    exit: "Sluiten",
   },
   nav: {
     home: "Home",

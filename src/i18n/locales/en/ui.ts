@@ -2,6 +2,8 @@ export default {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Close the game? Your progress will be saved.",
+    exit: "Close",
   },
   nav: {
     home: "Home",

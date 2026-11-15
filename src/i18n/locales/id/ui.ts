@@ -4,6 +4,8 @@ const id: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Tutup permainan? Progresmu akan disimpan.",
+    exit: "Tutup",
   },
   nav: {
     home: "Beranda",

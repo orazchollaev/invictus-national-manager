@@ -4,6 +4,8 @@ const th: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "ปิดเกมหรือไม่? ความคืบหน้าจะถูกบันทึก",
+    exit: "ปิด",
   },
   nav: {
     home: "หน้าหลัก",

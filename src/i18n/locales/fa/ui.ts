@@ -4,6 +4,8 @@ const fa: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "بازی بسته شود؟ پیشرفت شما ذخیره می‌شود.",
+    exit: "بستن",
   },
   nav: {
     home: "خانه",

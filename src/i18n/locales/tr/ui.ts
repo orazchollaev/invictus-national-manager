@@ -4,6 +4,8 @@ const tr: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Oyun kapatılsın mı? İlerlemen kaydedilecek.",
+    exit: "Kapat",
   },
   nav: {
     home: "Ana sayfa",

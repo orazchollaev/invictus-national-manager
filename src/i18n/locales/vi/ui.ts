@@ -4,6 +4,8 @@ const vi: typeof en = {
   app: {
     name: "Invictus",
     subtitle: "National Manager",
+    exitConfirm: "Đóng trò chơi? Tiến trình của bạn sẽ được lưu.",
+    exit: "Đóng",
   },
   nav: {
     home: "Trang chủ",
