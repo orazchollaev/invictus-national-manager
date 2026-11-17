@@ -24,11 +24,13 @@ import { useWorldStore } from "@/modules/world/store"
 import { CONFEDS, type Confed, type NationDef } from "@/engine/types"
 import { homeNation } from "@/modules/career/utils/homeNation"
 import { CHALLENGES, challengeNation } from "@/engine/career/challenges"
+import { useAdMoments } from "@/composables/useAdMoments"
 
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const world = useWorldStore()
+const { onNewGameStarted } = useAdMoments()
 const slot = ref<number | null>(route.query.slot ? Number(route.query.slot) : null)
 
 /** 0: save slot, 1: the manager, 2: the nation. */
@@ -217,6 +219,7 @@ async function start() {
     modId: dataset.value === ORIGINAL ? null : dataset.value,
   })
   router.replace("/home")
+  onNewGameStarted()
 }
 </script>
 

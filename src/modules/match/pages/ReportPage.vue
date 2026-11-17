@@ -14,11 +14,18 @@ import { formatDate } from "@/i18n/dates"
 import { matchRatingTone } from "@/modules/core/utils/format"
 import type { Side } from "@/engine/match/types"
 import { shortName } from "@/engine/players/ability"
+import { useAdMoments } from "@/composables/useAdMoments"
 
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const world = useWorldStore()
+const { onMatchReportClosed } = useAdMoments()
+
+function goHome() {
+  router.push("/home")
+  onMatchReportClosed(id.value)
+}
 const id = computed(() => String(route.params.id))
 const fixture = world.derive((w) => w.state.fixtures[id.value] ?? null, null)
 const report = world.derive((w) => w.state.reports[id.value] ?? null, null)
@@ -178,7 +185,7 @@ const motm = computed(() => [...(report.value?.lines ?? [])].sort((a, b) => b.ra
       <p class="muted">{{ t("match.report.onlyGoals") }}</p>
     </AppCard>
     <StickyCta above-nav>
-      <AppButton variant="filled" block @click="router.push('/home')">
+      <AppButton variant="filled" block @click="goHome">
         {{ t("common.continue") }}
       </AppButton>
     </StickyCta>

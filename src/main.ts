@@ -6,6 +6,8 @@ import router from "./router"
 import App from "./App.vue"
 import i18n from "./i18n"
 import { initPush } from "./composables/usePush"
+import { initAppOpenAd } from "./composables/useAppOpenAd"
+import { initAdClock } from "./lib/ads"
 import { idbStorage } from "./lib/idbStorage"
 import { useSettingsStore } from "./modules/settings/store"
 
@@ -41,6 +43,9 @@ async function bootstrap() {
   app.mount("#app")
 
   void initPush()
+  // No ad network loads at launch (see lib/ads.ts): only the clock starts.
+  initAdClock()
+  initAppOpenAd()
 }
 
 void bootstrap()

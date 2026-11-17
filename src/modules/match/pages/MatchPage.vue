@@ -56,11 +56,13 @@ import { resultLetter } from "@/modules/core/utils/format"
 import { useHaptic } from "@/composables/useHaptic"
 import { showConfirm } from "@/composables/useDialog"
 import { headToHead } from "@/modules/nations/utils/headToHead"
+import { useAdMoments } from "@/composables/useAdMoments"
 
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const world = useWorldStore()
+const { onMatchPlayed } = useAdMoments()
 const settings = useSettingsStore()
 const haptic = useHaptic()
 
@@ -301,6 +303,7 @@ function commit(m: NonNullable<typeof match.value>, f: NonNullable<typeof fixtur
   committed = true
   try {
     world.finishUserMatch(f, buildReport(m))
+    onMatchPlayed(f.id)
   } catch (e) {
     console.error(e)
   }

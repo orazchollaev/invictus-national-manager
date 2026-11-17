@@ -18,11 +18,13 @@ import {
 } from "@/modules/career/components/review"
 import { useWorldStore } from "@/modules/world/store"
 import { formatDate } from "@/i18n/dates"
+import { useAdMoments } from "@/composables/useAdMoments"
 
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const world = useWorldStore()
+const { onReviewClosed } = useAdMoments()
 
 const id = computed(() => String(route.params.id))
 const review = world.derive(
@@ -69,9 +71,11 @@ const contract = computed(() => {
 
 function done() {
   if (!pending.value) return router.back()
+  const verdict = review.value?.verdict
   world.seenReview()
   const sacked = world.world?.state.pendingSacked
   router.replace(sacked ? "/career/farewell" : "/home")
+  if (verdict) onReviewClosed(sacked ? "sacked" : verdict)
 }
 </script>
 
