@@ -1,5 +1,46 @@
 # Changelog
 
+## [0.2.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.1.1...v0.2.0) (2026-11-17)
+
+### 🚀 New Features
+
+- **career:** add challenge careers with a goal and a deadline ([df165e8](https://github.com/orazchollaev/invictus-national-manager/commit/df165e840586d16272d626c0b9b80ada00822879))
+- **career:** set a FIFA ranking objective when no competition is at stake ([0625382](https://github.com/orazchollaev/invictus-national-manager/commit/0625382a5c3e0256bea780283f8af3bc9538c4a6))
+- **career:** start a new game on the nationality of the device's language ([d89c36e](https://github.com/orazchollaev/invictus-national-manager/commit/d89c36e82f1d5daff1a9acff7d2dc7d5c47123c5))
+- **core:** add a short how-to-play guide shown on the first career and from More ([e12f33e](https://github.com/orazchollaev/invictus-national-manager/commit/e12f33ec93b84591a7075802b253e63db1d987b1))
+- **home:** pick how far Continue goes right above it and drop the per-day wait ([c573dc4](https://github.com/orazchollaev/invictus-national-manager/commit/c573dc44754f129c031a01769682ff27bfb1caa3))
+- **nav:** solid floating icon nav with round active indicator ([3178c03](https://github.com/orazchollaev/invictus-national-manager/commit/3178c03f105bb7eef989836d18463caf2f43884d))
+- **players:** dual nationals you can win over, and rivals who court yours ([7e5e45c](https://github.com/orazchollaev/invictus-national-manager/commit/7e5e45c7647430bd75d2f0aa7cbca321a6db6e29))
+- **press:** hold a press conference after matches that matter ([30dbd61](https://github.com/orazchollaev/invictus-national-manager/commit/30dbd617af44eb1e3321fd74ab31a8200881ad25))
+- **saves:** export a save to a file and import it into an empty slot ([6f637e3](https://github.com/orazchollaev/invictus-national-manager/commit/6f637e34b526ed5f145e24eadedcd7110831c5de))
+- **squad:** talk to your players: praise, encourage, promise a place, warn, or ask them back ([6156aa5](https://github.com/orazchollaev/invictus-national-manager/commit/6156aa5aa33110d3dee4dfb2b7e449b1b2c8f5de))
+- **staff:** hire backroom staff within the federation's budget ([71b21fa](https://github.com/orazchollaev/invictus-national-manager/commit/71b21fa829a92ab0556334cc10d566f715bc07ab))
+
+### 🐛 Bug Fixes
+
+- **android:** close overlays on back and save before exiting ([d212637](https://github.com/orazchollaev/invictus-national-manager/commit/d2126378dfea66045c77e58d3a22b097a455dec4))
+- **career:** clear the old nation's call-up and eleven when changing jobs ([4f07bac](https://github.com/orazchollaev/invictus-national-manager/commit/4f07bac9b0b1f35fbd7d096a8fd79a82c05b0ecd))
+- **career:** never ask a host nation to qualify for its own finals ([95280f2](https://github.com/orazchollaev/invictus-national-manager/commit/95280f29d333439cb99e3a111c9bb19bad3673e3))
+- **i18n:** translate result letters, goal tags and the disclaimer, and format numbers per language ([e8e8b05](https://github.com/orazchollaev/invictus-national-manager/commit/e8e8b0515578c1bcbd35a8be4d55edc914d0b259))
+- **match:** keep the result when leaving a finished match ([50c1584](https://github.com/orazchollaev/invictus-national-manager/commit/50c15848d156901ec9578f77607c591383fb73e6))
+- **press:** ask after big matches only and never stop the calendar ([997841a](https://github.com/orazchollaev/invictus-national-manager/commit/997841a8a8d07c01d187991530abe7a06297bab6))
+- **push:** ask for notification permission once a career is open, not at launch ([6d07239](https://github.com/orazchollaev/invictus-national-manager/commit/6d07239cfe7fc841ad4f113453ddf6634994bfca))
+- **saves:** report failed saves and confirm a manual save ([cad227c](https://github.com/orazchollaev/invictus-national-manager/commit/cad227c44cc41fdf76c23fc5c2a191c8975d31d4))
+- **saves:** stop resuming a save that cannot be opened and offer to delete it ([fe41c0c](https://github.com/orazchollaev/invictus-national-manager/commit/fe41c0c7c3023c3456233650b288c4fac2f33d8e))
+- **squad:** keep injured players out of the call-up and never demand more than are available ([3784832](https://github.com/orazchollaev/invictus-national-manager/commit/37848328d9d1cc8badbcce3cce4b5944bfee6372))
+
+### 🔧 Maintenance
+
+- bump gradle version ([d08aff3](https://github.com/orazchollaev/invictus-national-manager/commit/d08aff3709777d8c797355a3f80d0015b9b03547))
+
+### 🎨 Styles
+
+- **header:** make the app header solid ([f2492e1](https://github.com/orazchollaev/invictus-national-manager/commit/f2492e160e68ece604b41d25cfc685a7c8884ec2))
+
+### ✅ Tests
+
+- **staff:** type the injury fixture ([fd7da6b](https://github.com/orazchollaev/invictus-national-manager/commit/fd7da6bb9e8fa258e5b8cf8aff479786ecee63e8))
+
 ## [0.1.1](https://github.com/orazchollaev/invictus-national-manager/compare/v0.1.0...v0.1.1) (2026-11-14)
 
 ### 🚀 New Features
