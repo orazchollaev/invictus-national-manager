@@ -18,6 +18,7 @@ import { AppButton, AppButtonGroup, AppSectionHeader } from "@/components/ui"
 import { GuideSheet, PageShell, StickyCta } from "@/modules/core/components"
 import {
   ChallengeCard,
+  DeskPanel,
   GroupSnapshot,
   MatchStrip,
   NextMatchCard,
@@ -225,6 +226,7 @@ const cta = computed(() => {
     <template v-if="me">
       <MatchStrip />
       <GroupSnapshot />
+      <DeskPanel />
     </template>
 
     <section v-if="waiting.length" class="panel waiting">

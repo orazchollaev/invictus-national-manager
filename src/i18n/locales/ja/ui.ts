@@ -264,6 +264,26 @@ const ja: typeof en = {
     deleteSave: "セーブを削除",
   },
   core: {
+    desk: {
+      title: "あなたの机の上",
+      staff: {
+        title: "スタッフの空きポスト：{n}",
+        hint: "アシスタント、GKコーチ、フィジカルコーチ、スカウトを雇おう。",
+      },
+      talk: { title: "{name}の士気が下がっている", hint: "あなたの一言で立ち直るかもしれない。" },
+      comeback: {
+        title: "{name}が代表に戻るかもしれない",
+        hint: "代表引退した選手だ。復帰を頼んでみよう。",
+      },
+      eligible: {
+        title: "あなたの国でプレーできる二重国籍の選手：{n}",
+        hint: "{name}らはまだあなたの国を選べる。",
+      },
+      promises: {
+        title: "招集を約束した選手：{n}",
+        hint: "今回の招集で約束を守ろう。破れば忘れられない。",
+      },
+    },
     notFound: "ページが見つかりません",
     home: {
       draw: "組み合わせ抽選",

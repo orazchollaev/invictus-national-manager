@@ -268,6 +268,29 @@ const ptBR: typeof en = {
     deleteSave: "Excluir jogo salvo",
   },
   core: {
+    desk: {
+      title: "Na sua mesa",
+      staff: {
+        title: "Cargos vagos na comissão técnica: {n}",
+        hint: "Contrate um auxiliar, um preparador de goleiros, um preparador físico e um olheiro.",
+      },
+      talk: {
+        title: "{name} está com o moral baixo",
+        hint: "Uma conversa com você pode animá-lo.",
+      },
+      comeback: {
+        title: "{name} pode voltar",
+        hint: "Ele se aposentou da seleção. Peça que volte.",
+      },
+      eligible: {
+        title: "Jogadores com dupla nacionalidade que podem jogar por você: {n}",
+        hint: "{name} e outros ainda podem escolher sua seleção.",
+      },
+      promises: {
+        title: "Jogadores a quem você prometeu vaga: {n}",
+        hint: "Cumpra a palavra nesta convocação, ou eles não vão esquecer.",
+      },
+    },
     notFound: "Página não encontrada",
     home: {
       draw: "Sorteio",

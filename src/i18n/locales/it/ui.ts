@@ -271,6 +271,26 @@ const it: typeof en = {
     deleteSave: "Elimina salvataggio",
   },
   core: {
+    desk: {
+      title: "Sulla tua scrivania",
+      staff: {
+        title: "Ruoli vacanti nello staff: {n}",
+        hint: "Ingaggia un vice, un preparatore dei portieri, un preparatore atletico e un osservatore.",
+      },
+      talk: { title: "{name} ha il morale a terra", hint: "Una tua parola può tirarlo su." },
+      comeback: {
+        title: "{name} potrebbe tornare",
+        hint: "Ha lasciato la nazionale. Chiedigli di tornare.",
+      },
+      eligible: {
+        title: "Doppi passaporti che potrebbero giocare per te: {n}",
+        hint: "{name} e altri possono ancora scegliere la tua nazionale.",
+      },
+      promises: {
+        title: "Giocatori a cui hai promesso un posto: {n}",
+        hint: "Mantieni la parola in questa convocazione, o non lo dimenticheranno.",
+      },
+    },
     notFound: "Pagina non trovata",
     home: {
       draw: "Sorteggio",

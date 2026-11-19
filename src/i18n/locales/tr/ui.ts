@@ -267,6 +267,26 @@ const tr: typeof en = {
     deleteSave: "Kaydı sil",
   },
   core: {
+    desk: {
+      title: "Masandakiler",
+      staff: {
+        title: "Teknik kadroda boş görev: {n}",
+        hint: "Yardımcı antrenör, kaleci antrenörü, kondisyoner ve gözlemci tut.",
+      },
+      talk: { title: "{name} morali bozuk", hint: "Seninle bir konuşma onu toparlayabilir." },
+      comeback: {
+        title: "{name} geri dönebilir",
+        hint: "Milli takımı bıraktı. Geri dönmesini iste.",
+      },
+      eligible: {
+        title: "Sana oynayabilecek çifte vatandaş: {n}",
+        hint: "{name} ve diğerleri hâlâ seni seçebilir.",
+      },
+      promises: {
+        title: "Kadro sözü verdiğin oyuncu: {n}",
+        hint: "Bu kadroda sözünü tut, yoksa unutmazlar.",
+      },
+    },
     notFound: "Sayfa bulunamadı",
     home: {
       draw: "Kura",

@@ -269,6 +269,29 @@ const vi: typeof en = {
     deleteSave: "Xóa bản lưu",
   },
   core: {
+    desk: {
+      title: "Trên bàn của bạn",
+      staff: {
+        title: "Vị trí trống trong ban huấn luyện: {n}",
+        hint: "Tuyển trợ lý, HLV thủ môn, HLV thể lực và tuyển trạch viên.",
+      },
+      talk: {
+        title: "{name} đang sa sút tinh thần",
+        hint: "Một lời từ bạn có thể vực anh ấy dậy.",
+      },
+      comeback: {
+        title: "{name} có thể trở lại",
+        hint: "Anh ấy đã giã từ đội tuyển. Hãy mời anh ấy trở lại.",
+      },
+      eligible: {
+        title: "Cầu thủ hai quốc tịch có thể khoác áo đội bạn: {n}",
+        hint: "{name} và những người khác vẫn có thể chọn đội của bạn.",
+      },
+      promises: {
+        title: "Cầu thủ bạn đã hứa cho một suất: {n}",
+        hint: "Hãy giữ lời ở đợt triệu tập này, nếu không họ sẽ không quên.",
+      },
+    },
     notFound: "Không tìm thấy trang",
     home: {
       draw: "Bốc thăm",

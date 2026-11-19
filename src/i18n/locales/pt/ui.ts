@@ -269,6 +269,26 @@ const pt: typeof en = {
     deleteSave: "Apagar jogo guardado",
   },
   core: {
+    desk: {
+      title: "Na sua secretária",
+      staff: {
+        title: "Cargos vagos na equipa técnica: {n}",
+        hint: "Contrate um adjunto, um treinador de guarda-redes, um preparador físico e um olheiro.",
+      },
+      talk: { title: "{name} está com o moral em baixo", hint: "Uma palavra sua pode animá-lo." },
+      comeback: {
+        title: "{name} pode voltar",
+        hint: "Retirou-se da seleção. Peça-lhe que regresse.",
+      },
+      eligible: {
+        title: "Jogadores com dupla nacionalidade que podem jogar por si: {n}",
+        hint: "{name} e outros ainda podem escolher a sua seleção.",
+      },
+      promises: {
+        title: "Jogadores a quem prometeu um lugar: {n}",
+        hint: "Cumpra a palavra nesta convocatória, ou não vão esquecer.",
+      },
+    },
     notFound: "Página não encontrada",
     home: {
       draw: "Sorteio",

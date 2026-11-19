@@ -268,6 +268,29 @@ const id: typeof en = {
     deleteSave: "Hapus simpanan",
   },
   core: {
+    desk: {
+      title: "Di mejamu",
+      staff: {
+        title: "Posisi kosong di staf pelatih: {n}",
+        hint: "Rekrut asisten, pelatih kiper, pelatih fisik, dan pemandu bakat.",
+      },
+      talk: {
+        title: "Moral {name} sedang turun",
+        hint: "Sepatah kata darimu bisa membangkitkannya.",
+      },
+      comeback: {
+        title: "{name} bisa kembali",
+        hint: "Ia sudah pensiun dari timnas. Minta ia kembali.",
+      },
+      eligible: {
+        title: "Pemain berkewarganegaraan ganda yang bisa membelamu: {n}",
+        hint: "{name} dan lainnya masih bisa memilih timmu.",
+      },
+      promises: {
+        title: "Pemain yang kamu janjikan tempat: {n}",
+        hint: "Tepati janjimu di skuad ini, atau mereka tidak akan lupa.",
+      },
+    },
     notFound: "Halaman tidak ditemukan",
     home: {
       draw: "Undian",

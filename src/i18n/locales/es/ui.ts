@@ -269,6 +269,26 @@ const es: typeof en = {
     deleteSave: "Borrar partida",
   },
   core: {
+    desk: {
+      title: "En tu mesa",
+      staff: {
+        title: "Puestos vacíos en el cuerpo técnico: {n}",
+        hint: "Contrata a un segundo entrenador, un entrenador de porteros, un preparador físico y un ojeador.",
+      },
+      talk: { title: "{name} tiene la moral baja", hint: "Unas palabras tuyas pueden animarlo." },
+      comeback: {
+        title: "{name} podría volver",
+        hint: "Se retiró de la selección. Pídele que vuelva.",
+      },
+      eligible: {
+        title: "Jugadores con doble nacionalidad que podrían jugar contigo: {n}",
+        hint: "{name} y otros aún pueden elegir tu selección.",
+      },
+      promises: {
+        title: "Jugadores a los que prometiste un sitio: {n}",
+        hint: "Cumple tu palabra en esta convocatoria o no lo olvidarán.",
+      },
+    },
     notFound: "Página no encontrada",
     home: {
       draw: "Sorteo",

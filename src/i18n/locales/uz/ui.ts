@@ -271,6 +271,29 @@ const uz: typeof en = {
     deleteSave: "Saqlanganini o‘chirish",
   },
   core: {
+    desk: {
+      title: "Stolingizda",
+      staff: {
+        title: "Murabbiylar shtabidagi bo‘sh lavozimlar: {n}",
+        hint: "Yordamchi, darvozabonlar murabbiyi, jismoniy tayyorgarlik murabbiyi va skaut yollang.",
+      },
+      talk: {
+        title: "{name}ning ruhiyati tushgan",
+        hint: "Siz bilan suhbat uni ko‘tarishi mumkin.",
+      },
+      comeback: {
+        title: "{name} qaytishi mumkin",
+        hint: "U terma jamoadan ketgan. Qaytishini so‘rang.",
+      },
+      eligible: {
+        title: "Siz uchun o‘ynashi mumkin bo‘lgan ikki fuqarolikdagi o‘yinchilar: {n}",
+        hint: "{name} va boshqalar hali sizning jamoangizni tanlashi mumkin.",
+      },
+      promises: {
+        title: "O‘rin va’da qilgan o‘yinchilaringiz: {n}",
+        hint: "Shu tarkibda va’dangizni bajaring, aks holda unutishmaydi.",
+      },
+    },
     notFound: "Sahifa topilmadi",
     home: {
       draw: "Qur'a",

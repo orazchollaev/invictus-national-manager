@@ -266,6 +266,26 @@ const ko: typeof en = {
     deleteSave: "저장 삭제",
   },
   core: {
+    desk: {
+      title: "당신의 책상 위",
+      staff: {
+        title: "코칭스태프 공석: {n}",
+        hint: "수석코치, 골키퍼 코치, 피지컬 코치, 스카우트를 고용하세요.",
+      },
+      talk: { title: "{name}의 사기가 떨어졌다", hint: "당신의 한마디가 그를 일으킬 수 있다." },
+      comeback: {
+        title: "{name}이(가) 돌아올 수 있다",
+        hint: "대표팀에서 은퇴한 선수다. 복귀를 요청해 보세요.",
+      },
+      eligible: {
+        title: "당신의 팀에서 뛸 수 있는 이중국적 선수: {n}",
+        hint: "{name} 등은 아직 당신의 팀을 선택할 수 있다.",
+      },
+      promises: {
+        title: "자리를 약속한 선수: {n}",
+        hint: "이번 소집에서 약속을 지키세요. 아니면 잊지 않을 것이다.",
+      },
+    },
     notFound: "페이지를 찾을 수 없습니다",
     home: {
       draw: "조 추첨",

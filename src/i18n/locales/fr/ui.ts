@@ -271,6 +271,26 @@ const fr: typeof en = {
     deleteSave: "Supprimer la sauvegarde",
   },
   core: {
+    desk: {
+      title: "Sur ton bureau",
+      staff: {
+        title: "Postes vacants dans le staff : {n}",
+        hint: "Recrute un adjoint, un entraîneur des gardiens, un préparateur physique et un recruteur.",
+      },
+      talk: { title: "{name} a le moral en berne", hint: "Un mot de ta part peut le relancer." },
+      comeback: {
+        title: "{name} pourrait revenir",
+        hint: "Il a pris sa retraite internationale. Demande-lui de revenir.",
+      },
+      eligible: {
+        title: "Binationaux qui pourraient jouer pour toi : {n}",
+        hint: "{name} et d'autres peuvent encore choisir ta sélection.",
+      },
+      promises: {
+        title: "Joueurs à qui tu as promis une place : {n}",
+        hint: "Tiens parole pour ce groupe, sinon ils ne l'oublieront pas.",
+      },
+    },
     notFound: "Page introuvable",
     home: {
       draw: "Tirage",

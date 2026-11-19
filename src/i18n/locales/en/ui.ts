@@ -265,6 +265,26 @@ export default {
     deleteSave: "Delete save",
   },
   core: {
+    desk: {
+      title: "On your desk",
+      staff: {
+        title: "Empty posts in your backroom: {n}",
+        hint: "Hire an assistant, a goalkeeping coach, a fitness coach and a scout.",
+      },
+      talk: { title: "{name} is low on morale", hint: "A word from you can lift him." },
+      comeback: {
+        title: "{name} could come back",
+        hint: "He has retired from international football. Ask him to return.",
+      },
+      eligible: {
+        title: "Dual nationals who could play for you: {n}",
+        hint: "{name} and others can still choose your side.",
+      },
+      promises: {
+        title: "Players you promised a place: {n}",
+        hint: "Keep your word in this squad, or they will not forget it.",
+      },
+    },
     notFound: "Page not found",
     home: {
       draw: "Draw",

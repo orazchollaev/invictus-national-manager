@@ -269,6 +269,26 @@ const de: typeof en = {
     deleteSave: "Spielstand löschen",
   },
   core: {
+    desk: {
+      title: "Auf deinem Schreibtisch",
+      staff: {
+        title: "Unbesetzte Posten im Trainerstab: {n}",
+        hint: "Stelle einen Co-Trainer, einen Torwarttrainer, einen Fitnesstrainer und einen Scout ein.",
+      },
+      talk: { title: "{name} ist niedergeschlagen", hint: "Ein Wort von dir kann ihn aufbauen." },
+      comeback: {
+        title: "{name} könnte zurückkehren",
+        hint: "Er ist aus der Nationalmannschaft zurückgetreten. Bitte ihn um ein Comeback.",
+      },
+      eligible: {
+        title: "Doppelstaatler, die für dich spielen könnten: {n}",
+        hint: "{name} und andere können sich noch für dein Land entscheiden.",
+      },
+      promises: {
+        title: "Spieler, denen du einen Platz versprochen hast: {n}",
+        hint: "Halte in diesem Kader dein Wort, sonst vergessen sie es nicht.",
+      },
+    },
     notFound: "Seite nicht gefunden",
     home: {
       draw: "Auslosung",

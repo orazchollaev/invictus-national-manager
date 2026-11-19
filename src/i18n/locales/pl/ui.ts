@@ -268,6 +268,26 @@ const pl: typeof en = {
     deleteSave: "Usuń zapis",
   },
   core: {
+    desk: {
+      title: "Na twoim biurku",
+      staff: {
+        title: "Wolne stanowiska w sztabie: {n}",
+        hint: "Zatrudnij asystenta, trenera bramkarzy, trenera przygotowania fizycznego i skauta.",
+      },
+      talk: { title: "{name} ma niskie morale", hint: "Twoje słowo może go podbudować." },
+      comeback: {
+        title: "{name} może wrócić",
+        hint: "Zakończył karierę reprezentacyjną. Poproś go o powrót.",
+      },
+      eligible: {
+        title: "Zawodnicy z podwójnym obywatelstwem, którzy mogą grać dla ciebie: {n}",
+        hint: "{name} i inni wciąż mogą wybrać twoją reprezentację.",
+      },
+      promises: {
+        title: "Zawodnicy, którym obiecałeś miejsce: {n}",
+        hint: "Dotrzymaj słowa w tej kadrze, inaczej nie zapomną.",
+      },
+    },
     notFound: "Nie znaleziono strony",
     home: {
       draw: "Losowanie",

@@ -269,6 +269,29 @@ const nl: typeof en = {
     deleteSave: "Opslag verwijderen",
   },
   core: {
+    desk: {
+      title: "Op je bureau",
+      staff: {
+        title: "Lege posten in je staf: {n}",
+        hint: "Neem een assistent, een keeperstrainer, een fysiektrainer en een scout aan.",
+      },
+      talk: {
+        title: "{name} zit niet lekker in zijn vel",
+        hint: "Een woord van jou kan hem oppeppen.",
+      },
+      comeback: {
+        title: "{name} zou terug kunnen komen",
+        hint: "Hij is gestopt als international. Vraag hem terug te keren.",
+      },
+      eligible: {
+        title: "Spelers met een dubbele nationaliteit die voor jou kunnen spelen: {n}",
+        hint: "{name} en anderen kunnen nog voor jouw land kiezen.",
+      },
+      promises: {
+        title: "Spelers aan wie je een plek beloofde: {n}",
+        hint: "Houd je woord in deze selectie, anders vergeten ze het niet.",
+      },
+    },
     notFound: "Pagina niet gevonden",
     home: {
       draw: "Loting",
