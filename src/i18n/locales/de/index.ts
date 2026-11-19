@@ -3,10 +3,11 @@ import meta from "./meta"
 import commentary from "./commentary"
 import engine from "./engine"
 import ui from "./ui"
+import { mergeMessages } from "../merge"
 
 const de: LocaleModule = {
   ...meta,
-  messages: { ...ui, ...engine },
+  messages: mergeMessages(ui, engine),
   commentary,
 }
 

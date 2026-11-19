@@ -8,6 +8,8 @@ import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/engi
 import { numText, type Msg, type Text } from "@/engine/text"
 import { i18n, loadLocale, LOCALES, setLocale } from "@/i18n"
 import { resolveText } from "@/i18n/text"
+import enUi from "@/i18n/locales/en/ui"
+import enEngine from "@/i18n/locales/en/engine"
 
 type Tree = { [k: string]: string | Tree }
 
@@ -27,6 +29,12 @@ beforeAll(() => Promise.all(LOCALES.map((l) => loadLocale(l.value))))
 
 describe("locales", () => {
   const en = messages("en")
+
+  it("keeps every screen and engine message when merging them", () => {
+    // A section both define (talk, heritage, challenge) must keep the keys of both.
+    const keys = [...Object.keys(flatten(enUi as Tree)), ...Object.keys(flatten(enEngine as Tree))]
+    expect(keys.filter((k) => !(k in en))).toEqual([])
+  })
 
   for (const { value: code } of LOCALES.filter((l) => l.value !== "en")) {
     it(`${code} translates every message, with the same placeholders`, () => {
