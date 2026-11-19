@@ -447,6 +447,14 @@ const pt: typeof en = {
           title: "Dia de jogo",
           body: "Defina o onze e a tática em Elenco → Tática. Veja o jogo em direto, mude ao intervalo ou fique com o resultado rápido.",
         },
+        desk: {
+          title: "Entre jogos",
+          body: "Na maior parte do ano não há jogos. Veja Na sua secretária no Início: mostra o que pode fazer agora — contratar equipa técnica, falar com jogadores, convencer jogadores com dupla nacionalidade.",
+        },
+        players: {
+          title: "Os seus jogadores são pessoas",
+          body: "Abra um jogador para falar com ele: elogio, promessa de um lugar ou aviso. Em Plantel encontra também as promessas, os jogadores com dupla nacionalidade, a equipa técnica e os sub-21.",
+        },
         board: {
           title: "A federação está atenta",
           body: "A federação define objetivos para cada competição; veja-os na página Carreira. Cumpra-os e a confiança cresce; falhe vezes demais e perde o lugar.",

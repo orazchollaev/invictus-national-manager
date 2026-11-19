@@ -451,6 +451,14 @@ const uz: typeof en = {
           title: "O‘yin kuni",
           body: "Asosiy tarkib va taktikani Tarkib → Taktika bo‘limida belgilang. O‘yinni jonli kuzating, tanaffusda o‘zgartiring yoki tezkor natijani oling.",
         },
+        desk: {
+          title: "O‘yinlar oralig‘ida",
+          body: "Yilning ko‘p qismida o‘yin bo‘lmaydi. Bosh sahifadagi Stolingizda bo‘limiga qarang: hozir nima qilish mumkinligi yozilgan — shtab yollash, o‘yinchilar bilan gaplashish, ikki fuqarolikdagi o‘yinchilarni ko‘ndirish.",
+        },
+        players: {
+          title: "O‘yinchilaringiz ham inson",
+          body: "O‘yinchini ochib, u bilan gaplashing: maqtov, o‘rin va’dasi yoki ogohlantirish. Tarkib bo‘limida yoshlar, ikki fuqarolikdagi o‘yinchilar, shtabingiz va U21 ham bor.",
+        },
         board: {
           title: "Federatsiya kuzatmoqda",
           body: "Federatsiya har bir musobaqa uchun maqsad qo‘yadi — ular Karyera sahifasida. Bajarsangiz ishonch ortadi; tez-tez bajarmasangiz, ishdan ketasiz.",

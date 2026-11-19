@@ -448,6 +448,14 @@ const de: typeof en = {
           title: "Spieltag",
           body: "Lege Startelf und Taktik unter Kader → Taktik fest. Verfolge das Spiel live, ändere zur Pause etwas oder nimm das schnelle Ergebnis.",
         },
+        desk: {
+          title: "Zwischen den Spielen",
+          body: "Die meiste Zeit des Jahres ist kein Spiel. Schau auf der Startseite unter Auf deinem Schreibtisch: Dort steht, was du jetzt tun kannst — Trainerstab einstellen, mit Spielern reden, Doppelstaatler überzeugen.",
+        },
+        players: {
+          title: "Deine Spieler sind Menschen",
+          body: "Öffne einen Spieler, um mit ihm zu reden: Lob, das Versprechen eines Platzes oder eine Warnung. Unter Kader findest du auch deine Talente, Doppelstaatler, deinen Trainerstab und die U21.",
+        },
         board: {
           title: "Der Verband schaut zu",
           body: "Der Verband setzt für jeden Wettbewerb Ziele – du findest sie auf der Karriereseite. Erfüllst du sie, wächst das Vertrauen; scheiterst du zu oft, bist du den Job los.",

@@ -449,6 +449,14 @@ const vi: typeof en = {
           title: "Ngày thi đấu",
           body: "Đặt đội hình và chiến thuật ở Đội hình → Chiến thuật. Xem trực tiếp, điều chỉnh giữa hiệp hoặc lấy kết quả nhanh.",
         },
+        desk: {
+          title: "Giữa các trận đấu",
+          body: "Phần lớn thời gian trong năm không có trận nào. Xem mục Trên bàn của bạn ở Trang chủ: những gì bạn có thể làm ngay — tuyển ban huấn luyện, trò chuyện với cầu thủ, thuyết phục cầu thủ hai quốc tịch.",
+        },
+        players: {
+          title: "Cầu thủ cũng là con người",
+          body: "Mở một cầu thủ để trò chuyện: khen ngợi, hứa một suất hoặc cảnh báo. Trong Đội hình bạn còn thấy các tài năng trẻ, cầu thủ hai quốc tịch, ban huấn luyện và đội U21.",
+        },
         board: {
           title: "Liên đoàn đang theo dõi",
           body: "Liên đoàn đặt mục tiêu cho từng giải, xem ở trang Sự nghiệp. Đạt được thì niềm tin tăng; thất bại quá nhiều bạn sẽ mất ghế.",

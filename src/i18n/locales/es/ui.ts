@@ -447,6 +447,14 @@ const es: typeof en = {
           title: "Día de partido",
           body: "Define tu once y tu táctica en Plantilla → Tácticas. Mira el partido en directo, haz cambios en el descanso o toma el resultado rápido.",
         },
+        desk: {
+          title: "Entre partidos",
+          body: "La mayor parte del año no hay partidos. Mira En tu mesa en Inicio: muestra lo que puedes hacer ahora — fichar cuerpo técnico, hablar con jugadores, convencer a jugadores con doble nacionalidad.",
+        },
+        players: {
+          title: "Tus jugadores son personas",
+          body: "Abre un jugador para hablar con él: un elogio, la promesa de un sitio o una advertencia. En Plantilla también encontrarás las promesas, los jugadores con doble nacionalidad, tu cuerpo técnico y la sub-21.",
+        },
         board: {
           title: "La federación te observa",
           body: "La federación fija objetivos para cada competición; los verás en la página Carrera. Si los cumples, crece su confianza; si fallas demasiado, te quedas sin trabajo.",

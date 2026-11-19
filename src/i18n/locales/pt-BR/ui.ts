@@ -449,6 +449,14 @@ const ptBR: typeof en = {
           title: "Dia de jogo",
           body: "Defina o time titular e a tática em Elenco → Tática. Assista ao vivo, mexa no intervalo ou pegue o resultado rápido.",
         },
+        desk: {
+          title: "Entre os jogos",
+          body: "Na maior parte do ano não há jogos. Veja Na sua mesa no Início: mostra o que você pode fazer agora — contratar a comissão técnica, conversar com jogadores, convencer jogadores com dupla nacionalidade.",
+        },
+        players: {
+          title: "Seus jogadores são pessoas",
+          body: "Abra um jogador para conversar com ele: elogio, promessa de vaga ou advertência. Em Elenco você também encontra as promessas, os jogadores com dupla nacionalidade, a comissão técnica e o sub-21.",
+        },
         board: {
           title: "A federação está de olho",
           body: "A federação define metas para cada competição; veja na página Carreira. Cumpra e a confiança cresce; falhe demais e você perde o emprego.",

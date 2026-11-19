@@ -445,6 +445,14 @@ const pl: typeof en = {
           title: "Dzień meczowy",
           body: "Ustal skład i taktykę w Kadra → Taktyka. Oglądaj mecz na żywo, zmieniaj w przerwie albo weź szybki wynik.",
         },
+        desk: {
+          title: "Między meczami",
+          body: "Przez większość roku nie ma meczów. Zajrzyj do Na twoim biurku na ekranie głównym: znajdziesz tam, co możesz zrobić teraz — zatrudnić sztab, porozmawiać z zawodnikami, przekonać graczy z podwójnym obywatelstwem.",
+        },
+        players: {
+          title: "Twoi zawodnicy to ludzie",
+          body: "Otwórz zawodnika, aby z nim porozmawiać: pochwała, obietnica miejsca albo ostrzeżenie. W Kadrze znajdziesz też talenty, graczy z podwójnym obywatelstwem, swój sztab i kadrę U21.",
+        },
         board: {
           title: "Federacja patrzy",
           body: "Federacja wyznacza cele na każde rozgrywki — znajdziesz je na stronie Kariera. Realizuj je, a zaufanie rośnie; zawodź zbyt często, a stracisz posadę.",

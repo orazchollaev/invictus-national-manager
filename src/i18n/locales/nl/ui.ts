@@ -451,6 +451,14 @@ const nl: typeof en = {
           title: "Wedstrijddag",
           body: "Stel je elftal en tactiek in bij Selectie → Tactiek. Volg de wedstrijd live, wissel in de rust of neem de snelle uitslag.",
         },
+        desk: {
+          title: "Tussen de wedstrijden",
+          body: "Het grootste deel van het jaar is er geen wedstrijd. Kijk bij Op je bureau op Home: daar staat wat je nu kunt doen — staf aannemen, met spelers praten, spelers met een dubbele nationaliteit overhalen.",
+        },
+        players: {
+          title: "Je spelers zijn mensen",
+          body: "Open een speler om met hem te praten: lof, de belofte van een plek of een waarschuwing. Onder Selectie vind je ook je talenten, spelers met een dubbele nationaliteit, je staf en de U21.",
+        },
         board: {
           title: "De bond kijkt mee",
           body: "De bond stelt doelen voor elk toernooi; je ziet ze op de Carrièrepagina. Haal ze en het vertrouwen groeit; faal je te vaak, dan ben je je baan kwijt.",

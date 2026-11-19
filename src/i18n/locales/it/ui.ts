@@ -449,6 +449,14 @@ const it: typeof en = {
           title: "Giorno di partita",
           body: "Imposta undici e tattica in Rosa → Tattica. Segui la partita dal vivo, cambia qualcosa all’intervallo o prendi il risultato rapido.",
         },
+        desk: {
+          title: "Tra una partita e l'altra",
+          body: "Per gran parte dell'anno non si gioca. Guarda Sulla tua scrivania nella Home: mostra cosa puoi fare ora — ingaggiare lo staff, parlare con i giocatori, convincere i doppi passaporti.",
+        },
+        players: {
+          title: "I tuoi giocatori sono persone",
+          body: "Apri un giocatore per parlargli: un elogio, la promessa di un posto o un avvertimento. In Rosa trovi anche i giovani, i doppi passaporti che possono ancora sceglierti, lo staff e l'Under 21.",
+        },
         board: {
           title: "La federazione ti osserva",
           body: "La federazione fissa obiettivi per ogni competizione: li trovi nella pagina Carriera. Raggiungili e la fiducia cresce; fallisci troppo spesso e perdi il posto.",

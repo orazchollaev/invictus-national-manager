@@ -442,6 +442,14 @@ export default {
           title: "Match day",
           body: "Set your eleven and tactics under Squad → Tactics. Watch the match live, change things at half-time, or take the quick result.",
         },
+        desk: {
+          title: "Between matches",
+          body: "Most of the year there is no match. Check On your desk on Home: it lists what you can do now — hire backroom staff, talk to players, win over dual nationals.",
+        },
+        players: {
+          title: "Your players are people",
+          body: "Open a player to talk to him: praise, a promise of a place or a warning. Under Squad you also find your prospects, dual nationals who could still choose you, your staff and the under-21s.",
+        },
         board: {
           title: "The board is watching",
           body: "The federation sets objectives for every competition — see them on the Career page. Meet them and its confidence grows; fail too often and you are out of a job.",

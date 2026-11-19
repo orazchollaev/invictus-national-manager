@@ -447,6 +447,14 @@ const id: typeof en = {
           title: "Hari pertandingan",
           body: "Atur susunan pemain dan taktik di Skuad → Taktik. Tonton laga secara langsung, ubah saat jeda, atau ambil hasil cepat.",
         },
+        desk: {
+          title: "Di antara pertandingan",
+          body: "Sebagian besar tahun tidak ada pertandingan. Lihat Di mejamu di Beranda: isinya hal yang bisa kamu lakukan sekarang — merekrut staf, berbicara dengan pemain, meyakinkan pemain berkewarganegaraan ganda.",
+        },
+        players: {
+          title: "Pemainmu juga manusia",
+          body: "Buka pemain untuk berbicara dengannya: pujian, janji tempat, atau peringatan. Di Skuad kamu juga menemukan pemain muda, pemain berkewarganegaraan ganda, stafmu, dan U-21.",
+        },
         board: {
           title: "Federasi mengawasi",
           body: "Federasi memasang target untuk setiap kompetisi; lihat di halaman Karier. Penuhi dan kepercayaan naik; terlalu sering gagal dan kamu kehilangan pekerjaan.",

@@ -445,6 +445,14 @@ const tr: typeof en = {
           title: "Maç günü",
           body: "İlk 11'ini ve taktiğini Kadro → Taktik ekranından kur. Maçı canlı izle, devre arasında değişiklik yap ya da hızlı sonucu al.",
         },
+        desk: {
+          title: "Maçların arasında",
+          body: "Yılın çoğunda maç yok. Ana sayfadaki Masandakiler bölümüne bak: şu an yapabileceklerini listeler — teknik kadro tut, oyuncularla konuş, çifte vatandaşları ikna et.",
+        },
+        players: {
+          title: "Oyuncuların da insan",
+          body: "Bir oyuncuyu açıp onunla konuş: övgü, kadro sözü ya da uyarı. Kadro sayfasında gençlerini, hâlâ seni seçebilecek çifte vatandaşları, teknik kadronu ve U21'i de bulursun.",
+        },
         board: {
           title: "Yönetim seni izliyor",
           body: "Federasyon her turnuva için hedef koyar; bunları Kariyer sayfasında görürsün. Hedefleri tutturdukça güven artar, çok sık kaçırırsan görevden alınırsın.",

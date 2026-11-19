@@ -451,6 +451,14 @@ const fr: typeof en = {
           title: "Jour de match",
           body: "Réglez votre onze et votre tactique dans Effectif → Tactique. Suivez le match en direct, changez des choses à la mi-temps ou prenez le résultat rapide.",
         },
+        desk: {
+          title: "Entre les matchs",
+          body: "La plupart de l'année, il n'y a pas de match. Regarde Sur ton bureau dans l'Accueil : tout ce que tu peux faire maintenant — recruter ton staff, parler aux joueurs, convaincre des binationaux.",
+        },
+        players: {
+          title: "Tes joueurs sont des hommes",
+          body: "Ouvre un joueur pour lui parler : un compliment, la promesse d'une place ou un avertissement. Dans Effectif, tu trouves aussi tes espoirs, les binationaux qui peuvent encore te choisir, ton staff et les espoirs U21.",
+        },
         board: {
           title: "La fédération vous observe",
           body: "La fédération fixe des objectifs pour chaque compétition, visibles sur la page Carrière. Atteignez-les et sa confiance grandit ; échouez trop souvent et vous perdez votre poste.",
