@@ -4,8 +4,9 @@
  * retirement, and the youngsters who replace the retired.
  *
  * The nation's `youthLevel` anchors the long run: new players are drawn from the
- * same distribution the starting pool was, so a strong football nation stays strong
- * decades on and a small one stays small, while individual careers vary freely.
+ * same distribution the starting pool was. The level itself moves slowly over the
+ * decades, and a golden or lean generation lifts or lowers a few intakes in a row
+ * (world/eras.ts), so the world does not stand still.
  */
 import type { Club, ClubRole, ISODate, NationDef, Player, Position } from "../types"
 import { clamp, gauss, pick, pickWeighted, randInt, type Rng } from "../rng"
@@ -292,16 +293,18 @@ export function newgen(
   pool: Player[],
   date: ISODate,
   clubIndex: ClubIndex,
-  rng: Rng
+  rng: Rng,
+  /** A golden or lean generation coming through (world/eras.ts). */
+  gen: { boost: number; wonder: number } = { boost: 0, wonder: 0.04 }
 ): Player {
   const age = randInt(rng, 16, 18)
   const born = addDays(date, -(age * 365 + randInt(rng, 0, 364)))
   const pos = neededPosition(pool, rng)
   // Same distribution as the starting pool: a rank within an 80-man generation.
   // African academies produce a touch fewer world-class players than their level suggests.
-  const top = nationTop(nation.youthLevel) - (nation.confed === "CAF" ? 1.5 : 0)
+  const top = nationTop(nation.youthLevel) - (nation.confed === "CAF" ? 1.5 : 0) + gen.boost
   const rank = rng() * POOL_TARGET
-  const wonder = rng() < 0.04 ? randInt(rng, 5, 10) : 0
+  const wonder = rng() < gen.wonder ? randInt(rng, 5, 10) : 0
   const peak = clamp(peakAt(top, rank) + gauss(rng, 0, 2.5) + wonder, 25, 96)
   const ca = Math.round(clamp(peak * ageFactor(age, pos === "GK"), 18, 90) * 10) / 10
   const pa = Math.round(clamp(peak + gauss(rng, -1, 2.5), ca, 96))

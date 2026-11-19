@@ -29,6 +29,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "黄金世代がやって来る",
+        body: "育成組織がここ数年で最高の世代を報告：今後{years}年分の新人は例年より一段上だ。有望株から目を離すな。",
+      },
+      lean: {
+        title: "育成組織に不作の年",
+        body: "育成組織は今後{years}年分の新人が例年より弱いと警告している。今いる選手たちがチームを支えなければならない。",
+      },
+      abroad: {
+        title: "{nation}に黄金世代が到来",
+        body: "{nation}の育成組織は今後{years}年分にわたり、ここ数年で最高の若手を輩出している。注目すべきライバルだ。",
+      },
+    },
     clubs: {
       ask: {
         granted: {

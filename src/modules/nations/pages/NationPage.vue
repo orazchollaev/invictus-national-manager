@@ -5,6 +5,7 @@ import { useRoute } from "vue-router"
 import { AppCard, AppEmptyState, AppSectionHeader, AppSubTabBar } from "@/components/ui"
 import { PageShell, StatPill } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
+import { AcademyCard } from "@/modules/nations/components/academy"
 import { PersonFace } from "@/modules/core/components/face"
 import { formatDate } from "@/i18n/dates"
 import { USER_COACH } from "@/engine/career/coaches"
@@ -168,6 +169,9 @@ const record = computed(() => {
           />
         </div>
       </div>
+    </AppCard>
+    <AppCard padding="md">
+      <AcademyCard :nation-id="def.id" />
     </AppCard>
 
     <AppSubTabBar

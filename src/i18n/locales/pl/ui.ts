@@ -712,6 +712,14 @@ const pl: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Akademie",
+      since: "{change} od początku",
+      golden: "Złote pokolenie {from}–{until}",
+      lean: "Słabe pokolenie {from}–{until}",
+      lastGolden: "Ostatnie złote pokolenie {from}–{until}",
+      hint: "Rośnie wraz z sukcesami federacji i kulturą piłkarską kraju.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Świat #{rank} · {points} pkt",
     pointsChart: "Punkty FIFA",

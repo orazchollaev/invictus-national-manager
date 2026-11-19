@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Une génération dorée arrive",
+        body: "Les centres de formation annoncent leur meilleure récolte depuis des années : les {years} prochaines promotions seront au-dessus du lot. Garde un œil sur les espoirs.",
+      },
+      lean: {
+        title: "Années de vaches maigres en formation",
+        body: "Les centres de formation préviennent que les {years} prochaines promotions seront plus faibles que d'habitude. Les joueurs déjà là devront porter l'équipe.",
+      },
+      abroad: {
+        title: "{nation} voit arriver une génération dorée",
+        body: "Les centres de formation de {nation} sortent leurs meilleurs jeunes depuis des années, sur les {years} prochaines promotions. Un rival à surveiller.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

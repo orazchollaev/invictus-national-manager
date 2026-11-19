@@ -31,6 +31,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Oltin avlod kelmoqda",
+        body: "Akademiyalar so‘nggi yillardagi eng yaxshi avlod haqida xabar bermoqda: keyingi {years} qabul odatdagidan ancha kuchli bo‘ladi. Yoshlarni kuzatib boring.",
+      },
+      lean: {
+        title: "Akademiyalarda qurg‘oqchil yillar",
+        body: "Akademiyalar keyingi {years} qabul odatdagidan zaifroq bo‘lishini ogohlantirmoqda. Jamoani hozirgi o‘yinchilar olib chiqishi kerak bo‘ladi.",
+      },
+      abroad: {
+        title: "{nation}da oltin avlod yetishmoqda",
+        body: "{nation} akademiyalari keyingi {years} qabulda yillar davomidagi eng yaxshi yoshlarni yetishtirmoqda. Kuzatib borish kerak bo‘lgan raqib.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

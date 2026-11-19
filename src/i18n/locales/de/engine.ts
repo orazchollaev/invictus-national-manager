@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Eine goldene Generation kommt",
+        body: "Die Nachwuchsleistungszentren melden den besten Jahrgang seit Jahren: Die nächsten {years} Jahrgänge werden überdurchschnittlich gut. Behalte die Talente im Auge.",
+      },
+      lean: {
+        title: "Magere Jahre im Nachwuchs",
+        body: "Die Nachwuchsleistungszentren warnen, dass die nächsten {years} Jahrgänge schwächer ausfallen als sonst. Die Spieler, die du hast, müssen das Team tragen.",
+      },
+      abroad: {
+        title: "{nation}: Eine goldene Generation kommt",
+        body: "Die Nachwuchszentren von {nation} bringen in den nächsten {years} Jahrgängen ihre besten Talente seit Jahren hervor. Ein Rivale, den man beobachten sollte.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

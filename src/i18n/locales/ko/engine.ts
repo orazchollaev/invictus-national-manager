@@ -29,6 +29,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "황금 세대가 오고 있다",
+        body: "유소년 아카데미가 수년 만의 최고 세대를 보고했다. 앞으로 {years}년간 입단하는 선수들은 평소보다 한 수 위다. 유망주를 주목하라.",
+      },
+      lean: {
+        title: "아카데미의 흉년",
+        body: "유소년 아카데미가 앞으로 {years}년간의 입단 세대가 평소보다 약할 것이라고 경고했다. 지금 있는 선수들이 팀을 이끌어야 한다.",
+      },
+      abroad: {
+        title: "{nation}에 황금 세대가 다가온다",
+        body: "{nation}의 아카데미가 앞으로 {years}년간 수년 만의 최고 유망주들을 배출하고 있다. 주목해야 할 라이벌이다.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

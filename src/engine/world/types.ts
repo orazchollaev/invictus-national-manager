@@ -50,6 +50,20 @@ export interface NationState {
   cities?: string[]
   /** Every match played since the game began: totals and landmarks. */
   record?: NationRecord
+  /** Golden and lean generations, oldest first; the last may still be coming through. */
+  generations?: Generation[]
+  /** The nation's football culture, −1 … +1: a slow random walk that moves its academies. */
+  trend?: number
+}
+
+/** A run of intakes better (golden) or worse (lean) than the academies' level. */
+export interface Generation {
+  kind: "golden" | "lean"
+  /** Peak ability added to each youngster of these intakes. */
+  boost: number
+  /** First and last intake year. */
+  from: number
+  until: number
 }
 
 /** A match worth remembering: the biggest win, the heaviest defeat. */

@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Một thế hệ vàng đang đến",
+        body: "Các học viện báo cáo lứa cầu thủ tốt nhất trong nhiều năm: {years} khóa tới sẽ vượt trội so với thường lệ. Hãy theo dõi sát các tài năng trẻ.",
+      },
+      lean: {
+        title: "Những năm khó khăn ở học viện",
+        body: "Các học viện cảnh báo {years} khóa tới sẽ yếu hơn thường lệ. Những cầu thủ hiện có sẽ phải gánh đội.",
+      },
+      abroad: {
+        title: "{nation} sắp có một thế hệ vàng",
+        body: "Các học viện của {nation} đang đào tạo những cầu thủ trẻ xuất sắc nhất trong nhiều năm, trong {years} khóa tới. Một đối thủ đáng chú ý.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

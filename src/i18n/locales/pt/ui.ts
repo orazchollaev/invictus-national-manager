@@ -712,6 +712,14 @@ const pt: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Academias",
+      since: "{change} desde o início",
+      golden: "Geração de ouro {from}–{until}",
+      lean: "Geração fraca {from}–{until}",
+      lastGolden: "Última geração de ouro {from}–{until}",
+      hint: "Sobe com o sucesso da federação e a cultura futebolística do país.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "#{rank} no mundo · {points} pts",
     pointsChart: "Pontos FIFA",

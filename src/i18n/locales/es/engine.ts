@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Llega una generación dorada",
+        body: "Las academias anuncian su mejor cosecha en años: las próximas {years} promociones estarán por encima de lo habitual. No pierdas de vista a las promesas.",
+      },
+      lean: {
+        title: "Años de vacas flacas en las academias",
+        body: "Las academias advierten de que las próximas {years} promociones serán más flojas de lo habitual. Los jugadores que ya tienes tendrán que tirar del equipo.",
+      },
+      abroad: {
+        title: "{nation} tiene una generación dorada en camino",
+        body: "Las academias de {nation} están formando a sus mejores jóvenes en años, durante las próximas {years} promociones. Un rival a vigilar.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

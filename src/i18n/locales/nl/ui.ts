@@ -713,6 +713,14 @@ const nl: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Jeugdopleiding",
+      since: "{change} sinds de start",
+      golden: "Gouden generatie {from}–{until}",
+      lean: "Zwakke generatie {from}–{until}",
+      lastGolden: "Laatste gouden generatie {from}–{until}",
+      hint: "Stijgt met het succes van de bond en de voetbalcultuur van het land.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Wereld #{rank} · {points} pnt",
     pointsChart: "FIFA-punten",

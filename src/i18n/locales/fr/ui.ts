@@ -716,6 +716,14 @@ const fr: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Formation",
+      since: "{change} depuis le début",
+      golden: "Génération dorée {from}–{until}",
+      lean: "Génération creuse {from}–{until}",
+      lastGolden: "Dernière génération dorée {from}–{until}",
+      hint: "Progresse avec les succès de la fédération et la culture football du pays.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Monde n°{rank} · {points} pts",
     pointsChart: "Points FIFA",

@@ -709,6 +709,14 @@ const id: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Akademi",
+      since: "{change} sejak awal",
+      golden: "Generasi emas {from}–{until}",
+      lean: "Generasi lemah {from}–{until}",
+      lastGolden: "Generasi emas terakhir {from}–{until}",
+      hint: "Naik seiring kesuksesan federasi dan budaya sepak bola negara.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Dunia #{rank} · {points} poin",
     pointsChart: "Poin FIFA",

@@ -704,6 +704,14 @@ const ja: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "育成組織",
+      since: "開始時から{change}",
+      golden: "黄金世代 {from}–{until}",
+      lean: "不作の世代 {from}–{until}",
+      lastGolden: "直近の黄金世代 {from}–{until}",
+      hint: "協会の成功と国のサッカー文化とともに向上する。",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "世界{rank}位 · {points}pt",
     pointsChart: "FIFAポイント",

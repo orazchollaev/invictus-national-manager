@@ -29,6 +29,20 @@ const engine = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "A golden generation is coming through",
+        body: "The academies report their best crop in years: the next {years} intakes will be a cut above the usual. Keep an eye on your prospects.",
+      },
+      lean: {
+        title: "Lean years at the academies",
+        body: "The academies warn that the next {years} intakes will be thinner than usual. The players you already have will have to carry the side.",
+      },
+      abroad: {
+        title: "{nation} have a golden generation coming",
+        body: "{nation}'s academies are turning out their best youngsters in years, over the next {years} intakes. A rival to watch.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

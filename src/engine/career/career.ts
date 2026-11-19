@@ -28,6 +28,7 @@ import { award, checkMilestones } from "./milestones"
 import { compText, lower, msg, nationText, type Msg, type Text } from "../text"
 import { monthlySupport, nudgeSupport, SUPPORT_TUNING, supportForResult } from "./support"
 import { derbyConfidence, rivalry } from "../world/rivals"
+import { youthBand } from "../world/eras"
 import { atFinals, judgeCoaches, openJob, release, takeJob } from "./coaches"
 
 /** Every number that decides how hard the job is, in one place. */
@@ -653,7 +654,8 @@ function federationBoost(world: World, nationId: string, reputation: number, you
   const def = world.def(nationId)
   if (!n) return
   n.reputation = round1(clamp(n.reputation + reputation, 1, 10))
-  n.youthLevel = round1(clamp(n.youthLevel + youth, def.youthLevel - 6, def.youthLevel + 6))
+  const [lo, hi] = youthBand(def)
+  n.youthLevel = round1(clamp(n.youthLevel + youth, lo, hi))
 }
 
 export function checkObjectives(world: World) {

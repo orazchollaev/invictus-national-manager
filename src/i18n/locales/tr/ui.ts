@@ -710,6 +710,14 @@ const tr: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Akademiler",
+      since: "Başlangıçtan beri {change}",
+      golden: "Altın kuşak {from}–{until}",
+      lean: "Zayıf kuşak {from}–{until}",
+      lastGolden: "Son altın kuşak {from}–{until}",
+      hint: "Federasyonun başarısı ve ülkenin futbol kültürüyle yükselir.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Dünya {rank}. · {points} puan",
     pointsChart: "FIFA puanı",

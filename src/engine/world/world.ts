@@ -70,6 +70,7 @@ import {
   reputationAfter,
   yearlyFederation,
 } from "./federation"
+import { driftTrend, generationBoost, rollGeneration, wonderChance } from "./eras"
 import {
   completeProjects,
   ensureStadiums,
@@ -96,6 +97,7 @@ import { ensureAttrs } from "../players/attributes"
 import type {
   FriendlyChoice,
   Interrupt,
+  Generation,
   NationState,
   NewsItem,
   NewsKind,
@@ -1613,6 +1615,11 @@ export class World {
         }
       }
 
+      // A golden or lean generation may start coming through (eras.ts).
+      const born = rollGeneration(nation, year, streamFor(s.seed, "generation", nationId, year))
+      if (born) this.generationNews(nationId, born)
+      const gen = { boost: generationBoost(nation, year), wonder: wonderChance(nation, year) }
+
       const remaining = players.filter((p) => s.players[p.id])
       const count = intakeSize(remaining.length, rng)
       for (let i = 0; i < count; i++) {
@@ -1623,7 +1630,8 @@ export class World {
           remaining,
           s.date,
           this.clubIndex,
-          rng
+          rng,
+          gen
         )
         assignHeritage(p, def, this.cultures(), rng)
         s.players[id] = p
@@ -1654,7 +1662,8 @@ export class World {
         }
       }
 
-      // The federation's standing feeds the academies and the stadiums.
+      // The federation's standing and the football culture feed the academies.
+      driftTrend(nation, streamFor(s.seed, "trend", nationId, year))
       yearlyFederation(nation, def)
       const started = yearlyInvestment(
         nation,
@@ -1972,6 +1981,35 @@ export class World {
     c.watchlist = list.includes(playerId)
       ? list.filter((id) => id !== playerId)
       : [...list, playerId]
+  }
+
+  /**
+   * A generation starts coming through: the user hears of his own, golden or lean,
+   * and of a golden one at a rival of standing in his own confederation.
+   */
+  private generationNews(nationId: string, g: Generation) {
+    const me = this.userNation
+    const years = g.until - g.from + 1
+    if (nationId === me) {
+      this.news(
+        "wonderkid",
+        msg(`news.generation.${g.kind}.title`),
+        msg(`news.generation.${g.kind}.body`, { years }),
+        true,
+        "/squad/prospects"
+      )
+      return
+    }
+    if (g.kind !== "golden" || !me) return
+    if (this.def(nationId).confed !== this.def(me).confed) return
+    if ((this.state.nations[nationId]?.reputation ?? 0) < 4) return
+    this.news(
+      "wonderkid",
+      msg("news.generation.abroad.title", { nation: nationText(nationId) }),
+      msg("news.generation.abroad.body", { nation: nationText(nationId), years }),
+      false,
+      `/nation/${nationId}`
+    )
   }
 
   news(kind: NewsKind, title: Text, body: Text, mine: boolean, link?: string) {

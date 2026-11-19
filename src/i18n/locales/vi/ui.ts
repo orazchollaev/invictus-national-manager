@@ -711,6 +711,14 @@ const vi: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Học viện",
+      since: "{change} từ đầu game",
+      golden: "Thế hệ vàng {from}–{until}",
+      lean: "Thế hệ yếu {from}–{until}",
+      lastGolden: "Thế hệ vàng gần nhất {from}–{until}",
+      hint: "Tăng theo thành công của liên đoàn và văn hóa bóng đá của quốc gia.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Thế giới #{rank} · {points} điểm",
     pointsChart: "Điểm FIFA",

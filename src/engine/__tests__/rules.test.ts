@@ -11,6 +11,7 @@ import {
   reputationAfter,
   yearlyFederation,
 } from "../world/federation"
+import { youthBand } from "../world/eras"
 import { acceptOffer, afterUserResult, makeOffers } from "../career/career"
 import { commentaryLine, clock } from "../match/commentary"
 import type { MatchEventKind } from "../match/types"
@@ -146,8 +147,9 @@ describe("federations", () => {
     n.reputation = 10
     n.points = 1900
     for (let y = 0; y < 30; y++) yearlyFederation(n, def)
-    expect(n.youthLevel).toBeLessThanOrEqual(def.youthLevel + 6)
-    expect(n.youthLevel).toBeGreaterThan(def.youthLevel)
+    expect(n.youthLevel).toBeLessThanOrEqual(youthBand(def)[1])
+    // A point a year at most, and a real climb over thirty years of success.
+    expect(n.youthLevel).toBeGreaterThan(def.youthLevel + 6)
   })
 })
 

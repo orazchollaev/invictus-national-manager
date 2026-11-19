@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Sta arrivando una generazione d'oro",
+        body: "I settori giovanili annunciano il miglior raccolto da anni: le prossime {years} leve saranno sopra la media. Tieni d'occhio i giovani.",
+      },
+      lean: {
+        title: "Anni di magra nei vivai",
+        body: "I settori giovanili avvertono che le prossime {years} leve saranno più deboli del solito. I giocatori che hai già dovranno trascinare la squadra.",
+      },
+      abroad: {
+        title: "{nation}: in arrivo una generazione d'oro",
+        body: "I vivai di {nation} stanno sfornando i migliori giovani da anni, per le prossime {years} leve. Un rivale da tenere d'occhio.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

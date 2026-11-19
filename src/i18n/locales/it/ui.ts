@@ -714,6 +714,14 @@ const it: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Vivai",
+      since: "{change} dall'inizio",
+      golden: "Generazione d'oro {from}–{until}",
+      lean: "Generazione debole {from}–{until}",
+      lastGolden: "Ultima generazione d'oro {from}–{until}",
+      hint: "Cresce con i successi della federazione e la cultura calcistica del paese.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Mondo n. {rank} · {points} pt",
     pointsChart: "Punti FIFA",

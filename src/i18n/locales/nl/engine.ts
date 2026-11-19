@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Er komt een gouden generatie aan",
+        body: "De jeugdopleidingen melden de beste lichting in jaren: de komende {years} lichtingen zijn een klasse beter dan normaal. Houd je talenten goed in de gaten.",
+      },
+      lean: {
+        title: "Magere jaren in de jeugdopleiding",
+        body: "De jeugdopleidingen waarschuwen dat de komende {years} lichtingen zwakker zijn dan normaal. De spelers die je al hebt moeten het team dragen.",
+      },
+      abroad: {
+        title: "{nation} heeft een gouden generatie op komst",
+        body: "De jeugdopleidingen van {nation} leveren de komende {years} lichtingen hun beste talenten in jaren af. Een rivaal om in de gaten te houden.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

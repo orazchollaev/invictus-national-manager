@@ -705,6 +705,14 @@ const ar: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "الأكاديميات",
+      since: "{change} منذ البداية",
+      golden: "جيل ذهبي {from}–{until}",
+      lean: "جيل ضعيف {from}–{until}",
+      lastGolden: "آخر جيل ذهبي {from}–{until}",
+      hint: "ترتفع مع نجاح الاتحاد وثقافة البلد الكروية.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "العالم #{rank} · {points} نقطة",
     pointsChart: "نقاط فيفا",

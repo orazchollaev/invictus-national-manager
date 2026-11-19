@@ -705,6 +705,14 @@ const th: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "อะคาเดมี",
+      since: "{change} ตั้งแต่เริ่มเกม",
+      golden: "ยุคทอง {from}–{until}",
+      lean: "รุ่นที่อ่อนแอ {from}–{until}",
+      lastGolden: "ยุคทองล่าสุด {from}–{until}",
+      hint: "เพิ่มขึ้นตามความสำเร็จของสมาคมและวัฒนธรรมฟุตบอลของประเทศ",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "อันดับโลก #{rank} · {points} คะแนน",
     pointsChart: "คะแนนฟีฟ่า",

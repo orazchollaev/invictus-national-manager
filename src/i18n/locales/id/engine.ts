@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Generasi emas sedang datang",
+        body: "Akademi melaporkan angkatan terbaik dalam beberapa tahun: {years} angkatan berikutnya akan di atas rata-rata. Awasi para pemain muda.",
+      },
+      lean: {
+        title: "Tahun-tahun paceklik di akademi",
+        body: "Akademi memperingatkan bahwa {years} angkatan berikutnya akan lebih lemah dari biasanya. Pemain yang sudah ada harus memikul tim.",
+      },
+      abroad: {
+        title: "{nation} punya generasi emas yang sedang datang",
+        body: "Akademi {nation} menghasilkan pemain muda terbaik dalam beberapa tahun, selama {years} angkatan berikutnya. Rival yang patut diwaspadai.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

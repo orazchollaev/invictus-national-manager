@@ -2,7 +2,8 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Eye, EyeOff, Sprout } from "@lucide/vue"
-import { AppEmptyState, AppStarRating, AppSubTabBar } from "@/components/ui"
+import { AppCard, AppEmptyState, AppStarRating, AppSubTabBar } from "@/components/ui"
+import { AcademyCard } from "@/modules/nations/components/academy"
 import { PageShell } from "@/modules/core/components"
 import { PlayerRow } from "@/modules/squad/components/list"
 import { useWorldStore } from "@/modules/world/store"
@@ -57,6 +58,9 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
     :subtitle="data ? t('squad.prospectsPage.subtitle', { n: data.players.length }) : ''"
   >
     <p class="intro">{{ t("squad.prospectsPage.intro") }}</p>
+    <AppCard v-if="world.me" padding="md">
+      <AcademyCard :nation-id="world.me" />
+    </AppCard>
     <AppSubTabBar
       :model-value="filter"
       :options="[

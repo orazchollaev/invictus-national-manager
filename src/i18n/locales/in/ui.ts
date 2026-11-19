@@ -710,6 +710,14 @@ const hi: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "अकादमियाँ",
+      since: "शुरुआत से {change}",
+      golden: "सुनहरी पीढ़ी {from}–{until}",
+      lean: "कमज़ोर पीढ़ी {from}–{until}",
+      lastGolden: "पिछली सुनहरी पीढ़ी {from}–{until}",
+      hint: "महासंघ की सफलता और देश की फ़ुटबॉल संस्कृति के साथ बढ़ती है।",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "विश्व #{rank} · {points} अंक",
     pointsChart: "फीफा अंक",

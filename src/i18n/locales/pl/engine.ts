@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Nadchodzi złote pokolenie",
+        body: "Akademie zgłaszają najlepszy rocznik od lat: kolejne {years} roczniki będą wyraźnie lepsze niż zwykle. Miej oko na talenty.",
+      },
+      lean: {
+        title: "Chude lata w akademiach",
+        body: "Akademie ostrzegają, że kolejne {years} roczniki będą słabsze niż zwykle. Zawodnicy, których już masz, będą musieli ciągnąć drużynę.",
+      },
+      abroad: {
+        title: "{nation}: nadchodzi złote pokolenie",
+        body: "Akademie {nation} wypuszczają najlepszych młodych piłkarzy od lat, przez kolejne {years} roczniki. Rywal, którego trzeba obserwować.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

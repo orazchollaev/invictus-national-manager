@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Altın bir kuşak geliyor",
+        body: "Akademiler yılların en parlak kuşağını bildiriyor: önümüzdeki {years} alım her zamankinden bir gömlek üstün olacak. Gençleri yakından takip et.",
+      },
+      lean: {
+        title: "Akademilerde zayıf yıllar",
+        body: "Akademiler önümüzdeki {years} alımın her zamankinden zayıf olacağı konusunda uyarıyor. Takımı elindeki oyuncular taşımak zorunda kalacak.",
+      },
+      abroad: {
+        title: "{nation} altın bir kuşak yetiştiriyor",
+        body: "{nation} akademileri önümüzdeki {years} alımda yılların en iyi gençlerini çıkarıyor. Gözünü dört aç.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Vem aí uma geração de ouro",
+        body: "As academias anunciam a melhor colheita em anos: as próximas {years} gerações de juniores estarão acima do habitual. Fique de olho nas promessas.",
+      },
+      lean: {
+        title: "Anos de vacas magras nas academias",
+        body: "As academias avisam que as próximas {years} gerações de juniores serão mais fracas do que o habitual. Os jogadores que já tem terão de carregar a equipa.",
+      },
+      abroad: {
+        title: "{nation} tem uma geração de ouro a caminho",
+        body: "As academias de {nation} estão a formar os melhores jovens em anos, nas próximas {years} gerações. Um rival a seguir.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

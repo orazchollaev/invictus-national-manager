@@ -706,6 +706,14 @@ const ko: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "아카데미",
+      since: "시작 이후 {change}",
+      golden: "황금 세대 {from}–{until}",
+      lean: "약한 세대 {from}–{until}",
+      lastGolden: "최근 황금 세대 {from}–{until}",
+      hint: "협회의 성공과 나라의 축구 문화에 따라 오른다.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "세계 {rank}위 · {points}점",
     pointsChart: "FIFA 포인트",

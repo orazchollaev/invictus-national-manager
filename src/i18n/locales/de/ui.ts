@@ -713,6 +713,14 @@ const de: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Nachwuchs",
+      since: "{change} seit Spielbeginn",
+      golden: "Goldene Generation {from}–{until}",
+      lean: "Schwache Generation {from}–{until}",
+      lastGolden: "Letzte goldene Generation {from}–{until}",
+      hint: "Steigt mit dem Erfolg des Verbands und der Fußballkultur des Landes.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Welt Nr. {rank} · {points} Pkt.",
     pointsChart: "FIFA-Punkte",

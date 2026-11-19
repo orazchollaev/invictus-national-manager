@@ -707,6 +707,14 @@ export default {
     },
   },
   nation: {
+    academy: {
+      title: "Academies",
+      since: "{change} since the start",
+      golden: "Golden generation {from}–{until}",
+      lean: "Lean generation {from}–{until}",
+      lastGolden: "Last golden generation {from}–{until}",
+      hint: "Rises with the federation's success and the nation's football culture.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "World #{rank} · {points} pts",
     pointsChart: "FIFA points",

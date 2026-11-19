@@ -713,6 +713,14 @@ const uz: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Akademiyalar",
+      since: "Boshidan beri {change}",
+      golden: "Oltin avlod {from}–{until}",
+      lean: "Zaif avlod {from}–{until}",
+      lastGolden: "So‘nggi oltin avlod {from}–{until}",
+      hint: "Federatsiya muvaffaqiyati va mamlakat futbol madaniyati bilan o‘sadi.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Jahon {rank}-o'rin · {points} ball",
     pointsChart: "FIFA ochkolari",

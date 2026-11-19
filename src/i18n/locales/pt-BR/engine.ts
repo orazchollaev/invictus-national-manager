@@ -30,6 +30,20 @@ const engine: typeof en = {
     },
   },
   news: {
+    generation: {
+      golden: {
+        title: "Vem aí uma geração de ouro",
+        body: "As categorias de base anunciam a melhor safra em anos: as próximas {years} gerações estarão acima do normal. Fique de olho nas promessas.",
+      },
+      lean: {
+        title: "Anos de vacas magras na base",
+        body: "As categorias de base avisam que as próximas {years} gerações serão mais fracas que o normal. Os jogadores que você já tem vão ter que carregar o time.",
+      },
+      abroad: {
+        title: "{nation} tem uma geração de ouro a caminho",
+        body: "A base de {nation} está revelando os melhores jovens em anos, nas próximas {years} gerações. Um rival para ficar de olho.",
+      },
+    },
     clubs: {
       ask: {
         granted: {

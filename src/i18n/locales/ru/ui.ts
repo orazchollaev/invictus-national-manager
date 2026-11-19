@@ -711,6 +711,14 @@ const ru: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "Академии",
+      since: "{change} с начала игры",
+      golden: "Золотое поколение {from}–{until}",
+      lean: "Слабое поколение {from}–{until}",
+      lastGolden: "Последнее золотое поколение {from}–{until}",
+      hint: "Растёт вместе с успехами федерации и футбольной культурой страны.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "Мир №{rank} · {points} очк.",
     pointsChart: "Очки ФИФА",

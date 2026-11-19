@@ -3,7 +3,7 @@
  *
  * Reputation rises with trophies and qualifications and drifts back towards what the
  * ranking suggests. It feeds the academies — a federation above its natural standing
- * produces better youngsters (bounded, so no country is transformed overnight) — and,
+ * produces better youngsters (a point a year at most, see eras.ts) — and,
  * with the stadiums (stadiums.ts), decides who gets to host tournaments. The
  * stadiums' level gives a slightly bigger home advantage.
  */
@@ -11,6 +11,7 @@ import type { NationDef } from "../types"
 import type { CompetitionInstance } from "../competition/types"
 import { clamp } from "../rng"
 import type { NationState } from "./types"
+import { ERA_TUNING, youthBand } from "./eras"
 
 /** The reputation a nation's ranking points alone would give it. */
 export function baselineReputation(points: number): number {
@@ -61,18 +62,22 @@ export function reputationAfter(inst: CompetitionInstance, nations: Record<strin
 }
 
 /**
- * Once a year: reputation drifts towards the ranking's view and the academies' level
- * follows the reputation (within ±6 of where the nation started).
+ * Once a year: reputation drifts towards the ranking's view, and the academies'
+ * level follows the reputation and the nation's football culture (eras.ts), within
+ * a wide band around where it started.
  */
 export function yearlyFederation(n: NationState, def: NationDef) {
   const base = baselineReputation(n.points)
   n.reputation = Math.round(clamp(n.reputation + (base - n.reputation) * 0.15, 1, 10) * 10) / 10
 
+  const [lo, hi] = youthBand(def)
   const target = clamp(
-    def.youthLevel + (n.reputation - baselineReputation(def.points)) * 1.5,
-    def.youthLevel - 6,
-    def.youthLevel + 6
+    def.youthLevel +
+      (n.reputation - baselineReputation(def.points)) * 1.5 +
+      (n.trend ?? 0) * ERA_TUNING.trendWeight,
+    lo,
+    hi
   )
-  const step = clamp(target - n.youthLevel, -0.6, 0.6)
+  const step = clamp(target - n.youthLevel, -ERA_TUNING.step, ERA_TUNING.step)
   n.youthLevel = Math.round((n.youthLevel + step) * 10) / 10
 }

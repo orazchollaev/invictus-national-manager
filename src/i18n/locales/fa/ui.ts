@@ -712,6 +712,14 @@ const fa: typeof en = {
     },
   },
   nation: {
+    academy: {
+      title: "آکادمی‌ها",
+      since: "{change} از آغاز بازی",
+      golden: "نسل طلایی {from}–{until}",
+      lean: "نسل ضعیف {from}–{until}",
+      lastGolden: "آخرین نسل طلایی {from}–{until}",
+      hint: "با موفقیت فدراسیون و فرهنگ فوتبالی کشور بالا می‌رود.",
+    },
     subtitle: "{confed} · {detail}",
     ranked: "جهان #{rank} · {points} امتیاز",
     pointsChart: "امتیاز فیفا",
