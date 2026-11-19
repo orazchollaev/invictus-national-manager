@@ -2,7 +2,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
-import { ClipboardList, Globe, Shirt, Sprout, Users } from "@lucide/vue"
+import { ClipboardList, Globe, Shirt, Sprout, UserCog, Users } from "@lucide/vue"
 import { AppButton, AppEmptyState, AppSearchInput, AppSubTabBar } from "@/components/ui"
 import { PageShell } from "@/modules/core/components"
 import { PlayerRow } from "@/modules/squad/components/list"
@@ -20,6 +20,14 @@ const sort = ref("ability")
 const query = ref("")
 
 const me = computed(() => world.me)
+
+/** The parts of the team beyond the squad list, each named so it is found. */
+const shortcuts = computed(() => [
+  { to: "/squad/prospects", icon: Sprout, label: t("squad.prospects") },
+  { to: "/squad/eligible", icon: Globe, label: t("heritage.title") },
+  { to: "/staff", icon: UserCog, label: t("core.more.staff") },
+  { to: "/u21", icon: Shirt, label: t("u21.short") },
+])
 const squad = world.derive(
   (w) =>
     w.state.career.nationId
@@ -63,27 +71,6 @@ const list = computed(() => {
     :subtitle="me ? t('squad.subtitle', { squad: squad.length, pool: pool.length }) : ''"
   >
     <template #actions>
-      <AppButton
-        v-if="me"
-        variant="tonal"
-        :aria-label="t('squad.prospects')"
-        @click="router.push('/squad/prospects')"
-      >
-        <Sprout :size="16" />
-      </AppButton>
-      <AppButton
-        v-if="me"
-        variant="tonal"
-        :aria-label="t('heritage.title')"
-        :title="t('heritage.title')"
-        @click="router.push('/squad/eligible')"
-      >
-        <Globe :size="16" />
-      </AppButton>
-      <AppButton v-if="me" variant="tonal" @click="router.push('/u21')">
-        <Shirt :size="16" />
-        {{ t("u21.short") }}
-      </AppButton>
       <AppButton variant="tonal" @click="router.push('/squad/tactics')">
         <ClipboardList :size="16" />
         {{ t("squad.tacticsBtn") }}
@@ -98,6 +85,20 @@ const list = computed(() => {
     />
 
     <template v-else>
+      <!-- Named shortcuts: as bare icons these parts of the game went unnoticed. -->
+      <nav class="shortcuts">
+        <AppButton
+          v-for="s in shortcuts"
+          :key="s.to"
+          variant="tonal"
+          size="sm"
+          class="shortcut"
+          @click="router.push(s.to)"
+        >
+          <component :is="s.icon" :size="16" />
+          {{ s.label }}
+        </AppButton>
+      </nav>
       <AppButton v-if="pending" variant="filled" block @click="router.push('/squad/callup')">
         {{ t("squad.nameSquad") }}
       </AppButton>
@@ -147,6 +148,23 @@ const list = computed(() => {
 </template>
 
 <style scoped>
+.shortcuts {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--sp-4));
+  padding: 0 var(--sp-4);
+}
+
+.shortcuts::-webkit-scrollbar {
+  display: none;
+}
+
+.shortcut {
+  flex-shrink: 0;
+}
+
 .filters {
   display: flex;
   align-items: center;
