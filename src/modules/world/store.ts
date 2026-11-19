@@ -42,18 +42,25 @@ import { daysBetween } from "@/engine/calendar/dates"
 import { i18n } from "@/i18n"
 
 /**
- * A multi-day advance gives the screen a frame at least this often, so the
- * calendar is seen to turn. It used to wait a fixed 25 ms after every day on
- * top of the day itself: three months to the next match sat through over two
- * seconds of pure waiting.
+ * A multi-day advance shows every day for at least this long, so the calendar
+ * turns one day at a time. Batching several days into one frame made the date
+ * jump; the old fixed 25 ms wait after each day stacked on top of the day
+ * itself. Here a slow day uses up its own beat, so only what is left is waited.
  */
-const FRAME_BUDGET_MS = 16
+const DAY_BEAT_MS = 24
 const nextPaint = () =>
   new Promise<void>((resolve) =>
     typeof requestAnimationFrame === "function"
       ? requestAnimationFrame(() => resolve())
       : setTimeout(resolve, 0)
   )
+
+/** Paints the day just simulated and holds it until its beat is over. */
+async function holdDay(since: number) {
+  await nextPaint()
+  const left = DAY_BEAT_MS - (performance.now() - since)
+  if (left > 1) await new Promise<void>((r) => setTimeout(r, left))
+}
 
 const nextFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
@@ -289,8 +296,8 @@ export const useWorldStore = defineStore(
       let result: Interrupt = { kind: "none" }
       try {
         const settings = useSettingsStore()
-        let frameStart = performance.now()
         for (let i = 0; i < days; i++) {
+          const dayStart = performance.now()
           result = w.advance(1, settings.quietNotices)
           if (settings.quietNotices) settleForAssistant(w, settings)
           // The assistant names the squad; unwatched draws just pass.
@@ -309,10 +316,7 @@ export const useWorldStore = defineStore(
           busyLabel.value = w.state.date
           touch()
           if (result.kind !== "none") break
-          if (days > 1 && performance.now() - frameStart >= FRAME_BUDGET_MS) {
-            await nextPaint()
-            frameStart = performance.now()
-          }
+          if (days > 1) await holdDay(dayStart)
         }
         interrupt.value = result
         touch()
