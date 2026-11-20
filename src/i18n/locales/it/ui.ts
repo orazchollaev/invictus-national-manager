@@ -695,6 +695,10 @@ const it: typeof en = {
     moreOptions: "Altre opzioni",
     about: "Informazioni",
     aboutBy: "di",
+    winter: {
+      label: "Effetti invernali",
+      desc: "Fiocchi di neve che cadono e luci di Natale sulla barra del menu, fino al 10 gennaio",
+    },
     support: {
       bannerText: "Invictus è gratis e sviluppato da una sola persona. Se ti piace, supportalo.",
       walletHint:

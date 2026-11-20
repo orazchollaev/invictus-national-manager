@@ -693,6 +693,10 @@ const pl: typeof en = {
     moreOptions: "Więcej opcji",
     about: "O aplikacji",
     aboutBy: "autor",
+    winter: {
+      label: "Efekty zimowe",
+      desc: "Padające płatki śniegu i lampki choinkowe na pasku menu, do 10 stycznia",
+    },
     support: {
       bannerText:
         "Invictus jest darmowy i tworzy go jedna osoba. Jeśli Ci się podoba, wesprzyj go.",

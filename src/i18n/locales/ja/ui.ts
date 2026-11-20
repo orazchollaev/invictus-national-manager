@@ -685,6 +685,10 @@ const ja: typeof en = {
     moreOptions: "その他のオプション",
     about: "アプリについて",
     aboutBy: "開発:",
+    winter: {
+      label: "冬のエフェクト",
+      desc: "舞い落ちる雪の結晶とメニューバーのクリスマスライト(1月10日まで)",
+    },
     support: {
       bannerText: "Invictusは無料で、1人で開発しています。気に入ったら応援してください。",
       walletHint:

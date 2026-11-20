@@ -697,6 +697,10 @@ const fr: typeof en = {
     moreOptions: "Plus d'options",
     about: "À propos",
     aboutBy: "par",
+    winter: {
+      label: "Effets d'hiver",
+      desc: "Flocons qui tombent et guirlande de Noël sur la barre de menu, jusqu'au 10 janvier",
+    },
     support: {
       bannerText:
         "Invictus est gratuit et développé par une seule personne. Si vous l'appréciez, soutenez-le.",

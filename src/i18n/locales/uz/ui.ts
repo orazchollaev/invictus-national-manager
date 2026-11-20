@@ -697,6 +697,10 @@ const uz: typeof en = {
     moreOptions: "Boshqa sozlamalar",
     about: "Ilova haqida",
     aboutBy: "muallif",
+    winter: {
+      label: "Qishki effektlar",
+      desc: "Yog'ayotgan qor parchalari va menyu panelida yangi yil chiroqlari, 10-yanvargacha",
+    },
     support: {
       bannerText: "Invictus bepul va uni bir kishi yaratadi. Yoqsa, qo‘llab-quvvatlang.",
       walletHint:

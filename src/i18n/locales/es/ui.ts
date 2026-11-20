@@ -693,6 +693,10 @@ const es: typeof en = {
     moreOptions: "Más opciones",
     about: "Acerca de",
     aboutBy: "por",
+    winter: {
+      label: "Efectos de invierno",
+      desc: "Copos de nieve que caen y luces de Navidad en la barra de menú, hasta el 10 de enero",
+    },
     support: {
       bannerText: "Invictus es gratis y lo desarrolla una sola persona. Si te gusta, apóyalo.",
       walletHint:

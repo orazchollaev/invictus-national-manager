@@ -683,6 +683,10 @@ const th: typeof en = {
     moreOptions: "ตัวเลือกเพิ่มเติม",
     about: "เกี่ยวกับ",
     aboutBy: "โดย",
+    winter: {
+      label: "เอฟเฟกต์ฤดูหนาว",
+      desc: "เกล็ดหิมะร่วงหล่นและไฟคริสต์มาสบนแถบเมนู จนถึง 10 มกราคม",
+    },
     support: {
       bannerText: "Invictus ฟรีและพัฒนาโดยคนเดียว ถ้าชอบ ช่วยสนับสนุนได้เลย",
       walletHint:

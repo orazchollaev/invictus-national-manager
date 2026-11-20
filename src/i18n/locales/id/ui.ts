@@ -693,6 +693,10 @@ const id: typeof en = {
     moreOptions: "Opsi lainnya",
     about: "Tentang",
     aboutBy: "oleh",
+    winter: {
+      label: "Efek musim dingin",
+      desc: "Kepingan salju turun dan lampu Natal di bilah menu, hingga 10 Januari",
+    },
     support: {
       bannerText: "Invictus gratis dan dibuat oleh satu orang. Kalau suka, dukung ya.",
       walletHint:

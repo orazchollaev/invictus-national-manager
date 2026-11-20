@@ -688,6 +688,10 @@ export default {
     moreOptions: "More options",
     about: "About",
     aboutBy: "by",
+    winter: {
+      label: "Winter effects",
+      desc: "Falling snowflakes and Christmas lights on the menu bar, until 10 January",
+    },
     support: {
       bannerText: "Invictus is free and built by one person. If you enjoy it, support it.",
       walletHint:

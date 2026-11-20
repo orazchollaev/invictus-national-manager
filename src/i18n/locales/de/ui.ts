@@ -694,6 +694,10 @@ const de: typeof en = {
     moreOptions: "Weitere Optionen",
     about: "Über",
     aboutBy: "von",
+    winter: {
+      label: "Wintereffekte",
+      desc: "Fallende Schneeflocken und Weihnachtslichter an der Menüleiste, bis zum 10. Januar",
+    },
     support: {
       bannerText:
         "Invictus ist kostenlos und wird von einer Person entwickelt. Wenn es dir gefällt, unterstütze es.",

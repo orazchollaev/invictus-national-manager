@@ -8,6 +8,7 @@ import { SettingsAboutModal } from "@/modules/settings/components"
 import { LOCALES, type Locale } from "@/i18n"
 import { flagUrl } from "@/lib/flags"
 import { openSupport } from "@/composables/useSupport"
+import { useWinter } from "@/composables/useWinter"
 import {
   useSettingsStore,
   type AdvanceStep,
@@ -20,6 +21,8 @@ import {
 const { t } = useI18n()
 const settings = useSettingsStore()
 const aboutOpen = ref(false)
+// The switch exists only in the season it controls (20 November – 9 January).
+const { inSeason } = useWinter()
 </script>
 
 <template>
@@ -68,6 +71,13 @@ const aboutOpen = ref(false)
           ]"
           @update:model-value="(v) => (settings.theme = v as Theme)"
         />
+      </AppField>
+      <AppField
+        v-if="inSeason"
+        :label="t('settings.winter.label')"
+        :hint="t('settings.winter.desc')"
+      >
+        <AppToggle v-model="settings.winterEffects" :aria-label="t('settings.winter.label')" />
       </AppField>
     </AppCard>
 

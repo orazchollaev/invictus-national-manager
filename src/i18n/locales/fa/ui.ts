@@ -696,6 +696,10 @@ const fa: typeof en = {
     moreOptions: "گزینه‌های بیشتر",
     about: "درباره",
     aboutBy: "توسط",
+    winter: {
+      label: "جلوه‌های زمستانی",
+      desc: "دانه‌های برف در حال بارش و چراغ‌های کریسمس روی نوار منو، تا ۱۰ ژانویه",
+    },
     support: {
       bannerText: "Invictus رایگان است و یک نفر آن را می‌سازد. اگر دوستش داری، حمایتش کن.",
       walletHint:

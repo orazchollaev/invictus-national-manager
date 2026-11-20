@@ -691,6 +691,10 @@ const hi: typeof en = {
     moreOptions: "और विकल्प",
     about: "के बारे में",
     aboutBy: "द्वारा",
+    winter: {
+      label: "सर्दियों के इफ़ेक्ट",
+      desc: "गिरते बर्फ़ के फाहे और मेनू बार पर क्रिसमस लाइटें, 10 जनवरी तक",
+    },
     support: {
       bannerText: "Invictus मुफ़्त है और एक व्यक्ति बना रहा है। पसंद आए तो सहयोग करें।",
       walletHint:

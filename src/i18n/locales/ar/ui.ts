@@ -683,6 +683,10 @@ const ar: typeof en = {
     moreOptions: "المزيد من الخيارات",
     about: "حول",
     aboutBy: "بواسطة",
+    winter: {
+      label: "تأثيرات الشتاء",
+      desc: "ندف ثلج متساقطة وأضواء عيد الميلاد على شريط القوائم، حتى 10 يناير",
+    },
     support: {
       bannerText: "Invictus مجاني ويطوّره شخص واحد. إذا أعجبك، فادعمه.",
       walletHint:

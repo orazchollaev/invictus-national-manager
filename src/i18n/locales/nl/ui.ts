@@ -697,6 +697,10 @@ const nl: typeof en = {
     moreOptions: "Meer opties",
     about: "Over",
     aboutBy: "door",
+    winter: {
+      label: "Wintereffecten",
+      desc: "Vallende sneeuwvlokken en kerstlichtjes op de menubalk, tot 10 januari",
+    },
     support: {
       bannerText:
         "Invictus is gratis en wordt door één persoon gemaakt. Vind je het leuk, steun het dan.",
