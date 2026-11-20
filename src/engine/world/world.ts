@@ -821,6 +821,22 @@ export class World {
     }
   }
 
+  /**
+   * The other matches of the user's competition today, played now so the live screen can
+   * follow them minute by minute. They are the same matches the day would play anyway.
+   */
+  playElsewhere(f: Fixture): Fixture[] {
+    if (f.compId === "friendly") return []
+    const out: Fixture[] = []
+    for (const g of this.fixturesOn(f.date)) {
+      if (g.id === f.id || g.compId !== f.compId || this.isUserFixture(g)) continue
+      if (isPlaceholder(g.home) || isPlaceholder(g.away)) continue
+      if (!g.result) this.playAi(g)
+      out.push(g)
+    }
+    return out
+  }
+
   private isUserFixture(f: Fixture) {
     const me = this.userNation
     return !!me && (f.home === me || f.away === me)

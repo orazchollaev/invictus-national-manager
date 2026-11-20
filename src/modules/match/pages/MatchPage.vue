@@ -27,9 +27,12 @@ import { NationFlag } from "@/modules/nations/components/badge"
 import { ScoutReportCard } from "@/modules/match/components/scout"
 import {
   BallPitch,
+  ElsewhereCard,
   KeyEvents,
   LiveNarration,
   LiveTacticsSheet,
+  MatchTimeline,
+  MomentumBar,
   PressureBar,
   Scoreboard,
   StatsSheet,
@@ -66,6 +69,8 @@ import type { Msg } from "@/engine/text"
 import { laneCounts } from "@/engine/match/lanes"
 import { FORMATIONS } from "@/engine/match/formations"
 import { dotsFor } from "@/modules/match/utils/shape"
+import { momentum, scoreAt } from "@/modules/match/utils/momentum"
+import type { Fixture } from "@/engine/competition/types"
 import { formatDate } from "@/i18n/dates"
 import { resultLetter } from "@/modules/core/utils/format"
 import { useHaptic } from "@/composables/useHaptic"
@@ -157,7 +162,37 @@ const forceOut = ref<string | null>(null)
 const showTactics = ref(false)
 const showSkip = ref(false)
 const talkGiven = ref(false)
+/** The competition's other matches today, played at kick-off and followed minute by minute. */
+const elsewhere = shallowRef<Fixture[]>([])
+/** A short line over the controls for what matters to the user: goals, cards, injuries, changes. */
+const toast = ref<{ id: number; text: string; tone: "good" | "bad" | "plain" } | null>(null)
+let toastTimer: ReturnType<typeof setTimeout> | null = null
 let timer: ReturnType<typeof setTimeout> | null = null
+
+function flash(text: string, tone: "good" | "bad" | "plain") {
+  toast.value = { id: (toast.value?.id ?? 0) + 1, text, tone }
+  if (toastTimer) clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => (toast.value = null), 2600)
+}
+
+/** The toast for the newest event of a tick that concerns the user, if any. */
+function toastFor(evs: MatchEvent[]) {
+  for (let i = evs.length - 1; i >= 0; i--) {
+    const e = evs[i]
+    const ours = e.side === mine.value
+    const name = names.player(e.playerId)
+    if (ours && (e.kind === "goal" || e.kind === "pen-goal" || e.kind === "own-goal"))
+      return flash(
+        t("match.live.scored", {
+          name: e.kind === "own-goal" ? t("match.events.og", { who: name }) : name,
+        }),
+        "good"
+      )
+    if (e.kind === "red" || e.kind === "second-yellow")
+      return flash(t("match.live.sentOff", { name }), ours ? "bad" : "good")
+    if (ours && e.kind === "injury") return flash(t("match.live.injured", { name }), "bad")
+  }
+}
 
 const MS_PER_MINUTE: Record<LiveMatchSpeed, number> = { 1: 1100, 2: 550, 4: 260 }
 /** In key-moments mode a quiet minute passes in a blink. */
@@ -214,6 +249,7 @@ async function kickOff(): Promise<boolean> {
   const home = mine.value === "home" ? own : w.aiSheet(f.home, f)
   const away = mine.value === "away" ? own : w.aiSheet(f.away, f)
   match.value = createMatch({ ...w.matchSetup(f, home, away), managed: mine.value })
+  elsewhere.value = w.playElsewhere(f)
   running.value = true
   loop()
   return true
@@ -301,6 +337,7 @@ function loop() {
   const m = match.value
   const evs = step(m)
   refresh()
+  toastFor(evs)
   if (evs.some((e) => e.kind === "kickoff")) startCrowd()
   // One sound a tick: the most important event in it.
   const sound = evs.map(soundOf).filter((s): s is Sfx => !!s)
@@ -405,6 +442,7 @@ async function quickResult() {
 function doSub(outId: string, inId: string) {
   if (!match.value || !mine.value) return
   substitute(match.value, mine.value, outId, inId)
+  flash(t("match.live.subbed", { on: names.player(inId), off: names.player(outId) }), "plain")
   showSubs.value = false
   forceOut.value = null
   refresh()
@@ -472,6 +510,7 @@ function finish() {
 
 onBeforeUnmount(() => {
   if (timer) clearTimeout(timer)
+  if (toastTimer) clearTimeout(toastTimer)
   stopCrowd()
 })
 
@@ -577,6 +616,25 @@ const banner = computed(() => {
     text: `${clock(last)} ${names.player(last.playerId)}`,
     color: colors.value[last.side === "home" ? 0 : 1],
   }
+})
+
+/** Who is on top over the last ten minutes. */
+const swing = computed(() => (match.value ? momentum(match.value.events) : 0))
+/** The match's length on the timeline: 120 once extra time is reached. */
+const matchLength = computed(() =>
+  match.value?.events.some((e) => e.kind === "et-start") ? 120 : 90
+)
+/** The other matches, as they stood at this minute (all over once ours is). */
+const elsewhereRows = computed(() => {
+  const m = match.value
+  if (!m) return []
+  const minute = m.phase === "done" ? 999 : m.minute
+  return elsewhere.value.map((g) => ({
+    id: g.id,
+    home: g.home,
+    away: g.away,
+    score: scoreAt(g.events, minute),
+  }))
 })
 
 /** Every player who has appeared, rated as the match stands. */
@@ -793,8 +851,17 @@ const pitchSlots = computed(() => {
         :home-color="colors[0]"
         :away-color="colors[1]"
       />
+      <MomentumBar :value="swing" :home-color="colors[0]" :away-color="colors[1]" />
+      <MatchTimeline :events="match.events" :minute="match.minute" :length="matchLength" />
       <KeyEvents :events="match.events.slice()" :names="names" />
+      <ElsewhereCard v-if="elsewhereRows.length" :rows="elsewhereRows" />
     </div>
+
+    <Transition name="toast">
+      <div v-if="toast" :key="toast.id" class="live-toast" :class="`live-toast--${toast.tone}`">
+        {{ toast.text }}
+      </div>
+    </Transition>
 
     <StickyCta v-if="match.phase === 'done'">
       <AppButton variant="filled" block @click="finish">{{ t("match.page.report") }}</AppButton>
@@ -1047,5 +1114,47 @@ const pitchSlots = computed(() => {
 
 .control:active {
   background: var(--accent-subtle);
+}
+
+.live-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + var(--safe-bottom));
+  z-index: var(--z-bottom-bar);
+  transform: translateX(-50%);
+  max-width: calc(100% - 2 * var(--sp-4));
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-toast--good {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.live-toast--bad {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 8px);
 }
 </style>
