@@ -700,6 +700,11 @@ const uz: typeof en = {
     winter: {
       label: "Qishki effektlar",
       desc: "Yog'ayotgan qor parchalari va menyu panelida yangi yil chiroqlari, 10-yanvargacha",
+      prompt: "Qish keldi! Qor va chiroqlar qolsinmi?",
+      keep: "Qolsin",
+      turnOff: "O'chirish",
+      promptNote:
+        "Istalgan vaqtda Sozlamalar → Qishki effektlar bo'limida o'zgartirishingiz mumkin.",
     },
     support: {
       bannerText: "Invictus bepul va uni bir kishi yaratadi. Yoqsa, qo‘llab-quvvatlang.",

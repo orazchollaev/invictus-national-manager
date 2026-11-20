@@ -691,6 +691,10 @@ export default {
     winter: {
       label: "Winter effects",
       desc: "Falling snowflakes and Christmas lights on the menu bar, until 10 January",
+      prompt: "Winter is here! Keep the snow and lights on?",
+      keep: "Keep on",
+      turnOff: "Turn off",
+      promptNote: "You can change this anytime in Settings → Winter effects.",
     },
     support: {
       bannerText: "Invictus is free and built by one person. If you enjoy it, support it.",

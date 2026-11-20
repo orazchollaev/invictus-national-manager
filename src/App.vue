@@ -12,7 +12,7 @@ import { handleBackPress } from "@/composables/useBackButton"
 import { showConfirm } from "@/composables/useDialog"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
-import { useWinter } from "@/composables/useWinter"
+import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
 import { BusyOverlay } from "@/modules/core/components"
 import { GamePopups } from "@/modules/core/components/popups"
 
@@ -79,6 +79,7 @@ async function confirmExit() {
 onMounted(async () => {
   scheduleSupportPrompt()
   scheduleOtherAppPrompt()
+  scheduleWinterPrompt()
   const handle = await App.addListener("backButton", () => {
     // An open sheet, menu or dialog first, then the page's own step back.
     if (handleBackPress()) return

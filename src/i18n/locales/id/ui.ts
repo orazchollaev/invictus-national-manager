@@ -696,6 +696,10 @@ const id: typeof en = {
     winter: {
       label: "Efek musim dingin",
       desc: "Kepingan salju turun dan lampu Natal di bilah menu, hingga 10 Januari",
+      prompt: "Musim dingin tiba! Biarkan salju dan lampunya menyala?",
+      keep: "Biarkan",
+      turnOff: "Matikan",
+      promptNote: "Kamu bisa mengubahnya kapan saja di Pengaturan → Efek musim dingin.",
     },
     support: {
       bannerText: "Invictus gratis dan dibuat oleh satu orang. Kalau suka, dukung ya.",

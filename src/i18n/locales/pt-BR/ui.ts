@@ -698,6 +698,10 @@ const ptBR: typeof en = {
     winter: {
       label: "Efeitos de inverno",
       desc: "Flocos de neve caindo e luzes de Natal na barra de menu, até 10 de janeiro",
+      prompt: "O inverno chegou! Manter a neve e as luzes?",
+      keep: "Manter",
+      turnOff: "Desligar",
+      promptNote: "Você pode mudar isso quando quiser em Configurações → Efeitos de inverno.",
     },
     support: {
       bannerText: "O Invictus é grátis e feito por uma só pessoa. Se você gosta, apoie.",

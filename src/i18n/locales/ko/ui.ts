@@ -690,6 +690,10 @@ const ko: typeof en = {
     winter: {
       label: "겨울 효과",
       desc: "내리는 눈송이와 메뉴 바의 크리스마스 조명, 1월 10일까지",
+      prompt: "겨울이 왔어요! 눈과 조명을 계속 켜 둘까요?",
+      keep: "켜 두기",
+      turnOff: "끄기",
+      promptNote: "언제든지 설정 → 겨울 효과에서 바꿀 수 있어요.",
     },
     support: {
       bannerText: "Invictus는 무료이며 한 사람이 개발합니다. 마음에 드신다면 후원해 주세요.",

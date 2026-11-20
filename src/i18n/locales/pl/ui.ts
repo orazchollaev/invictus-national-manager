@@ -696,6 +696,10 @@ const pl: typeof en = {
     winter: {
       label: "Efekty zimowe",
       desc: "Padające płatki śniegu i lampki choinkowe na pasku menu, do 10 stycznia",
+      prompt: "Nadeszła zima! Zostawić śnieg i światełka?",
+      keep: "Zostaw",
+      turnOff: "Wyłącz",
+      promptNote: "Możesz to zmienić w każdej chwili w Ustawienia → Efekty zimowe.",
     },
     support: {
       bannerText:

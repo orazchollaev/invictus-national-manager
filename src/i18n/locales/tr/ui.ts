@@ -694,6 +694,10 @@ const tr: typeof en = {
     winter: {
       label: "Kış efektleri",
       desc: "Yağan kar taneleri ve menü çubuğunda yılbaşı ışıkları, 10 Ocak'a kadar",
+      prompt: "Kış geldi! Kar ve ışıklar açık kalsın mı?",
+      keep: "Açık kalsın",
+      turnOff: "Kapat",
+      promptNote: "İstediğiniz zaman Ayarlar → Kış efektleri bölümünden değiştirebilirsiniz.",
     },
     support: {
       bannerText: "Invictus ücretsiz ve tek kişi geliştiriyor. Beğendiysen destek ol.",

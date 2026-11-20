@@ -44,7 +44,10 @@ watch(
 </script>
 
 <template>
-  <DialogRoot :open="dialogState.visible" @update:open="(v) => !v && resolveDialog(false)">
+  <DialogRoot
+    :open="dialogState.visible"
+    @update:open="(v) => !v && resolveDialog(dialogState.dismissValue)"
+  >
     <DialogPortal>
       <DialogOverlay class="dialog-backdrop" />
       <DialogContent class="dialog-card" :aria-describedby="undefined">
@@ -53,10 +56,13 @@ watch(
             {{ dialogState.type === "alert" ? t("common.alert") : t("common.confirm") }}
           </DialogTitle>
         </VisuallyHidden>
-        <p class="dialog-msg">{{ dialogState.message }}</p>
+        <p class="dialog-msg" :class="{ 'dialog-msg--noted': dialogState.note }">
+          {{ dialogState.message }}
+        </p>
+        <p v-if="dialogState.note" class="dialog-note">{{ dialogState.note }}</p>
         <div class="dialog-actions">
           <button v-if="dialogState.type === 'confirm'" class="dialog-cancel" @click="cancel">
-            {{ t("common.cancel") }}
+            {{ dialogState.cancelLabel || t("common.cancel") }}
           </button>
           <button
             :class="[
@@ -105,6 +111,15 @@ watch(
   color: var(--text);
   line-height: 1.4;
   margin-bottom: 18px;
+}
+.dialog-msg--noted {
+  margin-bottom: var(--sp-2);
+}
+.dialog-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 16px;
 }
 
 .dialog-actions {

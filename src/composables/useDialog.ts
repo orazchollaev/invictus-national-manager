@@ -8,7 +8,13 @@ interface DialogState {
   type: "alert" | "confirm"
   message: string
   confirmLabel: string
+  /** Replaces the default Cancel label when set. */
+  cancelLabel: string
+  /** A small line under the message, such as where to change something later. */
+  note: string
   dangerous: boolean
+  /** What closing without a button (backdrop, Escape) answers. */
+  dismissValue: boolean
   resolve: ((value: boolean) => void) | null
 }
 
@@ -17,7 +23,10 @@ export const dialogState = reactive<DialogState>({
   type: "alert",
   message: "",
   confirmLabel: "",
+  cancelLabel: "",
+  note: "",
   dangerous: false,
+  dismissValue: false,
   resolve: null,
 })
 
@@ -32,6 +41,9 @@ export function showAlert(message: string): Promise<void> {
     dialogState.type = "alert"
     dialogState.message = message
     dialogState.dangerous = false
+    dialogState.cancelLabel = ""
+    dialogState.note = ""
+    dialogState.dismissValue = false
     dialogState.confirmLabel = t("common.ok")
     dialogState.resolve = () => resolve()
     dialogState.visible = true
@@ -40,7 +52,10 @@ export function showAlert(message: string): Promise<void> {
 
 export interface ConfirmOptions {
   confirmLabel?: string
+  cancelLabel?: string
+  note?: string
   dangerous?: boolean
+  dismissValue?: boolean
 }
 
 export function showConfirm(message: string, opts: ConfirmOptions = {}): Promise<boolean> {
@@ -48,6 +63,9 @@ export function showConfirm(message: string, opts: ConfirmOptions = {}): Promise
     dialogState.type = "confirm"
     dialogState.message = message
     dialogState.dangerous = opts.dangerous ?? false
+    dialogState.cancelLabel = opts.cancelLabel ?? ""
+    dialogState.note = opts.note ?? ""
+    dialogState.dismissValue = opts.dismissValue ?? false
     dialogState.confirmLabel = opts.confirmLabel ?? t("common.confirm")
     dialogState.resolve = resolve
     dialogState.visible = true

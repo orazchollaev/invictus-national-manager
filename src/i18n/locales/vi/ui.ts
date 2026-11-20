@@ -698,6 +698,10 @@ const vi: typeof en = {
     winter: {
       label: "Hiệu ứng mùa đông",
       desc: "Bông tuyết rơi và đèn Giáng sinh trên thanh menu, đến ngày 10 tháng 1",
+      prompt: "Mùa đông đến rồi! Giữ tuyết và đèn trang trí?",
+      keep: "Giữ",
+      turnOff: "Tắt",
+      promptNote: "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Hiệu ứng mùa đông.",
     },
     support: {
       bannerText: "Invictus miễn phí và do một người phát triển. Nếu bạn thích, hãy ủng hộ.",
