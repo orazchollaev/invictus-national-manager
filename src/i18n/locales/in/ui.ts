@@ -1428,6 +1428,20 @@ const hi: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "रेटिंग",
+      stamina: "स्टैमिना",
+      ratings: "रेटिंग्स",
+      top: "सर्वश्रेष्ठ",
+      momentum: "लय",
+      timeline: "मैच की घटनाएँ",
+      elsewhere: "बाकी मैदान",
+      elsewhereNote: "आज के बाकी मैच, इस मिनट तक की स्थिति में।",
+      injured: "{name} चोटिल हैं — बदलाव करें",
+      subbed: "{off} की जगह {on}",
+      sentOff: "{name} को बाहर भेजा गया",
+      scored: "गोल: {name}",
+    },
     lane: {
       left: "बाएँ से हमला",
       centre: "बीच से हमला",

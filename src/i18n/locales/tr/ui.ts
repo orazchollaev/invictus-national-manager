@@ -1430,6 +1430,20 @@ const tr: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Puan",
+      stamina: "Dayanıklılık",
+      ratings: "Puanlar",
+      top: "En iyiler",
+      momentum: "Üstünlük",
+      timeline: "Maç akışı",
+      elsewhere: "Diğer maçlar",
+      elsewhereNote: "Bugünkü diğer maçlar, bu dakika itibarıyla.",
+      injured: "{name} sakatlandı — değişiklik yap",
+      subbed: "Giren: {on}, çıkan: {off}",
+      sentOff: "{name} kırmızı kart gördü",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Sol kanattan hücum",
       centre: "Ortadan hücum",

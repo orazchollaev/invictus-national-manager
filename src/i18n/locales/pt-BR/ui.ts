@@ -1427,6 +1427,20 @@ const ptBR: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Nota",
+      stamina: "Resistência",
+      ratings: "Notas",
+      top: "Melhores",
+      momentum: "Momento",
+      timeline: "Linha do tempo",
+      elsewhere: "Outros jogos",
+      elsewhereNote: "Os outros jogos de hoje, como estão neste minuto.",
+      injured: "{name} se machucou — faça uma substituição",
+      subbed: "Entra {on}, sai {off}",
+      sentOff: "{name} é expulso",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Ataque pela esquerda",
       centre: "Ataque pelo meio",

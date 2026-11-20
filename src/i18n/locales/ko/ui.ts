@@ -1422,6 +1422,20 @@ const ko: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "평점",
+      stamina: "체력",
+      ratings: "평점",
+      top: "최고",
+      momentum: "흐름",
+      timeline: "타임라인",
+      elsewhere: "다른 경기장",
+      elsewhereNote: "오늘 열리는 다른 경기의 현재 시점 상황입니다.",
+      injured: "{name} 부상 — 교체하세요",
+      subbed: "{off} OUT, {on} IN",
+      sentOff: "{name} 퇴장",
+      scored: "골: {name}",
+    },
     lane: {
       left: "왼쪽으로 공격",
       centre: "중앙으로 공격",

@@ -1431,6 +1431,20 @@ const fa: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "نمره",
+      stamina: "آمادگی بدنی",
+      ratings: "نمره‌ها",
+      top: "بهترین",
+      momentum: "جریان بازی",
+      timeline: "رویدادهای بازی",
+      elsewhere: "سایر زمین‌ها",
+      elsewhereNote: "دیگر بازی‌های امروز، با وضعیتشان در همین دقیقه.",
+      injured: "{name} مصدوم شده — تعویض کنید",
+      subbed: "{on} به جای {off}",
+      sentOff: "{name} اخراج شد",
+      scored: "گل: {name}",
+    },
     lane: {
       left: "حمله از سمت چپ",
       centre: "حمله از میانه",

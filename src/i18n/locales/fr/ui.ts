@@ -1435,6 +1435,20 @@ const fr: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Note",
+      stamina: "Endurance",
+      ratings: "Notes",
+      top: "Meilleur",
+      momentum: "Dynamique",
+      timeline: "Déroulé",
+      elsewhere: "Sur les autres terrains",
+      elsewhereNote: "Les autres matchs du jour, tels qu'ils se présentent à cette minute.",
+      injured: "{name} est blessé — faites un changement",
+      subbed: "{on} remplace {off}",
+      sentOff: "{name} est expulsé",
+      scored: "But : {name}",
+    },
     lane: {
       left: "Attaquer par la gauche",
       centre: "Attaquer par l'axe",

@@ -1428,6 +1428,20 @@ const it: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Voto",
+      stamina: "Resistenza",
+      ratings: "Voti",
+      top: "Migliore",
+      momentum: "Inerzia",
+      timeline: "Cronaca",
+      elsewhere: "Dagli altri campi",
+      elsewhereNote: "Le altre partite di oggi, come stanno a questo minuto.",
+      injured: "{name} è infortunato: fai un cambio",
+      subbed: "Dentro {on}, fuori {off}",
+      sentOff: "{name} viene espulso",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Attacco sulla sinistra",
       centre: "Attacco per vie centrali",

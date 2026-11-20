@@ -1432,6 +1432,20 @@ const nl: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Cijfer",
+      stamina: "Conditie",
+      ratings: "Cijfers",
+      top: "Beste",
+      momentum: "Momentum",
+      timeline: "Tijdlijn",
+      elsewhere: "Op andere velden",
+      elsewhereNote: "De andere wedstrijden van vandaag, zoals ze er op deze minuut voor staan.",
+      injured: "{name} is geblesseerd — voer een wissel door",
+      subbed: "{on} komt in voor {off}",
+      sentOff: "{name} krijgt rood",
+      scored: "Doelpunt: {name}",
+    },
     lane: {
       left: "Aanvallen via links",
       centre: "Aanvallen door het midden",

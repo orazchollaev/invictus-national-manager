@@ -1421,6 +1421,20 @@ const ja: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "評価",
+      stamina: "スタミナ",
+      ratings: "評価",
+      top: "ベスト",
+      momentum: "流れ",
+      timeline: "タイムライン",
+      elsewhere: "他会場",
+      elsewhereNote: "今日の他の試合、この時点での状況です。",
+      injured: "{name}が負傷 — 交代させてください",
+      subbed: "{off}に代わって{on}",
+      sentOff: "{name}が退場",
+      scored: "ゴール: {name}",
+    },
     lane: {
       left: "左サイドから攻める",
       centre: "中央から攻める",

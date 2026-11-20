@@ -1433,6 +1433,20 @@ const pl: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Ocena",
+      stamina: "Kondycja",
+      ratings: "Oceny",
+      top: "Najlepsi",
+      momentum: "Przewaga",
+      timeline: "Przebieg",
+      elsewhere: "Na innych boiskach",
+      elsewhereNote: "Pozostałe dzisiejsze mecze — stan na tę minutę.",
+      injured: "{name} jest kontuzjowany — dokonaj zmiany",
+      subbed: "{on} wchodzi za {off}",
+      sentOff: "{name} z czerwoną kartką",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Atak lewą stroną",
       centre: "Atak środkiem",

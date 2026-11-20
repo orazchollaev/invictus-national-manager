@@ -1433,6 +1433,20 @@ const uz: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Baho",
+      stamina: "Chidamlilik",
+      ratings: "Baholar",
+      top: "Eng yaxshilar",
+      momentum: "Tashabbus",
+      timeline: "Xronologiya",
+      elsewhere: "Boshqa o'yinlar",
+      elsewhereNote: "Bugungi boshqa o'yinlar — shu daqiqadagi holati.",
+      injured: "{name} jarohat oldi — almashtiring",
+      subbed: "{off} o'rniga {on}",
+      sentOff: "{name} maydondan chetlatildi",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Chap qanotdan hujum",
       centre: "Markazdan hujum",

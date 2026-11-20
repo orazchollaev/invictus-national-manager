@@ -55,7 +55,7 @@ export {
   teamTalk,
   type TeamTalk,
 } from "./changes"
-export { buildReport } from "./report"
+export { buildReport, liveRating, liveRatings } from "./report"
 
 const STAMINA_DRAIN = 0.42
 /** A player's chance of a knock in any minute, for an average injury record. */

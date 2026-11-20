@@ -1432,6 +1432,20 @@ const vi: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Điểm",
+      stamina: "Sức bền",
+      ratings: "Điểm số",
+      top: "Xuất sắc nhất",
+      momentum: "Thế trận",
+      timeline: "Diễn biến",
+      elsewhere: "Sân khác",
+      elsewhereNote: "Các trận khác hôm nay, tỉ số tại phút này.",
+      injured: "{name} chấn thương — hãy thay người",
+      subbed: "{on} vào thay {off}",
+      sentOff: "{name} bị đuổi khỏi sân",
+      scored: "Bàn thắng: {name}",
+    },
     lane: {
       left: "Tấn công cánh trái",
       centre: "Tấn công trung lộ",

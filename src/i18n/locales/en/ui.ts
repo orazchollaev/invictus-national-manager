@@ -1423,6 +1423,20 @@ export default {
     },
   },
   match: {
+    live: {
+      rating: "Rating",
+      stamina: "Stamina",
+      ratings: "Ratings",
+      top: "Best",
+      momentum: "Momentum",
+      timeline: "Timeline",
+      elsewhere: "Elsewhere",
+      elsewhereNote: "Other matches today, as they stand at this minute.",
+      injured: "{name} is injured — make a change",
+      subbed: "{on} on for {off}",
+      sentOff: "{name} is sent off",
+      scored: "Goal: {name}",
+    },
     lane: {
       left: "Attack down the left",
       centre: "Attack through the middle",

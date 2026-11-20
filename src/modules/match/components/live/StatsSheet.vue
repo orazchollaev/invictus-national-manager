@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSheet, AppSubTabBar } from "@/components/ui"
 import { PitchView } from "@/modules/squad/components/pitch"
@@ -7,9 +7,11 @@ import type { Player } from "@/engine/types"
 import type { LiveSide } from "@/engine/match/engine"
 import type { LaneShares } from "@/engine/match/lanes"
 import type { TeamStats } from "@/engine/match/types"
+import { StatPill } from "@/modules/core/components"
+import { matchRatingTone } from "@/modules/core/utils/format"
 import StatsPanel from "./StatsPanel.vue"
 
-defineProps<{
+const props = defineProps<{
   home: TeamStats
   away: TeamStats
   lanes: LaneShares
@@ -18,6 +20,11 @@ defineProps<{
   slots: (string | null)[]
   player: (id: string) => Player | undefined
   name: (id: string) => string
+  /** Live rating of every player who has appeared, by id. */
+  ratings: Record<string, number>
+  /** Everyone who has appeared for each side, for the ratings table. */
+  appeared: { home: string[]; away: string[] }
+  teams: [string, string]
 }>()
 
 const emit = defineEmits<{ close: [] }>()
@@ -25,6 +32,21 @@ const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
 
 const tab = ref("stats")
+
+/** Each side's players, best rated first. */
+const table = computed(() =>
+  (["home", "away"] as const).map((s, i) => ({
+    team: props.teams[i],
+    rows: [...props.appeared[s]].sort((a, b) => (props.ratings[b] ?? 0) - (props.ratings[a] ?? 0)),
+  }))
+)
+/** The best rated player on the pitch so far. */
+const top = computed(() => {
+  let best = ""
+  for (const [id, r] of Object.entries(props.ratings))
+    if (!best || r > props.ratings[best]) best = id
+  return best
+})
 </script>
 
 <template>
@@ -39,19 +61,38 @@ const tab = ref("stats")
         :model-value="tab"
         :options="[
           { value: 'stats', label: t('match.centre.stats') },
+          { value: 'ratings', label: t('match.live.ratings') },
           { value: 'team', label: t('match.centre.myTeam') },
         ]"
         size="sm"
         @update:model-value="(v) => (tab = v)"
       />
       <StatsPanel v-if="tab === 'stats'" :home="home" :away="away" :lanes="lanes" />
+      <div v-else-if="tab === 'ratings'" class="ratings">
+        <section v-for="col in table" :key="col.team">
+          <h3 class="zones">{{ col.team }}</h3>
+          <ul class="rated">
+            <li v-for="id in col.rows" :key="id">
+              <span class="name">{{ name(id) }}</span>
+              <span v-if="id === top" class="star">{{ t("match.live.top") }}</span>
+              <StatPill :value="ratings[id]?.toFixed(1)" :tone="matchRatingTone(ratings[id])" />
+            </li>
+          </ul>
+        </section>
+      </div>
       <div v-else class="team-panel">
-        <PitchView :formation="side.tactics.formation" :slots="slots" :player="player" />
+        <PitchView
+          :formation="side.tactics.formation"
+          :slots="slots"
+          :player="player"
+          :ratings="ratings"
+        />
         <ul class="stamina">
           <li v-for="p in side.pitch" :key="p.id">
             <span class="role">{{ p.slot }}</span>
             <span class="name">{{ name(p.id) }}</span>
             <span class="bar"><span :style="{ width: `${p.stamina}%` }"></span></span>
+            <StatPill :value="ratings[p.id]?.toFixed(1)" :tone="matchRatingTone(ratings[p.id])" />
           </li>
         </ul>
       </div>
@@ -69,6 +110,42 @@ const tab = ref("stats")
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+}
+
+.ratings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.zones {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.rated {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rated li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 34px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: var(--fs-sm);
+}
+
+.star {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .team-panel {

@@ -5,6 +5,7 @@ import { AppButton, AppSheet } from "@/components/ui"
 import { StatPill } from "@/modules/core/components"
 import type { LivePlayer, LiveSide } from "@/engine/match/engine"
 import { positionFit } from "@/engine/players/ability"
+import { matchRatingTone } from "@/modules/core/utils/format"
 
 const props = defineProps<{
   side: LiveSide
@@ -14,6 +15,8 @@ const props = defineProps<{
   allowed: boolean
   /** Pre-select the player who has to come off (injury). */
   forceOut?: string | null
+  /** Live rating of every player who has appeared, by id. */
+  ratings?: Record<string, number>
 }>()
 
 const emit = defineEmits<{ close: []; sub: [outId: string, inId: string] }>()
@@ -67,7 +70,18 @@ function pick(inId: string) {
             <span v-if="p.injured" class="hurt">{{ t("match.sub.injured") }}</span>
             <span v-if="p.yellow" class="booked">{{ t("match.sub.booked") }}</span>
           </span>
-          <StatPill :value="`${Math.round(p.stamina)}%`" :tone="staminaTone(p.stamina)" wide />
+          <StatPill
+            v-if="ratings?.[p.id] !== undefined"
+            :value="ratings[p.id].toFixed(1)"
+            :tone="matchRatingTone(ratings[p.id])"
+            :title="t('match.live.rating')"
+          />
+          <StatPill
+            :value="`${Math.round(p.stamina)}%`"
+            :tone="staminaTone(p.stamina)"
+            :title="t('match.live.stamina')"
+            wide
+          />
         </button>
       </div>
       <div v-else class="list">

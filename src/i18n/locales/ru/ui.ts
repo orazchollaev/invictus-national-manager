@@ -1429,6 +1429,20 @@ const ru: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Оценка",
+      stamina: "Выносливость",
+      ratings: "Оценки",
+      top: "Лучшие",
+      momentum: "Инициатива",
+      timeline: "Хронология",
+      elsewhere: "Другие матчи",
+      elsewhereNote: "Другие матчи дня — счёт на эту минуту.",
+      injured: "{name} травмирован — сделайте замену",
+      subbed: "{on} вместо {off}",
+      sentOff: "{name} удалён",
+      scored: "Гол: {name}",
+    },
     lane: {
       left: "Атаковать по левому флангу",
       centre: "Атаковать через центр",

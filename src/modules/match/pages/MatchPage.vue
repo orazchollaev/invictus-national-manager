@@ -36,6 +36,7 @@ import {
   changeFormation,
   createMatch,
   dismissInjury,
+  liveRatings,
   playToEnd,
   setTactics,
   step,
@@ -503,6 +504,9 @@ const banner = computed(() => {
   }
 })
 
+/** Every player who has appeared, rated as the match stands. */
+const ratings = computed(() => (match.value ? liveRatings(match.value) : {}))
+
 const mySide = computed(() => (match.value && mine.value ? match.value[mine.value] : null))
 /** On-pitch players placed in their formation roles (gaps where a man is missing). */
 const pitchSlots = computed(() => {
@@ -755,6 +759,7 @@ const pitchSlots = computed(() => {
       :max-subs="match.setup.maxSubs ?? 5"
       :allowed="canChange(match, mySide)"
       :force-out="forceOut"
+      :ratings="ratings"
       @close="closeSubs"
       @sub="doSub"
     />
@@ -767,6 +772,12 @@ const pitchSlots = computed(() => {
       :slots="pitchSlots"
       :player="(id) => world.world?.state.players[id]"
       :name="(id) => names.player(id)"
+      :ratings="ratings"
+      :appeared="{
+        home: match.home.appeared.map((p) => p.id),
+        away: match.away.appeared.map((p) => p.id),
+      }"
+      :teams="[names.team('home'), names.team('away')]"
       @close="showStats = false"
     />
     <LiveTacticsSheet

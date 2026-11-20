@@ -1431,6 +1431,20 @@ const id: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Rating",
+      stamina: "Stamina",
+      ratings: "Rating pemain",
+      top: "Terbaik",
+      momentum: "Momentum",
+      timeline: "Linimasa",
+      elsewhere: "Laga lain",
+      elsewhereNote: "Laga lain hari ini, dengan skor pada menit ini.",
+      injured: "{name} cedera — lakukan pergantian",
+      subbed: "{on} masuk menggantikan {off}",
+      sentOff: "{name} diusir keluar lapangan",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Menyerang lewat sisi kiri",
       centre: "Menyerang lewat tengah",

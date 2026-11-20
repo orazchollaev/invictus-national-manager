@@ -1416,6 +1416,20 @@ const th: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "เรตติ้ง",
+      stamina: "ความฟิต",
+      ratings: "เรตติ้ง",
+      top: "ดีที่สุด",
+      momentum: "โมเมนตัม",
+      timeline: "ไทม์ไลน์",
+      elsewhere: "สนามอื่น",
+      elsewhereNote: "แมตช์อื่นของวันนี้ ณ นาทีนี้",
+      injured: "{name} บาดเจ็บ — เปลี่ยนตัวได้เลย",
+      subbed: "{on} ลงแทน {off}",
+      sentOff: "{name} โดนไล่ออก",
+      scored: "ประตู: {name}",
+    },
     lane: {
       left: "บุกทางซ้าย",
       centre: "บุกทางกลาง",

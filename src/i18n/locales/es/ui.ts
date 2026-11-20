@@ -1425,6 +1425,20 @@ const es: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "Nota",
+      stamina: "Resistencia",
+      ratings: "Notas",
+      top: "Mejor",
+      momentum: "Dominio",
+      timeline: "Cronología",
+      elsewhere: "En otros campos",
+      elsewhereNote: "Los demás partidos de hoy, tal como van en este minuto.",
+      injured: "{name} está lesionado: haz un cambio",
+      subbed: "Entra {on} por {off}",
+      sentOff: "{name} es expulsado",
+      scored: "Gol: {name}",
+    },
     lane: {
       left: "Atacar por la izquierda",
       centre: "Atacar por el centro",

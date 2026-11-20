@@ -18,14 +18,12 @@ function winnerOf(state: MatchState): Side | undefined {
   return h > a ? "home" : "away"
 }
 
-function rate(
-  p: LivePlayer,
-  state: MatchState,
-  won: boolean,
-  lost: boolean,
-  cleanSheet: boolean
-): number {
-  const minutes = Math.max(1, (p.off ?? Math.min(state.minute, 120)) - p.on)
+/**
+ * What a player has earned so far: everything in his rating but the swing of an erratic
+ * night. The live ratings read it every minute, so it draws nothing from the match's
+ * random stream; the final rating adds the swing.
+ */
+function earned(p: LivePlayer, won: boolean, lost: boolean, cleanSheet: boolean): number {
   const group = p.slot
   const defender = DEFENDER_WEIGHT[group] >= 0.7
   let r = 6.27 + p.ratingAdj
@@ -37,13 +35,49 @@ function rate(
   else if (defender) r += -p.conceded * 0.12 + (cleanSheet ? 0.4 : 0)
   r += won ? 0.3 : lost ? -0.2 : 0
   r += (p.base - 70) * 0.012
-  // Consistent players land near what they earned; erratic ones swing.
-  const swing = (21 - p.consistency) / 20
-  r += (state.rng() - 0.5) * 0.8 * swing
-  // A cameo is pulled back towards the middle.
+  return r
+}
+
+/** A cameo is pulled back towards the middle; one decimal. */
+function settle(r: number, p: LivePlayer, state: MatchState): number {
+  const minutes = Math.max(1, (p.off ?? Math.min(state.minute, 120)) - p.on)
   const weight = Math.min(1, minutes / 60)
   r = 6.3 + (r - 6.3) * weight
   return Math.round(clamp(r, 3, 10) * 10) / 10
+}
+
+function rate(
+  p: LivePlayer,
+  state: MatchState,
+  won: boolean,
+  lost: boolean,
+  cleanSheet: boolean
+): number {
+  let r = earned(p, won, lost, cleanSheet)
+  // Consistent players land near what they earned; erratic ones swing.
+  const swing = (21 - p.consistency) / 20
+  r += (state.rng() - 0.5) * 0.8 * swing
+  return settle(r, p, state)
+}
+
+/**
+ * A player's rating as the match stands: the report's formula on what he has done so far
+ * and the score as it is, without the final swing. A clean sheet counts from the half hour.
+ */
+export function liveRating(state: MatchState, p: LivePlayer): number {
+  const s: Side = state.home.appeared.includes(p) ? "home" : "away"
+  const mine = sideOf(state, s).goals
+  const theirs = sideOf(state, other(s)).goals
+  const clean = theirs === 0 && state.minute >= 30
+  return settle(earned(p, mine > theirs, mine < theirs, clean), p, state)
+}
+
+/** Every player who has appeared, by id, rated as the match stands. */
+export function liveRatings(state: MatchState): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const p of state.home.appeared) out[p.id] = liveRating(state, p)
+  for (const p of state.away.appeared) out[p.id] = liveRating(state, p)
+  return out
 }
 
 export function buildReport(state: MatchState): MatchReport {

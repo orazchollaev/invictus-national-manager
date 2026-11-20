@@ -1413,6 +1413,20 @@ const ar: typeof en = {
     },
   },
   match: {
+    live: {
+      rating: "التقييم",
+      stamina: "اللياقة",
+      ratings: "التقييمات",
+      top: "الأفضل",
+      momentum: "الزخم",
+      timeline: "مجريات المباراة",
+      elsewhere: "في الملاعب الأخرى",
+      elsewhereNote: "مباريات اليوم الأخرى كما هي في هذه الدقيقة.",
+      injured: "{name} مصاب — أجرِ تبديلًا",
+      subbed: "{on} بدلًا من {off}",
+      sentOff: "طرد {name}",
+      scored: "هدف: {name}",
+    },
     lane: {
       left: "الهجوم من اليسار",
       centre: "الهجوم من العمق",
