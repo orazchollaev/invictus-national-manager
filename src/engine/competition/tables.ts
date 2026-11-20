@@ -37,6 +37,17 @@ function tally(rows: Map<string, Standing>, fixtures: Fixture[]) {
   for (const r of rows.values()) r.gd = r.gf - r.ga
 }
 
+type FinalRow = NonNullable<GroupTable["final"]>[number]
+
+function fromFinal([team, w, d, l, gf, ga]: FinalRow): Standing {
+  return { team, p: w + d + l, w, d, l, gf, ga, gd: gf - ga, pts: w * 3 + d }
+}
+
+/** A table in the compact form a group keeps once its matches are pruned. */
+export function toFinal(rows: Standing[]): FinalRow[] {
+  return rows.map((r) => [r.team, r.w, r.d, r.l, r.gf, r.ga])
+}
+
 const byRecord = (a: Standing, b: Standing) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf
 
 /**
@@ -50,6 +61,8 @@ export function groupStandings(
   rule: Tiebreak = "gd",
   points: (team: string) => number = () => 0
 ): Standing[] {
+  // Long finished, its matches pruned: the table it ended with.
+  if (group.final) return group.final.map(fromFinal)
   const rows = new Map(group.teams.map((t) => [t, blank(t)]))
   const fixtures = group.fixtures.map(fixtureById).filter((f): f is Fixture => !!f)
   tally(rows, fixtures)

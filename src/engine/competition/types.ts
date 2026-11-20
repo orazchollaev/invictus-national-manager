@@ -64,6 +64,11 @@ export interface GroupTable {
   name: string
   teams: string[]
   fixtures: string[]
+  /**
+   * The final table, kept once the group's matches are pruned (world/prune.ts):
+   * [team, won, drawn, lost, scored, conceded], in finishing order.
+   */
+  final?: [string, number, number, number, number, number][]
 }
 
 export interface Tie {
