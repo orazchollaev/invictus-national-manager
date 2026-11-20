@@ -266,6 +266,8 @@ async function kickOff(): Promise<boolean> {
   const away = mine.value === "away" ? own : w.aiSheet(f.away, f)
   match.value = createMatch({ ...w.matchSetup(f, home, away), managed: mine.value })
   elsewhere.value = w.playElsewhere(f)
+  // The world moved: a save being written in slices starts over rather than tear.
+  world.touch()
   running.value = true
   loop()
   return true

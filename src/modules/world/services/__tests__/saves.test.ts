@@ -12,7 +12,7 @@ vi.mock("idb-keyval", () => ({
   }),
 }))
 
-const { activeSlot, exportSlot, importSlot, loadSlot, pack, saveSlot, unpack } =
+const { activeSlot, exportSlot, importSlot, loadSlot, pack, saveSlot, serialize, unpack } =
   await import("../saves")
 
 const state = {
@@ -42,6 +42,57 @@ describe("save slots", () => {
   it("round-trips text through pack and unpack", async () => {
     const text = JSON.stringify({ s: "ü".repeat(10000) })
     expect(await unpack(await pack(text))).toBe(text)
+  })
+})
+
+describe("serialising in slices", () => {
+  const big = {
+    version: 3,
+    skip: undefined,
+    players: Object.fromEntries(
+      Array.from({ length: 5000 }, (_, i) => [
+        `p${i}`,
+        { id: `p${i}`, name: 'Jôão "Zé"'.repeat(i % 3), gone: undefined, h: [i, i / 3] },
+      ])
+    ),
+    empty: {},
+    list: [1, undefined, "x"],
+    news: null,
+  }
+
+  it("writes exactly what JSON.stringify writes", async () => {
+    const parts = await serialize(big, () => false)
+    expect(parts!.join("")).toBe(JSON.stringify(big))
+    expect((await serialize(big))!.join("")).toBe(JSON.stringify(big))
+  })
+
+  it("gives up when the world moves during a pause", async () => {
+    let clock = 0
+    vi.spyOn(performance, "now").mockImplementation(() => (clock += 100))
+    try {
+      expect(await serialize(big, () => true)).toBeNull()
+    } finally {
+      vi.restoreAllMocks()
+    }
+  })
+
+  it("leaves the slot alone when the save gives up", async () => {
+    let clock = 0
+    vi.spyOn(performance, "now").mockImplementation(() => (clock += 100))
+    try {
+      expect(
+        await saveSlot(
+          1,
+          { ...big, career: state.career } as unknown as WorldState,
+          undefined,
+          undefined,
+          () => true
+        )
+      ).toBe(false)
+    } finally {
+      vi.restoreAllMocks()
+    }
+    expect(db.has("ntm:slot:1")).toBe(false)
   })
 })
 

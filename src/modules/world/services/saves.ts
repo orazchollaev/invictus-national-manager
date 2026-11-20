@@ -17,10 +17,73 @@ type Stored = string | Uint8Array | ArrayBuffer
 
 const canCompress = typeof CompressionStream === "function"
 
-export async function pack(json: string): Promise<Stored> {
-  if (!canCompress) return json
-  const stream = new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"))
+export async function pack(json: string | string[]): Promise<Stored> {
+  const parts = typeof json === "string" ? [json] : json
+  if (!canCompress) return parts.join("")
+  const stream = new Blob(parts).stream().pipeThrough(new CompressionStream("gzip"))
   return new Uint8Array(await new Response(stream).arrayBuffer())
+}
+
+/** Records with more entries than this are written a slice at a time. */
+const SLICED_KEYS = 200
+/** Main-thread time serialising may take before the page gets a turn. */
+const SLICE_MS = 8
+/** Text gathered into one piece before the clock is checked. */
+const PIECE_CHARS = 1 << 16
+
+const breather = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
+/**
+ * `JSON.stringify(state)`, the same text to the byte, in pieces: the big records (players,
+ * fixtures, reports) are written a few hundred entries at a time with a pause between, so
+ * a save of tens of MB never freezes the screen for the whole of it. Returns null if
+ * `stale` says the world changed during a pause: a save holds one moment of the world,
+ * never half of one day and half of the next. Without `stale` it never pauses.
+ */
+export async function serialize(state: object, stale?: () => boolean): Promise<string[] | null> {
+  const out: string[] = ["{"]
+  let since = performance.now()
+  /** Lets the page run if this slice is used up; true when the world moved meanwhile. */
+  const pause = async () => {
+    if (!stale || performance.now() - since < SLICE_MS) return false
+    await breather()
+    since = performance.now()
+    return stale()
+  }
+  let first = true
+  for (const [key, value] of Object.entries(state)) {
+    const sliced =
+      value !== null &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      Object.keys(value).length > SLICED_KEYS
+    if (!sliced) {
+      const text = JSON.stringify(value) as string | undefined
+      if (text === undefined) continue
+      out.push(`${first ? "" : ","}${JSON.stringify(key)}:${text}`)
+      first = false
+      if (await pause()) return null
+      continue
+    }
+    out.push(`${first ? "" : ","}${JSON.stringify(key)}:{`)
+    first = false
+    let firstEntry = true
+    let piece = ""
+    for (const [k, v] of Object.entries(value as object)) {
+      const text = JSON.stringify(v) as string | undefined
+      if (text === undefined) continue
+      piece += `${firstEntry ? "" : ","}${JSON.stringify(k)}:${text}`
+      firstEntry = false
+      if (piece.length >= PIECE_CHARS) {
+        out.push(piece)
+        piece = ""
+        if (await pause()) return null
+      }
+    }
+    out.push(`${piece}}`)
+  }
+  out.push("}")
+  return out
 }
 
 export async function unpack(raw: Stored): Promise<string> {
@@ -70,12 +133,17 @@ export async function listSlots(): Promise<(SlotMeta | null)[]> {
   return out
 }
 
+/**
+ * Write the world to slot n. Returns false, having written nothing, when `stale` says the
+ * world changed while it was being serialised.
+ */
 export async function saveSlot(
   n: number,
   state: WorldState,
   modName?: string,
-  nation?: { name: string; flag: string }
-): Promise<void> {
+  nation?: { name: string; flag: string },
+  stale?: () => boolean
+): Promise<boolean> {
   const meta: SlotMeta = {
     ...(modName ? { modName } : {}),
     ...(modName && nation ? { nation } : {}),
@@ -86,9 +154,12 @@ export async function saveSlot(
     savedAt: Date.now(),
     version: state.version,
   }
-  await set(dataKey(n), await pack(JSON.stringify(state)))
+  const parts = await serialize(state, stale)
+  if (!parts) return false
+  await set(dataKey(n), await pack(parts))
   await set(metaKey(n), meta)
   await set(ACTIVE_KEY, n)
+  return true
 }
 
 export async function loadSlot(n: number): Promise<WorldState | null> {

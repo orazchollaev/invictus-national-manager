@@ -133,6 +133,7 @@ export const useWorldStore = defineStore(
     const me = derive((w) => w.state.career.nationId, null as string | null)
 
     function adopt(w: World, n: number, from: SlotStatics | null) {
+      cancelAutoSave()
       mod.value = from
       setActiveNations(from?.nations ?? null)
       markRaw(w)
@@ -252,16 +253,28 @@ export const useWorldStore = defineStore(
 
     /** True when the world is on disk. Never throws: a failed save is reported, not lost. */
     async function write(): Promise<boolean> {
-      if (!world.value || slot.value === null) return false
-      const def = nationDef(world.value.state.career.nationId)
-      const date = world.value.state.date
+      const w = world.value
+      const n = slot.value
+      if (!w || n === null) return false
+      let date = w.state.date
       try {
-        await saveSlot(
-          slot.value,
-          world.value.state,
-          mod.value?.modName,
-          def && { name: def.name, flag: def.flag }
-        )
+        for (let attempt = 0; ; attempt++) {
+          if (world.value !== w || slot.value !== n) return false
+          const def = nationDef(w.state.career.nationId)
+          date = w.state.date
+          const at = tick.value
+          // In slices that leave the screen free, starting over if the world moves in a
+          // pause; a world that keeps moving is written at one go on the third try.
+          const stale = attempt < 2 ? () => tick.value !== at || world.value !== w : undefined
+          const done = await saveSlot(
+            n,
+            w.state,
+            mod.value?.modName,
+            def && { name: def.name, flag: def.flag },
+            stale
+          )
+          if (done) break
+        }
       } catch (e) {
         console.error(e)
         if (!saveFailing) {
@@ -307,11 +320,26 @@ export const useWorldStore = defineStore(
      */
     async function saveOnLeave() {
       if (!world.value || useSettingsStore().autoSave === "off") return
+      cancelAutoSave()
       await save()
     }
 
-    /** Save if the autosave setting says it is time. */
-    async function autoSave() {
+    /**
+     * An autosave waits until the user has paused this long. It used to serialise the
+     * world on the spot, in the same task as the Continue that asked for it, so the
+     * screen could not show the new day until tens of MB of JSON were written; and a
+     * run of quick taps paid for a save each.
+     */
+    const AUTOSAVE_DELAY_MS = 1500
+    let autoSaveTimer: ReturnType<typeof setTimeout> | null = null
+
+    function cancelAutoSave() {
+      if (autoSaveTimer !== null) clearTimeout(autoSaveTimer)
+      autoSaveTimer = null
+    }
+
+    /** Save, once the user pauses, if the autosave setting says it is time. */
+    function autoSave() {
       const w = world.value
       if (!w) return
       const mode = useSettingsStore().autoSave
@@ -320,7 +348,13 @@ export const useWorldStore = defineStore(
         const gap = daysBetween(savedOn, w.state.date)
         if (gap < (mode === "weekly" ? 7 : 30)) return
       }
-      await save()
+      cancelAutoSave()
+      autoSaveTimer = setTimeout(() => {
+        autoSaveTimer = null
+        // Mid-advance: wait for the days to stop turning.
+        if (busy.value) autoSave()
+        else void save()
+      }, AUTOSAVE_DELAY_MS)
     }
 
     /**
@@ -360,9 +394,9 @@ export const useWorldStore = defineStore(
         }
         interrupt.value = result
         touch()
-        // Not awaited: the save serialises the world at once, and the screen the
-        // interrupt asks for (a draw, a match) should not wait for the disk.
-        void autoSave()
+        // Saved once the user pauses: the screen the interrupt asks for (a draw, a
+        // match) should not wait for the disk.
+        autoSave()
       } finally {
         busy.value = false
       }
@@ -382,7 +416,7 @@ export const useWorldStore = defineStore(
       attendPress(w)
       interrupt.value = { kind: "none" }
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** Let the assistant name the pending squad. */
@@ -404,7 +438,7 @@ export const useWorldStore = defineStore(
       attendPress(w)
       interrupt.value = { kind: "none" }
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** The user has watched the draw. */
@@ -438,6 +472,7 @@ export const useWorldStore = defineStore(
 
     /** Leave to the menu without writing anything. */
     function discard() {
+      cancelAutoSave()
       world.value = null
       slot.value = null
       mod.value = null
@@ -449,7 +484,7 @@ export const useWorldStore = defineStore(
       if (!world.value) return
       world.value.state.userTeam = team
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** Take the staff's recommended instructions for a match as the user's own. */
@@ -467,7 +502,7 @@ export const useWorldStore = defineStore(
       attendPress(w)
       interrupt.value = { kind: "none" }
       touch()
-      void autoSave()
+      autoSave()
     }
 
     function takeJob(nationId: string) {
@@ -479,7 +514,7 @@ export const useWorldStore = defineStore(
       acceptOffer(world.value, nationId)
       interrupt.value = { kind: "none" }
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** The manager walks away from his job; offers follow as after a sacking. */
@@ -489,7 +524,7 @@ export const useWorldStore = defineStore(
       resign(world.value)
       interrupt.value = { kind: "none" }
       touch()
-      void autoSave()
+      autoSave()
     }
 
     function turnDown(nationId: string) {
@@ -518,7 +553,7 @@ export const useWorldStore = defineStore(
     function settled(kind: Interrupt["kind"]) {
       if (interrupt.value.kind === kind) interrupt.value = { kind: "none" }
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** The manager's word on a new objective. Returns false if the board refuses. */
@@ -582,7 +617,7 @@ export const useWorldStore = defineStore(
       const out = createInvitational(w, windowId, [me, ...guests], format)
       if ("id" in out) void logEvent("invitational_hosted", { format, guests: guests.length })
       touch()
-      void autoSave()
+      autoSave()
       return out
     }
 
@@ -605,7 +640,7 @@ export const useWorldStore = defineStore(
     function toggleWatch(playerId: string) {
       world.value?.toggleWatch(playerId)
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** Ask a player's club to give him more football. */
@@ -617,7 +652,7 @@ export const useWorldStore = defineStore(
       if (out) void logEvent("dual_national_approach", { accepted: out.yes })
       if (out) {
         touch()
-        void autoSave()
+        autoSave()
       }
       return out
     }
@@ -628,7 +663,7 @@ export const useWorldStore = defineStore(
       if (!w || !hireStaff(w, member)) return false
       void logEvent("staff_hired", { role: member.role })
       touch()
-      void autoSave()
+      autoSave()
       return true
     }
 
@@ -638,7 +673,7 @@ export const useWorldStore = defineStore(
       releaseStaff(w, role)
       void logEvent("staff_released", { role })
       touch()
-      void autoSave()
+      autoSave()
     }
 
     /** A word with one of his players (engine/players/talks.ts). */
@@ -649,7 +684,7 @@ export const useWorldStore = defineStore(
       if (out) void logEvent("player_talk", { kind, mood: out.mood })
       if (out) {
         touch()
-        void autoSave()
+        autoSave()
       }
       return out
     }
@@ -661,7 +696,7 @@ export const useWorldStore = defineStore(
       void logEvent("club_ask_minutes", { status: out.status })
       if (out.status !== "blocked") {
         touch()
-        void autoSave()
+        autoSave()
       }
       return out
     }
@@ -676,7 +711,7 @@ export const useWorldStore = defineStore(
       c.bids = [...bids]
       void logEvent("host_bid", { level, on })
       touch()
-      void autoSave()
+      autoSave()
     }
 
     function markRead(ids: number[]) {
