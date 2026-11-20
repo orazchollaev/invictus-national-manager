@@ -24,6 +24,7 @@ import {
   leaveJob,
   makeOffers,
   monthlyDrift,
+  pitchVacancy,
   playerMoments,
   setAmbition,
   setContract,
@@ -423,19 +424,55 @@ describe("the board's memory", () => {
 })
 
 describe("reputation", () => {
-  it("grows month by month in a job, and slips only when the board is losing faith", () => {
+  it("moves month by month with the board's confidence, not just for being in a job", () => {
     const w = newWorld("TUR")
     const c = w.state.career
     c.reputation = 50
-    c.confidence = 60
+    c.confidence = 80
     monthlyDrift(w)
     expect(c.reputation).toBeCloseTo(50 + CAREER_TUNING.reputationMonthly)
+    // A board neither pleased nor worried: the name stands still.
+    c.reputation = 50
+    c.confidence = 50
+    monthlyDrift(w)
+    expect(c.reputation).toBe(50)
     c.reputation = 50
     c.confidence = 10
     monthlyDrift(w)
     expect(c.reputation).toBeCloseTo(
       50 - CAREER_TUNING.reputationMonthly * CAREER_TUNING.reputationLossScale
     )
+  })
+
+  it("grows ever more slowly near the top", () => {
+    const w = newWorld("TUR")
+    const c = w.state.career
+    const gainFrom = (rep: number) => {
+      c.reputation = rep
+      c.confidence = 80
+      monthlyDrift(w)
+      return c.reputation - rep
+    }
+    expect(gainFrom(90)).toBeLessThan(gainFrom(40) / 3)
+  })
+
+  it("costs a sacking in full", () => {
+    const w = newWorld("TUR")
+    const c = w.state.career
+    c.reputation = 60
+    leaveJob(w, "sacked")
+    expect(c.reputation).toBeLessThanOrEqual(48)
+  })
+
+  it("does not bring every vacancy's call at once to a manager out of work", () => {
+    const w = newWorld("TUR")
+    leaveJob(w, "resigned")
+    const c = w.state.career
+    c.reputation = 90
+    c.offers = []
+    for (const id of w.ctx().ranked().slice(20, 80)) pitchVacancy(w, id)
+    expect(c.offers.length).toBeGreaterThan(0)
+    expect(c.offers.length).toBeLessThanOrEqual(CAREER_TUNING.maxOffers)
   })
 
   it("loses less than it gains for the same result against expectation", () => {

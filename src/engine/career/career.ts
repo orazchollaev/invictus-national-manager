@@ -61,14 +61,20 @@ export const CAREER_TUNING = {
   driftPerMonth: 1,
   settle: 50,
   /**
-   * Reputation mostly grows: a little every month in a job, while the board is
-   * not losing faith (confidence at or above `reputationSlump`); below that it
-   * slips. Every loss of reputation counts at `reputationLossScale` of its size,
-   * so only a genuinely bad spell drags a name down.
+   * Reputation follows the work: each month in a job it moves with the board's
+   * confidence — up to `reputationMonthly` when it is `reputationSpread` above
+   * `reputationPivot`, as much down when it is that far below, nothing at the pivot.
+   * Results and trophies add their own. Gains shrink near the top (full up to
+   * 100 minus `reputationHeadroom`, a tenth at least), and every loss counts at
+   * `reputationLossScale` of its size — except losing the job, which counts in full.
    */
   reputationMonthly: 0.3,
-  reputationSlump: 25,
+  reputationPivot: 50,
+  reputationSpread: 25,
+  reputationHeadroom: 50,
   reputationLossScale: 0.5,
+  /** Offers a manager out of work can have on the table before new vacancies stop calling. */
+  maxOffers: 3,
   /**
    * A manager in work is approached rarely: not in his first months, never while
    * an offer is on the table, at most once per `offerGapDays`, and only by a
@@ -82,10 +88,14 @@ export const CAREER_TUNING = {
 
 const T = CAREER_TUNING
 
-/** Move the manager's reputation; losses are softened (see `reputationLossScale`). */
-function nudgeReputation(world: World, delta: number) {
+/**
+ * Move the manager's reputation: gains shrink near the top, losses are softened
+ * (see `reputationLossScale`) unless `full`.
+ */
+function nudgeReputation(world: World, delta: number, full = false) {
   const c = world.state.career
-  const d = delta < 0 ? delta * T.reputationLossScale : delta
+  const headroom = clamp((100 - c.reputation) / T.reputationHeadroom, 0.1, 1)
+  const d = delta < 0 ? (full ? delta : delta * T.reputationLossScale) : delta * headroom
   c.reputation = Math.round(clamp(c.reputation + d, 1, 100) * 100) / 100
 }
 
@@ -1005,7 +1015,7 @@ function pressure(world: World) {
 export const JOB_FOR_LIFE = "2999-12-31"
 
 const LEAVE_NEWS = { sacked: "sacked", expired: "notRenewed", resigned: "resigned" } as const
-const LEAVE_REPUTATION = { sacked: -8, expired: -2, resigned: -4 } as const
+const LEAVE_REPUTATION = { sacked: -12, expired: -6, resigned: -3 } as const
 
 /** Out of the job: sacked, the contract was not renewed, or the manager walked away. */
 export function leaveJob(world: World, reason: "sacked" | "expired" | "resigned") {
@@ -1035,7 +1045,7 @@ export function leaveJob(world: World, reason: "sacked" | "expired" | "resigned"
   c.ultimatum = null
   c.contractUntil = undefined
   c.contractFor = undefined
-  nudgeReputation(world, LEAVE_REPUTATION[reason])
+  nudgeReputation(world, LEAVE_REPUTATION[reason], true)
   world.state.pendingCallup = null
   world.state.userTeam = null
   c.staff = {}
@@ -1109,16 +1119,14 @@ export function decideContract(world: World): "renewed" | "extended" | "expired"
 }
 
 /**
- * Month start: good and bad runs alike fade from the board's memory, and a month
- * in the job adds to the manager's name — unless the board is losing faith.
+ * Month start: good and bad runs alike fade from the board's memory, and the
+ * manager's name moves with how the board rates his work.
  */
 export function monthlyDrift(world: World) {
   const c = world.state.career
   if (!c.nationId) return
-  nudgeReputation(
-    world,
-    c.confidence >= T.reputationSlump ? T.reputationMonthly : -T.reputationMonthly
-  )
+  const mood = clamp((c.confidence - T.reputationPivot) / T.reputationSpread, -1, 1)
+  if (mood) nudgeReputation(world, mood * T.reputationMonthly)
   // The fans' mood reaches the board, after the month's fading.
   const fans = monthlySupport(world)
   if (c.confidence !== T.settle) {
@@ -1226,17 +1234,24 @@ export function openStartingJobs(world: World) {
     release(world, taken.splice(Math.floor(rng() * taken.length), 1)[0])
 }
 
-/** A job has just fallen vacant: the federation may call the user first. */
+/**
+ * A job has just fallen vacant: the federation may call the user first. One out of
+ * work is not called by every federation at once: a few offers at a time, and the
+ * better his name, the likelier the call.
+ */
 export function pitchVacancy(world: World, nationId: string) {
   const c = world.state.career
   if (c.nationId && !approachable(world)) return
   const ranked = world.ctx().ranked()
   const i = ranked.indexOf(nationId)
   if (i < 0 || i < reachIndex(world) - 15) return
+  const rng = makeRng(deriveSeed(world.state.seed, "pitch", nationId, world.state.date))
   if (c.nationId) {
     if (i > ranked.indexOf(c.nationId) - T.offerStepUp) return
-    const rng = makeRng(deriveSeed(world.state.seed, "pitch", nationId, world.state.date))
     if (rng() >= (T.offerChance * c.reputation) / 100) return
+  } else {
+    if (c.offers.length >= T.maxOffers) return
+    if (rng() >= 0.3 + (0.4 * c.reputation) / 100) return
   }
   offerJob(world, nationId)
 }
