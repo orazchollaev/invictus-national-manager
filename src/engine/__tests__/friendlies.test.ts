@@ -9,6 +9,7 @@ import type { WorldState } from "../world/types"
 import { playMatch } from "../match/engine"
 import { windowsForYear } from "../calendar/windows"
 import { addDays } from "../calendar/dates"
+import { tournamentTeams } from "../competition/runtime"
 
 const statics = () => ({
   nations: nations as NationDef[],
@@ -132,6 +133,9 @@ describe("friendly opponents", () => {
       ],
       outcome: {},
     }
+    const cup = w.state.competitions["test-cup"]
+    // Its last days count too: a final can still be put back a day or two.
+    expect(tournamentTeams({ ...cup, end: addDays(win.end, -2) }, win.end)).toEqual(teams)
     w.arrangeFriendlies(win)
     const booked = Object.values(w.state.fixtures).filter(
       (f) => f.compId === "friendly" && win.slots.includes(f.date)
