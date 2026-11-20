@@ -816,11 +816,17 @@ export class World {
 
   /** Play today's AI fixtures that are still unplayed; the user's own is left alone. */
   private playRestOfDay() {
-    for (const f of this.fixturesOn(this.state.date)) {
-      if (f.result || this.isUserFixture(f) || isPlaceholder(f.home) || isPlaceholder(f.away))
-        continue
-      this.playAi(f)
-    }
+    for (const f of this.fixturesOn(this.state.date)) this.playIfDue(f)
+  }
+
+  /**
+   * One step of the rest of the day: play this fixture (one of `fixturesOn(today)`, taken
+   * before the first step) unless it is played, the user's, or still waiting on a team.
+   * Stepping through the list does what `playRestOfDay` does, a match at a time.
+   */
+  playIfDue(f: Fixture) {
+    if (f.result || this.isUserFixture(f) || isPlaceholder(f.home) || isPlaceholder(f.away)) return
+    this.playAi(f)
   }
 
   /**
@@ -1372,7 +1378,11 @@ export class World {
   }
 
   /** Record a finished match: result, players, ranking, competition. */
-  applyReport(f: Fixture, report: MatchReport, keepFull: boolean) {
+  /**
+   * `restOfDay` false leaves the rest of the user's match day for the caller to play with
+   * `playIfDue`, straight after and before anything else changes the world.
+   */
+  applyReport(f: Fixture, report: MatchReport, keepFull: boolean, restOfDay = true) {
     const s = this.state
     const r = report.result
     const result: CompactResult = { h: r.home, a: r.away, ht: r.ht }
@@ -1479,7 +1489,7 @@ export class World {
     }
     // The rest of the day is played straight after the user's match, so his
     // rivals' results are there when he leaves the ground, not a day later.
-    if (this.isUserFixture(f) && f.date === s.date) this.playRestOfDay()
+    if (restOfDay && this.isUserFixture(f) && f.date === s.date) this.playRestOfDay()
   }
 
   // ── Calendar events ───────────────────────────────────────────────────────

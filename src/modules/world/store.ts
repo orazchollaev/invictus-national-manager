@@ -65,6 +65,9 @@ async function holdDay(since: number) {
 
 const nextFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
+/** Main-thread time one slice of the rest of a match day may take. */
+const DAY_SLICE_MS = 12
+
 /**
  * Quiet notices never reach `proceed` as an interrupt, so what the user handed to
  * the assistant is closed here instead, before it can reach the home screen.
@@ -134,6 +137,7 @@ export const useWorldStore = defineStore(
 
     function adopt(w: World, n: number, from: SlotStatics | null) {
       cancelAutoSave()
+      dayLeft = null
       mod.value = from
       setActiveNations(from?.nations ?? null)
       markRaw(w)
@@ -253,6 +257,7 @@ export const useWorldStore = defineStore(
 
     /** True when the world is on disk. Never throws: a failed save is reported, not lost. */
     async function write(): Promise<boolean> {
+      settleDay()
       const w = world.value
       const n = slot.value
       if (!w || n === null) return false
@@ -363,6 +368,7 @@ export const useWorldStore = defineStore(
      * stops it early. Each day paints, so the calendar is seen to turn.
      */
     async function proceed(step: number | "match" = 1): Promise<Interrupt> {
+      settleDay()
       const w = world.value
       if (!w || busy.value) return interrupt.value
       const days = step === "match" ? 400 : step
@@ -409,6 +415,7 @@ export const useWorldStore = defineStore(
     }
 
     function confirmCallup(ids: string[]) {
+      settleDay()
       const w = world.value
       const pending = w?.state.pendingCallup
       if (!w || !pending || pending.kind !== "callup") return
@@ -421,6 +428,7 @@ export const useWorldStore = defineStore(
 
     /** Let the assistant name the pending squad. */
     function assistantCallup() {
+      settleDay()
       const w = world.value
       const pending = w?.state.pendingCallup
       if (!w || !pending || pending.kind !== "callup") return
@@ -443,6 +451,7 @@ export const useWorldStore = defineStore(
 
     /** The user has watched the draw. */
     function finishDraw() {
+      settleDay()
       world.value?.clearDraw()
       interrupt.value = { kind: "none" }
       touch()
@@ -453,6 +462,7 @@ export const useWorldStore = defineStore(
      * live in the bundled data, so the first edit to them gives the slot a copy of its own.
      */
     async function applyEditorChanges(data: EditData) {
+      settleDay()
       const w = world.value
       if (!w || slot.value === null) return
       const { statics: changed } = applyEdits(w, data)
@@ -473,6 +483,7 @@ export const useWorldStore = defineStore(
     /** Leave to the menu without writing anything. */
     function discard() {
       cancelAutoSave()
+      dayLeft = null
       world.value = null
       slot.value = null
       mod.value = null
@@ -481,6 +492,7 @@ export const useWorldStore = defineStore(
     }
 
     function setUserTeam(team: UserTeam) {
+      settleDay()
       if (!world.value) return
       world.value.state.userTeam = team
       touch()
@@ -493,19 +505,55 @@ export const useWorldStore = defineStore(
       if (team) setUserTeam(team)
     }
 
+    /**
+     * What is left of the user's match day once his result is in: the day's other
+     * matches, played a few at a time after the report has painted. Every action that
+     * changes the world first finishes it at once (`settleDay`), so nothing can come
+     * between and the world ends exactly as if it had all been played at the whistle.
+     */
+    let dayLeft: (() => void) | null = null
+
+    function settleDay() {
+      dayLeft?.()
+    }
+
     /** Record the user's finished match and move on. */
     function finishUserMatch(f: Fixture, report: MatchReport) {
+      settleDay()
       const w = world.value
       if (!w) return
-      w.applyReport(f, report, true)
+      w.applyReport(f, report, true, false)
+      // As applyReport would have: only while it is still his match and his day.
+      const me = w.userNation
+      const today = !!me && (f.home === me || f.away === me) && f.date === w.state.date
       logMatch(w, f, report)
-      attendPress(w)
       interrupt.value = { kind: "none" }
       touch()
-      autoSave()
+      const queue = today ? w.fixturesOn(w.state.date) : []
+      let next = 0
+      const finish = () => {
+        dayLeft = null
+        while (next < queue.length) w.playIfDue(queue[next++])
+        attendPress(w)
+        touch()
+        autoSave()
+      }
+      dayLeft = finish
+      void (async () => {
+        await nextPaint()
+        while (dayLeft === finish && next < queue.length) {
+          await nextFrame()
+          if (dayLeft !== finish) return
+          const since = performance.now()
+          while (next < queue.length && performance.now() - since < DAY_SLICE_MS)
+            w.playIfDue(queue[next++])
+        }
+        if (dayLeft === finish) finish()
+      })()
     }
 
     function takeJob(nationId: string) {
+      settleDay()
       if (!world.value) return
       void logEvent("job_taken", {
         nation: nationId,
@@ -519,6 +567,7 @@ export const useWorldStore = defineStore(
 
     /** The manager walks away from his job; offers follow as after a sacking. */
     function resignJob() {
+      settleDay()
       if (!world.value?.state.career.nationId) return
       void logEvent("job_resigned", { nation: world.value.state.career.nationId })
       resign(world.value)
@@ -528,6 +577,7 @@ export const useWorldStore = defineStore(
     }
 
     function turnDown(nationId: string) {
+      settleDay()
       if (!world.value) return
       void logEvent("job_declined", { nation: nationId })
       declineOffer(world.value, nationId)
@@ -537,6 +587,7 @@ export const useWorldStore = defineStore(
 
     /** The job-offer popup was closed without a decision: the offer still stands. */
     function seenOffer() {
+      settleDay()
       world.value?.clearOffer()
       if (interrupt.value.kind === "offer") interrupt.value = { kind: "none" }
       touch()
@@ -544,6 +595,7 @@ export const useWorldStore = defineStore(
 
     /** The "we will host" popup was closed. */
     function seenHosting() {
+      settleDay()
       world.value?.clearHosting()
       if (interrupt.value.kind === "hosting") interrupt.value = { kind: "none" }
       touch()
@@ -551,6 +603,7 @@ export const useWorldStore = defineStore(
 
     /** Clear an interrupt the user has dealt with, and save. */
     function settled(kind: Interrupt["kind"]) {
+      settleDay()
       if (interrupt.value.kind === kind) interrupt.value = { kind: "none" }
       touch()
       autoSave()
@@ -558,6 +611,7 @@ export const useWorldStore = defineStore(
 
     /** The manager's word on a new objective. Returns false if the board refuses. */
     function agreeObjective(objectiveId: string, level: -1 | 0 | 1): boolean {
+      settleDay()
       const w = world.value
       if (!w || !setAmbition(w, objectiveId, level)) return false
       void logEvent("objective_agreed", { level })
@@ -566,23 +620,27 @@ export const useWorldStore = defineStore(
     }
 
     function seenReview() {
+      settleDay()
       world.value?.clearReview()
       settled("review")
     }
 
     function seenSacked() {
+      settleDay()
       void logEvent("sacked", { year: Number(world.value?.state.date.slice(0, 4)) || undefined })
       world.value?.clearSacked()
       settled("sacked")
     }
 
     function seenUltimatum() {
+      settleDay()
       world.value?.clearUltimatum()
       settled("ultimatum")
     }
 
     /** The manager answers a question of the press conference. */
     function sayToPress(index: number, tone: PressTone) {
+      settleDay()
       const w = world.value
       const answer = w ? answerPress(w, index, tone) : null
       touch()
@@ -591,6 +649,7 @@ export const useWorldStore = defineStore(
 
     /** The conference is over (questions left cost goodwill). */
     function closePress() {
+      settleDay()
       const w = world.value
       if (w) finishPress(w)
       void logEvent("press_done")
@@ -598,6 +657,7 @@ export const useWorldStore = defineStore(
     }
 
     function seenIntake() {
+      settleDay()
       world.value?.clearIntake()
       settled("intake")
     }
@@ -611,6 +671,7 @@ export const useWorldStore = defineStore(
       guests: string[],
       format: InvitationalFormat
     ): { id: string } | { problem: SetupProblem } {
+      settleDay()
       const w = world.value
       const me = w?.state.career.nationId
       if (!w || !me) return { problem: "window" }
@@ -623,6 +684,7 @@ export const useWorldStore = defineStore(
 
     /** Answer another federation's invitation. */
     function answerInvite(yes: boolean): { id: string } | { problem: SetupProblem } | null {
+      settleDay()
       const w = world.value
       if (!w?.state.invite) return null
       const out = yes ? acceptInvite(w) : (declineInvite(w), null)
@@ -633,11 +695,13 @@ export const useWorldStore = defineStore(
 
     /** The invitation popup was closed without an answer: it waits on its page. */
     function seenInvitation() {
+      settleDay()
       if (world.value) seenInvite(world.value)
       settled("invite")
     }
 
     function toggleWatch(playerId: string) {
+      settleDay()
       world.value?.toggleWatch(playerId)
       touch()
       autoSave()
@@ -646,6 +710,7 @@ export const useWorldStore = defineStore(
     /** Ask a player's club to give him more football. */
     /** Make the case to a dual national eligible for his nation (engine/players/heritage.ts). */
     function approachPlayer(playerId: string): { yes: boolean } | null {
+      settleDay()
       const w = world.value
       if (!w) return null
       const out = approach(w, playerId)
@@ -659,6 +724,7 @@ export const useWorldStore = defineStore(
 
     /** Take on a member of the backroom staff (engine/career/staff.ts). */
     function hire(member: StaffMember): boolean {
+      settleDay()
       const w = world.value
       if (!w || !hireStaff(w, member)) return false
       void logEvent("staff_hired", { role: member.role })
@@ -668,6 +734,7 @@ export const useWorldStore = defineStore(
     }
 
     function release(role: StaffRole) {
+      settleDay()
       const w = world.value
       if (!w) return
       releaseStaff(w, role)
@@ -678,6 +745,7 @@ export const useWorldStore = defineStore(
 
     /** A word with one of his players (engine/players/talks.ts). */
     function talk(playerId: string, kind: TalkKind): TalkOutcome | null {
+      settleDay()
       const w = world.value
       if (!w) return null
       const out = talkTo(w, playerId, kind)
@@ -690,6 +758,7 @@ export const useWorldStore = defineStore(
     }
 
     function askClub(playerId: string): AskOutcome {
+      settleDay()
       const w = world.value
       if (!w) return { status: "blocked", why: "club" }
       const out = askForMinutes(w, playerId)
@@ -703,6 +772,7 @@ export const useWorldStore = defineStore(
 
     /** Put in (or withdraw) the federation's bid to host tournaments of a level. */
     function setBid(level: HostLevel, on: boolean) {
+      settleDay()
       const c = world.value?.state.career
       if (!c) return
       const bids = new Set(c.bids ?? [])
@@ -715,12 +785,15 @@ export const useWorldStore = defineStore(
     }
 
     function markRead(ids: number[]) {
+      settleDay()
       if (!world.value) return
       for (const n of world.value.state.news) if (ids.includes(n.id)) n.read = true
       touch()
     }
 
     function close() {
+      cancelAutoSave()
+      dayLeft = null
       world.value = null
       slot.value = null
       mod.value = null

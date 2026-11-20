@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest"
+import nations from "@/data/nations.json"
+import clubRows from "@/data/clubs.json"
+import playerRows from "@/data/players.json"
+import type { NationDef } from "../types"
+import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
+import type { World } from "../world/world"
+import { playMatch } from "../match/engine"
+
+const statics = () => ({
+  nations: nations as NationDef[],
+  clubs: clubsFromRows(clubRows as ClubRow[]),
+})
+
+/**
+ * Plays the user's first two matches, the rest of each match day either inside
+ * `applyReport` or a fixture at a time afterwards, as the app does after the whistle.
+ */
+function career(stepwise: boolean): World {
+  const w = createWorld(
+    { seed: 5, start: "2026-09-01", managerName: "Test", nationality: "MEX", nationId: "MEX" },
+    statics(),
+    playerRows as unknown as Record<string, PlayerRow[]>
+  )
+  let played = 0
+  while (played < 2) {
+    const i = w.advance(1)
+    if (w.settle(i)) continue
+    if (i.kind === "callup") w.aiCallUp(i.nationId, i.squadFor)
+    if (i.kind !== "match") continue
+    const f = w.state.fixtures[i.fixtureId]
+    w.playElsewhere(f)
+    const report = playMatch(w.matchSetup(f, w.aiSheet(f.home, f), w.aiSheet(f.away, f)))
+    if (stepwise) {
+      w.applyReport(f, report, true, false)
+      const today = w.fixturesOn(w.state.date)
+      expect(today.some((g) => !g.result && g.id !== f.id)).toBe(true)
+      for (const g of today) w.playIfDue(g)
+    } else w.applyReport(f, report, true)
+    played++
+  }
+  return w
+}
+
+describe("the rest of the user's match day", () => {
+  it(
+    "played a fixture at a time leaves the world exactly as played at once",
+    { timeout: 120000 },
+    () => {
+      const once = career(false)
+      const stepwise = career(true)
+      expect(JSON.stringify(stepwise.state)).toBe(JSON.stringify(once.state))
+    }
+  )
+})
