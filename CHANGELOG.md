@@ -1,5 +1,54 @@
 # Changelog
 
+## [0.3.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.2.0...v0.3.0) (2026-11-20)
+
+### 🚀 New Features
+
+- **ads:** network-agnostic ad layer with match, review, new game and app-open placements ([0ae0111](https://github.com/orazchollaev/invictus-national-manager/commit/0ae01116aa901df10f3c5da7c3751f1e6050b40c))
+- **analytics:** log app opens, screen views and errors to firebase ([cddaf34](https://github.com/orazchollaev/invictus-national-manager/commit/cddaf34e7bcff2507fad90a79cc4e984568631e0))
+- **analytics:** log career, match, staff and press events ([78f6482](https://github.com/orazchollaev/invictus-national-manager/commit/78f648278c89389b1e3c0f0e87776ae4be2f95d5))
+- **analytics:** report native crashes and caught errors to firebase crashlytics ([da625e9](https://github.com/orazchollaev/invictus-national-manager/commit/da625e9c987567c1ed25877724d387009f8e0b3f))
+- **audio:** sound effects and background music from CC0 sources, each with a switch in settings ([ce87037](https://github.com/orazchollaev/invictus-national-manager/commit/ce87037aed2a758797ad381a418ba7d26ab29be5))
+- **audio:** sounds for opening a dropdown and picking from it ([a40c1d0](https://github.com/orazchollaev/invictus-national-manager/commit/a40c1d012d7134008f84cc75951f95fa6c6196b5))
+- **competitions:** add the Pacific Games so Kiribati and Tuvalu have a tournament ([85a90d5](https://github.com/orazchollaev/invictus-national-manager/commit/85a90d5928134b625e5c970e1a6090668b8f86f7))
+- **core:** ask once each winter whether to keep the snow, with a hint to the setting ([66d1659](https://github.com/orazchollaev/invictus-national-manager/commit/66d1659624ac22edd74432ed30d989a8f7026543))
+- **core:** snowflakes and Christmas lights from 20 November to 9 January ([d20b099](https://github.com/orazchollaev/invictus-national-manager/commit/d20b099795101bccc48427f8ed1dc1e15bd39325))
+- **core:** the how-to-play guide covers the days between matches and talking to players ([b57d701](https://github.com/orazchollaev/invictus-national-manager/commit/b57d701fd9fad48111e7d7dbd702defc68e0d7dd))
+- **home:** an On your desk panel for staff posts, players to talk to and dual nationals ([f1ddd51](https://github.com/orazchollaev/invictus-national-manager/commit/f1ddd5124c147108dbdd612db114bede15232537))
+- **match:** altitude, heat and long-haul travel tire the side not used to them ([78e39c3](https://github.com/orazchollaev/invictus-national-manager/commit/78e39c3448e96731fdc2865476494f74c9dca89c))
+- **match:** live player ratings in the stats, ratings and substitution sheets ([dc8bbfb](https://github.com/orazchollaev/invictus-national-manager/commit/dc8bbfb975d255f44d519538de670458fa37bdcb))
+- **match:** momentum bar, event timeline, live scores elsewhere and toasts in the live match ([5f49785](https://github.com/orazchollaev/invictus-national-manager/commit/5f4978572292e55e613ee708aae869c5886351b6))
+- **match:** situational commentary for late goals, hat-tricks, debuts, stakes and shootouts ([9fbb6df](https://github.com/orazchollaev/invictus-national-manager/commit/9fbb6df2da77c971648ee45a0c6357ceda1874fc))
+- **match:** skip to half-time or full-time and a key-moments mode ([f3d4aa0](https://github.com/orazchollaev/invictus-national-manager/commit/f3d4aa0118a6ba458b353fc92f15a3ee65b4b8d4))
+- **review:** ask for a store review once the board is first pleased with a competition ([05b630d](https://github.com/orazchollaev/invictus-national-manager/commit/05b630d58d9eaccaba12e6db0eced01de2cd921d))
+- **settings:** add a support dialog with donations, reachable from menu, more and settings ([d398230](https://github.com/orazchollaev/invictus-national-manager/commit/d398230f1780706e809d9c8a49c3c18b8179e968))
+- **settings:** show Invictus Tournament Maker in About and suggest it now and then ([0c1a900](https://github.com/orazchollaev/invictus-national-manager/commit/0c1a90031184a5b2fb73326bfaf30d0e1f6b7903))
+- **settings:** switch to turn the winter effects off, shown only in season ([6126e7c](https://github.com/orazchollaev/invictus-national-manager/commit/6126e7ce9fe53ed4d8ef44a1c0721eb105bcd3bb))
+- **squad:** named shortcuts to prospects, dual nationals, staff and the under-21s ([af4d4b2](https://github.com/orazchollaev/invictus-national-manager/commit/af4d4b25f8806b9a5140dabb7db30a110d35f096))
+- **tactics:** player and opposition instructions, and Plans A, B and C to switch in a match ([5316246](https://github.com/orazchollaev/invictus-national-manager/commit/5316246691a40b10a31699ab8913fb8afa0d641d))
+- **world:** golden and lean generations, and academies that rise and fall over the decades ([f4d7a69](https://github.com/orazchollaev/invictus-national-manager/commit/f4d7a69ba7dba42e2a6bc5706da67e227a56b4d7))
+
+### 🐛 Bug Fixes
+
+- **build:** stub firebase/analytics for the analytics plugin's unused web build ([f1573fe](https://github.com/orazchollaev/invictus-national-manager/commit/f1573fe6ed60e722a2688aff860fe152a8e6d216))
+- **career:** run a contract at least eighteen months and never to finals drawn without the nation ([fb068f4](https://github.com/orazchollaev/invictus-national-manager/commit/fb068f47c3fb2f7ca8808ed1fe7580228b913534))
+- **career:** tie reputation to results and the board's faith, and stop every vacancy calling at once ([4cb92a9](https://github.com/orazchollaev/invictus-national-manager/commit/4cb92a9b5a00fe85e842f0e4443f628134d16231))
+- **competitions:** keep a group's final table once its old matches are pruned ([4e2a350](https://github.com/orazchollaev/invictus-national-manager/commit/4e2a3507347d3da2156ac0010c3963804ccff0ca))
+- **competitions:** keep each group's table as it ended so later ranking moves cannot reorder it ([f95f12f](https://github.com/orazchollaev/invictus-national-manager/commit/f95f12f70f7a3e0cdc3583068925f17870d9b18c))
+- **competitions:** play the WAFU Cup in every year without an AFCON ([26b9ffc](https://github.com/orazchollaev/invictus-national-manager/commit/26b9ffca79a78c4650e424406e54a6104b63b05a))
+- **competitions:** push a congested match back until neither side plays near it ([824e176](https://github.com/orazchollaev/invictus-national-manager/commit/824e176ee3aae54b62ec32ab75b10aced06f40f7))
+- **friendlies:** keep a tournament's teams free for three days after its planned end ([7acc0fc](https://github.com/orazchollaev/invictus-national-manager/commit/7acc0fca886657ac66638ed46dfa3cfb36416243))
+- **friendlies:** keep teams still in a tournament under way out of friendlies ([8df4c2b](https://github.com/orazchollaev/invictus-national-manager/commit/8df4c2bb1507ace15aa5cd3a33598496b63649d0))
+- **heritage:** tie every nation's established internationals from the start ([704d340](https://github.com/orazchollaev/invictus-national-manager/commit/704d340e5584ea8ebb8a9ea184b512488875b761))
+- **i18n:** merge screen and engine messages deeply so talk, heritage and challenge keys show ([4833bfc](https://github.com/orazchollaev/invictus-national-manager/commit/4833bfc3ece7d3715bc4b3b9962c4887f5c3aa74))
+- **squad:** define the squad key before the call-up's first selection reads it ([a163584](https://github.com/orazchollaev/invictus-national-manager/commit/a163584bfb343e22f1f9fe5bff012e53908256ae))
+- **world:** turn the calendar one day at a time on a multi-day advance ([6c9d12a](https://github.com/orazchollaev/invictus-national-manager/commit/6c9d12a2ddf2bc87589307ca1a8950ffd9135331))
+
+### 🔧 Maintenance
+
+- bump gradle version to 0.3.0 ([92d9353](https://github.com/orazchollaev/invictus-national-manager/commit/92d935313a621eaf41e62c4b7a671ddd9d7270f2))
+- **deps:** add firebase analytics, qrcode and wallet packages ([9f2b0ea](https://github.com/orazchollaev/invictus-national-manager/commit/9f2b0ea32d41da68a62d81a0e030d1294491eac1))
+
 ## [0.2.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.1.1...v0.2.0) (2026-11-17)
 
 ### 🚀 New Features
