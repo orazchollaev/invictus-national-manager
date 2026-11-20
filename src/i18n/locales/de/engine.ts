@@ -643,6 +643,11 @@ const engine: typeof en = {
       short: "Baltic Cup",
       plain: "Baltic Cup",
     },
+    "pacific-games": {
+      name: "Pazifikspiele {year}",
+      short: "Pazifikspiele",
+      plain: "Pazifikspiele",
+    },
   },
   rule: {
     "behind-high-line": "Bälle in den Rücken einer hohen Abwehrlinie",

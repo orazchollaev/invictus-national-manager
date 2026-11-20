@@ -643,6 +643,11 @@ const engine: typeof en = {
       short: "Puchar Bałtycki",
       plain: "Puchar Bałtycki",
     },
+    "pacific-games": {
+      name: "Igrzyska Pacyfiku {year}",
+      short: "Igrzyska Pacyfiku",
+      plain: "Igrzyska Pacyfiku",
+    },
   },
   rule: {
     "behind-high-line": "Piłki za wysoką linię obrony",

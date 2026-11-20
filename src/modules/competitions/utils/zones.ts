@@ -225,6 +225,7 @@ export function zonesFor(
     case "asian-cup":
       return z("advance", "advance", "third")
     case "cosafa":
+    case "pacific-games":
       return z("advance", "maybe")
     case "wafu":
     case "cafa":

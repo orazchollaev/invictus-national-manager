@@ -643,6 +643,11 @@ const engine: typeof en = {
       short: "Piala Baltik",
       plain: "Piala Baltik",
     },
+    "pacific-games": {
+      name: "Pacific Games {year}",
+      short: "Pacific Games",
+      plain: "Pacific Games",
+    },
   },
   rule: {
     "behind-high-line": "Bola di belakang garis pertahanan tinggi",

@@ -639,6 +639,11 @@ const engine: typeof en = {
       short: "발트컵",
       plain: "발트컵",
     },
+    "pacific-games": {
+      name: "퍼시픽 게임스 {year}",
+      short: "퍼시픽 게임스",
+      plain: "퍼시픽 게임스",
+    },
   },
   rule: {
     "behind-high-line": "높은 수비 라인 뒤로 넘기는 공",

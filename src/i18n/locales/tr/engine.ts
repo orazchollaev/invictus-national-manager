@@ -641,6 +641,11 @@ const engine: typeof en = {
       short: "Baltık Kupası",
       plain: "Baltık Kupası",
     },
+    "pacific-games": {
+      name: "Pasifik Oyunları {year}",
+      short: "Pasifik Oyunları",
+      plain: "Pasifik Oyunları",
+    },
   },
   rule: {
     "behind-high-line": "Yüksek hattın arkasına atılan toplar",

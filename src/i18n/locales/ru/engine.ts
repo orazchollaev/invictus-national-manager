@@ -643,6 +643,11 @@ const engine: typeof en = {
       short: "Кубок Балтии",
       plain: "Кубок Балтии",
     },
+    "pacific-games": {
+      name: "Тихоокеанские игры {year}",
+      short: "Тихоокеанские игры",
+      plain: "Тихоокеанские игры",
+    },
   },
   rule: {
     "behind-high-line": "Передачи за спину высокой линии",

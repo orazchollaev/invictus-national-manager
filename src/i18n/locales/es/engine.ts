@@ -642,6 +642,11 @@ const engine: typeof en = {
       short: "Copa Báltica",
       plain: "Copa Báltica",
     },
+    "pacific-games": {
+      name: "Juegos del Pacífico {year}",
+      short: "Juegos del Pacífico",
+      plain: "Juegos del Pacífico",
+    },
   },
   rule: {
     "behind-high-line": "Balones a la espalda de una línea adelantada",

@@ -645,6 +645,11 @@ const engine: typeof en = {
       short: "Boltiq kubogi",
       plain: "Boltiq kubogi",
     },
+    "pacific-games": {
+      name: "Tinch okeani o‘yinlari {year}",
+      short: "Tinch okeani o‘yinlari",
+      plain: "Tinch okeani o‘yinlari",
+    },
   },
   rule: {
     "behind-high-line": "Yuqori chiziq ortiga uzatmalar",

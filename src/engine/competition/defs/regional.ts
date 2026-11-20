@@ -369,6 +369,29 @@ export const balticCup = regional({
   members: (t) => t === "EST" || t === "LVA" || t === "LTU",
 })
 
+/**
+ * The football tournament of the Pacific Games, every four years from 2027: Oceania's
+ * islands without New Zealand — the only competition Kiribati and Tuvalu, outside
+ * FIFA and the OFC's own, ever enter.
+ */
+export const pacificGames = regional({
+  id: "pacific-games",
+  short: "Pacific Games",
+  confed: "OFC",
+  name: (y) => `Pacific Games ${y}`,
+  editions: everyNYears(2027, 4),
+  teams: 12,
+  groups: 3,
+  perGroup: 1,
+  bestThirds: 1,
+  thirdPlace: true,
+  start: (y) => iso(y, 11, 24),
+  drawDate: (y) => iso(y, 9, 1),
+  span: 16,
+  gap: 3,
+  members: (t, ctx) => ctx.confedOf(t) === "OFC" && t !== "NZL",
+})
+
 export const REGIONAL_DEFS: CompetitionDef[] = [
   arabCup,
   gulfCup,
@@ -383,4 +406,5 @@ export const REGIONAL_DEFS: CompetitionDef[] = [
   cecafaCup,
   wafuCup,
   balticCup,
+  pacificGames,
 ]

@@ -643,6 +643,11 @@ const engine: typeof en = {
       short: "Cúp Baltic",
       plain: "Cúp Baltic",
     },
+    "pacific-games": {
+      name: "Đại hội Thể thao Thái Bình Dương {year}",
+      short: "Đại hội Thể thao Thái Bình Dương",
+      plain: "Đại hội Thể thao Thái Bình Dương",
+    },
   },
   rule: {
     "behind-high-line": "Bóng bổng sau lưng hàng thủ đẩy cao",

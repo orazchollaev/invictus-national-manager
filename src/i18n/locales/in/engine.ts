@@ -640,6 +640,11 @@ const engine: typeof en = {
       short: "बाल्टिक कप",
       plain: "बाल्टिक कप",
     },
+    "pacific-games": {
+      name: "पैसिफ़िक गेम्स {year}",
+      short: "पैसिफ़िक गेम्स",
+      plain: "पैसिफ़िक गेम्स",
+    },
   },
   rule: {
     "behind-high-line": "ऊँची लाइन के पीछे गेंदें",

@@ -639,6 +639,11 @@ const engine: typeof en = {
       short: "جام بالتیک",
       plain: "جام بالتیک",
     },
+    "pacific-games": {
+      name: "بازی‌های اقیانوس آرام {year}",
+      short: "بازی‌های اقیانوس آرام",
+      plain: "بازی‌های اقیانوس آرام",
+    },
   },
   rule: {
     "behind-high-line": "توپ‌های پشت خط دفاعی بالا",

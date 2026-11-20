@@ -636,6 +636,11 @@ const engine: typeof en = {
       short: "كأس البلطيق",
       plain: "كأس البلطيق",
     },
+    "pacific-games": {
+      name: "ألعاب المحيط الهادئ {year}",
+      short: "ألعاب المحيط الهادئ",
+      plain: "ألعاب المحيط الهادئ",
+    },
   },
   rule: {
     "behind-high-line": "كرات خلف خط دفاع متقدم",

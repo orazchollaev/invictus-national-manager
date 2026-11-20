@@ -639,6 +639,11 @@ const engine: typeof en = {
       short: "バルティックカップ",
       plain: "バルティックカップ",
     },
+    "pacific-games": {
+      name: "パシフィックゲームズ {year}",
+      short: "パシフィックゲームズ",
+      plain: "パシフィックゲームズ",
+    },
   },
   rule: {
     "behind-high-line": "高いラインの背後へのボール",

@@ -641,6 +641,11 @@ const engine: typeof en = {
       short: "Baltic Cup",
       plain: "Baltic Cup",
     },
+    "pacific-games": {
+      name: "Pacific Games {year}",
+      short: "Pacific Games",
+      plain: "Pacific Games",
+    },
   },
   rule: {
     "behind-high-line": "Ballen in de rug van een hoge linie",

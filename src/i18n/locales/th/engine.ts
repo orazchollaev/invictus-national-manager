@@ -639,6 +639,11 @@ const engine: typeof en = {
       short: "บอลติกคัพ",
       plain: "บอลติกคัพ",
     },
+    "pacific-games": {
+      name: "แปซิฟิกเกมส์ {year}",
+      short: "แปซิฟิกเกมส์",
+      plain: "แปซิฟิกเกมส์",
+    },
   },
   rule: {
     "behind-high-line": "ลูกส่งทะลุหลังแนวรับสูง",

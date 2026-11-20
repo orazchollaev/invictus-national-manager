@@ -642,6 +642,11 @@ const engine = {
       short: "Baltic Cup",
       plain: "Baltic Cup",
     },
+    "pacific-games": {
+      name: "Pacific Games {year}",
+      short: "Pacific Games",
+      plain: "Pacific Games",
+    },
   },
   rule: {
     "behind-high-line": "Balls in behind a high line",
