@@ -10,7 +10,7 @@ import { makeRng, deriveSeed, shuffle } from "../rng"
 import { drawGroups, fitRounds, seedBracket, bracketOrder } from "./draw"
 import { isPlaceholder } from "./placeholders"
 import { groupText, msg, stageText, type Msg } from "../text"
-import { groupStandings, type Tiebreak } from "./tables"
+import { groupStandings, toFinal, type Tiebreak } from "./tables"
 import type {
   CompetitionInstance,
   CompetitionKind,
@@ -498,9 +498,15 @@ function progressKnockout(
   stage.status = "done"
 }
 
-function progressGroups(stage: StageState, ctx: CompContext) {
+function progressGroups(stage: StageState, plan: StagePlan, ctx: CompContext) {
   const all = (stage.groups ?? []).flatMap((g) => g.fixtures)
-  if (all.every((id) => ctx.fixture(id)?.result)) stage.status = "done"
+  if (!all.every((id) => ctx.fixture(id)?.result)) return
+  stage.status = "done"
+  // Each table is kept as it ended: the ranking that breaks the last ties moves on, and
+  // the matches themselves are pruned in time (world/prune.ts).
+  const rule = plan.groups?.tiebreak ?? "gd"
+  for (const g of stage.groups ?? [])
+    g.final ??= toFinal(groupStandings(g, ctx.fixture, rule, ctx.points))
 }
 
 /**
@@ -594,7 +600,7 @@ export function advanceCompetition(
       changed = true
     }
     const before = stage.status
-    if (stage.kind === "groups") progressGroups(stage, ctx)
+    if (stage.kind === "groups") progressGroups(stage, plan, ctx)
     else progressKnockout(inst, stage, plan, ctx)
     if ((stage.status as string) !== before) changed = true
   }
