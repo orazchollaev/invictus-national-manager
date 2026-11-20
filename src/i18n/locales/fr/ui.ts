@@ -1435,6 +1435,17 @@ const fr: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Avancer",
+      halfTime: "Jusqu'à la mi-temps",
+      fullTime: "Jusqu'à la fin du match",
+      end: "Résultat immédiat",
+      endHint: "Votre adjoint dirige l'équipe jusqu'à la fin du match.",
+      moments: "Temps forts uniquement",
+      momentsHint:
+        "Les minutes calmes défilent ; le match ralentit pour les occasions, les buts et les cartons.",
+      momentsShort: "Temps forts",
+    },
     live: {
       rating: "Note",
       stamina: "Endurance",

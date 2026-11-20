@@ -1423,6 +1423,16 @@ export default {
     },
   },
   match: {
+    skip: {
+      title: "Skip ahead",
+      halfTime: "To half-time",
+      fullTime: "To full-time",
+      end: "Instant result",
+      endHint: "The assistant runs your side for the rest of the match.",
+      moments: "Key moments only",
+      momentsHint: "Quiet minutes fly by; the match slows down for chances, goals and cards.",
+      momentsShort: "Key",
+    },
     live: {
       rating: "Rating",
       stamina: "Stamina",

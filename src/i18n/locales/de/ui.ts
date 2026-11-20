@@ -1437,6 +1437,17 @@ const de: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Vorspulen",
+      halfTime: "Bis zur Halbzeit",
+      fullTime: "Bis zum Abpfiff",
+      end: "Sofortergebnis",
+      endHint: "Dein Co-Trainer übernimmt dein Team für den Rest des Spiels.",
+      moments: "Nur Schlüsselszenen",
+      momentsHint:
+        "Ruhige Minuten fliegen vorbei; bei Chancen, Toren und Karten wird das Spiel langsamer.",
+      momentsShort: "Szenen",
+    },
     live: {
       rating: "Note",
       stamina: "Ausdauer",

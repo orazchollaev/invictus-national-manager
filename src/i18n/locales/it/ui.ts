@@ -1428,6 +1428,17 @@ const it: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Vai avanti",
+      halfTime: "All'intervallo",
+      fullTime: "Al fischio finale",
+      end: "Risultato istantaneo",
+      endHint: "Il tuo vice guida la squadra per il resto della partita.",
+      moments: "Solo i momenti chiave",
+      momentsHint:
+        "I minuti tranquilli volano; la partita rallenta per occasioni, gol e cartellini.",
+      momentsShort: "Chiave",
+    },
     live: {
       rating: "Voto",
       stamina: "Resistenza",

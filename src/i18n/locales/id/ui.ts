@@ -1431,6 +1431,17 @@ const id: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Lompati",
+      halfTime: "Ke jeda babak",
+      fullTime: "Ke akhir laga",
+      end: "Hasil instan",
+      endHint: "Asisten Anda memimpin tim sampai laga selesai.",
+      moments: "Momen penting saja",
+      momentsHint:
+        "Menit-menit sepi berlalu cepat; laga melambat saat ada peluang, gol, dan kartu.",
+      momentsShort: "Penting",
+    },
     live: {
       rating: "Rating",
       stamina: "Stamina",

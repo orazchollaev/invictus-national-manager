@@ -1430,6 +1430,17 @@ const tr: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "İleri sar",
+      halfTime: "Devre arasına",
+      fullTime: "Maç sonuna",
+      end: "Anında sonuç",
+      endHint: "Maçın geri kalanında takımı yardımcın yönetir.",
+      moments: "Sadece önemli anlar",
+      momentsHint:
+        "Sakin dakikalar hızla geçer; pozisyonlarda, gollerde ve kartlarda maç yavaşlar.",
+      momentsShort: "Önemli",
+    },
     live: {
       rating: "Puan",
       stamina: "Dayanıklılık",

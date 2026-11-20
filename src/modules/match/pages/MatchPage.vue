@@ -13,7 +13,15 @@ import {
   SkipForward,
   TriangleAlert,
 } from "@lucide/vue"
-import { AppButton, AppCard, AppEmptyState, AppSectionHeader } from "@/components/ui"
+import {
+  AppButton,
+  AppCard,
+  AppEmptyState,
+  AppField,
+  AppSectionHeader,
+  AppSheet,
+  AppToggle,
+} from "@/components/ui"
 import { PageShell, StatPill, StickyCta } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { ScoutReportCard } from "@/modules/match/components/scout"
@@ -147,10 +155,31 @@ const showStats = ref(false)
 const showSubs = ref(false)
 const forceOut = ref<string | null>(null)
 const showTactics = ref(false)
+const showSkip = ref(false)
 const talkGiven = ref(false)
 let timer: ReturnType<typeof setTimeout> | null = null
 
 const MS_PER_MINUTE: Record<LiveMatchSpeed, number> = { 1: 1100, 2: 550, 4: 260 }
+/** In key-moments mode a quiet minute passes in a blink. */
+const QUIET_MS = 70
+
+/** What the key-moments mode slows down for: chances, goals, cards and penalties. */
+const MOMENTS = new Set<MatchEventKind>([
+  "goal",
+  "own-goal",
+  "pen-goal",
+  "pen-miss",
+  "pen-saved",
+  "penalty-awarded",
+  "shot-saved",
+  "woodwork",
+  "big-chance-missed",
+  "red",
+  "second-yellow",
+  "injury",
+  "half-time",
+  "full-time",
+])
 
 const names = {
   player: (id: string | undefined) => {
@@ -297,11 +326,19 @@ function loop() {
     return
   }
   if (key) haptic.tap()
+  const pace = MS_PER_MINUTE[settings.liveMatchSpeed]
   if (key && settings.pauseOnKeyEvents) {
-    timer = setTimeout(loop, MS_PER_MINUTE[settings.liveMatchSpeed] * 3)
+    timer = setTimeout(loop, pace * 3)
     return
   }
-  timer = setTimeout(loop, MS_PER_MINUTE[settings.liveMatchSpeed])
+  if (settings.keyMoments) {
+    timer = setTimeout(
+      loop,
+      evs.some((e) => MOMENTS.has(e.kind)) ? Math.max(pace, 550) * 2 : QUIET_MS
+    )
+    return
+  }
+  timer = setTimeout(loop, pace)
 }
 
 function toggle() {
@@ -309,12 +346,50 @@ function toggle() {
   if (running.value) loop()
 }
 
+/** 1×, 2×, 4×, then key moments only, then back to 1×. */
 function cycleSpeed() {
+  if (settings.keyMoments) {
+    settings.keyMoments = false
+    settings.liveMatchSpeed = 1
+    return
+  }
+  if (settings.liveMatchSpeed === 4) {
+    settings.keyMoments = true
+    return
+  }
   const order: LiveMatchSpeed[] = [1, 2, 4]
-  settings.liveMatchSpeed = order[(order.indexOf(settings.liveMatchSpeed) + 1) % order.length]
+  settings.liveMatchSpeed = order[order.indexOf(settings.liveMatchSpeed) + 1]
+}
+
+/**
+ * Play on without watching, up to half-time or the end of normal or extra time. The user's
+ * side stays his: an injury to one of his players stops the skip so he can make a change.
+ */
+function skipTo(target: "half" | "full") {
+  const m = match.value
+  if (!m) return
+  showSkip.value = false
+  running.value = false
+  if (timer) clearTimeout(timer)
+  const stops =
+    target === "half"
+      ? ["half-time", "et-break", "shootout", "done"]
+      : ["et-break", "shootout", "done"]
+  let guard = 0
+  while (!stops.includes(m.phase) && !m.pendingInjuries.length && guard++ < 400) step(m)
+  refresh()
+  if (m.phase === "done") {
+    haptic.success()
+    playSfx("whistleEnd")
+    finalWhistle()
+  } else if (m.pendingInjuries.length) {
+    forceOut.value = m.pendingInjuries[0]
+    showSubs.value = true
+  } else playSfx(m.phase === "half-time" ? "whistleDouble" : "whistleEnd")
 }
 
 function skipToEnd() {
+  showSkip.value = false
   if (!match.value) return
   running.value = false
   playToEnd(match.value)
@@ -732,7 +807,9 @@ const pitchSlots = computed(() => {
       </button>
       <button class="control" @click="cycleSpeed">
         <FastForward :size="20" />
-        <span>{{ settings.liveMatchSpeed }}×</span>
+        <span>
+          {{ settings.keyMoments ? t("match.skip.momentsShort") : `${settings.liveMatchSpeed}×` }}
+        </span>
       </button>
       <button class="control" @click="((running = false), (showSubs = true))">
         <ArrowLeftRight :size="20" />
@@ -746,12 +823,43 @@ const pitchSlots = computed(() => {
         <ChartNoAxesColumn :size="20" />
         <span>{{ t("match.page.stats") }}</span>
       </button>
-      <button class="control" @click="skipToEnd">
+      <button class="control" @click="((running = false), (showSkip = true))">
         <SkipForward :size="20" />
         <span>{{ t("match.page.skip") }}</span>
       </button>
     </div>
 
+    <AppSheet v-if="showSkip" :title="t('match.skip.title')" @close="showSkip = false">
+      <div class="skip">
+        <AppButton
+          v-if="match.phase === 'first-half'"
+          variant="tonal"
+          block
+          @click="skipTo('half')"
+        >
+          {{ t("match.skip.halfTime") }}
+        </AppButton>
+        <AppButton
+          v-if="match.phase !== 'shootout' && match.phase !== 'et-break'"
+          variant="tonal"
+          block
+          @click="skipTo('full')"
+        >
+          {{ t("match.skip.fullTime") }}
+        </AppButton>
+        <AppField
+          :label="t('match.skip.moments')"
+          :description="t('match.skip.momentsHint')"
+          layout="split"
+        >
+          <AppToggle v-model="settings.keyMoments" :aria-label="t('match.skip.moments')" />
+        </AppField>
+        <AppButton variant="outlined" block @click="skipToEnd">
+          {{ t("match.skip.end") }}
+        </AppButton>
+        <p class="muted">{{ t("match.skip.endHint") }}</p>
+      </div>
+    </AppSheet>
     <SubSheet
       v-if="showSubs && mySide"
       :side="mySide"
@@ -900,6 +1008,13 @@ const pitchSlots = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
+}
+
+.skip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) calc(var(--sp-3) + var(--safe-bottom));
 }
 
 .controls {

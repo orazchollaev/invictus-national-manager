@@ -1421,6 +1421,16 @@ const ja: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "早送り",
+      halfTime: "ハーフタイムまで",
+      fullTime: "試合終了まで",
+      end: "すぐに結果へ",
+      endHint: "残り時間はアシスタントがチームを指揮します。",
+      moments: "見どころのみ",
+      momentsHint: "静かな時間は一気に進み、チャンス・ゴール・カードの場面ではゆっくりになります。",
+      momentsShort: "見どころ",
+    },
     live: {
       rating: "評価",
       stamina: "スタミナ",

@@ -1427,6 +1427,17 @@ const ptBR: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Avançar",
+      halfTime: "Até o intervalo",
+      fullTime: "Até o fim do jogo",
+      end: "Resultado imediato",
+      endHint: "Seu auxiliar comanda o time pelo resto da partida.",
+      moments: "Só os lances importantes",
+      momentsHint:
+        "Os minutos sem emoção passam voando; o jogo desacelera nas chances, nos gols e nos cartões.",
+      momentsShort: "Lances",
+    },
     live: {
       rating: "Nota",
       stamina: "Resistência",

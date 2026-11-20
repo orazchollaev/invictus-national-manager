@@ -1422,6 +1422,16 @@ const ko: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "건너뛰기",
+      halfTime: "하프타임까지",
+      fullTime: "경기 종료까지",
+      end: "즉시 결과",
+      endHint: "남은 경기는 코치가 팀을 지휘합니다.",
+      moments: "주요 장면만",
+      momentsHint: "조용한 시간은 빠르게 지나가고, 찬스·골·카드 장면에서는 느려집니다.",
+      momentsShort: "주요",
+    },
     live: {
       rating: "평점",
       stamina: "체력",

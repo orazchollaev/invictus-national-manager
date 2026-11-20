@@ -76,6 +76,8 @@ export const useSettingsStore = defineStore("settings", () => {
   const pauseOnKeyEvents = ref(true)
   /** Show the minor commentary lines (fouls, corners, offsides) in the feed. */
   const verboseCommentary = ref(true)
+  /** Live matches race through quiet minutes and slow down for chances, goals and cards. */
+  const keyMoments = ref(false)
   /** Snowfall and the nav's snow cap, only in the winter season (useWinter). */
   const winterEffects = ref(true)
   /** Taps, whistles, the crowd. */
@@ -139,6 +141,7 @@ export const useSettingsStore = defineStore("settings", () => {
     quietNotices.value = true
     pauseOnKeyEvents.value = true
     verboseCommentary.value = true
+    keyMoments.value = false
     winterEffects.value = true
     sfxEnabled.value = true
     musicEnabled.value = true
@@ -159,6 +162,7 @@ export const useSettingsStore = defineStore("settings", () => {
     quietNotices,
     pauseOnKeyEvents,
     verboseCommentary,
+    keyMoments,
     winterEffects,
     sfxEnabled,
     musicEnabled,

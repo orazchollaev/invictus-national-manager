@@ -1433,6 +1433,17 @@ const pl: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Przewiń",
+      halfTime: "Do przerwy",
+      fullTime: "Do końca meczu",
+      end: "Wynik natychmiast",
+      endHint: "Asystent poprowadzi twoją drużynę do końca meczu.",
+      moments: "Tylko kluczowe momenty",
+      momentsHint:
+        "Spokojne minuty mijają błyskawicznie; mecz zwalnia przy okazjach, golach i kartkach.",
+      momentsShort: "Kluczowe",
+    },
     live: {
       rating: "Ocena",
       stamina: "Kondycja",

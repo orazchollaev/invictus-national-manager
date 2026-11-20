@@ -1432,6 +1432,17 @@ const vi: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Tua nhanh",
+      halfTime: "Đến giờ nghỉ",
+      fullTime: "Đến hết trận",
+      end: "Kết quả ngay",
+      endHint: "Trợ lý sẽ chỉ đạo đội bạn trong phần còn lại của trận.",
+      moments: "Chỉ tình huống quan trọng",
+      momentsHint:
+        "Những phút bình lặng trôi qua nhanh; trận đấu chậm lại ở các cơ hội, bàn thắng và thẻ phạt.",
+      momentsShort: "Quan trọng",
+    },
     live: {
       rating: "Điểm",
       stamina: "Sức bền",

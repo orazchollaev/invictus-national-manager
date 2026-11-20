@@ -1425,6 +1425,17 @@ const es: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Avanzar",
+      halfTime: "Hasta el descanso",
+      fullTime: "Hasta el final",
+      end: "Resultado instantáneo",
+      endHint: "Tu asistente dirige al equipo el resto del partido.",
+      moments: "Solo jugadas clave",
+      momentsHint:
+        "Los minutos tranquilos pasan volando; el partido se frena en las ocasiones, los goles y las tarjetas.",
+      momentsShort: "Clave",
+    },
     live: {
       rating: "Nota",
       stamina: "Resistencia",

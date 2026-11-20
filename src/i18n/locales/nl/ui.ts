@@ -1432,6 +1432,17 @@ const nl: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Vooruitspoelen",
+      halfTime: "Naar de rust",
+      fullTime: "Naar het eindsignaal",
+      end: "Directe uitslag",
+      endHint: "Je assistent coacht je ploeg de rest van de wedstrijd.",
+      moments: "Alleen de hoogtepunten",
+      momentsHint:
+        "Rustige minuten vliegen voorbij; bij kansen, doelpunten en kaarten gaat de wedstrijd langzamer.",
+      momentsShort: "Highlights",
+    },
     live: {
       rating: "Cijfer",
       stamina: "Conditie",

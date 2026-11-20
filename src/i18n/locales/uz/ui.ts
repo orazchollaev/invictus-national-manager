@@ -1433,6 +1433,17 @@ const uz: typeof en = {
     },
   },
   match: {
+    skip: {
+      title: "Oldinga o'tkazish",
+      halfTime: "Tanaffusgacha",
+      fullTime: "O'yin yakunigacha",
+      end: "Darhol natija",
+      endHint: "O'yinning qolgan qismida jamoani yordamchingiz boshqaradi.",
+      moments: "Faqat muhim lahzalar",
+      momentsHint:
+        "Sokin daqiqalar tez o'tadi; imkoniyatlar, gollar va kartochkalarda o'yin sekinlashadi.",
+      momentsShort: "Muhim",
+    },
     live: {
       rating: "Baho",
       stamina: "Chidamlilik",
