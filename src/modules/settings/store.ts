@@ -76,6 +76,8 @@ export const useSettingsStore = defineStore("settings", () => {
   const pauseOnKeyEvents = ref(true)
   /** Show the minor commentary lines (fouls, corners, offsides) in the feed. */
   const verboseCommentary = ref(true)
+  /** Snowfall and the nav's snow cap, only in the winter season (useWinter). */
+  const winterEffects = ref(true)
 
   /** The level the switches add up to, or "custom" when they match none. */
   const assistRefs = {
@@ -133,6 +135,7 @@ export const useSettingsStore = defineStore("settings", () => {
     quietNotices.value = true
     pauseOnKeyEvents.value = true
     verboseCommentary.value = true
+    winterEffects.value = true
   }
 
   return {
@@ -150,6 +153,7 @@ export const useSettingsStore = defineStore("settings", () => {
     quietNotices,
     pauseOnKeyEvents,
     verboseCommentary,
+    winterEffects,
     assistLevel,
     setAssistLevel,
     resetAll,

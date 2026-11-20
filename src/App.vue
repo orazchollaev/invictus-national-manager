@@ -12,6 +12,7 @@ import { handleBackPress } from "@/composables/useBackButton"
 import { showConfirm } from "@/composables/useDialog"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
+import { useWinter } from "@/composables/useWinter"
 import { BusyOverlay } from "@/modules/core/components"
 import { GamePopups } from "@/modules/core/components/popups"
 
@@ -20,7 +21,12 @@ const SettingsSupportModal = defineAsyncComponent(
   () => import("@/modules/settings/components/SettingsSupportModal.vue")
 )
 
+// Only in the winter season, so the rest of the year it is never loaded.
+const WinterSnow = defineAsyncComponent(() => import("@/components/layout/WinterSnow.vue"))
+const WinterLights = defineAsyncComponent(() => import("@/components/layout/WinterLights.vue"))
+
 const settings = useSettingsStore()
+const { active: winter } = useWinter()
 const world = useWorldStore()
 const { setTheme } = useStatusBar()
 watch(() => settings.theme, setTheme, { immediate: true })
@@ -105,6 +111,10 @@ onUnmounted(() => backButtonListener?.())
         <RouterView />
       </ErrorBoundary>
     </main>
+    <template v-if="winter">
+      <WinterSnow />
+      <WinterLights />
+    </template>
     <AppDialog />
     <AppToast />
     <GamePopups />
