@@ -19,6 +19,7 @@ import {
 import { useWorldStore } from "@/modules/world/store"
 import { formatDate } from "@/i18n/dates"
 import { useAdMoments } from "@/composables/useAdMoments"
+import { logEvent } from "@/lib/analytics"
 
 const { t } = useI18n()
 const route = useRoute()
@@ -75,7 +76,10 @@ function done() {
   world.seenReview()
   const sacked = world.world?.state.pendingSacked
   router.replace(sacked ? "/career/farewell" : "/home")
-  if (verdict) onReviewClosed(sacked ? "sacked" : verdict)
+  if (verdict) {
+    void logEvent("review_closed", { verdict: sacked ? "sacked" : verdict })
+    onReviewClosed(sacked ? "sacked" : verdict)
+  }
 }
 </script>
 

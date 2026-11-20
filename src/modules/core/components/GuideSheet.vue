@@ -6,7 +6,7 @@
  * days between matches and the people in them, the board — so each one is what
  * he is about to meet.
  */
-import { computed, ref, type Component } from "vue"
+import { computed, onMounted, ref, type Component } from "vue"
 import { useI18n } from "vue-i18n"
 import {
   CalendarDays,
@@ -18,8 +18,11 @@ import {
   Users,
 } from "@lucide/vue"
 import { AppButton, AppSheet } from "@/components/ui"
+import { logEvent } from "@/lib/analytics"
 
 const emit = defineEmits<{ close: [] }>()
+
+onMounted(() => void logEvent("guide_open"))
 
 const { t } = useI18n()
 const sheet = ref<InstanceType<typeof AppSheet> | null>(null)

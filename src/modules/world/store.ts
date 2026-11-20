@@ -24,6 +24,7 @@ import {
   type SetupProblem,
 } from "@/engine/world/invitational"
 import { randomSeed } from "@/engine/rng"
+import { logEvent } from "@/lib/analytics"
 import { START_DATE } from "@/data/start"
 import {
   loadSlot,
@@ -73,6 +74,30 @@ function settleForAssistant(w: World, settings: ReturnType<typeof useSettingsSto
   if (settings.assistantBoard)
     for (const o of w.state.career.objectives) if (o.agreed === false) setAmbition(w, o.id, 0)
   if (!settings.showIntake && w.state.pendingIntake) w.clearIntake()
+}
+
+/** The user's finished match: the result from his side, and how much it mattered. */
+function logMatch(w: World, f: Fixture, report: MatchReport) {
+  const me = w.state.career.nationId
+  if (!me) return
+  const r = report.result
+  const [mine, theirs] = f.home === me ? [r.home, r.away] : [r.away, r.home]
+  const side = f.home === me ? "home" : "away"
+  const result =
+    r.winner !== undefined
+      ? r.winner === side
+        ? "win"
+        : "loss"
+      : mine > theirs
+        ? "win"
+        : mine < theirs
+          ? "loss"
+          : "draw"
+  void logEvent("match_played", {
+    result,
+    importance: f.importance,
+    knockout: Boolean(f.knockout),
+  })
 }
 
 export const useWorldStore = defineStore(
@@ -160,6 +185,13 @@ export const useWorldStore = defineStore(
         await setSlotStatics(n, from)
         adopt(w, n, from)
         await save()
+        void logEvent("career_start", {
+          mode: challenge ? "challenge" : opts.nationId ? "nation" : "free",
+          nation: opts.nationId ?? undefined,
+          challenge,
+          mod: Boolean(modId),
+          job_security: Boolean(opts.jobSecurity),
+        })
       } finally {
         busy.value = false
       }
@@ -175,8 +207,16 @@ export const useWorldStore = defineStore(
         const from = await loadSlotStatics(n)
         adopt(new World(s, from ?? statics()), n, from)
         savedOn = s.date
+        void logEvent("career_load", {
+          nation: s.career.nationId ?? undefined,
+          year: Number(s.date.slice(0, 4)),
+          mod: Boolean(from),
+        })
         return true
       } catch (e) {
+        void logEvent("career_load_failed", {
+          message: e instanceof Error ? e.message.slice(0, 100) : String(e).slice(0, 100),
+        })
         // A damaged save, or one this version cannot read: say so rather than hang,
         // stop resuming it on every screen, and offer to clear the slot. Keeping it is
         // allowed: a newer version of the game may still read it.
@@ -423,6 +463,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w) return
       w.applyReport(f, report, true)
+      logMatch(w, f, report)
       attendPress(w)
       interrupt.value = { kind: "none" }
       touch()
@@ -431,6 +472,10 @@ export const useWorldStore = defineStore(
 
     function takeJob(nationId: string) {
       if (!world.value) return
+      void logEvent("job_taken", {
+        nation: nationId,
+        from: world.value.state.career.nationId ?? "unemployed",
+      })
       acceptOffer(world.value, nationId)
       interrupt.value = { kind: "none" }
       touch()
@@ -440,6 +485,7 @@ export const useWorldStore = defineStore(
     /** The manager walks away from his job; offers follow as after a sacking. */
     function resignJob() {
       if (!world.value?.state.career.nationId) return
+      void logEvent("job_resigned", { nation: world.value.state.career.nationId })
       resign(world.value)
       interrupt.value = { kind: "none" }
       touch()
@@ -448,6 +494,7 @@ export const useWorldStore = defineStore(
 
     function turnDown(nationId: string) {
       if (!world.value) return
+      void logEvent("job_declined", { nation: nationId })
       declineOffer(world.value, nationId)
       if (interrupt.value.kind === "offer") interrupt.value = { kind: "none" }
       touch()
@@ -478,6 +525,7 @@ export const useWorldStore = defineStore(
     function agreeObjective(objectiveId: string, level: -1 | 0 | 1): boolean {
       const w = world.value
       if (!w || !setAmbition(w, objectiveId, level)) return false
+      void logEvent("objective_agreed", { level })
       settled("board")
       return true
     }
@@ -488,6 +536,7 @@ export const useWorldStore = defineStore(
     }
 
     function seenSacked() {
+      void logEvent("sacked", { year: Number(world.value?.state.date.slice(0, 4)) || undefined })
       world.value?.clearSacked()
       settled("sacked")
     }
@@ -509,6 +558,7 @@ export const useWorldStore = defineStore(
     function closePress() {
       const w = world.value
       if (w) finishPress(w)
+      void logEvent("press_done")
       settled("press")
     }
 
@@ -530,6 +580,7 @@ export const useWorldStore = defineStore(
       const me = w?.state.career.nationId
       if (!w || !me) return { problem: "window" }
       const out = createInvitational(w, windowId, [me, ...guests], format)
+      if ("id" in out) void logEvent("invitational_hosted", { format, guests: guests.length })
       touch()
       void autoSave()
       return out
@@ -540,6 +591,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w?.state.invite) return null
       const out = yes ? acceptInvite(w) : (declineInvite(w), null)
+      void logEvent("invitation_answered", { accepted: yes })
       settled("invite")
       return out
     }
@@ -562,6 +614,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w) return null
       const out = approach(w, playerId)
+      if (out) void logEvent("dual_national_approach", { accepted: out.yes })
       if (out) {
         touch()
         void autoSave()
@@ -573,6 +626,7 @@ export const useWorldStore = defineStore(
     function hire(member: StaffMember): boolean {
       const w = world.value
       if (!w || !hireStaff(w, member)) return false
+      void logEvent("staff_hired", { role: member.role })
       touch()
       void autoSave()
       return true
@@ -582,6 +636,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w) return
       releaseStaff(w, role)
+      void logEvent("staff_released", { role })
       touch()
       void autoSave()
     }
@@ -591,6 +646,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w) return null
       const out = talkTo(w, playerId, kind)
+      if (out) void logEvent("player_talk", { kind, mood: out.mood })
       if (out) {
         touch()
         void autoSave()
@@ -602,6 +658,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w) return { status: "blocked", why: "club" }
       const out = askForMinutes(w, playerId)
+      void logEvent("club_ask_minutes", { status: out.status })
       if (out.status !== "blocked") {
         touch()
         void autoSave()
@@ -617,6 +674,7 @@ export const useWorldStore = defineStore(
       if (on) bids.add(level)
       else bids.delete(level)
       c.bids = [...bids]
+      void logEvent("host_bid", { level, on })
       touch()
       void autoSave()
     }
