@@ -18,6 +18,7 @@ import {
   DropdownMenuItem,
 } from "reka-ui"
 import { Ellipsis } from "@lucide/vue"
+import { playSfx } from "@/lib/audio/sfx"
 import AppButton from "./AppButton.vue"
 import AppIcon from "./AppIcon.vue"
 
@@ -42,7 +43,7 @@ const emit = defineEmits<{ select: [key: K] }>()
 </script>
 
 <template>
-  <DropdownMenuRoot>
+  <DropdownMenuRoot @update:open="(open: boolean) => open && playSfx('dropdownOpen')">
     <DropdownMenuTrigger as-child>
       <slot name="trigger">
         <AppButton icon-only variant="outlined" :aria-label="label" :title="label">
@@ -67,7 +68,7 @@ const emit = defineEmits<{ select: [key: K] }>()
           }"
           :aria-current="item.key === active ? 'page' : undefined"
           :disabled="item.disabled"
-          @select="emit('select', item.key)"
+          @select="(playSfx('select'), emit('select', item.key))"
         >
           <AppIcon v-if="item.icon" :icon="item.icon" size="sm" class="app-menu-icon" />
           {{ item.label }}

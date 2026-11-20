@@ -36,6 +36,7 @@ import {
   SelectItemIndicator,
 } from "reka-ui"
 import { ChevronDown, Check } from "@lucide/vue"
+import { playSfx } from "@/lib/audio/sfx"
 import AppIcon from "./AppIcon.vue"
 import AppSearchInput from "./AppSearchInput.vue"
 
@@ -70,12 +71,13 @@ const visibleOptions = computed(() => {
 // Search state belongs to the popup, not the field — drop it on close so it
 // starts fresh instead of silently hiding options on reopen.
 function onOpenChange(open: boolean) {
-  if (!open) search.value = ""
+  if (open) playSfx("dropdownOpen")
+  else search.value = ""
 }
 </script>
 
 <template>
-  <SelectRoot v-model="model" @update:open="onOpenChange">
+  <SelectRoot v-model="model" @update:open="onOpenChange" @update:model-value="playSfx('select')">
     <SelectTrigger class="asel-trigger" :class="{ 'asel-trigger--sm': size === 'sm' }">
       <SelectValue class="asel-value" :placeholder="placeholder">
         <slot v-if="$slots.value" name="value" :option="selectedOption" />

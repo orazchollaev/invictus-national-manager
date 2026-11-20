@@ -1,7 +1,8 @@
 Sound effects. Every source is CC0 1.0 (public domain); cut, mixed and
 re-encoded for the game. No attribution is required; listed for reference.
 
-Interface (click, toggle-on/off, sheet-open/close, dialog, notify, error)
+Interface (click, toggle-on/off, sheet-open/close, dialog, notify, error,
+           dropdown-open, select)
   Kenney - Interface Sounds  https://opengameart.org/content/interface-sounds
 Jingles (win, draw, loss, success)
   Kenney - 85 Short music jingles  https://opengameart.org/content/85-short-music-jingles

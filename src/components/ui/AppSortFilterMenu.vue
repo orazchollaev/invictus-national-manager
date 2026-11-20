@@ -16,6 +16,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import AppButton from "./AppButton.vue"
 import AppIcon from "./AppIcon.vue"
+import { playSfx } from "@/lib/audio/sfx"
 import {
   PopoverRoot,
   PopoverTrigger,
@@ -65,7 +66,7 @@ function onDirSelect(dir: unknown) {
 </script>
 
 <template>
-  <PopoverRoot>
+  <PopoverRoot @update:open="(open: boolean) => open && playSfx('dropdownOpen')">
     <PopoverTrigger as-child>
       <AppButton
         type="button"

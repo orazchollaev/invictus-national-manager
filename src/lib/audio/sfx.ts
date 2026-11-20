@@ -14,6 +14,8 @@ export type Sfx =
   | "dialog"
   | "notify"
   | "error"
+  | "dropdownOpen"
+  | "select"
   | "whistle"
   | "whistleLong"
   | "whistleDouble"
@@ -40,6 +42,8 @@ const VOLUME: Record<Sfx, number> = {
   dialog: 0.35,
   notify: 0.35,
   error: 0.35,
+  dropdownOpen: 0.3,
+  select: 0.3,
   whistle: 0.45,
   whistleLong: 0.5,
   whistleDouble: 0.5,
@@ -58,7 +62,16 @@ const VOLUME: Record<Sfx, number> = {
 }
 
 /** Played only from a tap, so they are fetched up front on the first one. */
-const UI: Sfx[] = ["click", "toggleOn", "toggleOff", "sheetOpen", "sheetClose", "dialog"]
+const UI: Sfx[] = [
+  "click",
+  "toggleOn",
+  "toggleOff",
+  "sheetOpen",
+  "sheetClose",
+  "dialog",
+  "dropdownOpen",
+  "select",
+]
 
 const CROWD_VOLUME = 0.22
 /** Below this gap the same sound is not repeated: a fast match can stack several in a tick. */
