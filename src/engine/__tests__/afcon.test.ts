@@ -6,12 +6,17 @@ import type { NationDef } from "../types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
 import { World } from "../world/world"
 import { afconYears } from "../competition/defs/helpers"
+import { wafuCup } from "../competition/defs/regional"
 import { formatProblems } from "../competition/invariants"
 
 describe("AFCON every two years (CAF, October 2026)", () => {
   it("is played in 2027, 2028, 2031 and 2033, then every odd year", () => {
     expect(afconYears(2026, 2037)).toEqual([2027, 2028, 2031, 2033, 2035, 2037])
     expect(afconYears(2029, 2032)).toEqual([2031])
+  })
+
+  it("plays the WAFU Cup in every year without an AFCON, not only 2029", () => {
+    expect(wafuCup.editions(2026, 2040)).toEqual([2029, 2030, 2032, 2034, 2036, 2038, 2040])
   })
 
   it("drops an edition the calendar no longer has, and an unknown competition, from an older save", () => {

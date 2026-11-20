@@ -337,7 +337,7 @@ export const wafuCup = regional({
   confed: "CAF",
   name: (y) => `WAFU Zone Cup ${y}`,
   // Not in Africa Cup of Nations years either: both are played in June.
-  editions: yearly(2029, (y) => y % 2 === 0 || isAfconYear(y)),
+  editions: yearly(2029, isAfconYear),
   teams: 12,
   groups: 4,
   perGroup: 1,
