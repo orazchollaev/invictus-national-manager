@@ -2,6 +2,40 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Polish; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "To chyba gol na wagę zwycięstwa!",
+      "W ostatniej chwili — {team} wychodzi na prowadzenie!",
+    ],
+    "late-equaliser": ["{team} ratuje remis w ostatniej chwili!", "Wyrównanie, i to tak późno!"],
+    comeback: [
+      "Co za zwrot akcji! {team} odwraca losy meczu!",
+      "{team} odrabia straty i prowadzi!",
+    ],
+    "hat-trick": ["{p} kompletuje hat-tricka!", "Trzeci gol! {p} z hat-trickiem!"],
+    brace: ["To jego drugi gol w tym meczu.", "{p} ma już dwa trafienia!"],
+    "debut-goal": [
+      "Gol w debiucie w reprezentacji!",
+      "Co za sposób na uczczenie pierwszego występu w kadrze!",
+    ],
+    rout: ["To zamienia się w pogrom.", "{team} szaleje na boisku."],
+    "early-goal": ["Co za początek!", "Ledwie minęła minuta!"],
+    final: ["Finał i wszystko jeszcze do wygrania.", "Jeden mecz od chwały."],
+    knockout: ["Dziś wygrana albo powrót do domu.", "Faza pucharowa: nie ma drugiej szansy."],
+    derby: ["Odżywa zaciekła rywalizacja.", "Tu nikt nikomu nie odpuści."],
+    "sudden-death": ["Teraz nagła śmierć!", "Każdy strzał może wszystko zakończyć."],
+    "winning-kick": ["I to daje zwycięstwo!", "To był decydujący rzut karny!"],
+    "losing-kick": ["I to ten strzał ich pogrąża!", "Dramat — to rozstrzyga sprawę."],
+    "key-player": [
+      "Ogromne osłabienie: {team} traci kluczowego zawodnika.",
+      "{team} traci jednego ze swoich najważniejszych zawodników.",
+    ],
+    "great-save": ["Co za obrona!", "Parada światowej klasy!"],
+    "keeper-heroics": [
+      "Bramkarz rozgrywa mecz życia.",
+      "W pojedynkę utrzymuje swoją drużynę w grze!",
+    ],
+  },
   assist: " Asysta: {a}.",
   forward: "do przodu",
   lane: {

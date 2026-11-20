@@ -2,6 +2,40 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Indonesian; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Pasti itu gol kemenangan!",
+      "Di detik-detik terakhir — {team} merebut keunggulan!",
+    ],
+    "late-equaliser": ["{team} selamat di menit-menit akhir!", "Imbang, dan di saat selarut ini!"],
+    comeback: [
+      "Comeback luar biasa dari {team}!",
+      "{team} bangkit dari ketertinggalan dan kini memimpin!",
+    ],
+    "hat-trick": ["Hat-trick untuk {p}!", "Tiga gol untuk {p}! Hat-trick!"],
+    brace: ["Gol keduanya di laga ini.", "{p} sudah mencetak dua gol!"],
+    "debut-goal": ["Gol di debut internasionalnya!", "Debut yang luar biasa bersama timnas!"],
+    rout: ["Ini mulai jadi pembantaian.", "{team} mengamuk!"],
+    "early-goal": ["Awal yang luar biasa!", "Baru semenit berjalan!"],
+    final: ["Sebuah final, dan semuanya dipertaruhkan.", "Satu laga lagi menuju kejayaan."],
+    knockout: ["Menang atau pulang malam ini.", "Sistem gugur: tak ada kesempatan kedua."],
+    derby: ["Rivalitas sengit kembali tersaji.", "Tak ada kata damai di laga ini."],
+    "sudden-death": ["Sekarang sudden death!", "Setiap tendangan bisa jadi penentu."],
+    "winning-kick": ["Dan itu memastikan kemenangan!", "Itu tendangan penentunya!"],
+    "losing-kick": [
+      "Dan tendangan itulah yang harus dibayar mahal!",
+      "Patah hati — semuanya berakhir.",
+    ],
+    "key-player": [
+      "Pukulan telak bagi {team}.",
+      "{team} kehilangan salah satu pemain terpentingnya.",
+    ],
+    "great-save": ["Penyelamatan gemilang!", "Aksi kiper kelas dunia!"],
+    "keeper-heroics": [
+      "Sang kiper sedang tampil di laga terbaik dalam hidupnya.",
+      "Ia menyelamatkan timnya seorang diri!",
+    ],
+  },
   assist: " Assist dari {a}.",
   forward: "ke depan",
   lane: {

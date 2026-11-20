@@ -2,6 +2,34 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Brazilian Portuguese; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Só pode ser o gol da vitória!",
+      "No apagar das luzes — {team} passa à frente!",
+    ],
+    "late-equaliser": ["{team} empata no apagar das luzes!", "Tudo igual, e já no finzinho!"],
+    comeback: ["Que virada de {team}!", "{team} saiu atrás e agora está na frente!"],
+    "hat-trick": ["É hat-trick de {p}!", "Três de {p}! Hat-trick!"],
+    brace: ["O segundo dele no jogo.", "{p} já fez dois!"],
+    "debut-goal": ["Gol na estreia pela seleção!", "Que estreia com a camisa da seleção!"],
+    rout: ["Isso está virando um passeio.", "{team} está atropelando!"],
+    "early-goal": ["Que começo!", "Mal passou um minuto!"],
+    final: ["Uma final, e tudo em jogo.", "A um jogo da glória."],
+    knockout: ["Hoje é vencer ou voltar para casa.", "Mata-mata: não tem segunda chance."],
+    derby: ["Uma rivalidade feroz, mais uma vez.", "Aqui não tem amizade."],
+    "sudden-death": ["Agora são as cobranças alternadas!", "Qualquer cobrança pode decidir."],
+    "winning-kick": ["E é a cobrança da vitória!", "Essa é a cobrança decisiva!"],
+    "losing-kick": ["E é essa que custa caro!", "Que tristeza — está decidido."],
+    "key-player": [
+      "Um golpe duro para {team}.",
+      "{team} perde um dos seus jogadores mais importantes.",
+    ],
+    "great-save": ["Que defesa!", "Defesa de goleiro de nível mundial!"],
+    "keeper-heroics": [
+      "O goleiro está fazendo a partida da vida.",
+      "Ele está segurando o time sozinho!",
+    ],
+  },
   assist: " Assistência de {a}.",
   forward: "para a frente",
   lane: {

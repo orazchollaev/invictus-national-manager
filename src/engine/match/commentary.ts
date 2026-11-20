@@ -4,7 +4,7 @@
  * each line is picked from the event's position in the match, so re-opening a
  * report reads the same.
  */
-import type { Lane, MatchEvent, MatchEventKind, Move, ShotType } from "./types"
+import type { Lane, MatchEvent, MatchEventKind, Move, ShotType, Situation } from "./types"
 
 export interface CommentaryNames {
   player: (id: string | undefined) => string
@@ -29,6 +29,8 @@ export interface CommentaryText {
   shots?: Partial<Record<ShotType, Partial<Record<ShotKind, Template[]>>>>
   /** Said before a shot from a counter-attack or a ball won high, and after such a goal. */
   moves?: Partial<Record<Move, { before: string; after: string }>>
+  /** A sentence added after the line when the moment is out of the ordinary. */
+  situations?: Partial<Record<Situation, Template[]>>
 }
 
 const T: Partial<Record<MatchEventKind, Template[]>> = {
@@ -232,6 +234,29 @@ const MOVES: CommentaryText["moves"] = {
   press: { before: "Won back high up the pitch! ", after: " Punished for giving the ball away." },
 }
 
+const SITUATIONS: CommentaryText["situations"] = {
+  "late-winner": ["Surely that's the winner!", "Right at the death — {team} snatch the lead!"],
+  "late-equaliser": ["{team} rescue it at the death!", "Level, and so late on!"],
+  comeback: ["What a turnaround from {team}!", "{team} have come from behind to lead!"],
+  "hat-trick": ["That's a hat-trick for {p}!", "Three for {p}! Hat-trick!"],
+  brace: ["His second of the game.", "{p} has two now!"],
+  "debut-goal": ["A goal on his international debut!", "What a way to mark his first cap!"],
+  rout: ["This is turning into a rout.", "{team} are running riot."],
+  "early-goal": ["What a start!", "Barely a minute gone!"],
+  final: ["A final, and everything to play for.", "One match from glory."],
+  knockout: ["Win or go home tonight.", "Knockout football: no second chances."],
+  derby: ["A fierce rivalry renewed.", "There's no love lost in this one."],
+  "sudden-death": ["Sudden death now!", "Every kick could end it."],
+  "winning-kick": ["And that wins it!", "That's the decisive kick!"],
+  "losing-kick": ["And that's the one that costs them!", "Heartbreak — that settles it."],
+  "key-player": ["A huge blow for {team}.", "{team} lose one of their most important players."],
+  "great-save": ["What a save!", "World-class goalkeeping!"],
+  "keeper-heroics": [
+    "The keeper is having the game of his life.",
+    "He is keeping his side in it single-handedly!",
+  ],
+}
+
 const LANE_PHRASE: Record<Lane, string> = {
   left: "down the left",
   centre: "through the middle",
@@ -246,6 +271,7 @@ export const DEFAULT_COMMENTARY: CommentaryText = {
   forward: "forward",
   shots: SHOTS,
   moves: MOVES,
+  situations: SITUATIONS,
 }
 
 /** The lines to pick from: the kind of shot's own, if the language has any. */
@@ -268,15 +294,19 @@ export function commentaryLine(
   const team = ev.side ? names.team(ev.side) : ""
   const assist =
     ev.kind === "goal" && ev.otherId ? text.assist.replace("{a}", names.player(ev.otherId)) : ""
-  const line = template
-    .replace("{team:home}", names.team("home"))
-    .replace(/\{team\}/g, team)
-    .replace(/\{p\}/g, names.player(ev.playerId))
-    .replace(/\{o\}/g, names.player(ev.otherId))
+  const fill = (t: string) =>
+    t
+      .replace("{team:home}", names.team("home"))
+      .replace(/\{team\}/g, team)
+      .replace(/\{p\}/g, names.player(ev.playerId))
+      .replace(/\{o\}/g, names.player(ev.otherId))
+  const line = fill(template)
     .replace("{assist}", assist)
     .replace(/{lane}/g, ev.lane ? text.lane[ev.lane] : text.forward)
-  if (!move) return line
-  return ev.kind === "goal" ? line + move.after : move.before + line
+  const said = !move ? line : ev.kind === "goal" ? line + move.after : move.before + line
+  // The moment's situation, when there is one: a late winner, a hat-trick, a final.
+  const tails = ev.ctx ? text.situations?.[ev.ctx] : undefined
+  return tails?.length ? `${said} ${fill(tails[(index + ev.minute) % tails.length])}` : said
 }
 
 /** Clock label: 45+2', 90', 105+1'. */

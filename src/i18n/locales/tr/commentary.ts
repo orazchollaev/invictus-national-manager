@@ -2,6 +2,31 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Turkish; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": ["Bu kesin galibiyet golü!", "Son anlarda — {team} öne geçiyor!"],
+    "late-equaliser": ["{team} son anda kurtuluyor!", "Eşitlik geldi, hem de bu kadar geç!"],
+    comeback: ["{team} müthiş bir geri dönüşe imza atıyor!", "Geriye düşen {team} şimdi önde!"],
+    "hat-trick": ["{p} hat-trick yapıyor!", "Üçüncü gol! {p} hat-trick'i tamamladı!"],
+    brace: ["Maçtaki ikinci golü.", "{p} ikinci golünü buldu!"],
+    "debut-goal": [
+      "Milli formayla ilk maçında gol!",
+      "Milli takımdaki ilk maçına ne güzel bir imza!",
+    ],
+    rout: ["Bu iş farka gidiyor.", "{team} rakibini dağıtıyor!"],
+    "early-goal": ["Ne başlangıç!", "Daha bir dakika bile olmadı!"],
+    final: ["Bir final ve her şey ortada.", "Zafere bir maç kaldı."],
+    knockout: ["Bu akşam ya kazanırsın ya evine dönersin.", "Eleme maçı: ikinci şans yok."],
+    derby: ["Kızgın bir rekabet yeniden sahnede.", "Bu maçta dostluk yok."],
+    "sudden-death": ["Artık ani ölüm!", "Her vuruş sonu getirebilir."],
+    "winning-kick": ["Ve maçı kazandıran vuruş!", "İşte belirleyici vuruş!"],
+    "losing-kick": ["Ve onlara pahalıya patlayan vuruş bu!", "Hüsran — iş bitti."],
+    "key-player": [
+      "{team} için büyük darbe.",
+      "{team} en önemli oyuncularından birini kaybediyor.",
+    ],
+    "great-save": ["Ne kurtarış!", "Dünya klasında kalecilik!"],
+    "keeper-heroics": ["Kaleci hayatının maçını oynuyor.", "Takımını tek başına oyunda tutuyor!"],
+  },
   assist: " Asist: {a}.",
   forward: "ileri",
   lane: {

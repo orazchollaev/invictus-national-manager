@@ -2,6 +2,43 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in French; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Ça doit être le but de la victoire !",
+      "Sur le fil — {team} prend l'avantage !",
+    ],
+    "late-equaliser": ["{team} arrache l'égalisation sur le fil !", "L'égalisation, et si tard !"],
+    comeback: [
+      "Quel retournement de situation pour {team} !",
+      "{team} renverse la situation et mène !",
+    ],
+    "hat-trick": ["Et c'est le triplé pour {p} !", "Trois pour {p} ! Triplé !"],
+    brace: ["Son deuxième but du match.", "{p} en est déjà à deux !"],
+    "debut-goal": [
+      "Un but pour sa première sélection !",
+      "Quelle façon de fêter sa première cape !",
+    ],
+    rout: ["Ça tourne à la correction.", "{team} déroule."],
+    "early-goal": ["Quel début !", "Même pas une minute de jeu !"],
+    final: ["Une finale, et tout reste à jouer.", "À un match de la gloire."],
+    knockout: [
+      "Ce soir, c'est la victoire ou la porte.",
+      "Élimination directe : pas de seconde chance.",
+    ],
+    derby: ["Une rivalité féroce reprend ses droits.", "Aucun cadeau dans ce match."],
+    "sudden-death": ["Mort subite désormais !", "Chaque tir peut tout terminer."],
+    "winning-kick": ["Et c'est gagné !", "C'est le tir au but décisif !"],
+    "losing-kick": ["Et c'est celui-là qui leur coûte cher !", "Cruel — c'est terminé."],
+    "key-player": [
+      "Un coup dur pour {team}.",
+      "{team} perd l'un de ses joueurs les plus importants.",
+    ],
+    "great-save": ["Quel arrêt !", "Un arrêt de classe mondiale !"],
+    "keeper-heroics": [
+      "Le gardien réalise le match de sa vie.",
+      "Il maintient son équipe en vie à lui tout seul !",
+    ],
+  },
   assist: " Passe décisive de {a}.",
   forward: "vers l'avant",
   lane: {

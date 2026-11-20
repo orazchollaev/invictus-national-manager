@@ -2,6 +2,43 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in German; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Das muss der Siegtreffer sein!",
+      "In letzter Sekunde – {team} geht in Führung!",
+    ],
+    "late-equaliser": ["{team} rettet sich in letzter Sekunde!", "Der Ausgleich, und das so spät!"],
+    comeback: ["Was für eine Wende von {team}!", "{team} hat das Spiel gedreht und führt!"],
+    "hat-trick": ["Das ist der Hattrick für {p}!", "Der dritte für {p}! Hattrick!"],
+    brace: ["Sein zweites Tor heute.", "{p} hat jetzt schon zwei!"],
+    "debut-goal": [
+      "Ein Tor bei seinem Länderspieldebüt!",
+      "Was für ein Einstand im Nationaltrikot!",
+    ],
+    rout: ["Das wird hier zum Debakel.", "{team} spielt sich in einen Rausch."],
+    "early-goal": ["Was für ein Start!", "Kaum eine Minute gespielt!"],
+    final: ["Ein Finale, und alles ist möglich.", "Nur noch ein Spiel bis zum Ruhm."],
+    knockout: ["Heute heißt es: gewinnen oder heimfahren.", "K.-o.-Runde: keine zweite Chance."],
+    derby: [
+      "Eine erbitterte Rivalität geht in die nächste Runde.",
+      "Hier wird sich nichts geschenkt.",
+    ],
+    "sudden-death": ["Jetzt gilt Sudden Death!", "Jeder Schuss kann die Entscheidung bringen."],
+    "winning-kick": ["Und damit ist es entschieden!", "Das ist der entscheidende Elfmeter!"],
+    "losing-kick": [
+      "Und genau dieser Fehlschuss kostet sie alles!",
+      "Bitter – damit ist es entschieden.",
+    ],
+    "key-player": [
+      "Ein schwerer Schlag für {team}.",
+      "{team} muss auf einen der wichtigsten Spieler verzichten.",
+    ],
+    "great-save": ["Was für eine Parade!", "Weltklasse vom Torhüter!"],
+    "keeper-heroics": [
+      "Der Torhüter spielt das Spiel seines Lebens.",
+      "Er hält sein Team im Alleingang im Spiel!",
+    ],
+  },
   assist: " Vorlage von {a}.",
   forward: "nach vorn",
   lane: {

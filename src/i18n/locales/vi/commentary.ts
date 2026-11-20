@@ -2,6 +2,40 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Vietnamese; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Chắc chắn đó là bàn thắng quyết định!",
+      "Ngay phút chót — {team} vượt lên dẫn trước!",
+    ],
+    "late-equaliser": ["{team} thoát thua ở phút cuối!", "Cân bằng tỉ số, và muộn đến thế!"],
+    comeback: ["Màn lội ngược dòng tuyệt vời của {team}!", "{team} đã lội ngược dòng để vượt lên!"],
+    "hat-trick": ["Hat-trick cho {p}!", "Ba bàn cho {p}! Hat-trick!"],
+    brace: ["Bàn thứ hai của anh ấy trong trận.", "{p} đã có cú đúp!"],
+    "debut-goal": [
+      "Bàn thắng ngay trận ra mắt đội tuyển!",
+      "Một màn ra mắt đội tuyển không thể tuyệt vời hơn!",
+    ],
+    rout: ["Trận đấu đang trở thành một cuộc hủy diệt.", "{team} đang áp đảo hoàn toàn!"],
+    "early-goal": ["Khởi đầu như mơ!", "Mới chỉ hơn một phút!"],
+    final: [
+      "Một trận chung kết, mọi thứ đều đang chờ phía trước.",
+      "Chỉ còn một trận nữa là đến vinh quang.",
+    ],
+    knockout: ["Thắng hoặc về nhà tối nay.", "Đấu loại trực tiếp: không có cơ hội thứ hai."],
+    derby: ["Một cuộc đại chiến đầy duyên nợ.", "Trận này chẳng ai nhường ai."],
+    "sudden-death": ["Giờ chỉ một cú hỏng là kết thúc!", "Mỗi cú sút đều có thể định đoạt tất cả."],
+    "winning-kick": ["Và thế là chiến thắng!", "Đó là cú sút quyết định!"],
+    "losing-kick": ["Và đó là cú sút khiến họ phải trả giá!", "Đau lòng — mọi thứ đã an bài."],
+    "key-player": [
+      "Một tổn thất lớn cho {team}.",
+      "{team} mất đi một trong những cầu thủ quan trọng nhất.",
+    ],
+    "great-save": ["Pha cứu thua tuyệt vời!", "Thủ môn đẳng cấp thế giới!"],
+    "keeper-heroics": [
+      "Thủ môn đang có trận đấu hay nhất sự nghiệp.",
+      "Một mình anh ấy đang giữ đội nhà trong trận đấu!",
+    ],
+  },
   assist: " Kiến tạo: {a}.",
   forward: "lên phía trước",
   lane: {

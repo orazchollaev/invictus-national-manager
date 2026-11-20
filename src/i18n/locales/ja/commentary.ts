@@ -2,6 +2,25 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Japanese; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": ["これは決勝点か！", "土壇場で{team}が勝ち越し！"],
+    "late-equaliser": ["{team}、土壇場で追いついた！", "同点！しかもこの時間帯に！"],
+    comeback: ["{team}、見事な逆転劇！", "{team}がビハインドから逆転！"],
+    "hat-trick": ["{p}、ハットトリック達成！", "{p}の3点目！ハットトリック！"],
+    brace: ["この試合2点目。", "{p}はこれで2ゴール！"],
+    "debut-goal": ["代表デビュー戦でゴール！", "初キャップを最高の形で飾った！"],
+    rout: ["これは一方的な展開になってきた。", "{team}が止まらない。"],
+    "early-goal": ["なんという立ち上がり！", "開始わずか1分！"],
+    final: ["決勝戦、すべてが懸かっています。", "栄冠まであと1試合。"],
+    knockout: ["勝つか、帰るか。", "ノックアウトステージ、次はありません。"],
+    derby: ["因縁の対決、再び。", "互いに一歩も譲れない一戦。"],
+    "sudden-death": ["ここからサドンデス！", "一本一本で決着がつく可能性があります。"],
+    "winning-kick": ["これで決まった！", "決着をつける一本！"],
+    "losing-kick": ["痛恨の一本！", "無情 — これで決着です。"],
+    "key-player": ["{team}にとって大きな痛手。", "{team}は最重要選手の1人を失った。"],
+    "great-save": ["なんというセーブ！", "ワールドクラスのセービング！"],
+    "keeper-heroics": ["GKが神がかっています。", "たった1人でチームを支えている！"],
+  },
   assist: " アシストは{a}。",
   forward: "前線へ",
   lane: {

@@ -7,6 +7,7 @@ import { pickWeighted, type Rng } from "../rng"
 import type { Modifiers } from "../players/style"
 import type { Multipliers } from "./matchup"
 import { LANES, laneAffinity, laneOfSlot } from "./lanes"
+import { situationOf } from "./situations"
 import type {
   Lane,
   MatchEvent,
@@ -137,6 +138,8 @@ export interface MatchSetup {
   hosts?: Side[]
   /** Ties that need a winner. `aggregate` is earlier legs, from this match's home side. */
   knockout?: { aggregate?: [number, number]; extraTime: boolean }
+  /** What rides on it, for the commentary at kick-off. */
+  stakes?: "final" | "knockout" | "derby"
   /** Finals, deciders: players' big-match temperament comes into play. */
   bigMatch?: boolean
   seed: number
@@ -219,6 +222,10 @@ export function emit(
 ): MatchEvent {
   const ev: MatchEvent = { minute: state.minute, kind, side, ...extra }
   if (state.added > 0) ev.added = state.added
+  if (!ev.ctx) {
+    const ctx = situationOf(state, ev)
+    if (ctx) ev.ctx = ctx
+  }
   state.events.push(ev)
   out.push(ev)
   return ev

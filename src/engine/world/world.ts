@@ -36,7 +36,7 @@ import { clubsAfterMatch, ensureClubTies } from "../clubs/dealings"
 import { profileOf, type ClubProfile } from "../clubs/profile"
 import { NEUTRAL, relOf, settle, withholds } from "../clubs/ties"
 import { deriveSeed, makeRng, pick, shuffle, streamFor } from "../rng"
-import { playMatch } from "../match/engine"
+import { playMatch, type MatchSetup } from "../match/engine"
 import type { MatchReport, SheetSlot, Side, Tactics, TeamSheet } from "../match/types"
 import { advise, scoutReport, type ScoutReport } from "../match/scouting"
 import { expectedResult, rankingUpdate } from "../ranking"
@@ -163,6 +163,14 @@ const DECISIVE_IMPORTANCE: Importance[] = [
   "world-cup-ko",
   "nations-league-finals",
 ]
+/** What rides on a fixture, for the commentary at kick-off: a final, a derby, a knockout tie. */
+function stakesOf(f: Fixture): MatchSetup["stakes"] {
+  if (f.knockout && JSON.stringify(f.label).includes(JSON.stringify(stageText("Final"))))
+    return "final"
+  if (rivalry(f.home, f.away)) return "derby"
+  return f.knockout ? "knockout" : undefined
+}
+
 const SQUAD_KEY_TOURNAMENT = new Set(["world-cup", "continental", "regional", "super-cup"])
 
 /**
@@ -1304,6 +1312,7 @@ export class World {
         DECISIVE_IMPORTANCE.includes(f.importance) ||
         f.importance === "world-cup" ||
         rivalry(f.home, f.away) === 2,
+      stakes: stakesOf(f),
       seed: deriveSeed(this.state.seed, "match", f.id),
     }
   }

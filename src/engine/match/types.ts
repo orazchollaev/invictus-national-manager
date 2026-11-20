@@ -109,6 +109,30 @@ export type ShotType = "long" | "box" | "close" | "header" | "one-on-one" | "fre
 /** How a chance came about, when it was not settled possession. */
 export type Move = "counter" | "press" | "set-piece"
 
+/**
+ * What makes a moment stand out, for the commentary: how a goal changed the match or
+ * who scored it, the stakes at kick-off, a decisive kick in a shootout, a red card for
+ * a key man, a big save.
+ */
+export type Situation =
+  | "late-winner"
+  | "late-equaliser"
+  | "comeback"
+  | "hat-trick"
+  | "brace"
+  | "debut-goal"
+  | "rout"
+  | "early-goal"
+  | "final"
+  | "knockout"
+  | "derby"
+  | "sudden-death"
+  | "winning-kick"
+  | "losing-kick"
+  | "key-player"
+  | "great-save"
+  | "keeper-heroics"
+
 export interface MatchEvent {
   /** Match clock minute (1–120). Stoppage time repeats the last minute of the half. */
   minute: number
@@ -128,6 +152,8 @@ export interface MatchEvent {
   move?: Move
   /** Score after the event, for goals. */
   score?: [number, number]
+  /** What made it more than the event itself; absent in matches from older saves. */
+  ctx?: Situation
 }
 
 export interface TeamStats {

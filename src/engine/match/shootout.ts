@@ -55,17 +55,23 @@ export function playShootout(state: MatchState, out: MatchEvent[]) {
       const taker = list[round % list.length]
       const kick = convert(s, taker)
       taken[s]++
+      const tags = taken[s] > 5 ? { ctx: "sudden-death" as const } : {}
       if (kick.scored) {
         scored[s]++
-        emit(state, out, "shootout-goal", s, { playerId: taker.id })
+        emit(state, out, "shootout-goal", s, { playerId: taker.id, ...tags })
       } else {
-        emit(state, out, "shootout-miss", s, { playerId: taker.id, otherId: kick.gk?.id })
+        emit(state, out, "shootout-miss", s, { playerId: taker.id, otherId: kick.gk?.id, ...tags })
       }
       if (round < 5 && decidedEarly()) break kicks
     }
     if (round >= 4 && scored.home !== scored.away) break
   }
   state.pens = [scored.home, scored.away]
-  emit(state, out, "shootout-end", scored.home > scored.away ? "home" : "away")
+  const winner: Side = scored.home > scored.away ? "home" : "away"
+  // The last kick settled it: scored by the winners or missed by the losers.
+  const last = state.events[state.events.length - 1]
+  if (last.kind === "shootout-goal" && last.side === winner) last.ctx = "winning-kick"
+  else if (last.kind === "shootout-miss" && last.side !== winner) last.ctx = "losing-kick"
+  emit(state, out, "shootout-end", winner)
   state.phase = "done"
 }

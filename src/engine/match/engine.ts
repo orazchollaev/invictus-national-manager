@@ -207,7 +207,9 @@ export function createMatch(setup: MatchSetup): MatchState {
     units: { home: { def: 0, mid: 0, att: 0, gk: 0 }, away: { def: 0, mid: 0, att: 0, gk: 0 } },
   }
   refreshMinute(state)
-  state.events.push({ minute: 0, kind: "kickoff", side: null })
+  const kickoff: MatchEvent = { minute: 0, kind: "kickoff", side: null }
+  if (setup.stakes) kickoff.ctx = setup.stakes
+  state.events.push(kickoff)
   return state
 }
 

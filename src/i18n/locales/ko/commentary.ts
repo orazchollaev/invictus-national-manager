@@ -2,6 +2,25 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Korean; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": ["이건 결승골이 될 것 같습니다!", "경기 막판 — {team}, 리드를 가져옵니다!"],
+    "late-equaliser": ["{team}, 막판에 기사회생합니다!", "동점! 그것도 이렇게 늦은 시간에!"],
+    comeback: ["{team}, 엄청난 역전극입니다!", "{team}, 뒤지던 경기를 뒤집습니다!"],
+    "hat-trick": ["{p} 선수, 해트트릭입니다!", "{p} 선수의 세 번째 골! 해트트릭!"],
+    brace: ["오늘 경기 두 번째 골입니다.", "{p} 선수, 벌써 두 골째!"],
+    "debut-goal": ["A매치 데뷔전에서 골을 터뜨립니다!", "첫 출전을 이렇게 장식하네요!"],
+    rout: ["경기가 일방적으로 흘러갑니다.", "{team}, 그야말로 폭주하고 있습니다."],
+    "early-goal": ["엄청난 출발입니다!", "1분도 채 지나지 않았습니다!"],
+    final: ["결승전, 모든 것이 걸려 있습니다.", "영광까지 단 한 경기."],
+    knockout: ["오늘 밤, 이기거나 떠나거나.", "토너먼트입니다: 두 번째 기회는 없습니다."],
+    derby: ["치열한 라이벌전이 다시 펼쳐집니다.", "양보란 없는 한판입니다."],
+    "sudden-death": ["이제 서든데스입니다!", "한 번의 킥으로 끝날 수 있습니다."],
+    "winning-kick": ["이걸로 승부가 끝납니다!", "결정적인 킥입니다!"],
+    "losing-kick": ["이 실축이 뼈아픕니다!", "아쉽습니다 — 이걸로 승부가 갈립니다."],
+    "key-player": ["{team}에게는 큰 타격입니다.", "{team}, 가장 중요한 선수 중 한 명을 잃습니다."],
+    "great-save": ["엄청난 선방입니다!", "월드클래스 골키핑!"],
+    "keeper-heroics": ["골키퍼가 인생 경기를 펼치고 있습니다.", "혼자서 팀을 지켜내고 있습니다!"],
+  },
   assist: " 도움은 {a} 선수.",
   forward: "앞으로",
   lane: {

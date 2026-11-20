@@ -2,6 +2,40 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Uzbek; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Bu g'alaba goli bo'lsa kerak!",
+      "So'nggi daqiqalarda — {team} oldinga chiqdi!",
+    ],
+    "late-equaliser": [
+      "{team} so'nggi lahzada qutulib qoldi!",
+      "Hisob tenglashdi, yana shunchalik kech!",
+    ],
+    comeback: ["{team} qanday burilish yasadi!", "{team} orqada qolib, endi oldinda!"],
+    "hat-trick": ["Bu {p} uchun xet-trik!", "{p} uchinchi golni urdi! Xet-trik!"],
+    brace: ["Bu uning o'yindagi ikkinchi goli.", "{p} allaqachon dubl qayd etdi!"],
+    "debut-goal": [
+      "Terma jamoadagi debyutida gol!",
+      "Terma jamoadagi ilk o'yinini ajoyib nishonladi!",
+    ],
+    rout: ["Bu tor-mor qilishga aylanmoqda.", "{team} raqibni ayamayapti!"],
+    "early-goal": ["Qanday boshlanish!", "Bir daqiqa ham o'tmadi!"],
+    final: ["Final — hammasi shu o'yinda hal bo'ladi.", "Shon-shuhratgacha bitta o'yin."],
+    knockout: ["Bugun yo g'alaba, yo uyga.", "Pley-off: ikkinchi imkoniyat yo'q."],
+    derby: ["Ashaddiy raqobat yana davom etmoqda.", "Bu o'yinda do'stlik yo'q."],
+    "sudden-death": ["Endi birinchi xatogacha!", "Har bir zarba hammasini hal qilishi mumkin."],
+    "winning-kick": ["Va bu g'alaba!", "Mana hal qiluvchi zarba!"],
+    "losing-kick": ["Va aynan shu zarba ularga qimmatga tushdi!", "Afsus — hammasi hal bo'ldi."],
+    "key-player": [
+      "{team} uchun katta yo'qotish.",
+      "{team} eng muhim o'yinchilaridan birini yo'qotdi.",
+    ],
+    "great-save": ["Ajoyib qaytarish!", "Jahon darajasidagi darvozabonlik!"],
+    "keeper-heroics": [
+      "Darvozabon hayotidagi eng zo'r o'yinini o'tkazmoqda.",
+      "U jamoasini yolg'iz o'zi o'yinda saqlab turibdi!",
+    ],
+  },
   assist: " Assist: {a}.",
   forward: "oldinga",
   lane: {

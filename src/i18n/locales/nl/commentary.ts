@@ -2,6 +2,40 @@ import type { CommentaryText } from "@/engine/match/commentary"
 
 /** Live commentary in Dutch; same placeholders as the English set. */
 const commentary: CommentaryText = {
+  situations: {
+    "late-winner": [
+      "Dat moet de winnende treffer zijn!",
+      "Op het allerlaatste moment — {team} komt op voorsprong!",
+    ],
+    "late-equaliser": ["{team} redt het op het allerlaatste moment!", "Gelijk, en zo laat nog!"],
+    comeback: ["Wat een ommekeer van {team}!", "{team} komt van achteren en staat nu voor!"],
+    "hat-trick": ["Dat is een hattrick voor {p}!", "Drie voor {p}! Hattrick!"],
+    brace: ["Zijn tweede van de wedstrijd.", "{p} staat al op twee!"],
+    "debut-goal": [
+      "Een doelpunt bij zijn interlanddebuut!",
+      "Wat een manier om zijn eerste interland op te luisteren!",
+    ],
+    rout: ["Dit wordt een afstraffing.", "{team} walst over de tegenstander heen."],
+    "early-goal": ["Wat een begin!", "Nog amper een minuut gespeeld!"],
+    final: ["Een finale, en alles ligt nog open.", "Nog één wedstrijd van de eeuwige roem."],
+    knockout: ["Vanavond is het winnen of naar huis.", "Knock-outvoetbal: geen tweede kansen."],
+    derby: ["Een felle rivaliteit laait weer op.", "Hier gunnen ze elkaar niets."],
+    "sudden-death": ["Nu is het sudden death!", "Elke strafschop kan de beslissing brengen."],
+    "winning-kick": ["En daarmee is het beslist!", "Dat is de beslissende strafschop!"],
+    "losing-kick": [
+      "En dat is de misser die hen de das omdoet!",
+      "Drama — daarmee is het beslist.",
+    ],
+    "key-player": [
+      "Een zware klap voor {team}.",
+      "{team} verliest een van zijn belangrijkste spelers.",
+    ],
+    "great-save": ["Wat een redding!", "Keepen van wereldklasse!"],
+    "keeper-heroics": [
+      "De keeper speelt de wedstrijd van zijn leven.",
+      "Hij houdt zijn ploeg in zijn eentje in de wedstrijd!",
+    ],
+  },
   assist: " Assist van {a}.",
   forward: "naar voren",
   lane: {
