@@ -455,7 +455,7 @@ export interface WorldState {
   nations: Record<string, NationState>
   players: Record<string, Player>
   nextId: number
-  /** Set once every player has his heritage (engine/players/heritage.ts). */
+  /** Heritage version: 1 once every player has his heritage, 2 once the established internationals are tied (engine/players/heritage.ts). */
   heritage?: number
   competitions: Record<string, CompetitionInstance>
   fixtures: Record<string, Fixture>

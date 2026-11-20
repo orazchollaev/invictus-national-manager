@@ -5,6 +5,7 @@ import playerRows from "@/data/players.json"
 import type { NationDef } from "../types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
 import { World } from "../world/world"
+import { ageOn } from "../players/ability"
 import {
   approach,
   approachChance,
@@ -101,6 +102,30 @@ describe("dual nationals", () => {
     const capped = again.playerList().filter((p) => p.caps > 0)
     expect(capped.every((p) => p.tied)).toBe(true)
     expect(again.playerList().some((p) => p.eligible?.length)).toBe(true)
-    expect(again.state.heritage).toBe(1)
+    expect(again.state.heritage).toBe(2)
+  })
+
+  it("ties every nation's established internationals from the start, banned nations' too", () => {
+    const w = newWorld("TUR")
+    const top = (id: string) =>
+      w
+        .pool(id)
+        .filter((p) => ageOn(p.born, w.state.date) >= 21)
+        .sort((a, b) => b.ca - a.ca)
+        .slice(0, 20)
+    for (const id of ["FRA", "GER", "RUS"]) expect(top(id).every((p) => p.tied)).toBe(true)
+    // The young and the fringe can still choose.
+    expect(w.playerList().some((p) => p.eligible?.length && !p.tied)).toBe(true)
+  })
+
+  it("ties the established internationals of a save from before, once", () => {
+    const w = newWorld("TUR")
+    const s = w.state
+    s.heritage = 1
+    for (const p of Object.values(s.players)) p.tied = p.caps > 0
+    const again = new World(s, statics())
+    const best = again.pool("FRA").sort((a, b) => b.ca - a.ca)[0]
+    expect(best.tied).toBe(true)
+    expect(again.state.heritage).toBe(2)
   })
 })

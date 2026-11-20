@@ -30,6 +30,12 @@ export const HERITAGE_TUNING = {
   poachChance: 0.3,
   /** Players this deep in his current nation's pool count as in contention there. */
   contention: 26,
+  /**
+   * On the start date the best this many of a nation's players aged `seniorAge` or more
+   * count as established internationals: tied, as their real caps would have them.
+   */
+  seniorDepth: 35,
+  seniorAge: 21,
 } as const
 
 const T = HERITAGE_TUNING
@@ -70,18 +76,37 @@ export function assignHeritage(
 /**
  * Saves from before dual nationals: every player gets his heritage once, and is
  * taken as tied if he already has caps (the save never kept which were friendlies).
+ * New worlds, and saves from before version 2, also tie the established internationals:
+ * the starting players carry no caps, but the best senior ones have long played
+ * competitive matches for their nation — a banned nation's too.
  */
 export function ensureHeritage(world: World) {
   const s = world.state
-  if (s.heritage) return
-  const primary = primaryCultures(world.defs.values())
-  for (const p of Object.values(s.players)) {
-    const def = world.defs.get(p.nationId)
-    if (def && p.eligible === undefined)
-      assignHeritage(p, def, primary, streamFor(s.seed, "heritage", p.id))
-    p.tied ??= p.caps > 0
+  if ((s.heritage ?? 0) >= 2) return
+  if (!s.heritage) {
+    const primary = primaryCultures(world.defs.values())
+    for (const p of Object.values(s.players)) {
+      const def = world.defs.get(p.nationId)
+      if (def && p.eligible === undefined)
+        assignHeritage(p, def, primary, streamFor(s.seed, "heritage", p.id))
+      p.tied ??= p.caps > 0
+    }
   }
-  s.heritage = 1
+  tieSeniorInternationals(world)
+  s.heritage = 2
+}
+
+/** Every nation's best senior players are taken as capped in competitive matches. */
+function tieSeniorInternationals(world: World) {
+  const date = world.state.date
+  for (const id of Object.keys(world.state.nations)) {
+    const seniors = world
+      .pool(id)
+      .filter((p) => !p.intlRetired && ageOn(p.born, date) >= T.seniorAge)
+      .sort((a, b) => b.ca - a.ca)
+      .slice(0, T.seniorDepth)
+    for (const p of seniors) p.tied = true
+  }
 }
 
 /** Whether he can still choose `nationId`. */
