@@ -7,6 +7,7 @@ import {
   Briefcase,
   Mail,
   FolderOpen,
+  Heart,
   Landmark,
   LogOut,
   ListOrdered,
@@ -22,6 +23,7 @@ import {
 import { AppCard } from "@/components/ui"
 import { showConfirm } from "@/composables/useDialog"
 import { showToast } from "@/composables/useToast"
+import { openSupport } from "@/composables/useSupport"
 import { GuideSheet, PageShell } from "@/modules/core/components"
 import { useWorldStore } from "@/modules/world/store"
 
@@ -90,6 +92,12 @@ async function saveAndExit() {
           <span class="label">{{ i.label }}</span>
         </span>
       </RouterLink>
+      <button v-if="gi === groups.length - 1" class="item" @click="openSupport('more')">
+        <Heart :size="20" class="icon" />
+        <span class="text">
+          <span class="label">{{ t("settings.support.title") }}</span>
+        </span>
+      </button>
     </AppCard>
     <AppCard padding="none" class="menu">
       <button class="item" @click="guideOpen = true">

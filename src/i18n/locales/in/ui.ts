@@ -691,6 +691,49 @@ const hi: typeof en = {
     moreOptions: "और विकल्प",
     about: "के बारे में",
     aboutBy: "द्वारा",
+    support: {
+      bannerText: "Invictus मुफ़्त है और एक व्यक्ति बना रहा है। पसंद आए तो सहयोग करें।",
+      walletHint:
+        "कोई भी वॉलेट (Bybit, Trust, MetaMask, Binance Web3 आदि) कनेक्ट करें और एक टैप में USDT भेजें।",
+      connect: "वॉलेट कनेक्ट करें",
+      sendNow: "{amount} USDT भेजें",
+      sending: "वॉलेट का इंतज़ार…",
+      sent: "भेज दिया गया। बहुत धन्यवाद!",
+      failed:
+        "भेजा नहीं जा सका। सुनिश्चित करें कि आपके पास USDT और BNB Smart Chain पर शुल्क के लिए थोड़ा BNB है।",
+      button: "सहयोग करें",
+      title: "डेवलपर का सहयोग करें",
+      prompt:
+        "क्या आपको Invictus पसंद आया? यह मुफ़्त है और एक व्यक्ति बना रहा है। क्या आप सहयोग करना चाहेंगे?",
+      intro:
+        "Invictus मुफ़्त है। पसंद आए तो आप छोटा सा दान भेज सकते हैं। बदले में कुछ अनलॉक नहीं होता।",
+      payHint:
+        "Binance इस्तेमाल करते हों तो सबसे आसान: कोई शुल्क नहीं, नेटवर्क चुनने की ज़रूरत नहीं।",
+      copyId: "Pay ID कॉपी करें",
+      cryptoTitle: "किसी दूसरे एक्सचेंज या वॉलेट से",
+      qrAlt: "दान पते का QR कोड",
+      network: "नेटवर्क",
+      copy: "पता कॉपी करें",
+      copied: "कॉपी हो गया!",
+      warning:
+        "केवल BNB Smart Chain (BEP20) नेटवर्क पर USDT भेजें। किसी और नेटवर्क से भेजा गया पैसा खो जाएगा।",
+      step1: "Binance खोलें, Pay पर टैप करें, फिर भेजें।",
+      step2: "ऊपर का Pay ID पेस्ट करें और USDT में कोई भी राशि डालें।",
+      step3: "पुष्टि करें। धन्यवाद!",
+      exStep1:
+        "अपने एक्सचेंज (Bybit, OKX, KuCoin…) या वॉलेट में Withdraw या Send चुनें, फिर USDT चुनें।",
+      exStep2: "BNB Smart Chain (BEP20) नेटवर्क चुनें और ऊपर दिया पता पेस्ट करें।",
+      exStep3: "कोई भी राशि डालें और पुष्टि करें। धन्यवाद!",
+      adHint: "एक छोटा वीडियो विज्ञापन भी ऐप का समर्थन करता है, और इसमें आपका कुछ खर्च नहीं होता।",
+      adButton: "विज्ञापन देखें",
+      adLoading: "विज्ञापन लोड हो रहा है…",
+      adThanks: "आपके समर्थन के लिए धन्यवाद!",
+      adFailed: "अभी कोई विज्ञापन उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।",
+      tabAd: "विज्ञापन",
+      tabPay: "Binance",
+      tabAddress: "पता",
+      tabWallet: "वॉलेट",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

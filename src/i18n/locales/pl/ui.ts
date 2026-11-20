@@ -693,6 +693,48 @@ const pl: typeof en = {
     moreOptions: "Więcej opcji",
     about: "O aplikacji",
     aboutBy: "autor",
+    support: {
+      bannerText:
+        "Invictus jest darmowy i tworzy go jedna osoba. Jeśli Ci się podoba, wesprzyj go.",
+      walletHint:
+        "Połącz dowolny portfel (Bybit, Trust, MetaMask, Binance Web3 i inne) i wyślij USDT jednym dotknięciem.",
+      connect: "Połącz portfel",
+      sendNow: "Wyślij {amount} USDT",
+      sending: "Oczekiwanie na portfel…",
+      sent: "Wysłano. Bardzo dziękujemy!",
+      failed:
+        "Nie udało się wysłać. Upewnij się, że masz USDT i trochę BNB na opłatę w BNB Smart Chain.",
+      button: "Wesprzyj",
+      title: "Wesprzyj twórcę",
+      prompt: "Podoba Ci się Invictus? Jest darmowy i tworzy go jedna osoba. Chcesz go wesprzeć?",
+      intro:
+        "Invictus jest darmowy. Jeśli Ci się podoba, możesz przesłać drobną darowiznę. Nic nie zostaje za to odblokowane.",
+      payHint: "Najłatwiej, jeśli używasz Binance: bez opłat i bez wyboru sieci.",
+      copyId: "Kopiuj Pay ID",
+      cryptoTitle: "Z innej giełdy lub portfela",
+      qrAlt: "Kod QR adresu darowizny",
+      network: "Sieć",
+      copy: "Kopiuj adres",
+      copied: "Skopiowano!",
+      warning:
+        "Wysyłaj tylko USDT w sieci BNB Smart Chain (BEP20). Środki wysłane inną siecią przepadną.",
+      step1: "Otwórz Binance, dotknij Pay, a potem Wyślij.",
+      step2: "Wklej powyższe Pay ID i wpisz dowolną kwotę w USDT.",
+      step3: "Potwierdź. Dziękujemy!",
+      exStep1:
+        "Na swojej giełdzie (Bybit, OKX, KuCoin…) lub w portfelu wybierz Wypłać lub Wyślij, a potem USDT.",
+      exStep2: "Wybierz sieć BNB Smart Chain (BEP20) i wklej adres powyżej.",
+      exStep3: "Wpisz dowolną kwotę i potwierdź. Dziękujemy!",
+      adHint: "Krótka reklama wideo też wspiera aplikację i nic cię nie kosztuje.",
+      adButton: "Obejrzyj reklamę",
+      adLoading: "Ładowanie reklamy…",
+      adThanks: "Dziękujemy za wsparcie!",
+      adFailed: "Teraz nie ma dostępnej reklamy. Spróbuj ponownie później.",
+      tabAd: "Reklama",
+      tabPay: "Binance",
+      tabAddress: "Adres",
+      tabWallet: "Portfel",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

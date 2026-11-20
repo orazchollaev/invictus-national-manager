@@ -691,6 +691,48 @@ const tr: typeof en = {
     moreOptions: "Daha fazla seçenek",
     about: "Hakkında",
     aboutBy: "tarafından",
+    support: {
+      bannerText: "Invictus ücretsiz ve tek kişi geliştiriyor. Beğendiysen destek ol.",
+      walletHint:
+        "Herhangi bir cüzdanı bağla (Bybit, Trust, MetaMask, Binance Web3 vb.) ve tek dokunuşla USDT gönder.",
+      connect: "Cüzdan bağla",
+      sendNow: "{amount} USDT gönder",
+      sending: "Cüzdan bekleniyor…",
+      sent: "Gönderildi. Çok teşekkürler!",
+      failed:
+        "Gönderilemedi. BNB Smart Chain'de USDT ve işlem ücreti için biraz BNB olduğundan emin ol.",
+      button: "Destek ol",
+      title: "Geliştiriciye destek ol",
+      prompt:
+        "Invictus'u beğendin mi? Ücretsiz ve tek kişi geliştiriyor. Destek olmak ister misin?",
+      intro:
+        "Invictus ücretsizdir. Beğendiysen küçük bir bağış yapabilirsin. Karşılığında hiçbir şey açılmaz.",
+      payHint: "Binance kullanıyorsan en kolayı: komisyon yok, ağ seçmek yok.",
+      copyId: "Pay ID'yi kopyala",
+      cryptoTitle: "Başka bir borsadan veya cüzdandan",
+      qrAlt: "Bağış adresi QR kodu",
+      network: "Ağ",
+      copy: "Adresi kopyala",
+      copied: "Kopyalandı!",
+      warning:
+        "Yalnızca BNB Smart Chain (BEP20) ağında USDT gönder. Başka bir ağdan gönderilen para kaybolur.",
+      step1: "Binance'i aç, Pay'e gir ve Gönder'e dokun.",
+      step2: "Yukarıdaki Pay ID'yi yapıştır ve istediğin USDT tutarını yaz.",
+      step3: "Onayla. Teşekkürler!",
+      exStep1:
+        "Borsanda (Bybit, OKX, KuCoin…) veya cüzdanında Çek ya da Gönder'i, sonra USDT'yi seç.",
+      exStep2: "BNB Smart Chain (BEP20) ağını seç ve yukarıdaki adresi yapıştır.",
+      exStep3: "İstediğin tutarı yaz ve onayla. Teşekkürler!",
+      adHint: "Kısa bir video reklam da uygulamaya destek olur ve sana hiçbir maliyeti yok.",
+      adButton: "Reklam izle",
+      adLoading: "Reklam yükleniyor…",
+      adThanks: "Desteğin için teşekkürler!",
+      adFailed: "Şu an gösterilecek reklam yok. Lütfen daha sonra tekrar dene.",
+      tabAd: "Reklam",
+      tabPay: "Binance",
+      tabAddress: "Adres",
+      tabWallet: "Cüzdan",
+    },
     openSource: "Açık kaynak",
     creditFaces: "Oyuncu yüzleri",
     disclaimer:

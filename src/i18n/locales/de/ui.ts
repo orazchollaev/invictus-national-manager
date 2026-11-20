@@ -694,6 +694,49 @@ const de: typeof en = {
     moreOptions: "Weitere Optionen",
     about: "Über",
     aboutBy: "von",
+    support: {
+      bannerText:
+        "Invictus ist kostenlos und wird von einer Person entwickelt. Wenn es dir gefällt, unterstütze es.",
+      walletHint:
+        "Verbinde eine beliebige Wallet (Bybit, Trust, MetaMask, Binance Web3 u. a.) und sende USDT mit einem Tippen.",
+      connect: "Wallet verbinden",
+      sendNow: "{amount} USDT senden",
+      sending: "Warte auf die Wallet…",
+      sent: "Gesendet. Vielen Dank!",
+      failed:
+        "Senden nicht möglich. Du brauchst USDT und etwas BNB für die Gebühr auf der BNB Smart Chain.",
+      button: "Unterstützen",
+      title: "Den Entwickler unterstützen",
+      prompt:
+        "Gefällt dir Invictus? Es ist kostenlos und wird von einer Person entwickelt. Möchtest du es unterstützen?",
+      intro:
+        "Invictus ist kostenlos. Wenn es dir gefällt, kannst du eine kleine Spende senden. Dafür wird nichts freigeschaltet.",
+      payHint: "Am einfachsten mit Binance: keine Gebühr, kein Netzwerk wählen.",
+      copyId: "Pay-ID kopieren",
+      cryptoTitle: "Von einer anderen Börse oder Wallet",
+      qrAlt: "QR-Code der Spendenadresse",
+      network: "Netzwerk",
+      copy: "Adresse kopieren",
+      copied: "Kopiert!",
+      warning:
+        "Sende nur USDT über das Netzwerk BNB Smart Chain (BEP20). Über andere Netzwerke gesendete Gelder gehen verloren.",
+      step1: "Öffne Binance, tippe auf Pay und dann auf Senden.",
+      step2: "Füge die Pay-ID oben ein und gib einen beliebigen Betrag in USDT ein.",
+      step3: "Bestätigen. Vielen Dank!",
+      exStep1:
+        "Wähle in deiner Börse (Bybit, OKX, KuCoin…) oder Wallet Auszahlen bzw. Senden und dann USDT.",
+      exStep2: "Wähle das Netzwerk BNB Smart Chain (BEP20) und füge die Adresse oben ein.",
+      exStep3: "Gib einen beliebigen Betrag ein und bestätige. Danke!",
+      adHint: "Ein kurzes Werbevideo unterstützt die App auch und kostet dich nichts.",
+      adButton: "Werbung ansehen",
+      adLoading: "Werbung wird geladen…",
+      adThanks: "Danke für deine Unterstützung!",
+      adFailed: "Gerade ist keine Werbung verfügbar. Bitte versuche es später noch einmal.",
+      tabAd: "Werbung",
+      tabPay: "Binance",
+      tabAddress: "Adresse",
+      tabWallet: "Wallet",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

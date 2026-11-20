@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, watch } from "vue"
+import { computed, defineAsyncComponent, onMounted, onUnmounted, watch } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { App } from "@capacitor/app"
@@ -10,8 +10,14 @@ import { useWorldStore } from "@/modules/world/store"
 import { useStatusBar } from "@/composables/useStatusBar"
 import { handleBackPress } from "@/composables/useBackButton"
 import { showConfirm } from "@/composables/useDialog"
+import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { BusyOverlay } from "@/modules/core/components"
 import { GamePopups } from "@/modules/core/components/popups"
+
+// Loaded when first opened: it brings the QR code library, and almost nobody opens it.
+const SettingsSupportModal = defineAsyncComponent(
+  () => import("@/modules/settings/components/SettingsSupportModal.vue")
+)
 
 const settings = useSettingsStore()
 const world = useWorldStore()
@@ -64,6 +70,7 @@ async function confirmExit() {
 }
 
 onMounted(async () => {
+  scheduleSupportPrompt()
   const handle = await App.addListener("backButton", () => {
     // An open sheet, menu or dialog first, then the page's own step back.
     if (handleBackPress()) return
@@ -100,6 +107,7 @@ onUnmounted(() => backButtonListener?.())
     <AppToast />
     <GamePopups />
     <BusyOverlay />
+    <SettingsSupportModal v-if="supportOpen" @close="supportOpen = false" />
     <AppMobileBottomNav v-if="!hideNav" />
   </div>
 </template>

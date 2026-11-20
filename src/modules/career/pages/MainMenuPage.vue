@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { FolderOpen, Play, Plus, Settings, Wrench } from "@lucide/vue"
+import { FolderOpen, Heart, Play, Plus, Settings, Wrench } from "@lucide/vue"
 import { AppLogo } from "@/components/layout"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { activeSlot, listSlots, type SlotMeta } from "@/modules/world/services/saves"
@@ -10,6 +10,7 @@ import { useWorldStore } from "@/modules/world/store"
 import { nationDef } from "@/modules/world/services/statics"
 import { flagUrl } from "@/lib/flags"
 import { formatDate } from "@/i18n/dates"
+import { openSupport } from "@/composables/useSupport"
 
 const { t } = useI18n()
 const version = __APP_VERSION__
@@ -93,6 +94,12 @@ async function resume() {
         <Settings :size="22" />
         <span class="item-text">
           <span class="item-label">{{ t("career.menu.settings") }}</span>
+        </span>
+      </button>
+      <button class="item" @click="openSupport('menu')">
+        <Heart :size="22" />
+        <span class="item-text">
+          <span class="item-label">{{ t("settings.support.title") }}</span>
         </span>
       </button>
     </div>

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { useI18n } from "vue-i18n"
+import { Heart } from "@lucide/vue"
 import { AppButton, AppButtonGroup, AppCard, AppField, AppSelect, AppToggle } from "@/components/ui"
 import { PageShell } from "@/modules/core/components"
 import { SettingsAboutModal } from "@/modules/settings/components"
 import { LOCALES, type Locale } from "@/i18n"
 import { flagUrl } from "@/lib/flags"
+import { openSupport } from "@/composables/useSupport"
 import {
   useSettingsStore,
   type AdvanceStep,
@@ -22,6 +24,19 @@ const aboutOpen = ref(false)
 
 <template>
   <PageShell back :title="t('nav.settings')">
+    <AppCard padding="sm" class="support-card">
+      <div class="support-card-row">
+        <Heart :size="18" class="support-card-icon" />
+        <div class="support-card-text">
+          <strong>{{ t("settings.support.title") }}</strong>
+          <span>{{ t("settings.support.bannerText") }}</span>
+        </div>
+        <AppButton variant="tonal" size="sm" @click="openSupport('settings')">
+          {{ t("settings.support.button") }}
+        </AppButton>
+      </div>
+    </AppCard>
+
     <AppCard padding="md" class="group">
       <AppField :label="t('settings.language')" layout="stack">
         <AppSelect
@@ -163,6 +178,30 @@ const aboutOpen = ref(false)
 </template>
 
 <style scoped>
+.support-card-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.support-card-icon {
+  flex: none;
+  color: var(--accent);
+}
+.support-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.support-card-text span {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.support-card :deep(.btn) {
+  flex: none;
+}
 .lang-row {
   display: inline-flex;
   align-items: center;

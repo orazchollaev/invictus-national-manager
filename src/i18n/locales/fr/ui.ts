@@ -697,6 +697,49 @@ const fr: typeof en = {
     moreOptions: "Plus d'options",
     about: "À propos",
     aboutBy: "par",
+    support: {
+      bannerText:
+        "Invictus est gratuit et développé par une seule personne. Si vous l'appréciez, soutenez-le.",
+      walletHint:
+        "Connectez n'importe quel portefeuille (Bybit, Trust, MetaMask, Binance Web3, etc.) et envoyez des USDT en un geste.",
+      connect: "Connecter le portefeuille",
+      sendNow: "Envoyer {amount} USDT",
+      sending: "En attente du portefeuille…",
+      sent: "Envoyé. Merci beaucoup !",
+      failed:
+        "Envoi impossible. Vérifiez que vous avez des USDT et un peu de BNB pour les frais sur BNB Smart Chain.",
+      button: "Soutenir",
+      title: "Soutenir le développeur",
+      prompt:
+        "Vous aimez Invictus ? C'est gratuit et développé par une seule personne. Voulez-vous le soutenir ?",
+      intro:
+        "Invictus est gratuit. Si vous l'appréciez, vous pouvez faire un petit don. Rien n'est débloqué en échange.",
+      payHint: "Le plus simple avec Binance : sans frais, sans réseau à choisir.",
+      copyId: "Copier l'ID Pay",
+      cryptoTitle: "Depuis une autre plateforme ou un portefeuille",
+      qrAlt: "Code QR de l'adresse de don",
+      network: "Réseau",
+      copy: "Copier l'adresse",
+      copied: "Copié !",
+      warning:
+        "Envoyez uniquement des USDT sur le réseau BNB Smart Chain (BEP20). Les fonds envoyés sur un autre réseau seront perdus.",
+      step1: "Ouvrez Binance, touchez Pay puis Envoyer.",
+      step2: "Collez l'ID Pay ci-dessus et saisissez un montant en USDT.",
+      step3: "Confirmez. Merci !",
+      exStep1:
+        "Dans votre plateforme (Bybit, OKX, KuCoin…) ou portefeuille, choisissez Retirer ou Envoyer, puis USDT.",
+      exStep2: "Choisissez le réseau BNB Smart Chain (BEP20) et collez l'adresse ci-dessus.",
+      exStep3: "Saisissez le montant de votre choix et confirmez. Merci !",
+      adHint: "Une courte vidéo publicitaire soutient aussi l'app, et cela ne vous coûte rien.",
+      adButton: "Regarder une publicité",
+      adLoading: "Chargement de la publicité…",
+      adThanks: "Merci pour votre soutien !",
+      adFailed: "Aucune publicité disponible pour le moment. Réessayez plus tard.",
+      tabAd: "Pub",
+      tabPay: "Binance",
+      tabAddress: "Adresse",
+      tabWallet: "Wallet",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
