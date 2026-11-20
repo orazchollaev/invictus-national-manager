@@ -40,6 +40,11 @@ const promised = world.derive(
 )
 const group = ref("GK")
 
+// Above the watch below: it runs at once and reaches this through canPick.
+const squadKey = computed(() =>
+  pending.value?.kind === "callup" ? pending.value.squadFor : undefined
+)
+
 // Start from the previous squad, keeping whoever is still available.
 watch(
   pool,
@@ -61,10 +66,6 @@ watch(
     selected.value = picked
   },
   { immediate: true }
-)
-
-const squadKey = computed(() =>
-  pending.value?.kind === "callup" ? pending.value.squadFor : undefined
 )
 
 function block(p: Player) {
