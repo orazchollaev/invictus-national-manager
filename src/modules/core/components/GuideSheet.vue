@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * How the game is played, in seven short steps: shown once when a first career
+ * How the game is played, in eight short steps: shown once when a first career
  * opens on Home, and again from More → How to play. The steps follow the loop
  * the player actually goes through — the calendar, the call-up, the match, the
  * days between matches and the people in them, the board — so each one is what
@@ -15,6 +15,7 @@ import {
   Landmark,
   MessageCircle,
   Play,
+  Swords,
   Users,
 } from "@lucide/vue"
 import { AppButton, AppSheet } from "@/components/ui"
@@ -32,6 +33,7 @@ const STEPS: { key: string; icon: Component }[] = [
   { key: "calendar", icon: CalendarDays },
   { key: "callup", icon: Users },
   { key: "match", icon: Play },
+  { key: "tactics", icon: Swords },
   { key: "desk", icon: ClipboardList },
   { key: "players", icon: MessageCircle },
   { key: "board", icon: Landmark },

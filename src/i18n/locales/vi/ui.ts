@@ -433,6 +433,10 @@ const vi: typeof en = {
       title: "Cách chơi",
       done: "Bắt đầu",
       steps: {
+        tactics: {
+          title: "Chiến thuật quyết định",
+          body: "Ở Đội hình → Chiến thuật, đặt chỉ đạo chung, giao nhiệm vụ cho từng cầu thủ và chuẩn bị sẵn Phương án B và C. Trước trận, cho người kèm hoặc áp sát một cầu thủ chủ chốt của đối thủ. Trong trận, theo dõi điểm số trực tiếp, đổi phương án và tua đến giờ nghỉ, hết trận hoặc chỉ các tình huống quan trọng.",
+        },
         welcome: {
           title: "Chào mừng HLV",
           body: "Từ tháng 9/2026 bạn dẫn dắt một đội tuyển quốc gia: chọn cầu thủ, đặt chiến thuật và giữ liên đoàn hài lòng.",
@@ -1200,6 +1204,53 @@ const vi: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Chỉ đạo cá nhân",
+      hint: "Mỗi cầu thủ một chỉ đạo. Mỗi chỉ đạo thay đổi đôi chút phần việc của cầu thủ, không bao giờ thay đổi năng lực.",
+      none: "Không",
+      forward: "Dâng cao",
+      forwardHint:
+        "Tham gia tấn công: nhiều cú sút và cơ hội hơn, ít hỗ trợ phòng ngự hơn, nhanh mệt hơn.",
+      back: "Lùi sâu",
+      backHint: "Đứng phía sau bóng: hỗ trợ hàng thủ, hiếm khi sút.",
+      shoot: "Sút bất cứ khi nào",
+      shootHint: "Sút xa mỗi khi có thể: sút nhiều hơn nhưng kém chất lượng hơn.",
+      hold: "Giữ vị trí",
+      holdHint:
+        "Giữ đúng vị trí trong sơ đồ: ổn định hơn, tiết kiệm thể lực, ít đóng góp trên hàng công.",
+      opposition: "Chỉ đạo đối phó",
+      oppositionHint: "Chọn một cầu thủ chủ chốt của đối thủ có trong báo cáo tuyển trạch.",
+      target: "Cầu thủ",
+      nobody: "Không ai",
+      mark: "Kèm người",
+      markHint:
+        "Bám sát anh ta khắp nơi: anh ta mờ nhạt và ít sút hơn, nhưng bạn mất đi một chút ở tuyến giữa.",
+      press: "Áp sát",
+      pressHint:
+        "Áp sát mỗi khi anh ta có bóng: anh ta mất bớt sự sắc bén, còn cầu thủ của bạn mệt nhanh hơn một chút.",
+      plans: "Phương án chiến thuật",
+      plansHint:
+        "Phương án A là phương án ban đầu. Chuyển sang B hoặc C trong trận ở mục Chiến thuật.",
+      planA: "Phương án A",
+      planB: "Phương án B",
+      planC: "Phương án C",
+      copyA: "Bắt đầu từ Phương án A",
+      setPieces: "Tình huống cố định",
+      setPiecesHint: "Ai đá phạt và phạt góc, ai bước lên sút phạt đền.",
+      mentalityHint:
+        "Bao nhiêu cầu thủ dâng lên tấn công. Lối chơi tấn công ghi nhiều bàn hơn và thủng lưới nhiều hơn.",
+      pressingHint:
+        "Mức độ quyết liệt khi đoạt bóng. Pressing tầm cao đoạt bóng ở vị trí cao hơn nhưng gây mệt và dễ phạm lỗi.",
+      tempoHint:
+        "Tốc độ luân chuyển bóng. Nhịp độ nhanh tạo nhiều cơ hội hơn nhưng chất lượng thấp hơn và dễ mất bóng hơn.",
+      lineHint:
+        "Vị trí đứng của hàng thủ. Dâng cao hàng thủ thu hẹp sân nhưng để lại khoảng trống sau lưng cho tiền đạo nhanh.",
+      widthHint:
+        "Độ rộng khi tấn công. Đá rộng kéo giãn hàng thủ năm người; đá hẹp dồn đông ở trung lộ.",
+      counterHint:
+        "Lùi sâu hơn và phản công nhanh khi đoạt bóng. Hiệu quả trước những đội dâng cao đông người.",
+      captainHint: "Đeo băng đội trưởng và dẫn dắt toàn đội trên sân.",
+    },
     title: "Đội hình",
     pos: {
       GK: "TM",

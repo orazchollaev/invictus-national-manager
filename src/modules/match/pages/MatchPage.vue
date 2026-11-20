@@ -24,7 +24,7 @@ import {
 } from "@/components/ui"
 import { PageShell, StatPill, StickyCta } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
-import { ScoutReportCard } from "@/modules/match/components/scout"
+import { OppositionCard, ScoutReportCard } from "@/modules/match/components/scout"
 import {
   BallPitch,
   ElsewhereCard,
@@ -71,6 +71,7 @@ import { FORMATIONS } from "@/engine/match/formations"
 import { dotsFor } from "@/modules/match/utils/shape"
 import { momentum, scoreAt } from "@/modules/match/utils/momentum"
 import type { Fixture } from "@/engine/competition/types"
+import type { OppositionOrder } from "@/engine/match/types"
 import { formatDate } from "@/i18n/dates"
 import { resultLetter } from "@/modules/core/utils/format"
 import { useHaptic } from "@/composables/useHaptic"
@@ -140,6 +141,21 @@ const scout = world.derive((w) => {
   // An assistant who picks the team plays the AI coach's tactics, not the saved ones.
   return w.scout(f, settings.assistantPicks ? w.expectedSheet(w.userNation, f).tactics : undefined)
 }, null)
+
+/** The opposition instruction saved for this match, if any. */
+const opposition = world.derive(
+  (w) => {
+    const o = w.state.userTeam?.opposition
+    return o && o.fixtureId === fixture.value?.id ? { playerId: o.playerId, kind: o.kind } : null
+  },
+  null as OppositionOrder | null
+)
+function setOpposition(order: OppositionOrder | null) {
+  const ut = world.world?.state.userTeam
+  const f = fixture.value
+  if (!ut || !f) return
+  world.setUserTeam({ ...ut, opposition: order ? { ...order, fixtureId: f.id } : undefined })
+}
 
 /** Only today's match can be played; any other is a preview. */
 const due = world.derive((w) => w.userMatchDue()?.id === String(route.params.id), false)
@@ -618,6 +634,13 @@ const banner = computed(() => {
   }
 })
 
+/** The user's game plans, to switch between during the match (not when the assistant picks). */
+const plans = computed(() => {
+  const ut = world.world?.state.userTeam
+  if (!ut || settings.assistantPicks) return undefined
+  return { a: ut.tactics, b: ut.plans?.b, c: ut.plans?.c }
+})
+
 /** Who is on top over the last ten minutes. */
 const swing = computed(() => (match.value ? momentum(match.value.events) : 0))
 /** The match's length on the timeline: 120 once extra time is reached. */
@@ -742,6 +765,13 @@ const pitchSlots = computed(() => {
       :player="(id) => world.world?.state.players[id]"
       :assisted="settings.assistantPicks"
       @apply="world.applyAdvice(fixture)"
+    />
+    <OppositionCard
+      v-if="scout && !settings.assistantPicks && !needsSetup"
+      :keys="scout.key"
+      :name="names.player"
+      :value="opposition"
+      @change="setOpposition"
     />
 
     <div v-if="!due" class="notice">
@@ -958,6 +988,7 @@ const pitchSlots = computed(() => {
     <LiveTacticsSheet
       v-if="showTactics && mySide"
       :tactics="mySide.tactics"
+      :plans="plans"
       @close="showTactics = false"
       @apply="applyTactics"
     />

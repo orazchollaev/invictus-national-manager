@@ -431,6 +431,10 @@ const es: typeof en = {
       title: "Cómo jugar",
       done: "Vamos",
       steps: {
+        tactics: {
+          title: "Tácticas que cuentan",
+          body: "En Plantilla → Tácticas define tus instrucciones, da órdenes a jugadores concretos y ten listos los planes B y C. Antes de un partido, marca individualmente o presiona a uno de los hombres clave del rival. Durante el partido, sigue las notas en directo, cambia de plan y salta al descanso, al final o solo a las jugadas clave.",
+        },
         welcome: {
           title: "Bienvenido, míster",
           body: "Diriges una selección desde septiembre de 2026: elige a los jugadores, define la táctica y mantén contenta a la federación.",
@@ -1192,6 +1196,50 @@ const es: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Instrucciones individuales",
+      hint: "Una orden por jugador. Cambia un poco su reparto del trabajo, nunca su calidad.",
+      none: "Ninguna",
+      forward: "Incorporarse al ataque",
+      forwardHint:
+        "Se suma a los ataques: más tiros y ocasiones, menos ayuda atrás, se cansa antes.",
+      back: "Quedarse atrás",
+      backHint: "Se queda por detrás del balón: ayuda en defensa, casi nunca dispara.",
+      shoot: "Chutar a la mínima",
+      shootHint: "Prueba de lejos siempre que puede: más tiros, pero peores.",
+      hold: "Mantener la posición",
+      holdHint: "Conserva su sitio en el dibujo: más estable, ahorra piernas, aporta menos arriba.",
+      opposition: "Instrucción sobre el rival",
+      oppositionHint: "Elige a uno de los jugadores clave del rival que aparecen en el informe.",
+      target: "Jugador",
+      nobody: "Nadie",
+      mark: "Marcaje individual",
+      markHint:
+        "Lo persigue por todo el campo: aparece menos y dispara menos, pero cedes algo en el centro del campo.",
+      press: "Presión encima",
+      pressHint:
+        "Lo agobia cuando tiene el balón: pierde parte de su chispa, y tus jugadores se cansan un poco antes.",
+      plans: "Planes de partido",
+      plansHint: "Empiezas con el Plan A. Cambia al Plan B o C durante el partido desde Tácticas.",
+      planA: "Plan A",
+      planB: "Plan B",
+      planC: "Plan C",
+      copyA: "Partir del Plan A",
+      setPieces: "Jugadas a balón parado",
+      setPiecesHint: "Quién lanza tus faltas y córners, y quién tira los penaltis.",
+      mentalityHint: "Cuántos jugadores se suman al ataque. Ser ofensivo marca más y encaja más.",
+      pressingHint:
+        "Con cuánta intensidad buscas el balón. Una presión alta lo recupera más arriba, pero cansa y provoca faltas.",
+      tempoHint:
+        "Lo rápido que mueves el balón. Un ritmo alto crea más ocasiones, pero de menos calidad, y pierde más balones.",
+      lineHint:
+        "Dónde se coloca la defensa. Una línea adelantada reduce el campo, pero deja espacio a la espalda para delanteros rápidos.",
+      widthHint:
+        "Lo abierto que atacas. Abierta estira una defensa de cinco; cerrada llena el centro.",
+      counterHint:
+        "Replegarse y salir rápido al recuperar el balón. Muy eficaz contra equipos que atacan con muchos jugadores.",
+      captainHint: "Lleva el brazalete y lidera en el campo.",
+    },
     title: "Plantilla",
     pos: {
       GK: "POR",

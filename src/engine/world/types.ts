@@ -1,6 +1,13 @@
 import type { ISODate, Player } from "../types"
 import type { CompetitionInstance, Fixture, InvitationalFormat } from "../competition/types"
-import type { Formation, MatchReport, SheetSlot, Tactics } from "../match/types"
+import type {
+  Formation,
+  MatchReport,
+  OppositionOrder,
+  PlayerOrder,
+  SheetSlot,
+  Tactics,
+} from "../match/types"
 import type { Text } from "../text"
 import type { ClubTies } from "../clubs/ties"
 import type { ChallengeState } from "../career/challenges"
@@ -569,4 +576,10 @@ export interface UserTeam {
   captainId?: string
   penaltyTakerId?: string
   setPieceTakerId?: string
+  /** Individual instructions by player id. Absent in older saves. */
+  orders?: Record<string, PlayerOrder>
+  /** Plans B and C, to switch to during a match; Plan A is `tactics`. */
+  plans?: { b?: Tactics; c?: Tactics }
+  /** The opposition instruction for one match. */
+  opposition?: OppositionOrder & { fixtureId: string }
 }

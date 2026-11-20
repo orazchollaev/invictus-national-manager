@@ -35,6 +35,18 @@ export interface Tactics {
   counter?: boolean
 }
 
+/**
+ * One player's individual instruction: join the attack, stay behind the ball, shoot
+ * whenever he can, or keep his place in the shape.
+ */
+export type PlayerOrder = "forward" | "back" | "shoot" | "hold"
+
+/** What to do about one opposing player: follow him everywhere, or close him down. */
+export interface OppositionOrder {
+  playerId: string
+  kind: "mark" | "press"
+}
+
 export interface SheetSlot {
   playerId: string
   /** The position the slot asks for, which may differ from the player's own. */
@@ -49,6 +61,10 @@ export interface TeamSheet {
   captainId?: string
   penaltyTakerId?: string
   setPieceTakerId?: string
+  /** Individual instructions by player id; a player on the bench takes his on with him. */
+  orders?: Record<string, PlayerOrder>
+  /** One opposing player to be man-marked or closed down. */
+  opposition?: OppositionOrder
 }
 
 export type MatchEventKind =

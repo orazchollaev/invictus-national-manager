@@ -435,6 +435,10 @@ const fr: typeof en = {
       title: "Comment jouer",
       done: "C'est parti",
       steps: {
+        tactics: {
+          title: "Une tactique qui compte",
+          body: "Dans Effectif → Tactique, fixez vos consignes, donnez des ordres individuels et gardez les plans B et C sous la main. Avant un match, faites marquer individuellement ou presser l'un des joueurs clés adverses. Pendant le match, suivez les notes en direct, changez de plan et passez directement à la mi-temps, à la fin du match ou aux seuls temps forts.",
+        },
         welcome: {
           title: "Bienvenue, coach",
           body: "Vous dirigez une sélection nationale dès septembre 2026 : choisissez les joueurs, réglez la tactique et gardez la fédération satisfaite.",
@@ -1201,6 +1205,53 @@ const fr: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Consignes individuelles",
+      hint: "Une consigne par joueur. Elle modifie un peu sa part du travail, jamais son niveau.",
+      none: "Aucune",
+      forward: "Se projeter",
+      forwardHint:
+        "Participe aux attaques : plus de tirs et d'occasions, moins d'aide derrière, se fatigue plus vite.",
+      back: "Rester derrière",
+      backHint: "Reste derrière le ballon : aide la défense, tire rarement.",
+      shoot: "Tirer à vue",
+      shootHint: "Tente sa chance de loin dès qu'il peut : plus de tirs, mais de moindre qualité.",
+      hold: "Tenir sa position",
+      holdHint:
+        "Garde sa place dans le système : plus stable, ménage ses jambes, apporte moins devant.",
+      opposition: "Consigne sur l'adversaire",
+      oppositionHint: "Choisissez l'un des joueurs clés adverses cités dans l'analyse.",
+      target: "Joueur",
+      nobody: "Personne",
+      mark: "Marquage individuel",
+      markHint: "Le suit partout : il pèse moins et tire moins, mais vous perdez un peu au milieu.",
+      press: "Presser",
+      pressHint:
+        "Le harcèle dès qu'il a le ballon : il perd un peu de son tranchant, et vos joueurs se fatiguent un peu plus vite.",
+      plans: "Plans de jeu",
+      plansHint:
+        "Vous commencez avec le plan A. Passez au plan B ou C pendant un match depuis Tactique.",
+      planA: "Plan A",
+      planB: "Plan B",
+      planC: "Plan C",
+      copyA: "Partir du plan A",
+      setPieces: "Coups de pied arrêtés",
+      setPiecesHint:
+        "Qui tire vos coups francs et vos corners, et qui se présente pour les penaltys.",
+      mentalityHint:
+        "Combien de joueurs se projettent. Une approche offensive marque plus et encaisse plus.",
+      pressingHint:
+        "L'intensité avec laquelle vous chassez le ballon. Un pressing haut le récupère plus haut, mais fatigue et provoque des fautes.",
+      tempoHint:
+        "La vitesse à laquelle vous faites circuler le ballon. Un tempo rapide crée plus d'occasions, de moindre qualité, et perd plus de ballons.",
+      lineHint:
+        "Où se place la défense. Une ligne haute resserre le terrain, mais laisse de l'espace dans le dos pour les attaquants rapides.",
+      widthHint:
+        "La largeur de vos attaques. Large étire une défense à cinq ; étroit surcharge l'axe.",
+      counterHint:
+        "Défendre plus bas et partir vite à la récupération. Efficace contre les équipes qui attaquent en nombre.",
+      captainHint: "Porte le brassard et montre l'exemple sur le terrain.",
+    },
     title: "Effectif",
     pos: {
       GK: "GB",

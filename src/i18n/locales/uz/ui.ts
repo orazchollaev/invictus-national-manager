@@ -435,6 +435,10 @@ const uz: typeof en = {
       title: "Qanday o‘ynaladi",
       done: "Boshladik",
       steps: {
+        tactics: {
+          title: "Taktika hal qiladi",
+          body: "Tarkib → Taktika bo'limida ko'rsatmalarni belgilang, alohida o'yinchilarga topshiriq bering va B hamda C rejalarni tayyor tuting. O'yindan oldin raqibning asosiy o'yinchilaridan biriga shaxsiy vasiylik yoki bosim belgilang. O'yin davomida jonli baholarni kuzating, rejalarni almashtiring va tanaffusgacha, o'yin yakunigacha yoki faqat muhim lahzalarga o'tkazib yuboring.",
+        },
         welcome: {
           title: "Xush kelibsiz, murabbiy",
           body: "2026-yil sentyabridan milliy jamoani boshqarasiz: o‘yinchilarni tanlang, taktikani belgilang va federatsiyani mamnun qiling.",
@@ -1200,6 +1204,54 @@ const uz: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "O'yinchi ko'rsatmalari",
+      hint: "Har bir o'yinchiga bitta ko'rsatma. U o'yinchining vazifasini biroz o'zgartiradi, mahoratini esa hech qachon.",
+      none: "Yo'q",
+      forward: "Hujumga qo'shilish",
+      forwardHint:
+        "Hujumlarga qo'shiladi: ko'proq zarba va imkoniyat, himoyaga kamroq yordam, tezroq charchaydi.",
+      back: "Orqada qolish",
+      backHint: "To'pdan orqada turadi: himoyaga yordam beradi, kam zarba beradi.",
+      shoot: "Imkon bo'lsa zarba",
+      shootHint: "Har imkonda uzoqdan urinadi: zarbalar ko'proq, lekin sifati pastroq.",
+      hold: "Pozitsiyani saqlash",
+      holdHint:
+        "Sxemadagi o'rnini saqlaydi: barqarorroq, kuchini tejaydi, hujumga kamroq hissa qo'shadi.",
+      opposition: "Raqibga oid ko'rsatma",
+      oppositionHint:
+        "Skaut hisobotida ko'rsatilgan raqibning asosiy o'yinchilaridan birini tanlang.",
+      target: "O'yinchi",
+      nobody: "Hech kim",
+      mark: "Shaxsiy vasiylik",
+      markHint:
+        "Uning ortidan hamma joyda yuradi: u kamroq ko'rinadi va kamroq zarba beradi, lekin yarim himoyada biroz yutqazasiz.",
+      press: "Bosim o'tkazish",
+      pressHint:
+        "To'p unda bo'lganda tazyiq qiladi: u o'tkirligini biroz yo'qotadi, o'yinchilaringiz esa biroz tezroq charchaydi.",
+      plans: "O'yin rejalari",
+      plansHint:
+        "A reja — boshlang'ich reja. O'yin davomida Taktika bo'limidan B yoki C rejaga o'ting.",
+      planA: "A reja",
+      planB: "B reja",
+      planC: "C reja",
+      copyA: "A rejadan boshlash",
+      setPieces: "Standart vaziyatlar",
+      setPiecesHint: "Jarima va burchak to'plarini kim tepadi, penaltiga kim chiqadi.",
+      mentalityHint:
+        "Hujumga nechta o'yinchi qo'shiladi. Hujumkor uslub ko'proq gol uradi va ko'proq gol o'tkazadi.",
+      pressingHint:
+        "To'pni qanchalik faol qaytarib olishga urinasiz. Yuqori pressing to'pni oldinroqda qaytaradi, lekin charchatadi va qoidabuzarliklarga olib keladi.",
+      tempoHint:
+        "To'pni qanchalik tez harakatlantirasiz. Yuqori sur'at ko'proq, ammo sifatsizroq imkoniyat yaratadi va to'pni ko'proq yo'qotadi.",
+      lineHint:
+        "Himoya qayerda turadi. Baland chiziq maydonni toraytiradi, lekin tezkor hujumchilar uchun orqada bo'sh joy qoldiradi.",
+      widthHint:
+        "Qanchalik keng hujum qilasiz. Keng hujum beshlik himoyani cho'zadi; tor hujum markazni to'ldiradi.",
+      counterHint:
+        "Chuqurroq turing va to'pni olgach tez hujumga o'ting. Ko'p kuch bilan hujum qiladigan jamoalarga qarshi samarali.",
+      captainHint: "Sardorlik bog'ichini taqadi va maydonda jamoani boshqaradi.",
+    },
     title: "Tarkib",
     pos: {
       GK: "DR",

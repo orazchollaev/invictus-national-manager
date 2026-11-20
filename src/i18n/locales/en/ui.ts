@@ -426,6 +426,10 @@ export default {
       title: "How to play",
       done: "Let's go",
       steps: {
+        tactics: {
+          title: "Tactics that matter",
+          body: "Under Squad → Tactics set your instructions, give single players orders and keep Plans B and C ready. Before a match, have one of the opponent's key men man-marked or closed down. During it, follow the live ratings, switch plans, and skip to half-time, full-time or just the key moments.",
+        },
         welcome: {
           title: "Welcome, coach",
           body: "You manage a national team from September 2026: pick the players, set the tactics and keep the federation happy.",
@@ -1191,6 +1195,49 @@ export default {
     },
   },
   squad: {
+    orders: {
+      title: "Player instructions",
+      hint: "One order per player. Each shifts his share of the work a little, never his ability.",
+      none: "None",
+      forward: "Get forward",
+      forwardHint: "Joins attacks: more shots and chances, less help at the back, tires sooner.",
+      back: "Stay back",
+      backHint: "Stays behind the ball: helps the defence, rarely shoots.",
+      shoot: "Shoot on sight",
+      shootHint: "Tries from distance whenever he can: more shots, poorer ones.",
+      hold: "Hold position",
+      holdHint: "Keeps his place in the shape: steadier, saves his legs, adds less up front.",
+      opposition: "Opposition instruction",
+      oppositionHint: "Pick one of the opponent's key players named in the scouting report.",
+      target: "Player",
+      nobody: "Nobody",
+      mark: "Man-mark",
+      markHint:
+        "Shadows him everywhere: he is quieter and shoots less, but you give up a little in midfield.",
+      press: "Close down",
+      pressHint:
+        "Harries him on the ball: he loses some of his edge, and your players tire a little faster.",
+      plans: "Game plans",
+      plansHint:
+        "Plan A is what you start with. Switch to Plan B or C during a match from Tactics.",
+      planA: "Plan A",
+      planB: "Plan B",
+      planC: "Plan C",
+      copyA: "Start from Plan A",
+      setPieces: "Set pieces",
+      setPiecesHint: "Who takes your free kicks and corners, and who steps up for penalties.",
+      mentalityHint: "How many players commit forward. Attacking scores more and concedes more.",
+      pressingHint:
+        "How hard you hunt the ball. A high press wins it back higher but tires legs and gives away fouls.",
+      tempoHint:
+        "How fast you move the ball. A quick tempo makes more chances of lower quality and loses the ball more.",
+      lineHint:
+        "Where the defence stands. A high line squeezes the pitch but leaves space behind for quick forwards.",
+      widthHint: "How wide you attack. Wide stretches a back five; narrow crowds the middle.",
+      counterHint:
+        "Sit deeper and break fast when you win the ball. Strong against sides that attack in numbers.",
+      captainHint: "Wears the armband and takes the lead on the pitch.",
+    },
     title: "Squad",
     pos: {
       GK: "GK",

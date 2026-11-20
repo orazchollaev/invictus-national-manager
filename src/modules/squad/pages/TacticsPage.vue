@@ -27,7 +27,7 @@ import { useWorldStore } from "@/modules/world/store"
 import { FORMATIONS, FORMATION_LIST } from "@/engine/match/formations"
 import { aiTeamSheet, pickBench } from "@/engine/ai/squad"
 import { matchAbility, positionFit, positionGroup } from "@/engine/players/ability"
-import type { Formation, Level, Mentality, Tactics } from "@/engine/match/types"
+import type { Formation, Level, Mentality, PlayerOrder, Tactics } from "@/engine/match/types"
 import type { Player, PositionGroup } from "@/engine/types"
 import type { UserTeam } from "@/engine/world/types"
 import { showAlert, showConfirm } from "@/composables/useDialog"
@@ -175,29 +175,72 @@ const xiOptions = computed(() =>
   }))
 )
 
+// ── Game plans ──────────────────────────────────────────────────────────────
+
+type PlanKey = "a" | "b" | "c"
+/** The plan whose instructions the card below edits; Plan A is the one the side starts with. */
+const plan = ref<PlanKey>("a")
+const PLAN_OPTIONS = [
+  { value: "a", label: t("squad.orders.planA") },
+  { value: "b", label: t("squad.orders.planB") },
+  { value: "c", label: t("squad.orders.planC") },
+]
+/** The tactics being edited: Plan A, or Plan B or C once started. */
+const cur = computed<Tactics | null>(() =>
+  plan.value === "a" ? team.value.tactics : (team.value.plans?.[plan.value] ?? null)
+)
+const tac = () => cur.value ?? team.value.tactics
+
+function startPlan() {
+  if (plan.value === "a") return
+  team.value.plans = { ...team.value.plans, [plan.value]: { ...team.value.tactics } }
+}
+
+// ── Individual instructions ─────────────────────────────────────────────────
+
+const ORDERS: PlayerOrder[] = ["forward", "back", "shoot", "hold"]
+const orderOptions = computed(() => [
+  { value: "none", label: t("squad.orders.none") },
+  ...ORDERS.map((o) => ({ value: o, label: t(`squad.orders.${o}`) })),
+])
+/** The outfield players of the eleven, in formation order. */
+const outfield = computed(() =>
+  slots.value
+    .map((id, i) => ({ id, pos: positions.value[i] }))
+    .filter(
+      (x): x is { id: string; pos: (typeof positions.value)[number] } => !!x.id && x.pos !== "GK"
+    )
+)
+function setOrder(id: string, v: string) {
+  const orders = { ...team.value.orders }
+  if (v === "none") delete orders[id]
+  else orders[id] = v as PlayerOrder
+  team.value.orders = orders
+}
+
 const mentality = computed({
-  get: () => String(team.value.tactics.mentality),
-  set: (v: string) => (team.value.tactics.mentality = Number(v) as Mentality),
+  get: () => String(tac().mentality),
+  set: (v: string) => (tac().mentality = Number(v) as Mentality),
 })
 const pressing = computed({
-  get: () => String(team.value.tactics.pressing),
-  set: (v: string) => (team.value.tactics.pressing = Number(v) as Level),
+  get: () => String(tac().pressing),
+  set: (v: string) => (tac().pressing = Number(v) as Level),
 })
 const line = computed({
-  get: () => String(team.value.tactics.line ?? 1),
-  set: (v: string) => (team.value.tactics.line = Number(v) as Level),
+  get: () => String(tac().line ?? 1),
+  set: (v: string) => (tac().line = Number(v) as Level),
 })
 const width = computed({
-  get: () => String(team.value.tactics.width ?? 1),
-  set: (v: string) => (team.value.tactics.width = Number(v) as Level),
+  get: () => String(tac().width ?? 1),
+  set: (v: string) => (tac().width = Number(v) as Level),
 })
 const counter = computed({
-  get: () => team.value.tactics.counter ?? false,
-  set: (v: boolean) => (team.value.tactics.counter = v),
+  get: () => tac().counter ?? false,
+  set: (v: boolean) => (tac().counter = v),
 })
 const tempo = computed({
-  get: () => String(team.value.tactics.tempo),
-  set: (v: string) => (team.value.tactics.tempo = Number(v) as Level),
+  get: () => String(tac().tempo),
+  set: (v: string) => (tac().tempo = Number(v) as Level),
 })
 
 async function save() {
@@ -273,51 +316,130 @@ async function save() {
     </AppCard>
 
     <AppCard padding="md" class="instructions">
-      <AppField :label="t('squad.tactics.mentality')" layout="stack">
-        <AppSelect v-model="mentality" :options="mentalityOptions()" />
+      <AppField :label="t('squad.orders.plans')" :hint="t('squad.orders.plansHint')" layout="stack">
+        <AppButtonGroup
+          :model-value="plan"
+          block
+          :options="PLAN_OPTIONS"
+          @update:model-value="(v) => (plan = v as PlanKey)"
+        />
       </AppField>
-      <details class="custom">
-        <summary class="fold-title">{{ t("squad.tactics.customize") }}</summary>
+      <AppButton v-if="!cur" variant="tonal" block @click="startPlan">
+        {{ t("squad.orders.copyA") }}
+      </AppButton>
+      <template v-else>
+        <AppField v-if="plan !== 'a'" :label="t('match.tactics.formation')" layout="stack">
+          <AppSelect
+            :model-value="cur.formation"
+            :options="FORMATION_LIST.map((f) => ({ value: f, label: f }))"
+            @update:model-value="(v) => (cur!.formation = v as Formation)"
+          />
+        </AppField>
+        <AppField
+          :label="t('squad.tactics.mentality')"
+          :hint="t('squad.orders.mentalityHint')"
+          layout="stack"
+        >
+          <AppSelect v-model="mentality" :options="mentalityOptions()" />
+        </AppField>
+        <details class="custom">
+          <summary class="fold-title">{{ t("squad.tactics.customize") }}</summary>
+          <div class="fold-body">
+            <AppField
+              :label="t('squad.tactics.pressing')"
+              :hint="t('squad.orders.pressingHint')"
+              layout="stack"
+            >
+              <AppButtonGroup v-model="pressing" block :options="pressingOptions()" />
+            </AppField>
+            <AppField
+              :label="t('squad.tactics.tempo')"
+              :hint="t('squad.orders.tempoHint')"
+              layout="stack"
+            >
+              <AppButtonGroup v-model="tempo" block :options="tempoOptions()" />
+            </AppField>
+            <AppField
+              :label="t('squad.tactics.line')"
+              :hint="t('squad.orders.lineHint')"
+              layout="stack"
+            >
+              <AppButtonGroup v-model="line" block :options="lineOptions()" />
+            </AppField>
+            <AppField
+              :label="t('squad.tactics.width')"
+              :hint="t('squad.orders.widthHint')"
+              layout="stack"
+            >
+              <AppButtonGroup v-model="width" block :options="widthOptions()" />
+            </AppField>
+            <AppField
+              :label="t('squad.tactics.counter')"
+              :hint="t('squad.orders.counterHint')"
+              layout="row"
+            >
+              <AppToggle v-model="counter" :aria-label="t('squad.tactics.counter')" />
+            </AppField>
+            <AppField
+              :label="t('squad.tactics.captain')"
+              :hint="t('squad.orders.captainHint')"
+              layout="stack"
+            >
+              <AppSelect
+                :model-value="team.captainId ?? ''"
+                :options="xiOptions"
+                :placeholder="t('squad.tactics.choose')"
+                @update:model-value="(v) => (team.captainId = v)"
+              />
+            </AppField>
+            <AppField :label="t('squad.tactics.penalties')" layout="stack">
+              <AppSelect
+                :model-value="team.penaltyTakerId ?? ''"
+                :options="xiOptions"
+                :placeholder="t('squad.tactics.choose')"
+                @update:model-value="(v) => (team.penaltyTakerId = v)"
+              />
+            </AppField>
+            <AppField
+              :label="t('squad.tactics.setPieces')"
+              :hint="t('squad.orders.setPiecesHint')"
+              layout="stack"
+            >
+              <AppSelect
+                :model-value="team.setPieceTakerId ?? ''"
+                :options="xiOptions"
+                :placeholder="t('squad.tactics.choose')"
+                @update:model-value="(v) => (team.setPieceTakerId = v)"
+              />
+            </AppField>
+          </div>
+        </details>
+      </template>
+    </AppCard>
+
+    <AppCard v-if="formationChosen && outfield.length" padding="md" class="instructions">
+      <details>
+        <summary class="fold-title">{{ t("squad.orders.title") }}</summary>
         <div class="fold-body">
-          <AppField :label="t('squad.tactics.pressing')" layout="stack">
-            <AppButtonGroup v-model="pressing" block :options="pressingOptions()" />
-          </AppField>
-          <AppField :label="t('squad.tactics.tempo')" layout="stack">
-            <AppButtonGroup v-model="tempo" block :options="tempoOptions()" />
-          </AppField>
-          <AppField :label="t('squad.tactics.line')" layout="stack">
-            <AppButtonGroup v-model="line" block :options="lineOptions()" />
-          </AppField>
-          <AppField :label="t('squad.tactics.width')" layout="stack">
-            <AppButtonGroup v-model="width" block :options="widthOptions()" />
-          </AppField>
-          <AppField :label="t('squad.tactics.counter')" layout="row">
-            <AppToggle v-model="counter" :aria-label="t('squad.tactics.counter')" />
-          </AppField>
-          <AppField :label="t('squad.tactics.captain')" layout="stack">
+          <span class="tie-note">{{ t("squad.orders.hint") }}</span>
+          <AppField
+            v-for="o in outfield"
+            :key="o.id"
+            :label="`${o.pos} · ${player(o.id)?.last ?? ''}`"
+            layout="row"
+          >
             <AppSelect
-              :model-value="team.captainId ?? ''"
-              :options="xiOptions"
-              :placeholder="t('squad.tactics.choose')"
-              @update:model-value="(v) => (team.captainId = v)"
+              :model-value="String(team.orders?.[o.id] ?? 'none')"
+              :options="orderOptions"
+              @update:model-value="(v) => setOrder(o.id, String(v))"
             />
           </AppField>
-          <AppField :label="t('squad.tactics.penalties')" layout="stack">
-            <AppSelect
-              :model-value="team.penaltyTakerId ?? ''"
-              :options="xiOptions"
-              :placeholder="t('squad.tactics.choose')"
-              @update:model-value="(v) => (team.penaltyTakerId = v)"
-            />
-          </AppField>
-          <AppField :label="t('squad.tactics.setPieces')" layout="stack">
-            <AppSelect
-              :model-value="team.setPieceTakerId ?? ''"
-              :options="xiOptions"
-              :placeholder="t('squad.tactics.choose')"
-              @update:model-value="(v) => (team.setPieceTakerId = v)"
-            />
-          </AppField>
+          <ul class="legend">
+            <li v-for="o in ORDERS" :key="o">
+              <strong>{{ t(`squad.orders.${o}`) }}</strong>
+              — {{ t(`squad.orders.${o}Hint`) }}
+            </li>
+          </ul>
         </div>
       </details>
     </AppCard>
@@ -476,6 +598,17 @@ async function save() {
   font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--accent);
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
 .assistant-note {

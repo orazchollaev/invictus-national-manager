@@ -429,6 +429,10 @@ const pl: typeof en = {
       title: "Jak grać",
       done: "Zaczynamy",
       steps: {
+        tactics: {
+          title: "Taktyka, która ma znaczenie",
+          body: "W Kadra → Taktyka ustal polecenia, wydaj rozkazy pojedynczym zawodnikom i miej w zanadrzu plany B i C. Przed meczem każ kryć indywidualnie lub doskakiwać do jednego z kluczowych zawodników rywala. W trakcie meczu śledź oceny na żywo, zmieniaj plany i przewijaj do przerwy, do końca meczu albo tylko do kluczowych momentów.",
+        },
         welcome: {
           title: "Witaj, trenerze",
           body: "Od września 2026 prowadzisz reprezentację: wybierasz zawodników, ustalasz taktykę i dbasz o zadowolenie federacji.",
@@ -1201,6 +1205,53 @@ const pl: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Polecenia indywidualne",
+      hint: "Jedno polecenie na zawodnika. Nieco zmienia jego zadania, nigdy jego umiejętności.",
+      none: "Brak",
+      forward: "Włączaj się do ataku",
+      forwardHint:
+        "Dołącza do akcji ofensywnych: więcej strzałów i okazji, mniej pomocy w obronie, szybciej się męczy.",
+      back: "Zostań z tyłu",
+      backHint: "Trzyma się za linią piłki: pomaga obronie, rzadko strzela.",
+      shoot: "Strzelaj przy każdej okazji",
+      shootHint: "Próbuje z dystansu, kiedy tylko może: więcej strzałów, ale gorszych.",
+      hold: "Trzymaj pozycję",
+      holdHint:
+        "Pilnuje swojego miejsca w ustawieniu: pewniejszy, oszczędza siły, mniej daje z przodu.",
+      opposition: "Polecenie wobec rywala",
+      oppositionHint:
+        "Wybierz jednego z kluczowych zawodników rywala wskazanych w raporcie skautingowym.",
+      target: "Zawodnik",
+      nobody: "Nikt",
+      mark: "Krycie indywidualne",
+      markHint:
+        "Chodzi za nim wszędzie: rywal jest mniej widoczny i rzadziej strzela, ale tracisz trochę w środku pola.",
+      press: "Doskakuj",
+      pressHint:
+        "Atakuje go przy piłce: rywal traci nieco ze swojej jakości, a twoi zawodnicy męczą się trochę szybciej.",
+      plans: "Plany gry",
+      plansHint: "Zaczynasz z planem A. W trakcie meczu przełącz się na plan B lub C w Taktyce.",
+      planA: "Plan A",
+      planB: "Plan B",
+      planC: "Plan C",
+      copyA: "Zacznij od planu A",
+      setPieces: "Stałe fragmenty gry",
+      setPiecesHint: "Kto wykonuje rzuty wolne i rożne, a kto podchodzi do rzutów karnych.",
+      mentalityHint:
+        "Ilu zawodników idzie do przodu. Grając ofensywnie, strzelasz więcej, ale i więcej tracisz.",
+      pressingHint:
+        "Jak agresywnie polujesz na piłkę. Wysoki pressing odzyskuje ją wyżej, ale męczy i prowokuje faule.",
+      tempoHint:
+        "Jak szybko rozgrywasz piłkę. Wysokie tempo daje więcej okazji, ale gorszych, i częstsze straty.",
+      lineHint:
+        "Gdzie ustawia się obrona. Wysoka linia zawęża boisko, ale zostawia miejsce za plecami dla szybkich napastników.",
+      widthHint:
+        "Jak szeroko atakujesz. Szeroko rozciągasz piątkę obrońców; wąsko zagęszczasz środek.",
+      counterHint:
+        "Cofnij się i wyprowadzaj szybkie kontry po odbiorze. Skuteczne przeciw drużynom atakującym wieloma zawodnikami.",
+      captainHint: "Nosi opaskę i prowadzi drużynę na boisku.",
+    },
     title: "Kadra",
     pos: {
       GK: "BR",

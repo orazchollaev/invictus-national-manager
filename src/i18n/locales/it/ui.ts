@@ -433,6 +433,10 @@ const it: typeof en = {
       title: "Come si gioca",
       done: "Iniziamo",
       steps: {
+        tactics: {
+          title: "Una tattica che conta",
+          body: "In Rosa → Tattica imposta le tue istruzioni, dai ordini ai singoli giocatori e tieni pronti i Piani B e C. Prima della partita, fai marcare a uomo o pressare uno degli uomini chiave avversari. Durante la gara, segui i voti in diretta, cambia piano e salta all'intervallo, al fischio finale o solo ai momenti chiave.",
+        },
         welcome: {
           title: "Benvenuto, mister",
           body: "Guidi una nazionale da settembre 2026: scegli i giocatori, imposta la tattica e tieni contenta la federazione.",
@@ -1195,6 +1199,52 @@ const it: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Istruzioni individuali",
+      hint: "Un'istruzione per giocatore. Sposta un po' il suo carico di lavoro, mai le sue qualità.",
+      none: "Nessuna",
+      forward: "Inserirsi in avanti",
+      forwardHint:
+        "Partecipa agli attacchi: più tiri e occasioni, meno aiuto dietro, si stanca prima.",
+      back: "Restare dietro",
+      backHint: "Resta dietro la linea della palla: aiuta la difesa, tira di rado.",
+      shoot: "Tirare appena possibile",
+      shootHint: "Ci prova da lontano ogni volta che può: più tiri, ma peggiori.",
+      hold: "Mantenere la posizione",
+      holdHint:
+        "Resta al suo posto nello schieramento: più ordinato, risparmia le gambe, dà meno in avanti.",
+      opposition: "Istruzione sull'avversario",
+      oppositionHint:
+        "Scegli uno dei giocatori chiave avversari indicati nel rapporto degli osservatori.",
+      target: "Giocatore",
+      nobody: "Nessuno",
+      mark: "Marcatura a uomo",
+      markHint: "Lo segue ovunque: si vede meno e tira meno, ma perdi qualcosa a centrocampo.",
+      press: "Pressarlo",
+      pressHint:
+        "Lo aggredisce quando ha palla: perde un po' della sua incisività, e i tuoi giocatori si stancano un po' prima.",
+      plans: "Piani di gioco",
+      plansHint: "Inizi con il Piano A. Passa al Piano B o C durante la partita da Tattica.",
+      planA: "Piano A",
+      planB: "Piano B",
+      planC: "Piano C",
+      copyA: "Parti dal Piano A",
+      setPieces: "Palle inattive",
+      setPiecesHint: "Chi batte punizioni e calci d'angolo, e chi si presenta sul dischetto.",
+      mentalityHint:
+        "Quanti giocatori si spingono in avanti. Una mentalità offensiva segna di più e subisce di più.",
+      pressingHint:
+        "Quanto aggressivamente vai sul pallone. Un pressing alto lo recupera più avanti, ma stanca e porta a falli.",
+      tempoHint:
+        "Quanto velocemente muovi il pallone. Un ritmo alto crea più occasioni ma di qualità minore, e si perdono più palloni.",
+      lineHint:
+        "Dove si posiziona la difesa. Una linea alta accorcia il campo, ma lascia spazio alle spalle per attaccanti veloci.",
+      widthHint:
+        "Quanto largo attacchi. Ampia allarga una difesa a cinque; stretta affolla il centro.",
+      counterHint:
+        "Abbassarsi e ripartire veloce quando recuperi palla. Efficace contro squadre che attaccano in tanti.",
+      captainHint: "Indossa la fascia e guida la squadra in campo.",
+    },
     title: "Rosa",
     pos: {
       GK: "POR",

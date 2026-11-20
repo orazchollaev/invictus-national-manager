@@ -431,6 +431,10 @@ const id: typeof en = {
       title: "Cara bermain",
       done: "Ayo mulai",
       steps: {
+        tactics: {
+          title: "Taktik yang berpengaruh",
+          body: "Di Skuad → Taktik, atur instruksi, beri perintah untuk pemain tertentu, dan siapkan Rencana B dan C. Sebelum laga, kawal ketat atau tekan salah satu pemain kunci lawan. Selama laga, pantau rating langsung, ganti rencana, dan lompat ke jeda babak, akhir laga, atau momen penting saja.",
+        },
         welcome: {
           title: "Selamat datang, pelatih",
           body: "Kamu menangani tim nasional sejak September 2026: pilih pemain, atur taktik, dan jaga federasi tetap puas.",
@@ -1199,6 +1203,54 @@ const id: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Instruksi pemain",
+      hint: "Satu instruksi per pemain. Masing-masing sedikit menggeser porsi kerjanya, bukan kemampuannya.",
+      none: "Tidak ada",
+      forward: "Naik membantu serangan",
+      forwardHint:
+        "Ikut menyerang: lebih banyak tembakan dan peluang, lebih sedikit membantu di belakang, lebih cepat lelah.",
+      back: "Tetap di belakang",
+      backHint: "Bertahan di belakang bola: membantu pertahanan, jarang menembak.",
+      shoot: "Tembak jika ada celah",
+      shootHint:
+        "Mencoba dari jarak jauh setiap ada kesempatan: tembakan lebih banyak, tapi kualitasnya lebih buruk.",
+      hold: "Jaga posisi",
+      holdHint:
+        "Tetap di posisinya dalam formasi: lebih stabil, hemat tenaga, kurang berkontribusi di depan.",
+      opposition: "Instruksi untuk lawan",
+      oppositionHint: "Pilih salah satu pemain kunci lawan yang disebut dalam laporan pemantauan.",
+      target: "Pemain",
+      nobody: "Tidak seorang pun",
+      mark: "Kawal ketat",
+      markHint:
+        "Membayanginya ke mana pun: ia kurang terlihat dan lebih jarang menembak, tetapi Anda sedikit kehilangan di lini tengah.",
+      press: "Tekan",
+      pressHint:
+        "Menekannya saat menguasai bola: ketajamannya berkurang, dan pemain Anda sedikit lebih cepat lelah.",
+      plans: "Rencana permainan",
+      plansHint: "Rencana A dipakai sejak awal. Beralih ke Rencana B atau C saat laga dari Taktik.",
+      planA: "Rencana A",
+      planB: "Rencana B",
+      planC: "Rencana C",
+      copyA: "Mulai dari Rencana A",
+      setPieces: "Bola mati",
+      setPiecesHint:
+        "Siapa yang mengambil tendangan bebas dan tendangan sudut, dan siapa yang maju untuk penalti.",
+      mentalityHint:
+        "Berapa banyak pemain yang ikut menyerang. Gaya menyerang mencetak lebih banyak gol dan kebobolan lebih banyak.",
+      pressingHint:
+        "Seberapa keras tim memburu bola. Pressing tinggi merebut bola lebih ke depan, tetapi menguras tenaga dan sering berbuah pelanggaran.",
+      tempoHint:
+        "Seberapa cepat tim mengalirkan bola. Tempo cepat menciptakan lebih banyak peluang berkualitas rendah dan lebih sering kehilangan bola.",
+      lineHint:
+        "Posisi garis pertahanan. Garis tinggi mempersempit lapangan, tetapi menyisakan ruang di belakang bagi penyerang cepat.",
+      widthHint:
+        "Seberapa lebar tim menyerang. Lebar meregangkan lima bek; sempit memadati tengah.",
+      counterHint:
+        "Bertahan lebih dalam dan menyerang cepat saat merebut bola. Ampuh melawan tim yang menyerang dengan banyak pemain.",
+      captainHint: "Memakai ban kapten dan memimpin di lapangan.",
+    },
     title: "Skuad",
     pos: {
       GK: "KP",

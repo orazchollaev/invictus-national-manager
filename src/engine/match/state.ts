@@ -18,6 +18,7 @@ import type {
   Tactics,
   TeamStats,
   Level,
+  PlayerOrder,
 } from "./types"
 
 export interface LivePlayer {
@@ -63,6 +64,10 @@ export interface LivePlayer {
   errors: number
   conceded: number
   ratingAdj: number
+  /** His individual instruction, if he has one. */
+  order?: PlayerOrder
+  /** Man-marked or closed down by the opponent. */
+  marked?: "mark" | "press"
 }
 
 /** A change the AI coach plans: when, and how many players at once. */

@@ -24,8 +24,9 @@ import { ageOn, matchAbility } from "../players/ability"
 import { TIRES_EARLY_AGE, playerStyle } from "../players/style"
 import { ensureAttrs } from "../players/attributes"
 import { BOND_POINTS, bondBetween } from "../players/bonds"
-import type { MatchEvent, MatchReport, Side, TeamSheet } from "./types"
-import { assign, rebond, refreshMinute } from "./strength"
+import type { MatchEvent, MatchReport, PlayerOrder, Side, TeamSheet } from "./types"
+import { OPPOSITION, withMarking, withOrder } from "./orders"
+import { assign, rebond, refreshMinute, targetOnPitch } from "./strength"
 import { knocks, refereeStrictness } from "./discipline"
 import { playTicks } from "./play"
 import { aiBreak, aiManage, planChanges } from "./touchline"
@@ -71,14 +72,16 @@ function livePlayer(
   slot: Position,
   date: ISODate,
   started: boolean,
-  minute: number
+  minute: number,
+  order?: PlayerOrder
 ): LivePlayer {
   ensureAttrs(p)
   const live: LivePlayer = {
     id: p.id,
     natural: p.pos,
     alt: p.alt,
-    mod: playerStyle(p),
+    mod: withOrder(playerStyle(p), order),
+    order,
     bond: 0,
     slot,
     base: matchAbility(p),
@@ -135,11 +138,11 @@ function bondPointsFor(setup: MatchSetup): LiveSide["bondPoints"] {
 
 function buildSide(sheet: TeamSheet, setup: MatchSetup, rng: Rng): LiveSide {
   const pitch = sheet.xi.map((s) =>
-    livePlayer(setup.player(s.playerId), s.pos, setup.date, true, 0)
+    livePlayer(setup.player(s.playerId), s.pos, setup.date, true, 0, sheet.orders?.[s.playerId])
   )
   const bench = sheet.bench.map((id) => {
     const p = setup.player(id)
-    return livePlayer(p, p.pos, setup.date, false, 0)
+    return livePlayer(p, p.pos, setup.date, false, 0, sheet.orders?.[id])
   })
   const t = sheet.tactics
   const side: LiveSide = {
@@ -184,10 +187,22 @@ function buildSide(sheet: TeamSheet, setup: MatchSetup, rng: Rng): LiveSide {
   return side
 }
 
+/** The opposition instruction of `side`, put on its target in `opp` (on the pitch or the bench). */
+function mark(side: LiveSide, opp: LiveSide) {
+  const order = side.sheet.opposition
+  if (!order) return
+  const target = [...opp.pitch, ...opp.bench].find((p) => p.id === order.playerId)
+  if (!target) return
+  target.marked = order.kind
+  target.mod = withMarking(target.mod, order.kind)
+}
+
 export function createMatch(setup: MatchSetup): MatchState {
   const rng = makeRng(setup.seed)
   const home = buildSide(setup.home, setup, rng)
   const away = buildSide(setup.away, setup, rng)
+  mark(home, away)
+  mark(away, home)
   const state: MatchState = {
     setup,
     rng,
@@ -349,7 +364,8 @@ function prepare(state: MatchState, s: Side, out: MatchEvent[], extra: boolean) 
     STAMINA_DRAIN *
     (1 + 0.25 * (side.tactics.pressing - 1)) *
     (1 + 0.1 * (side.tactics.tempo - 1)) *
-    (extra ? EXTRA_TIME_DRAIN : 1)
+    (extra ? EXTRA_TIME_DRAIN : 1) *
+    OPPOSITION.drain[targetOnPitch(state, s) ?? "mark"]
   for (const p of side.pitch) {
     const own =
       drain * p.mod.drain * (p.age >= TIRES_EARLY_AGE ? 1.12 : 1) * (p.slot === "GK" ? 0.3 : 1)

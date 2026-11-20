@@ -432,6 +432,10 @@ const de: typeof en = {
       title: "So wird gespielt",
       done: "Los geht's",
       steps: {
+        tactics: {
+          title: "Taktik, die zählt",
+          body: "Unter Kader → Taktik legst du deine Vorgaben fest, gibst einzelnen Spielern Anweisungen und hältst Plan B und C bereit. Lass vor dem Spiel einen Schlüsselspieler des Gegners in Manndeckung nehmen oder früh attackieren. Im Spiel verfolgst du die Live-Noten, wechselst den Plan und springst zur Halbzeit, zum Abpfiff oder nur zu den Schlüsselszenen.",
+        },
         welcome: {
           title: "Willkommen, Trainer",
           body: "Ab September 2026 führst du eine Nationalmannschaft: Wähle die Spieler, lege die Taktik fest und halte den Verband bei Laune.",
@@ -1203,6 +1207,53 @@ const de: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Spieleranweisungen",
+      hint: "Eine Anweisung pro Spieler. Sie verschiebt seine Aufgaben ein wenig, nie sein Können.",
+      none: "Keine",
+      forward: "Mit nach vorne",
+      forwardHint:
+        "Schaltet sich in Angriffe ein: mehr Schüsse und Chancen, weniger Hilfe hinten, ermüdet früher.",
+      back: "Hinten bleiben",
+      backHint: "Bleibt hinter dem Ball: hilft der Abwehr, schießt selten.",
+      shoot: "Aus allen Lagen schießen",
+      shootHint: "Versucht es aus der Distanz, wann immer er kann: mehr Schüsse, aber schlechtere.",
+      hold: "Position halten",
+      holdHint:
+        "Hält seinen Platz in der Formation: stabiler, schont die Beine, bringt vorne weniger.",
+      opposition: "Anweisung gegen den Gegner",
+      oppositionHint: "Wähle einen der Schlüsselspieler des Gegners aus der Gegnerbeobachtung.",
+      target: "Spieler",
+      nobody: "Niemand",
+      mark: "Manndeckung",
+      markHint:
+        "Klebt überall an ihm: Er taucht seltener auf und schießt weniger, aber im Mittelfeld fehlt dir etwas.",
+      press: "Früh attackieren",
+      pressHint:
+        "Setzt ihn am Ball unter Druck: Er verliert etwas von seiner Stärke, und deine Spieler ermüden etwas schneller.",
+      plans: "Matchpläne",
+      plansHint:
+        "Mit Plan A startest du. Während des Spiels wechselst du unter Taktik zu Plan B oder C.",
+      planA: "Plan A",
+      planB: "Plan B",
+      planC: "Plan C",
+      copyA: "Plan A übernehmen",
+      setPieces: "Standards",
+      setPiecesHint: "Wer deine Freistöße und Ecken tritt und wer zum Elfmeter antritt.",
+      mentalityHint:
+        "Wie viele Spieler mit nach vorne gehen. Offensiv bringt mehr Tore – auf beiden Seiten.",
+      pressingHint:
+        "Wie aggressiv ihr den Ball jagt. Hohes Pressing erobert ihn weiter vorne, kostet aber Kraft und bringt Fouls.",
+      tempoHint:
+        "Wie schnell ihr den Ball laufen lasst. Hohes Tempo bringt mehr, aber schlechtere Chancen und mehr Ballverluste.",
+      lineHint:
+        "Wo die Abwehr steht. Eine hohe Linie macht das Feld eng, lässt aber Raum hinter der Abwehr für schnelle Stürmer.",
+      widthHint:
+        "Wie breit ihr angreift. Breit zieht eine Fünferkette auseinander; schmal überlädt die Mitte.",
+      counterHint:
+        "Tiefer stehen und nach Ballgewinn schnell umschalten. Stark gegen Teams, die mit vielen Leuten angreifen.",
+      captainHint: "Trägt die Binde und geht auf dem Platz voran.",
+    },
     title: "Kader",
     pos: {
       GK: "TW",

@@ -429,6 +429,10 @@ const tr: typeof en = {
       title: "Nasıl oynanır",
       done: "Başlayalım",
       steps: {
+        tactics: {
+          title: "Fark yaratan taktikler",
+          body: "Kadro → Taktik ekranında talimatlarını belirle, oyunculara tek tek görev ver ve B ile C planlarını hazır tut. Maçtan önce rakibin kilit oyuncularından birine adam adama markaj ya da baskı uygula. Maç sırasında canlı puanları izle, plan değiştir ve devre arasına, maç sonuna ya da sadece önemli anlara atla.",
+        },
         welcome: {
           title: "Hoş geldin hocam",
           body: "Eylül 2026'dan itibaren bir milli takımı yönetiyorsun: oyuncuları seç, taktiği belirle ve federasyonu memnun tut.",
@@ -1198,6 +1202,53 @@ const tr: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Oyuncu talimatları",
+      hint: "Her oyuncuya bir talimat. Her biri oyuncunun üstlendiği işi biraz değiştirir, yeteneğini asla.",
+      none: "Yok",
+      forward: "Hücuma katıl",
+      forwardHint:
+        "Ataklara katılır: daha çok şut ve pozisyon, geride daha az yardım, daha erken yorulur.",
+      back: "Geride kal",
+      backHint: "Topun gerisinde kalır: savunmaya yardım eder, nadiren şut atar.",
+      shoot: "Fırsat buldukça şut",
+      shootHint: "Her fırsatta uzaktan dener: daha çok ama daha kötü şutlar.",
+      hold: "Pozisyonunu koru",
+      holdHint:
+        "Dizilişteki yerini korur: daha istikrarlı, enerjisini saklar, hücuma daha az katkı verir.",
+      opposition: "Rakibe özel talimat",
+      oppositionHint: "Rakip analiz raporunda adı geçen kilit oyunculardan birini seç.",
+      target: "Oyuncu",
+      nobody: "Kimse",
+      mark: "Adam adama markaj",
+      markHint:
+        "Onu her yerde takip eder: daha az görünür ve daha az şut atar, ama orta sahada biraz kaybedersin.",
+      press: "Baskı yap",
+      pressHint:
+        "Top ondayken üzerine gider: etkisini biraz yitirir, senin oyuncuların da biraz daha çabuk yorulur.",
+      plans: "Oyun planları",
+      plansHint:
+        "Maça A Planı ile başlarsın. Maç sırasında Taktik ekranından B ya da C Planına geç.",
+      planA: "A Planı",
+      planB: "B Planı",
+      planC: "C Planı",
+      copyA: "A Planından başla",
+      setPieces: "Duran toplar",
+      setPiecesHint: "Serbest vuruşları ve kornerleri kim kullanır, penaltılara kim çıkar.",
+      mentalityHint:
+        "Kaç oyuncunun hücuma çıktığı. Hücumcu oyun daha çok gol atar, daha çok gol yer.",
+      pressingHint:
+        "Topu ne kadar sert kovaladığın. Önde pres topu daha ileride kazanır ama bacakları yorar ve faule yol açar.",
+      tempoHint:
+        "Topu ne kadar hızlı oynattığın. Yüksek tempo daha çok ama daha düşük kaliteli pozisyon yaratır ve daha çok top kaybettirir.",
+      lineHint:
+        "Savunmanın nerede durduğu. Önde kurulan hat sahayı daraltır ama hızlı forvetlere arkada boşluk bırakır.",
+      widthHint:
+        "Ne kadar geniş hücum ettiğin. Geniş oyun beşli savunmayı açar; dar oyun ortayı kalabalıklaştırır.",
+      counterHint:
+        "Daha geride dur ve topu kazanınca hızla çık. Kalabalık hücum eden takımlara karşı etkilidir.",
+      captainHint: "Pazubendi takar ve sahada takımı yönetir.",
+    },
     title: "Kadro",
     pos: {
       GK: "KL",

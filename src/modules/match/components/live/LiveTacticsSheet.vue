@@ -19,11 +19,27 @@ import {
   widthOptions,
 } from "@/modules/squad/constants"
 
-const props = defineProps<{ tactics: Tactics }>()
+const props = defineProps<{
+  tactics: Tactics
+  /** The game plans saved on the tactics page; Plan A is what the side started with. */
+  plans?: { a: Tactics; b?: Tactics; c?: Tactics }
+}>()
 const emit = defineEmits<{ close: []; apply: [tactics: Tactics] }>()
 const { t } = useI18n()
 const draft = ref<Tactics>({ ...props.tactics })
 const str = (v: number) => String(v)
+const planOptions = computed(() =>
+  (["a", "b", "c"] as const)
+    .filter((k) => props.plans?.[k])
+    .map((k) => ({ value: k, label: t(`squad.orders.plan${k.toUpperCase()}`) }))
+)
+const plan = ref("")
+function loadPlan(k: string) {
+  const p = props.plans?.[k as "a" | "b" | "c"]
+  if (!p) return
+  plan.value = k
+  draft.value = { ...p }
+}
 const counter = computed({
   get: () => draft.value.counter ?? false,
   set: (v: boolean) => (draft.value.counter = v),
@@ -33,6 +49,14 @@ const counter = computed({
 <template>
   <AppSheet :title="t('match.tactics.title')" @close="emit('close')">
     <div class="form">
+      <AppField v-if="planOptions.length > 1" :label="t('squad.orders.plans')" layout="stack">
+        <AppButtonGroup
+          :model-value="plan"
+          block
+          :options="planOptions"
+          @update:model-value="(v) => loadPlan(String(v))"
+        />
+      </AppField>
       <AppField :label="t('match.tactics.formation')" layout="stack">
         <AppSelect
           :model-value="draft.formation"

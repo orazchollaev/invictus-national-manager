@@ -1190,7 +1190,11 @@ export class World {
     const opp = f.home === me ? f.away : f.home
     const advice = advise(sheet.tactics, this.expectedSheet(opp, f).tactics)
     if (!advice.changes.length) return null
+    const ut = this.state.userTeam
     return {
+      orders: ut?.orders,
+      plans: ut?.plans,
+      opposition: ut?.opposition,
       tactics: { ...sheet.tactics, ...advice.patch },
       xi: sheet.xi,
       bench: sheet.bench,
@@ -1291,6 +1295,11 @@ export class World {
       captainId: onPitch(ut.captainId) ?? takers.captainId,
       penaltyTakerId: onPitch(ut.penaltyTakerId) ?? takers.penaltyTakerId,
       setPieceTakerId: onPitch(ut.setPieceTakerId) ?? takers.setPieceTakerId,
+      orders: ut.orders ? { ...ut.orders } : undefined,
+      opposition:
+        ut.opposition?.fixtureId === f.id
+          ? { playerId: ut.opposition.playerId, kind: ut.opposition.kind }
+          : undefined,
     }
   }
 

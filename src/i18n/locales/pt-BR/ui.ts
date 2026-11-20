@@ -433,6 +433,10 @@ const ptBR: typeof en = {
       title: "Como jogar",
       done: "Vamos lá",
       steps: {
+        tactics: {
+          title: "Tática que faz diferença",
+          body: "Em Elenco → Tática defina as instruções, dê ordens individuais e deixe os Planos B e C prontos. Antes da partida, mande marcar individualmente ou pressionar um dos jogadores-chave do adversário. Durante o jogo, acompanhe as notas ao vivo, troque de plano e avance até o intervalo, até o fim ou só pelos lances importantes.",
+        },
         welcome: {
           title: "Bem-vindo, professor",
           body: "Você comanda uma seleção a partir de setembro de 2026: escolha os jogadores, defina a tática e mantenha a federação satisfeita.",
@@ -1194,6 +1198,52 @@ const ptBR: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Instruções individuais",
+      hint: "Uma ordem por jogador. Cada uma muda um pouco a função dele, nunca a qualidade.",
+      none: "Nenhuma",
+      forward: "Apoiar o ataque",
+      forwardHint:
+        "Entra nos ataques: mais finalizações e chances, menos ajuda atrás, cansa mais cedo.",
+      back: "Ficar atrás",
+      backHint: "Fica atrás da linha da bola: ajuda a defesa, quase não finaliza.",
+      shoot: "Chutar sempre",
+      shootHint: "Arrisca de longe sempre que pode: mais chutes, porém piores.",
+      hold: "Guardar posição",
+      holdHint: "Mantém o lugar no esquema: mais regular, poupa fôlego, contribui menos no ataque.",
+      opposition: "Instrução contra o adversário",
+      oppositionHint:
+        "Escolha um dos jogadores-chave do adversário citados no relatório de observação.",
+      target: "Jogador",
+      nobody: "Ninguém",
+      mark: "Marcação individual",
+      markHint:
+        "Gruda nele o jogo todo: ele aparece menos e finaliza menos, mas você perde um pouco no meio-campo.",
+      press: "Pressionar",
+      pressHint:
+        "Pressiona sempre que ele pega na bola: ele perde um pouco do brilho, e seus jogadores cansam um pouco mais rápido.",
+      plans: "Planos de jogo",
+      plansHint: "O Plano A é o inicial. Troque para o Plano B ou C durante a partida, em Tática.",
+      planA: "Plano A",
+      planB: "Plano B",
+      planC: "Plano C",
+      copyA: "Partir do Plano A",
+      setPieces: "Bolas paradas",
+      setPiecesHint: "Quem cobra as faltas e os escanteios, e quem bate os pênaltis.",
+      mentalityHint:
+        "Quantos jogadores vão ao ataque. Uma mentalidade ofensiva marca mais e sofre mais gols.",
+      pressingHint:
+        "Com que intensidade o time busca a bola. Pressão alta recupera mais à frente, mas cansa e gera faltas.",
+      tempoHint:
+        "Com que velocidade o time movimenta a bola. Ritmo rápido cria mais chances, de menor qualidade, e perde mais a bola.",
+      lineHint:
+        "Onde a defesa se posiciona. Linha alta encurta o campo, mas deixa espaço nas costas para atacantes rápidos.",
+      widthHint:
+        "Com que amplitude o time ataca. Aberto estica uma linha de cinco; fechado congestiona o meio.",
+      counterHint:
+        "Jogue mais recuado e saia em velocidade ao recuperar a bola. Forte contra times que atacam com muita gente.",
+      captainHint: "Usa a braçadeira e lidera o time em campo.",
+    },
     title: "Elenco",
     pos: {
       GK: "GOL",

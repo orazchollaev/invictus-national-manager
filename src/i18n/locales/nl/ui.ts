@@ -435,6 +435,10 @@ const nl: typeof en = {
       title: "Zo speel je",
       done: "Aan de slag",
       steps: {
+        tactics: {
+          title: "Tactiek die ertoe doet",
+          body: "Onder Selectie → Tactiek stel je je instructies in, geef je losse spelers opdrachten en houd je Plan B en C achter de hand. Laat voor een wedstrijd een sleutelspeler van de tegenstander mandekken of vroeg storen. Volg tijdens de wedstrijd de live cijfers, wissel van plan en spring naar de rust, het eindsignaal of alleen de hoogtepunten.",
+        },
         welcome: {
           title: "Welkom, trainer",
           body: "Vanaf september 2026 leid je een nationaal team: kies de spelers, bepaal de tactiek en houd de bond tevreden.",
@@ -1199,6 +1203,54 @@ const nl: typeof en = {
     },
   },
   squad: {
+    orders: {
+      title: "Spelersinstructies",
+      hint: "Eén opdracht per speler. Die verschuift zijn taken een beetje, nooit zijn kwaliteit.",
+      none: "Geen",
+      forward: "Mee naar voren",
+      forwardHint:
+        "Sluit aan bij aanvallen: meer schoten en kansen, minder hulp achterin, raakt sneller vermoeid.",
+      back: "Achter blijven",
+      backHint: "Blijft achter de bal: helpt de verdediging, schiet zelden.",
+      shoot: "Schieten waar het kan",
+      shootHint: "Probeert het van afstand wanneer hij kan: meer schoten, maar slechtere.",
+      hold: "Positie houden",
+      holdHint:
+        "Houdt zijn plek in de formatie: stabieler, spaart zijn benen, voegt voorin minder toe.",
+      opposition: "Instructie tegenstander",
+      oppositionHint: "Kies een van de sleutelspelers van de tegenstander uit het scoutingrapport.",
+      target: "Speler",
+      nobody: "Niemand",
+      mark: "Mandekking",
+      markHint:
+        "Volgt hem overal: hij komt minder in het spel en schiet minder, maar je levert wat in op het middenveld.",
+      press: "Vroeg storen",
+      pressHint:
+        "Zet hem onder druk aan de bal: hij verliest wat van zijn scherpte, en je spelers raken iets sneller vermoeid.",
+      plans: "Wedstrijdplannen",
+      plansHint:
+        "Je begint met Plan A. Schakel tijdens een wedstrijd via Tactiek over naar Plan B of C.",
+      planA: "Plan A",
+      planB: "Plan B",
+      planC: "Plan C",
+      copyA: "Begin vanuit Plan A",
+      setPieces: "Spelhervattingen",
+      setPiecesHint:
+        "Wie je vrije trappen en corners neemt, en wie achter de strafschoppen gaat staan.",
+      mentalityHint:
+        "Hoeveel spelers mee naar voren gaan. Aanvallend scoort meer en krijgt meer tegen.",
+      pressingHint:
+        "Hoe fel je op de bal jaagt. Hoge pressing wint hem hoger terug, maar kost energie en levert overtredingen op.",
+      tempoHint:
+        "Hoe snel je de bal rond laat gaan. Een hoog tempo levert meer maar mindere kansen op, en meer balverlies.",
+      lineHint:
+        "Waar de verdediging staat. Een hoge linie maakt het veld klein, maar laat ruimte in de rug voor snelle aanvallers.",
+      widthHint:
+        "Hoe breed je aanvalt. Breed trekt een vijfmansdefensie uit elkaar; smal zet het centrum vol.",
+      counterHint:
+        "Dieper staan en snel omschakelen bij balwinst. Sterk tegen ploegen die met veel man aanvallen.",
+      captainHint: "Draagt de band en gaat voorop op het veld.",
+    },
     title: "Selectie",
     pos: {
       GK: "K",

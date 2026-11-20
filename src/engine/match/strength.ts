@@ -13,6 +13,7 @@ import { positionFit } from "../players/ability"
 import { BOND_LIMITS } from "../players/bonds"
 import { playOf } from "./matchup"
 import { FORMATION_LIST } from "./formations"
+import { OPPOSITION } from "./orders"
 import type { Side, Tactics } from "./types"
 import {
   ROLE_WEIGHTS,
@@ -147,9 +148,10 @@ export function effective(p: LivePlayer, bigMatch: boolean): number {
   }
   const fit = p.fit
   const fatigue = 0.88 + 0.12 * (p.stamina / 100)
+  const marked = p.marked ? OPPOSITION.eff[p.marked] : 1
   const nerve = bigMatch ? (p.bigMatch - 10) * 0.3 : 0
   const hurt = p.injured ? 0.5 : 1
-  return Math.max(1, (p.base + nerve + p.bond) * fit * fatigue * hurt)
+  return Math.max(1, (p.base + nerve + p.bond) * fit * fatigue * hurt * marked)
 }
 
 /** Finishing: all-round strength shaded by the slot and his style. */
@@ -225,10 +227,24 @@ function units(state: MatchState, s: Side): Units {
   const home = homeLift(state, s)
   return {
     def: (unit(d, wd, NORM[0]) * keeperUnit[0] * (1 - 0.03 * mentality) * play.def + home) * short,
-    mid: (unit(m, wm, NORM[1]) * keeperUnit[1] * (1 + 0.02 * press) * play.mid + home) * short,
+    mid:
+      (unit(m, wm, NORM[1]) *
+        keeperUnit[1] *
+        (1 + 0.02 * press) *
+        play.mid *
+        OPPOSITION.mid[targetOnPitch(state, s) ?? "press"] +
+        home) *
+      short,
     att: (unit(a, wa, NORM[2]) * keeperUnit[2] * (1 + 0.04 * mentality) * play.att + home) * short,
     gk: gk + home * 0.5,
   }
+}
+
+/** The kind of opposition instruction `s` has on a man who is on the pitch now, if any. */
+export function targetOnPitch(state: MatchState, s: Side): "mark" | "press" | undefined {
+  const order = sideOf(state, s).sheet.opposition
+  if (!order) return undefined
+  return sideOf(state, other(s)).pitch.some((p) => p.id === order.playerId) ? order.kind : undefined
 }
 
 function unit(sum: number, weight: number, norm: number): number {

@@ -16,6 +16,7 @@
 import { clamp, type Rng } from "../rng"
 import { LANES, laneAffinity, laneOfSlot, mirror, widthBias } from "./lanes"
 import { instructionsOf } from "./matchup"
+import { LONG_SHOT_PER_SHOOTER } from "./orders"
 import type { Lane, MatchEvent, Move, ShotType, Side } from "./types"
 import { cardRoll, foul } from "./discipline"
 import {
@@ -573,7 +574,8 @@ function chance(state: MatchState, out: MatchEvent[], s: Side, flow: Flow, x: nu
     (1 - 0.35 * x) *
     (tempo === 2 ? 1.15 : tempo === 0 ? 0.85 : 1) *
     (line === 0 ? 1.15 : 1) *
-    (1 + block)
+    (1 + block) *
+    (1 + LONG_SHOT_PER_SHOOTER * Math.min(2, shootOnSight(side.outfield)))
   w[2] *= (wide ? 1.3 : 0.8) * (1 + 0.6 * x) * (tempo === 0 ? 1.15 : 1) * (1 - 0.5 * block)
   w[3] *=
     (wide ? 1.6 : 0.5) *
@@ -596,6 +598,13 @@ function chance(state: MatchState, out: MatchEvent[], s: Side, flow: Flow, x: nu
     rng() < profile.assisted ? assisterFor(rng, side.outfield, type, lane, shooter) : null
   const move: Move | undefined = flow === "settled" ? undefined : flow
   shoot(state, out, s, shooter, assister, type, xg, lane, move)
+}
+
+/** How many of the players on the pitch are told to shoot on sight. */
+function shootOnSight(players: readonly LivePlayer[]): number {
+  let n = 0
+  for (const p of players) if (p.order === "shoot") n++
+  return n
 }
 
 function shooterFor(
