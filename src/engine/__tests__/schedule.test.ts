@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest"
 import { drawGroups, roundRobin } from "../competition/draw"
 import { makeRng } from "../rng"
+import { freeDate, type CompContext } from "../competition/runtime"
+import type { CompetitionInstance } from "../competition/types"
+import { addDays } from "../calendar/dates"
 
 const names = (n: number) => Array.from({ length: n }, (_, i) => `T${i}`)
 
@@ -109,5 +112,22 @@ describe("draws with places still to be decided", () => {
           if (g.filter((t) => families(t).includes(f)).length > (f === "UEFA" ? 2 : 1)) broken++
     }
     expect(broken).toBe(0)
+  })
+})
+
+describe("moving a match off a congested day", () => {
+  it("keeps looking until neither side plays near it, and moves the end with it", () => {
+    // One side plays every other day for two weeks from 3 October.
+    const busyDays = new Set(Array.from({ length: 7 }, (_, i) => addDays("2045-10-03", i * 2)))
+    const ctx = {
+      date: "2045-09-01",
+      busy: (t: string, d: string) =>
+        t === "UZB" &&
+        (busyDays.has(d) || busyDays.has(addDays(d, -1)) || busyDays.has(addDays(d, 1))),
+    } as unknown as CompContext
+    const inst = { end: "2045-10-04" } as CompetitionInstance
+    const d = freeDate(ctx, inst, "IRN", "UZB", "2045-10-04")
+    expect(d).toBe("2045-10-17")
+    expect(inst.end).toBe("2045-10-17")
   })
 })

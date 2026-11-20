@@ -226,12 +226,27 @@ function roundDate(dates: ISODate[], r: number): ISODate {
   return addDays(dates[dates.length - 1], gap * (r - dates.length + 1))
 }
 
-/** Move a match to the first day on or after `date` when neither side already plays. */
-function freeDate(ctx: CompContext, a: string, b: string, date: ISODate): ISODate {
+const laterOf = (a: ISODate, b: ISODate | null) => (b && b > a ? b : a)
+
+/** Days a match may be pushed back looking for a day neither side plays near. */
+const MAX_SLIP = 60
+
+/**
+ * Move a match to the first day on or after `date` when neither side plays the day
+ * before, the day itself or the day after; the competition's end moves with it.
+ */
+export function freeDate(
+  ctx: CompContext,
+  inst: CompetitionInstance,
+  a: string,
+  b: string,
+  date: ISODate
+): ISODate {
   // Never in the past: a round drawn late (after a delayed tie) starts tomorrow.
   const tomorrow = addDays(ctx.date, 1)
   let d = date < tomorrow ? tomorrow : date
-  for (let i = 0; i < 6 && (ctx.busy(a, d) || ctx.busy(b, d)); i++) d = addDays(d, 1)
+  for (let i = 0; i < MAX_SLIP && (ctx.busy(a, d) || ctx.busy(b, d)); i++) d = addDays(d, 1)
+  if (d > inst.end) inst.end = d
   return d
 }
 
@@ -282,7 +297,7 @@ function drawGroupStage(
         const day = addDays(roundDate(dates, r), offset(gi, teams.length, own ? 1 : gp.spread))
         // The opening match is the only one on its day.
         const alone = !opener || r > 0 || h === opener || a === opener
-        const date = freeDate(ctx, v.home, v.away, alone ? day : addDays(day, 1))
+        const date = freeDate(ctx, inst, v.home, v.away, alone ? day : addDays(day, 1))
         const f: Fixture = {
           id: fixtureId(inst, stage.key, n++),
           compId: inst.id,
@@ -394,6 +409,7 @@ function makeTie(
   }
   if (!a || !b) return tie
   const legs = roundPlan.dates.length as 1 | 2
+  let last: ISODate | null = null
   roundPlan.dates.forEach((date, leg) => {
     const [h, w] = leg === 0 ? [a, b] : [b, a]
     const v = venueFor(inst, h, w, kp.venue)
@@ -402,13 +418,15 @@ function makeTie(
       compId: inst.id,
       stage: stage.key,
       label: roundLabel(stage.name, roundPlan.name, legs > 1 ? leg + 1 : 0),
-      date: freeDate(ctx, v.home, v.away, addDays(date, shift)),
+      // A second leg pushed back with the first stays after it.
+      date: freeDate(ctx, inst, v.home, v.away, laterOf(addDays(date, shift), last)),
       ...v,
       importance: plan.importance,
       knockout: { tie: tie.id, leg: (leg + 1) as 1 | 2, legs, decisive: leg === legs - 1 },
     }
     ctx.addFixture(f)
     tie.fixtures.push(f.id)
+    last = addDays(f.date, 2)
   })
   return tie
 }
