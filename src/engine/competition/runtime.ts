@@ -590,6 +590,29 @@ export function advanceCompetition(
 
 // ── Reading results ─────────────────────────────────────────────────────────
 
+/**
+ * Teams taking part in a tournament (not a qualifier or a Nations League) that is on
+ * around `date`, from three days before its first match to its last, and not yet
+ * knocked out: no friendly is booked for them then.
+ */
+export function tournamentTeams(inst: CompetitionInstance, date: ISODate): string[] {
+  if (inst.kind === "qualifier" || inst.kind === "nations-league" || inst.status === "done")
+    return []
+  if (!inst.start || date < addDays(inst.start, -3) || date > inst.end) return []
+  const teams = new Set<string>(inst.hosts)
+  const out = new Set<string>()
+  for (const st of inst.stages) {
+    for (const g of st.groups ?? []) for (const t of g.teams) teams.add(t)
+    for (const r of st.rounds ?? [])
+      for (const tie of r.ties) {
+        if (tie.home) teams.add(tie.home)
+        if (tie.away) teams.add(tie.away)
+        if (tie.loser) out.add(tie.loser)
+      }
+  }
+  return [...teams].filter((t) => !out.has(t))
+}
+
 export function stageByKey(inst: CompetitionInstance, key: string): StageState | undefined {
   return inst.stages.find((s) => s.key === key)
 }

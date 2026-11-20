@@ -20,7 +20,7 @@ import {
 import { CENTRES } from "@/data/geo"
 import type { Club, Confed, ISODate, NationDef, Player, PlayerSeason } from "../types"
 import type { CompContext } from "../competition/runtime"
-import { advanceCompetition, createInstance } from "../competition/runtime"
+import { advanceCompetition, createInstance, tournamentTeams } from "../competition/runtime"
 import { advancedFrom, stagesAfter } from "../competition/advance"
 import { COMPETITION_DEFS, competitionDef } from "../competition/defs"
 import type {
@@ -858,7 +858,10 @@ export class World {
     const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
     for (const slot of w.slots) {
       const reserved = new Set(
-        live.flatMap((c) => competitionDef(c.defId).reserved?.(c, ctx, slot) ?? [])
+        live.flatMap((c) => [
+          ...(competitionDef(c.defId).reserved?.(c, ctx, slot) ?? []),
+          ...tournamentTeams(c, slot),
+        ])
       )
       const free = shuffle(
         rng,

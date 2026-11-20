@@ -7,6 +7,8 @@ import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../wor
 import { World } from "../world/world"
 import type { WorldState } from "../world/types"
 import { playMatch } from "../match/engine"
+import { windowsForYear } from "../calendar/windows"
+import { addDays } from "../calendar/dates"
 
 const statics = () => ({
   nations: nations as NationDef[],
@@ -91,5 +93,53 @@ describe("friendly opponents", () => {
       loaded.fixturesOn(slot).some((f) => f.home === id || f.away === id)
     )
     expect(others).toHaveLength(2)
+  })
+
+  it("are never booked for teams still in a tournament under way", () => {
+    const w = newWorld("TUR")
+    const win = windowsForYear(2026).find((x) => x.start === "2026-11-09")!
+    // Strong teams with nothing else on in that window.
+    const playing = new Set(
+      Object.values(w.state.fixtures)
+        .filter((f) => f.date >= win.start && f.date <= win.end)
+        .flatMap((f) => [f.home, f.away])
+    )
+    const teams = Object.keys(w.state.nations)
+      .filter((id) => !playing.has(id) && id !== "TUR")
+      .sort((a, b) => w.state.nations[b].points - w.state.nations[a].points)
+      .slice(0, 8)
+    w.state.competitions["test-cup"] = {
+      id: "test-cup",
+      defId: "arab-cup",
+      name: "Test Cup",
+      short: "Test",
+      year: 2026,
+      confed: "FIFA",
+      kind: "continental",
+      hosts: [],
+      offWindow: false,
+      status: "active",
+      start: win.slots[0],
+      end: addDays(win.end, 10),
+      stages: [
+        {
+          key: "groups",
+          name: "Group Stage",
+          kind: "groups",
+          status: "active",
+          groups: [{ name: "A", teams, fixtures: [] }],
+        },
+      ],
+      outcome: {},
+    }
+    w.arrangeFriendlies(win)
+    const booked = Object.values(w.state.fixtures).filter(
+      (f) => f.compId === "friendly" && win.slots.includes(f.date)
+    )
+    expect(booked.length).toBeGreaterThan(10)
+    for (const f of booked) {
+      expect(teams).not.toContain(f.home)
+      expect(teams).not.toContain(f.away)
+    }
   })
 })
