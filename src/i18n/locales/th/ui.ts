@@ -691,6 +691,10 @@ const th: typeof en = {
       turnOff: "ปิด",
       promptNote: "เปลี่ยนได้ทุกเมื่อที่ ตั้งค่า → เอฟเฟกต์ฤดูหนาว",
     },
+    sound: {
+      sfx: "เอฟเฟกต์เสียง",
+      music: "เพลง",
+    },
     support: {
       bannerText: "Invictus ฟรีและพัฒนาโดยคนเดียว ถ้าชอบ ช่วยสนับสนุนได้เลย",
       walletHint:

@@ -705,6 +705,10 @@ const nl: typeof en = {
       turnOff: "Uitzetten",
       promptNote: "Je kunt dit altijd wijzigen in Instellingen → Wintereffecten.",
     },
+    sound: {
+      sfx: "Geluidseffecten",
+      music: "Muziek",
+    },
     support: {
       bannerText:
         "Invictus is gratis en wordt door één persoon gemaakt. Vind je het leuk, steun het dan.",

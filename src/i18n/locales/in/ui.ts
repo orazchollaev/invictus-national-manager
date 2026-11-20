@@ -699,6 +699,10 @@ const hi: typeof en = {
       turnOff: "बंद करें",
       promptNote: "आप इसे कभी भी सेटिंग्स → सर्दियों के इफ़ेक्ट में बदल सकते हैं।",
     },
+    sound: {
+      sfx: "साउंड इफ़ेक्ट",
+      music: "संगीत",
+    },
     support: {
       bannerText: "Invictus मुफ़्त है और एक व्यक्ति बना रहा है। पसंद आए तो सहयोग करें।",
       walletHint:

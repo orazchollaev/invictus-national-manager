@@ -9,6 +9,7 @@ import { NationFlag } from "@/modules/nations/components/badge"
 import { stageLabel } from "@/i18n/text"
 import { useWorldStore } from "@/modules/world/store"
 import { makeRng, deriveSeed, shuffle } from "@/engine/rng"
+import { playSfx } from "@/lib/audio/sfx"
 
 const { t } = useI18n()
 const route = useRoute()
@@ -89,12 +90,14 @@ function drawOne() {
   if (spinning.value || shown.value >= steps.value.length) return
   spinning.value = true
   const quick = auto.value && fast.value
+  playSfx("drawRoll")
   spinner = setInterval(() => spinIndex.value++, quick ? 50 : 110)
   spinTimer = setTimeout(
     () => {
       clearAll()
       spinning.value = false
       shown.value++
+      playSfx("drawReveal")
       if (auto.value && !paused.value) restTimer = setTimeout(drawOne, quick ? 250 : REST_MS)
     },
     quick ? 450 : SPIN_MS

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n"
-import { onUnmounted, ref } from "vue"
+import { onMounted, onUnmounted, ref } from "vue"
 import {
   DialogRoot,
   DialogPortal,
@@ -11,6 +11,7 @@ import {
   VisuallyHidden,
 } from "reka-ui"
 import { X } from "@lucide/vue"
+import { playSfx } from "@/lib/audio/sfx"
 
 const props = withDefaults(
   defineProps<{
@@ -59,12 +60,15 @@ let closeTimer: ReturnType<typeof setTimeout> | null = null
 function close(then?: () => void) {
   if (closing.value) return
   closing.value = true
+  playSfx("sheetClose")
   closeTimer = setTimeout(() => {
     closeTimer = null
     then?.()
     emit("close")
   }, 220)
 }
+
+onMounted(() => playSfx("sheetOpen"))
 
 onUnmounted(() => {
   if (closeTimer !== null) clearTimeout(closeTimer)

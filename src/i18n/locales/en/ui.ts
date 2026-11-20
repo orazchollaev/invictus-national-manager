@@ -696,6 +696,10 @@ export default {
       turnOff: "Turn off",
       promptNote: "You can change this anytime in Settings → Winter effects.",
     },
+    sound: {
+      sfx: "Sound effects",
+      music: "Music",
+    },
     support: {
       bannerText: "Invictus is free and built by one person. If you enjoy it, support it.",
       walletHint:

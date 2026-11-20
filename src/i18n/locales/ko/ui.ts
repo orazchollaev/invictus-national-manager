@@ -695,6 +695,10 @@ const ko: typeof en = {
       turnOff: "끄기",
       promptNote: "언제든지 설정 → 겨울 효과에서 바꿀 수 있어요.",
     },
+    sound: {
+      sfx: "효과음",
+      music: "음악",
+    },
     support: {
       bannerText: "Invictus는 무료이며 한 사람이 개발합니다. 마음에 드신다면 후원해 주세요.",
       walletHint:

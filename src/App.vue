@@ -13,6 +13,8 @@ import { showConfirm } from "@/composables/useDialog"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
 import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
+import { setMusicDucked, setMusicEnabled, setMusicHidden } from "@/lib/audio/music"
+import { installUiSounds, setSfxEnabled, setSfxHidden } from "@/lib/audio/sfx"
 import { BusyOverlay } from "@/modules/core/components"
 import { GamePopups } from "@/modules/core/components/popups"
 
@@ -50,6 +52,15 @@ const hideNav = computed(
   () => !world.world || FULLSCREEN.some((p) => p.test(router.currentRoute.value.path))
 )
 
+watch(() => settings.sfxEnabled, setSfxEnabled, { immediate: true })
+watch(() => settings.musicEnabled, setMusicEnabled, { immediate: true })
+// Quieter under a live match, where the crowd and the whistle take over.
+watch(
+  () => router.currentRoute.value.path.startsWith("/match/"),
+  (on) => setMusicDucked(on),
+  { immediate: true }
+)
+
 // With the header showing, it pads the status bar itself (so it is painted
 // under it from the start); <html> pads it only on header-less screens.
 watch(hideNav, (hidden) => document.documentElement.classList.toggle("header-pads", !hidden), {
@@ -80,6 +91,7 @@ onMounted(async () => {
   scheduleSupportPrompt()
   scheduleOtherAppPrompt()
   scheduleWinterPrompt()
+  installUiSounds()
   const handle = await App.addListener("backButton", () => {
     // An open sheet, menu or dialog first, then the page's own step back.
     if (handleBackPress()) return
@@ -90,6 +102,8 @@ onMounted(async () => {
 
   // Save when the app goes to the background: Android may kill it there.
   const state = await App.addListener("appStateChange", ({ isActive }) => {
+    setMusicHidden(!isActive)
+    setSfxHidden(!isActive)
     if (!isActive) void world.saveOnLeave()
   })
   const prev = backButtonListener

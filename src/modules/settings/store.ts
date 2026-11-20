@@ -78,6 +78,10 @@ export const useSettingsStore = defineStore("settings", () => {
   const verboseCommentary = ref(true)
   /** Snowfall and the nav's snow cap, only in the winter season (useWinter). */
   const winterEffects = ref(true)
+  /** Taps, whistles, the crowd. */
+  const sfxEnabled = ref(true)
+  /** The background tracks. */
+  const musicEnabled = ref(true)
 
   /** The level the switches add up to, or "custom" when they match none. */
   const assistRefs = {
@@ -136,6 +140,8 @@ export const useSettingsStore = defineStore("settings", () => {
     pauseOnKeyEvents.value = true
     verboseCommentary.value = true
     winterEffects.value = true
+    sfxEnabled.value = true
+    musicEnabled.value = true
   }
 
   return {
@@ -154,6 +160,8 @@ export const useSettingsStore = defineStore("settings", () => {
     pauseOnKeyEvents,
     verboseCommentary,
     winterEffects,
+    sfxEnabled,
+    musicEnabled,
     assistLevel,
     setAssistLevel,
     resetAll,

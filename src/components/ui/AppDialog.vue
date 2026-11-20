@@ -11,6 +11,7 @@ import {
 import { useI18n } from "vue-i18n"
 import { dialogState, resolveDialog } from "@/composables/useDialog"
 import { useHaptic } from "@/composables/useHaptic"
+import { playSfx } from "@/lib/audio/sfx"
 
 const { t } = useI18n()
 const { tap: hapticTap, warning: hapticWarning } = useHaptic()
@@ -38,6 +39,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown))
 watch(
   () => dialogState.visible,
   (visible) => {
+    if (visible) playSfx(dialogState.dangerous ? "error" : "dialog")
     if (visible && dialogState.dangerous) hapticWarning()
   }
 )

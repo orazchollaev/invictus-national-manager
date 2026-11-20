@@ -703,6 +703,10 @@ const vi: typeof en = {
       turnOff: "Tắt",
       promptNote: "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Hiệu ứng mùa đông.",
     },
+    sound: {
+      sfx: "Hiệu ứng âm thanh",
+      music: "Nhạc nền",
+    },
     support: {
       bannerText: "Invictus miễn phí và do một người phát triển. Nếu bạn thích, hãy ủng hộ.",
       walletHint:

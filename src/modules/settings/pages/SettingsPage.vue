@@ -79,6 +79,12 @@ const { inSeason } = useWinter()
       >
         <AppToggle v-model="settings.winterEffects" :aria-label="t('settings.winter.label')" />
       </AppField>
+      <AppField :label="t('settings.sound.sfx')">
+        <AppToggle v-model="settings.sfxEnabled" :aria-label="t('settings.sound.sfx')" />
+      </AppField>
+      <AppField :label="t('settings.sound.music')">
+        <AppToggle v-model="settings.musicEnabled" :aria-label="t('settings.sound.music')" />
+      </AppField>
     </AppCard>
 
     <AppCard padding="md" class="group">

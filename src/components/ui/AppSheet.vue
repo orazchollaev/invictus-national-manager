@@ -18,9 +18,10 @@
  * panel itself scrolls with the header and footer pinned, so a sheet whose
  * body has no scroll of its own still fits a short phone.
  */
-import { computed, onUnmounted, ref } from "vue"
+import { computed, onMounted, onUnmounted, ref } from "vue"
 import { DialogRoot, DialogPortal, DialogOverlay, DialogContent, DialogTitle } from "reka-ui"
 import { X } from "@lucide/vue"
+import { playSfx } from "@/lib/audio/sfx"
 import { useI18n } from "vue-i18n"
 
 const props = withDefaults(
@@ -69,6 +70,7 @@ let closeTimer: ReturnType<typeof setTimeout> | null = null
 function close(then?: () => void) {
   if (closing.value) return
   closing.value = true
+  playSfx("sheetClose")
   closeTimer = setTimeout(() => {
     closeTimer = null
     then?.()
@@ -79,6 +81,8 @@ function close(then?: () => void) {
 // Torn down mid-animation (a route change, a parent's `v-if`), the pending
 // report would land on a parent that has already moved on — see AppModal for
 // the same guard and the reasoning behind it.
+onMounted(() => playSfx("sheetOpen"))
+
 onUnmounted(() => {
   if (closeTimer !== null) clearTimeout(closeTimer)
 })

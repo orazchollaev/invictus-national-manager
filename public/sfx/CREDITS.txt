@@ -1,0 +1,19 @@
+Sound effects. Every source is CC0 1.0 (public domain); cut, mixed and
+re-encoded for the game. No attribution is required; listed for reference.
+
+Interface (click, toggle-on/off, sheet-open/close, dialog, notify, error)
+  Kenney - Interface Sounds  https://opengameart.org/content/interface-sounds
+Jingles (win, draw, loss, success)
+  Kenney - 85 Short music jingles  https://opengameart.org/content/85-short-music-jingles
+Draw ceremony (draw-roll, draw-reveal)
+  Kenney - Casino audio  https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+
+Freesound (https://freesound.org/s/<id>/)
+  538422  Rosa-Orenes256   Referee whistle sound           whistle, whistle-double, whistle-end
+  218318  SpliceSound      Referee whistle blow            whistle-long, whistle-double, whistle-end, red
+  829455  itmightgetloud   Millerntor Stadium Crowd Reaction Goal 01 (Sound Of Sankt Pauli)   goal, win
+  619007  mrrap4food       crowd oh - disappointed         goal-against
+  764110  ShangusBurger    Excitement Build Up, Let Down   ooh, woodwork
+  678538  mglennsound      AF Crowd Boo Hiss LOOP          red
+  531378  colorsCrimsonTears  Hitting metal pole           woodwork
+  868982  Vogyik           Norwegian football match ambience   crowd

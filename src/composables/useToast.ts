@@ -2,6 +2,7 @@
 // moment and gone without a tap. Errors are not toasts: they go through
 // showAlert, so the user has to see them.
 import { reactive } from "vue"
+import { playSfx } from "@/lib/audio/sfx"
 
 export const toastState = reactive({
   message: "",
@@ -15,6 +16,7 @@ let timer: ReturnType<typeof setTimeout> | null = null
 export function showToast(message: string) {
   toastState.message = message
   toastState.id++
+  playSfx("notify")
   if (timer) clearTimeout(timer)
   timer = setTimeout(() => {
     toastState.message = ""

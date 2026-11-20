@@ -704,6 +704,10 @@ const fa: typeof en = {
       turnOff: "خاموش",
       promptNote: "هر زمان خواستید از تنظیمات → جلوه‌های زمستانی تغییرش دهید.",
     },
+    sound: {
+      sfx: "جلوه‌های صوتی",
+      music: "موسیقی",
+    },
     support: {
       bannerText: "Invictus رایگان است و یک نفر آن را می‌سازد. اگر دوستش داری، حمایتش کن.",
       walletHint:

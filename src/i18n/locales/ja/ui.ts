@@ -693,6 +693,10 @@ const ja: typeof en = {
       turnOff: "オフにする",
       promptNote: "いつでも「設定 → 冬のエフェクト」で変更できます。",
     },
+    sound: {
+      sfx: "効果音",
+      music: "音楽",
+    },
     support: {
       bannerText: "Invictusは無料で、1人で開発しています。気に入ったら応援してください。",
       walletHint:

@@ -44,7 +44,13 @@ import {
   type MatchState,
   type TeamTalk,
 } from "@/engine/match/engine"
-import { KEY_EVENTS, type MatchEventKind, type Side, type Tactics } from "@/engine/match/types"
+import {
+  KEY_EVENTS,
+  type MatchEvent,
+  type MatchEventKind,
+  type Side,
+  type Tactics,
+} from "@/engine/match/types"
 import { clock } from "@/engine/match/commentary"
 import { surname } from "@/engine/players/ability"
 import type { Msg } from "@/engine/text"
@@ -54,6 +60,7 @@ import { dotsFor } from "@/modules/match/utils/shape"
 import { formatDate } from "@/i18n/dates"
 import { resultLetter } from "@/modules/core/utils/format"
 import { useHaptic } from "@/composables/useHaptic"
+import { playSfx, startCrowd, stopCrowd, type Sfx } from "@/lib/audio/sfx"
 import { showConfirm } from "@/composables/useDialog"
 import { headToHead } from "@/modules/nations/utils/headToHead"
 import { useAdMoments } from "@/composables/useAdMoments"
@@ -195,15 +202,84 @@ function refresh() {
   triggerRef(match)
 }
 
+/** What the stadium sounds like for one event, from the user's side of it. */
+function soundOf(e: MatchEvent): Sfx | null {
+  switch (e.kind) {
+    case "kickoff":
+    case "second-half":
+    case "et-start":
+    case "et-second-half":
+    case "penalty-awarded":
+      return "whistleLong"
+    case "half-time":
+    case "et-half-time":
+      return "whistleDouble"
+    case "full-time":
+    case "et-end":
+      return "whistleEnd"
+    case "goal":
+    case "pen-goal":
+    case "own-goal":
+      return e.side === mine.value ? "goal" : "goalAgainst"
+    case "woodwork":
+      return "woodwork"
+    case "big-chance-missed":
+    case "pen-miss":
+    case "pen-saved":
+      return "ooh"
+    case "yellow":
+      return "whistle"
+    case "second-yellow":
+    case "red":
+      return "red"
+    default:
+      return null
+  }
+}
+
+/** The final whistle, then a short sting for the user's result. */
+function finalWhistle() {
+  stopCrowd()
+  const m = match.value
+  if (!m || !mine.value) return
+  const home = mine.value === "home"
+  let ours = m[mine.value].goals
+  let theirs = m[home ? "away" : "home"].goals
+  // Level after extra time: the shootout decides.
+  if (ours === theirs && m.pens) [ours, theirs] = home ? m.pens : [m.pens[1], m.pens[0]]
+  const won = ours > theirs
+  const lost = ours < theirs
+  setTimeout(() => playSfx(won ? "win" : lost ? "loss" : "draw"), 1200)
+}
+
+/** When one tick holds several events, the one heard. */
+const SOUND_ORDER: Sfx[] = [
+  "whistleEnd",
+  "goal",
+  "goalAgainst",
+  "red",
+  "woodwork",
+  "ooh",
+  "whistleDouble",
+  "whistleLong",
+  "whistle",
+]
+
 function loop() {
   if (timer) clearTimeout(timer)
   if (!running.value || !match.value) return
   const m = match.value
   const evs = step(m)
   refresh()
+  if (evs.some((e) => e.kind === "kickoff")) startCrowd()
+  // One sound a tick: the most important event in it.
+  const sound = evs.map(soundOf).filter((s): s is Sfx => !!s)
+  const loudest = SOUND_ORDER.find((s) => sound.includes(s))
+  if (loudest) playSfx(loudest)
   if (m.phase === "done") {
     running.value = false
     haptic.success()
+    finalWhistle()
     return
   }
   const key = evs.some(
@@ -242,6 +318,8 @@ function skipToEnd() {
   running.value = false
   playToEnd(match.value)
   refresh()
+  playSfx("whistleEnd")
+  finalWhistle()
 }
 
 async function quickResult() {
@@ -318,6 +396,7 @@ function finish() {
 
 onBeforeUnmount(() => {
   if (timer) clearTimeout(timer)
+  stopCrowd()
 })
 
 // Walking out (back button included) must not undo a match that is being played: the rest

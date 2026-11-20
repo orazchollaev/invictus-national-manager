@@ -702,6 +702,10 @@ const de: typeof en = {
       turnOff: "Ausschalten",
       promptNote: "Jederzeit änderbar unter Einstellungen → Wintereffekte.",
     },
+    sound: {
+      sfx: "Soundeffekte",
+      music: "Musik",
+    },
     support: {
       bannerText:
         "Invictus ist kostenlos und wird von einer Person entwickelt. Wenn es dir gefällt, unterstütze es.",

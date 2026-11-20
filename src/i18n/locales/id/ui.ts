@@ -701,6 +701,10 @@ const id: typeof en = {
       turnOff: "Matikan",
       promptNote: "Kamu bisa mengubahnya kapan saja di Pengaturan → Efek musim dingin.",
     },
+    sound: {
+      sfx: "Efek suara",
+      music: "Musik",
+    },
     support: {
       bannerText: "Invictus gratis dan dibuat oleh satu orang. Kalau suka, dukung ya.",
       walletHint:

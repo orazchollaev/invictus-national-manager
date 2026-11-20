@@ -691,6 +691,10 @@ const ar: typeof en = {
       turnOff: "إيقاف",
       promptNote: "يمكنك تغيير ذلك في أي وقت من الإعدادات → تأثيرات الشتاء.",
     },
+    sound: {
+      sfx: "المؤثرات الصوتية",
+      music: "الموسيقى",
+    },
     support: {
       bannerText: "Invictus مجاني ويطوّره شخص واحد. إذا أعجبك، فادعمه.",
       walletHint:

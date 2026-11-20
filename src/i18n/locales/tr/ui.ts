@@ -699,6 +699,10 @@ const tr: typeof en = {
       turnOff: "Kapat",
       promptNote: "İstediğiniz zaman Ayarlar → Kış efektleri bölümünden değiştirebilirsiniz.",
     },
+    sound: {
+      sfx: "Ses efektleri (SFX)",
+      music: "Müzik",
+    },
     support: {
       bannerText: "Invictus ücretsiz ve tek kişi geliştiriyor. Beğendiysen destek ol.",
       walletHint:

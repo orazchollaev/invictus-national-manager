@@ -706,6 +706,10 @@ const uz: typeof en = {
       promptNote:
         "Istalgan vaqtda Sozlamalar → Qishki effektlar bo'limida o'zgartirishingiz mumkin.",
     },
+    sound: {
+      sfx: "Ovoz effektlari",
+      music: "Musiqa",
+    },
     support: {
       bannerText: "Invictus bepul va uni bir kishi yaratadi. Yoqsa, qo‘llab-quvvatlang.",
       walletHint:

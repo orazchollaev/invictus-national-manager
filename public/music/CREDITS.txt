@@ -1,0 +1,6 @@
+Background music. Every track is CC0 1.0 (public domain); re-encoded to mono
+for size. No attribution is required; listed for reference.
+
+fever-stadium.mp3  "Fever Stadium" by mintodog          https://opengameart.org/content/fever-stadium
+great-mission.mp3  "Great mission" by Alexander Ehlers  https://opengameart.org/content/free-music-pack
+flags.mp3          "Flags" by Alexander Ehlers          https://opengameart.org/content/free-music-pack
