@@ -697,6 +697,12 @@ const engine = {
     divided: "Divided",
   },
   scout: {
+    conditions: {
+      altitude: "{city} is {m} m above sea level: {team} will tire sooner in the thin air.",
+      heat: "Summer heat in {city}: {team} are not used to it and will tire sooner.",
+      humid: "Heat and humidity in {city}: {team} will feel it in the legs.",
+      travel: "{team} fly {km} km to get here: jet lag takes the edge off.",
+    },
     trait: {
       attack: "Attack-minded",
       cautious: "Cautious",

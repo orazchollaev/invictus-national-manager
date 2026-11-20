@@ -1565,6 +1565,7 @@ const tr: typeof en = {
       booked: "· sarı kartlı",
     },
     scout: {
+      conditions: "Koşullar",
       title: "Rakip analizi: {name}",
       watch: "Dikkat edilecek oyuncular",
       meet: "Oyun tarzlarınız karşılaşınca",

@@ -1567,6 +1567,7 @@ const vi: typeof en = {
       booked: "· bị thẻ vàng",
     },
     scout: {
+      conditions: "Điều kiện",
       title: "Do thám: {name}",
       watch: "Cầu thủ cần chú ý",
       meet: "Lối chơi của hai đội đối đầu ra sao",

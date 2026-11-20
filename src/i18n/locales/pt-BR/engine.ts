@@ -696,6 +696,12 @@ const engine: typeof en = {
     divided: "Dividido",
   },
   scout: {
+    conditions: {
+      altitude: "{city} fica a {m} m de altitude: {team} vai cansar mais cedo no ar rarefeito.",
+      heat: "Calor de verão em {city}: {team} não está acostumado e vai cansar mais cedo.",
+      humid: "Calor e umidade em {city}: {team} vai sentir nas pernas.",
+      travel: "{team} voa {km} km até aqui: o fuso horário tira o fôlego.",
+    },
     trait: {
       attack: "Ofensivo",
       cautious: "Cauteloso",

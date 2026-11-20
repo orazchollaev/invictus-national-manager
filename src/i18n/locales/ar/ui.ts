@@ -1539,6 +1539,7 @@ const ar: typeof en = {
       booked: "· منذَر",
     },
     scout: {
+      conditions: "الظروف",
       title: "الاستكشاف: {name}",
       watch: "لاعبون يجب مراقبتهم",
       meet: "كيف يلتقي أسلوباكما",

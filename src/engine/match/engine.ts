@@ -365,7 +365,8 @@ function prepare(state: MatchState, s: Side, out: MatchEvent[], extra: boolean) 
     (1 + 0.25 * (side.tactics.pressing - 1)) *
     (1 + 0.1 * (side.tactics.tempo - 1)) *
     (extra ? EXTRA_TIME_DRAIN : 1) *
-    OPPOSITION.drain[targetOnPitch(state, s) ?? "mark"]
+    OPPOSITION.drain[targetOnPitch(state, s) ?? "mark"] *
+    (state.setup.conditions?.[s]?.drain ?? 1)
   for (const p of side.pitch) {
     const own =
       drain * p.mod.drain * (p.age >= TIRES_EARLY_AGE ? 1.12 : 1) * (p.slot === "GK" ? 0.3 : 1)

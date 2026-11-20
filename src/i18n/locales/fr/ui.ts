@@ -1570,6 +1570,7 @@ const fr: typeof en = {
       booked: "· averti",
     },
     scout: {
+      conditions: "Conditions",
       title: "Analyse : {name}",
       watch: "Joueurs à surveiller",
       meet: "Comment vos styles se rencontrent",

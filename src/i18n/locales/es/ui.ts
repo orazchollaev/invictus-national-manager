@@ -1557,6 +1557,7 @@ const es: typeof en = {
       booked: "· amonestado",
     },
     scout: {
+      conditions: "Condiciones",
       title: "Informe: {name}",
       watch: "Jugadores a vigilar",
       meet: "Cómo se enfrentan vuestros estilos",

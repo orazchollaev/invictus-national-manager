@@ -1550,6 +1550,7 @@ const ko: typeof en = {
       booked: "· 경고",
     },
     scout: {
+      conditions: "경기 환경",
       title: "상대 분석: {name}",
       watch: "주목할 선수",
       meet: "스타일 상성",

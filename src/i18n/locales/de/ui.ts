@@ -1572,6 +1572,7 @@ const de: typeof en = {
       booked: "· verwarnt",
     },
     scout: {
+      conditions: "Bedingungen",
       title: "Gegnerbeobachtung: {name}",
       watch: "Spieler im Blick",
       meet: "Wie eure Spielweisen aufeinandertreffen",

@@ -1553,6 +1553,7 @@ export default {
       booked: "· booked",
     },
     scout: {
+      conditions: "Conditions",
       title: "Scouting: {name}",
       watch: "Players to watch",
       meet: "How your styles meet",

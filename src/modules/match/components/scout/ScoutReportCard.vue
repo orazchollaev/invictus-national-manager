@@ -3,7 +3,7 @@ import { PersonFace } from "@/modules/core/components/face"
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { RouterLink } from "vue-router"
-import { ArrowDown, ArrowUp, Lightbulb } from "@lucide/vue"
+import { ArrowDown, ArrowUp, Lightbulb, Mountain } from "@lucide/vue"
 import { AppButton, AppCard, AppChip, AppSectionHeader } from "@/components/ui"
 import type { ScoutReport } from "@/engine/match/scouting"
 import type { Player } from "@/engine/types"
@@ -52,6 +52,21 @@ const who = { you: "match.scout.you", them: "match.scout.them" }
         </RouterLink>
       </li>
     </ul>
+
+    <template v-if="report.conditions?.length">
+      <h3 class="sub">{{ t("match.scout.conditions") }}</h3>
+      <ul class="notes">
+        <li
+          v-for="(c, i) in report.conditions"
+          :key="i"
+          class="note"
+          :class="c.who === 'you' ? 'note--bad' : 'note--good'"
+        >
+          <Mountain :size="14" />
+          <span>{{ $tx(c.text) }}</span>
+        </li>
+      </ul>
+    </template>
 
     <h3 class="sub">{{ t("match.scout.meet") }}</h3>
     <p v-if="!notes.good.length && !notes.bad.length" class="quiet">

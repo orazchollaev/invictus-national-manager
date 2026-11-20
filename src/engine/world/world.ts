@@ -18,6 +18,8 @@ import {
   type Text,
 } from "../text"
 import { CENTRES } from "@/data/geo"
+import { CAPITALS } from "@/data/stadiums"
+import { venueConditions, type Conditions } from "./conditions"
 import type { Club, Confed, ISODate, NationDef, Player, PlayerSeason } from "../types"
 import type { CompContext } from "../competition/runtime"
 import { advanceCompetition, createInstance, tournamentTeams } from "../competition/runtime"
@@ -1176,7 +1178,26 @@ export class World {
     const opp = f.home === me ? f.away : f.home
     const sheet = this.expectedSheet(opp, f)
     const tactics = mine ?? this.state.userTeam?.tactics ?? this.expectedSheet(me, f).tactics
-    return scoutReport(sheet, tactics, (id) => this.state.players[id])
+    const report = scoutReport(sheet, tactics, (id) => this.state.players[id])
+    const side = f.home === me ? "home" : "away"
+    report.conditions = this.conditionsFor(f).notes.map((n) => ({
+      who: n.side === side ? ("you" as const) : ("them" as const),
+      text: n.text,
+    }))
+    return report
+  }
+
+  /** Altitude, heat and travel at this match's ground, for the side not used to them. */
+  conditionsFor(f: Fixture): Conditions {
+    const hosts = this.state.competitions[f.compId]?.hosts ?? []
+    const venue = f.atHome ? f.home : (hosts[0] ?? null)
+    return venueConditions(f.home, f.away, {
+      venue,
+      cityOf: (id) => this.state.nations[id]?.stadiums?.[0]?.city ?? CAPITALS[id] ?? "",
+      centreOf: (id) => this.def(id)?.centre ?? CENTRES[id],
+      travelled: f.atHome && !hosts.includes(f.home),
+      month: Number(f.date.slice(5, 7)),
+    })
   }
 
   /**
@@ -1338,6 +1359,9 @@ export class World {
         f.importance === "world-cup" ||
         rivalry(f.home, f.away) === 2,
       stakes: stakesOf(f),
+      conditions: (({ home, away }) => (home || away ? { home, away } : undefined))(
+        this.conditionsFor(f)
+      ),
       seed: deriveSeed(this.state.seed, "match", f.id),
     }
   }

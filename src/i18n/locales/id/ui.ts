@@ -1567,6 +1567,7 @@ const id: typeof en = {
       booked: "· kena kartu",
     },
     scout: {
+      conditions: "Kondisi",
       title: "Pengintaian: {name}",
       watch: "Pemain yang perlu diwaspadai",
       meet: "Bagaimana gaya bermain kalian bertemu",

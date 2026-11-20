@@ -694,6 +694,12 @@ const engine: typeof en = {
     divided: "分裂",
   },
   scout: {
+    conditions: {
+      altitude: "{city}は標高{m}m：{team}は薄い空気で早く疲れる。",
+      heat: "{city}の夏の暑さ：{team}は慣れておらず早く疲れる。",
+      humid: "{city}の高温多湿：{team}は脚にこたえる。",
+      travel: "{team}は{km}km移動してきた：時差ぼけで切れが落ちる。",
+    },
     trait: {
       attack: "攻撃的",
       cautious: "慎重",

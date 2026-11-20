@@ -1568,6 +1568,7 @@ const nl: typeof en = {
       booked: "· geel",
     },
     scout: {
+      conditions: "Omstandigheden",
       title: "Scouting: {name}",
       watch: "Spelers om op te letten",
       meet: "Hoe jullie stijlen op elkaar aansluiten",

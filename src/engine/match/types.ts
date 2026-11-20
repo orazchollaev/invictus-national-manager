@@ -47,6 +47,14 @@ export interface OppositionOrder {
   kind: "mark" | "press"
 }
 
+/** What a ground's altitude, heat or a long flight takes from a side not used to it. */
+export interface Strain {
+  /** Ability points lost all over the pitch. */
+  points: number
+  /** Multiplies how fast the side tires. */
+  drain: number
+}
+
 export interface SheetSlot {
   playerId: string
   /** The position the slot asks for, which may differ from the player's own. */

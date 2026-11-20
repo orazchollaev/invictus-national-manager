@@ -1568,6 +1568,7 @@ const pl: typeof en = {
       booked: "· ukarany kartką",
     },
     scout: {
+      conditions: "Warunki",
       title: "Skauting: {name}",
       watch: "Zawodnicy do obserwacji",
       meet: "Jak spotkają się wasze style",

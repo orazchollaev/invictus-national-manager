@@ -699,6 +699,13 @@ const engine: typeof en = {
     divided: "Chia rẽ",
   },
   scout: {
+    conditions: {
+      altitude:
+        "{city} cao {m} m so với mực nước biển: {team} sẽ mệt nhanh hơn trong không khí loãng.",
+      heat: "Nắng nóng mùa hè ở {city}: {team} chưa quen và sẽ mệt nhanh hơn.",
+      humid: "Nóng ẩm ở {city}: {team} sẽ thấm mệt nơi đôi chân.",
+      travel: "{team} bay {km} km tới đây: lệch múi giờ làm giảm độ sung sức.",
+    },
     trait: {
       attack: "Thiên về tấn công",
       cautious: "Thận trọng",

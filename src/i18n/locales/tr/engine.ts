@@ -696,6 +696,13 @@ const engine: typeof en = {
     divided: "Bölünmüş",
   },
   scout: {
+    conditions: {
+      altitude:
+        "{city} deniz seviyesinden {m} m yüksekte: {team} seyrek havada daha çabuk yorulacak.",
+      heat: "{city} yaz sıcağı: {team} buna alışık değil ve daha çabuk yorulacak.",
+      humid: "{city} sıcak ve nemli: {team} bunu bacaklarında hissedecek.",
+      travel: "{team} buraya gelmek için {km} km uçuyor: jet lag tazeliğini alıyor.",
+    },
     trait: {
       attack: "Hücum odaklı",
       cautious: "Temkinli",

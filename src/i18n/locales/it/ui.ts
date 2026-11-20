@@ -1562,6 +1562,7 @@ const it: typeof en = {
       booked: "· ammonito",
     },
     scout: {
+      conditions: "Condizioni",
       title: "Osservazione: {name}",
       watch: "Giocatori da tenere d'occhio",
       meet: "Come si incontrano i vostri stili",

@@ -1562,6 +1562,7 @@ const fa: typeof en = {
       booked: "· کارت‌دیده",
     },
     scout: {
+      conditions: "شرایط",
       title: "دیده‌بانی: {name}",
       watch: "بازیکنان قابل توجه",
       meet: "برخورد سبک‌های شما",

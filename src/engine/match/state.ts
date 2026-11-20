@@ -19,6 +19,7 @@ import type {
   TeamStats,
   Level,
   PlayerOrder,
+  Strain,
 } from "./types"
 
 export interface LivePlayer {
@@ -151,6 +152,8 @@ export interface MatchSetup {
   /** The side the user runs; the AI never touches its players or tactics. */
   managed?: Side | null
   maxSubs?: number
+  /** Altitude, heat and travel, for the side not used to them. */
+  conditions?: { home?: Strain; away?: Strain }
 }
 
 /**

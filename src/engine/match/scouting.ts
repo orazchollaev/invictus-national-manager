@@ -216,6 +216,8 @@ export interface ScoutReport {
   /** How their way of playing meets yours, for and against them. */
   theirs: MatchupLine[]
   advice: Advice
+  /** Altitude, heat and travel at the ground, and whom they hurt. */
+  conditions?: { who: "you" | "them"; text: Msg }[]
 }
 
 /** The report on an opponent: their expected sheet against the tactics you would play. */

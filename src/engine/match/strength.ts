@@ -182,7 +182,8 @@ function homeLift(state: MatchState, s: Side): number {
   return (
     (s === "home" && setup.homeAdvantage ? (setup.homeBoost ?? HOME_BOOST) : 0) +
     (edge && edge.side === s ? edge.value : 0) +
-    (setup.hosts?.includes(s) ? HOST_BOOST : 0)
+    (setup.hosts?.includes(s) ? HOST_BOOST : 0) -
+    (setup.conditions?.[s]?.points ?? 0)
   )
 }
 

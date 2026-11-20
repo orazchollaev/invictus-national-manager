@@ -691,6 +691,12 @@ const engine: typeof en = {
     divided: "منقسم",
   },
   scout: {
+    conditions: {
+      altitude: "{city} على ارتفاع {m} م: سيتعب {team} أسرع في الهواء الخفيف.",
+      heat: "حر الصيف في {city}: {team} غير معتاد عليه وسيتعب أسرع.",
+      humid: "حر ورطوبة في {city}: سيشعر {team} بذلك في الأرجل.",
+      travel: "يقطع {team} {km} كم للوصول: إرهاق السفر يأخذ من حيويته.",
+    },
     trait: {
       attack: "ميّال للهجوم",
       cautious: "حذر",

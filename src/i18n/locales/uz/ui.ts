@@ -1569,6 +1569,7 @@ const uz: typeof en = {
       booked: "· ogohlantirilgan",
     },
     scout: {
+      conditions: "Sharoit",
       title: "Skautlik: {name}",
       watch: "E'tibor beriladigan o'yinchilar",
       meet: "Uslublaringiz qanday to'qnashadi",

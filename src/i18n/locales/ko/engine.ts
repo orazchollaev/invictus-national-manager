@@ -694,6 +694,12 @@ const engine: typeof en = {
     divided: "분열됨",
   },
   scout: {
+    conditions: {
+      altitude: "{city}은(는) 해발 {m}m: {team}은(는) 희박한 공기에 더 빨리 지친다.",
+      heat: "{city}의 여름 더위: {team}은(는) 익숙하지 않아 더 빨리 지친다.",
+      humid: "{city}의 더위와 습도: {team}은(는) 다리로 느낄 것이다.",
+      travel: "{team}은(는) {km}km를 날아왔다: 시차로 날카로움이 무뎌진다.",
+    },
     trait: {
       attack: "공격 지향",
       cautious: "신중함",

@@ -1548,6 +1548,7 @@ const ja: typeof en = {
       booked: "· 警告",
     },
     scout: {
+      conditions: "コンディション",
       title: "スカウティング: {name}",
       watch: "注目選手",
       meet: "スタイルの相性",

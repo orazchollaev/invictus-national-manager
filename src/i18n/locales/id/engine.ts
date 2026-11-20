@@ -698,6 +698,12 @@ const engine: typeof en = {
     divided: "Terpecah",
   },
   scout: {
+    conditions: {
+      altitude: "{city} berada {m} m di atas laut: {team} akan lebih cepat lelah di udara tipis.",
+      heat: "Panas musim panas di {city}: {team} tidak terbiasa dan akan lebih cepat lelah.",
+      humid: "Panas dan lembap di {city}: {team} akan merasakannya di kaki.",
+      travel: "{team} terbang {km} km ke sini: jet lag mengurangi kesegaran.",
+    },
     trait: {
       attack: "Berorientasi menyerang",
       cautious: "Hati-hati",

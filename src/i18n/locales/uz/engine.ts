@@ -700,6 +700,12 @@ const engine: typeof en = {
     divided: "Ikkiga bo'lingan",
   },
   scout: {
+    conditions: {
+      altitude: "{city} dengizdan {m} m balandda: {team} siyrak havoda tezroq charchaydi.",
+      heat: "{city}da yozgi jazirama: {team} bunga o‘rganmagan va tezroq charchaydi.",
+      humid: "{city}da issiq va nam havo: {team} buni oyoqlarida sezadi.",
+      travel: "{team} bu yerga {km} km uchib keladi: vaqt farqi tetiklikni oladi.",
+    },
     trait: {
       attack: "Hujumga yo'naltirilgan",
       cautious: "Ehtiyotkor",

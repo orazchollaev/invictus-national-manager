@@ -1561,6 +1561,7 @@ const ptBR: typeof en = {
       booked: "· amarelado",
     },
     scout: {
+      conditions: "Condições",
       title: "Observação: {name}",
       watch: "Jogadores a observar",
       meet: "Como os estilos se encontram",
