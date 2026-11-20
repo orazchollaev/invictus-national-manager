@@ -4,12 +4,14 @@ import { useRoute } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { AlertTriangle } from "@lucide/vue"
 import { useHaptic } from "@/composables/useHaptic"
+import { logError } from "@/lib/analytics"
 
 const { t } = useI18n()
 const haptic = useHaptic()
 const error = ref<Error | null>(null)
 
-onErrorCaptured((err) => {
+onErrorCaptured((err, _instance, info) => {
+  void logError(`boundary:${info}`, err)
   error.value = err instanceof Error ? err : new Error(String(err))
   console.error(err)
   haptic.error()

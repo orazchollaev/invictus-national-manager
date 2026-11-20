@@ -1,4 +1,4 @@
-import { createApp } from "vue"
+import { createApp, watch } from "vue"
 import { createPinia } from "pinia"
 import { createPersistedStatePlugin } from "pinia-plugin-persistedstate-2"
 
@@ -9,6 +9,7 @@ import { initPush } from "./composables/usePush"
 import { initAppOpenAd } from "./composables/useAppOpenAd"
 import { initAdClock } from "./lib/ads"
 import { idbStorage } from "./lib/idbStorage"
+import { initAnalytics, logError, logEvent, logScreen, setUserProperty } from "./lib/analytics"
 import { useSettingsStore } from "./modules/settings/store"
 
 import "@fontsource-variable/ibm-plex-sans"
@@ -30,6 +31,8 @@ pinia.use(createPersistedStatePlugin({ storage: idbStorage }))
 
 async function bootstrap() {
   const app = createApp(App)
+  // Errors outside any ErrorBoundary (setup, watchers, event handlers) still get counted.
+  app.config.errorHandler = (error, _instance, info) => void logError(`vue:${info}`, error)
   app.use(pinia)
   app.use(router)
   app.use(i18n)
@@ -42,10 +45,38 @@ async function bootstrap() {
 
   app.mount("#app")
 
+  void initAnalytics()
+  void logEvent("app_open")
+  // By route pattern: /player/:id is one screen, not one per player.
+  router.afterEach((to) => {
+    const pattern = to.matched[to.matched.length - 1]?.path ?? to.path
+    void logScreen(pattern)
+  })
+  // Who plays in which language, and how much help they take: splits every report.
+  watch(
+    () => settings.locale,
+    (v) => void setUserProperty("language", v),
+    { immediate: true }
+  )
+  watch(
+    () => settings.assistLevel,
+    (v) => void setUserProperty("assist_level", v),
+    {
+      immediate: true,
+    }
+  )
+
   void initPush()
   // No ad network loads at launch (see lib/ads.ts): only the clock starts.
   initAdClock()
   initAppOpenAd()
 }
 
-void bootstrap()
+window.addEventListener("unhandledrejection", (event) => {
+  void logError("unhandledrejection", event.reason)
+})
+window.addEventListener("error", (event) => {
+  void logError("window", event.error ?? event.message)
+})
+
+bootstrap().catch((error) => void logError("bootstrap", error))
