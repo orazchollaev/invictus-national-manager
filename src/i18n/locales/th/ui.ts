@@ -724,6 +724,12 @@ const th: typeof en = {
       tabAddress: "ที่อยู่",
       tabWallet: "กระเป๋า",
     },
+    otherApp: {
+      title: "แอปอื่นของเรา",
+      pitch: "สร้างและจำลองทัวร์นาเมนต์ฟุตบอลของคุณเอง",
+      get: "ดาวน์โหลด",
+      prompt: "ลองเล่น {name} ด้วย: สร้างและจำลองทัวร์นาเมนต์ฟุตบอลของคุณเอง ฟรีบน Google Play",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

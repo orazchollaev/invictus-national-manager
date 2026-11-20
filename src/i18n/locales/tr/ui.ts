@@ -733,6 +733,13 @@ const tr: typeof en = {
       tabAddress: "Adres",
       tabWallet: "Cüzdan",
     },
+    otherApp: {
+      title: "Diğer uygulamamız",
+      pitch: "Kendi futbol turnuvalarını oluştur ve simüle et.",
+      get: "İndir",
+      prompt:
+        "{name} uygulamasını da dene: kendi futbol turnuvalarını oluştur ve simüle et. Google Play'de ücretsiz.",
+    },
     openSource: "Açık kaynak",
     creditFaces: "Oyuncu yüzleri",
     disclaimer:

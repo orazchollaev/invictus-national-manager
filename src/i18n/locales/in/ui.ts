@@ -734,6 +734,13 @@ const hi: typeof en = {
       tabAddress: "पता",
       tabWallet: "वॉलेट",
     },
+    otherApp: {
+      title: "हमारा दूसरा ऐप",
+      pitch: "अपने खुद के फ़ुटबॉल टूर्नामेंट बनाएँ और सिम्युलेट करें।",
+      get: "डाउनलोड करें",
+      prompt:
+        "{name} भी आज़माएँ: अपने खुद के फ़ुटबॉल टूर्नामेंट बनाएँ और सिम्युलेट करें। Google Play पर मुफ़्त।",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

@@ -734,6 +734,13 @@ const pt: typeof en = {
       tabAddress: "Endereço",
       tabWallet: "Carteira",
     },
+    otherApp: {
+      title: "A nossa outra app",
+      pitch: "Cria e simula os teus próprios torneios de futebol.",
+      get: "Obter",
+      prompt:
+        "Experimenta também {name}: cria e simula os teus próprios torneios de futebol. Grátis no Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

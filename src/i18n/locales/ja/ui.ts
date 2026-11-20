@@ -726,6 +726,13 @@ const ja: typeof en = {
       tabAddress: "アドレス",
       tabWallet: "ウォレット",
     },
+    otherApp: {
+      title: "もうひとつのアプリ",
+      pitch: "自分だけのサッカー大会を作ってシミュレーションしよう。",
+      get: "入手",
+      prompt:
+        "{name} もお試しください。自分だけのサッカー大会を作ってシミュレーションできます。Google Play で無料。",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

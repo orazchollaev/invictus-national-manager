@@ -721,6 +721,12 @@ const ar: typeof en = {
       tabAddress: "العنوان",
       tabWallet: "المحفظة",
     },
+    otherApp: {
+      title: "تطبيقنا الآخر",
+      pitch: "أنشئ بطولات كرة القدم الخاصة بك وحاكِها.",
+      get: "حمّله",
+      prompt: "جرّب أيضًا {name}: أنشئ بطولات كرة القدم الخاصة بك وحاكِها. مجاني على Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

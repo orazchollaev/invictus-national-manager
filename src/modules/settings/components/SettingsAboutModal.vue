@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n"
-import { AppModal } from "@/components/ui"
+import { AppButton, AppModal } from "@/components/ui"
+import { openOtherApp } from "@/composables/useOtherApp"
+import { OTHER_APP } from "@/lib/otherApp"
 
 defineEmits<{ close: [] }>()
 
@@ -31,6 +33,20 @@ const CREDITS = [
         {{ t("app.name") }} {{ t("app.subtitle") }} {{ t("settings.aboutBy") }} ShiftFn Dev
       </h3>
       <span class="about-version">v{{ version }}</span>
+
+      <div class="about-section">
+        <span class="about-section-title">{{ t("settings.otherApp.title") }}</span>
+        <div class="other-app">
+          <img :src="OTHER_APP.icon" alt="" class="other-app-icon" />
+          <div class="other-app-text">
+            <strong>{{ OTHER_APP.name }}</strong>
+            <span>{{ t("settings.otherApp.pitch") }}</span>
+          </div>
+          <AppButton variant="filled" size="sm" @click="openOtherApp('about')">
+            {{ t("settings.otherApp.get") }}
+          </AppButton>
+        </div>
+      </div>
 
       <div class="about-section">
         <span class="about-section-title">{{ t("settings.openSource") }}</span>
@@ -98,6 +114,37 @@ const CREDITS = [
 }
 .about-section-title::after {
   content: ":";
+}
+
+.other-app {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: start;
+}
+.other-app-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+.other-app-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.other-app-text strong {
+  font-size: var(--fs-sm);
+}
+.other-app-text span {
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.other-app :deep(.btn) {
+  flex: none;
 }
 
 .about-credits {

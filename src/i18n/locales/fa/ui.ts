@@ -736,6 +736,13 @@ const fa: typeof en = {
       tabAddress: "آدرس",
       tabWallet: "کیف پول",
     },
+    otherApp: {
+      title: "برنامهٔ دیگر ما",
+      pitch: "تورنمنت‌های فوتبال خودت را بساز و شبیه‌سازی کن.",
+      get: "دریافت",
+      prompt:
+        "{name} را هم امتحان کن: تورنمنت‌های فوتبال خودت را بساز و شبیه‌سازی کن. رایگان در Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

@@ -738,6 +738,13 @@ const uz: typeof en = {
       tabAddress: "Manzil",
       tabWallet: "Hamyon",
     },
+    otherApp: {
+      title: "Boshqa ilovamiz",
+      pitch: "O'z futbol turnirlaringizni yarating va simulyatsiya qiling.",
+      get: "Yuklab olish",
+      prompt:
+        "{name} ilovasini ham sinab ko'ring: o'z futbol turnirlaringizni yarating va simulyatsiya qiling. Google Play'da bepul.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

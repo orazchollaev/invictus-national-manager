@@ -740,6 +740,13 @@ const nl: typeof en = {
       tabAddress: "Adres",
       tabWallet: "Wallet",
     },
+    otherApp: {
+      title: "Onze andere app",
+      pitch: "Maak en simuleer je eigen voetbaltoernooien.",
+      get: "Downloaden",
+      prompt:
+        "Probeer ook {name}: maak en simuleer je eigen voetbaltoernooien. Gratis op Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

@@ -735,6 +735,13 @@ const vi: typeof en = {
       tabAddress: "Địa chỉ",
       tabWallet: "Ví",
     },
+    otherApp: {
+      title: "Ứng dụng khác của chúng tôi",
+      pitch: "Tạo và mô phỏng các giải bóng đá của riêng bạn.",
+      get: "Tải về",
+      prompt:
+        "Hãy thử cả {name}: tạo và mô phỏng các giải bóng đá của riêng bạn. Miễn phí trên Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

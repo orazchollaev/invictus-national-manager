@@ -740,6 +740,13 @@ const fr: typeof en = {
       tabAddress: "Adresse",
       tabWallet: "Wallet",
     },
+    otherApp: {
+      title: "Notre autre app",
+      pitch: "Crée et simule tes propres tournois de football.",
+      get: "Obtenir",
+      prompt:
+        "Essaie aussi {name} : crée et simule tes propres tournois de football. Gratuit sur Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

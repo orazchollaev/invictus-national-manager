@@ -728,6 +728,13 @@ const ko: typeof en = {
       tabAddress: "주소",
       tabWallet: "지갑",
     },
+    otherApp: {
+      title: "다른 앱",
+      pitch: "나만의 축구 대회를 만들고 시뮬레이션하세요.",
+      get: "받기",
+      prompt:
+        "{name}도 사용해 보세요. 나만의 축구 대회를 만들고 시뮬레이션할 수 있어요. Google Play에서 무료.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

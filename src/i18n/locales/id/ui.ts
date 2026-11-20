@@ -734,6 +734,13 @@ const id: typeof en = {
       tabAddress: "Alamat",
       tabWallet: "Dompet",
     },
+    otherApp: {
+      title: "Aplikasi kami yang lain",
+      pitch: "Buat dan simulasikan turnamen sepak bolamu sendiri.",
+      get: "Unduh",
+      prompt:
+        "Coba juga {name}: buat dan simulasikan turnamen sepak bolamu sendiri. Gratis di Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

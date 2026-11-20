@@ -729,6 +729,13 @@ export default {
       tabAddress: "Address",
       tabWallet: "Wallet",
     },
+    otherApp: {
+      title: "Our other app",
+      pitch: "Create and simulate your own football tournaments.",
+      get: "Get it",
+      prompt:
+        "Also try {name}: create and simulate your own football tournaments. Free on Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:

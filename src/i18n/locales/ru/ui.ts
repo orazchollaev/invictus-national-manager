@@ -733,6 +733,13 @@ const ru: typeof en = {
       tabAddress: "Адрес",
       tabWallet: "Кошелёк",
     },
+    otherApp: {
+      title: "Наше другое приложение",
+      pitch: "Создавайте и симулируйте собственные футбольные турниры.",
+      get: "Скачать",
+      prompt:
+        "Попробуйте также {name}: создавайте и симулируйте собственные футбольные турниры. Бесплатно в Google Play.",
+    },
     openSource: "Open source",
     creditFaces: "Player faces",
     disclaimer:
