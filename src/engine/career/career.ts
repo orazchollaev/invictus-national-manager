@@ -54,6 +54,8 @@ export const CAREER_TUNING = {
   loweredReward: 0.5,
   lowerNeeds: 50,
   lowerCost: 6,
+  /** A contract runs at least this long: through the finals after next if need be. */
+  minContractDays: 540,
   /** Contract decision at the end of the finals it runs to. */
   renewAt: 55,
   extendAt: 35,
@@ -1060,8 +1062,9 @@ export function resign(world: World) {
 }
 
 /**
- * A contract runs to the end of the next major finals the nation can play in (at
- * least ten months away), or two years when there is none.
+ * A contract runs to the end of the next major finals the nation can still play in
+ * (at least `minContractDays` away, and not one already drawn without it), or two
+ * years when there is none.
  */
 export function setContract(world: World) {
   const c = world.state.career
@@ -1073,14 +1076,19 @@ export function setContract(world: World) {
     return
   }
   const def = world.def(me)
-  const earliest = addDays(world.state.date, 300)
+  const earliest = addDays(world.state.date, T.minContractDays)
+  const drawnWithout = (i: CompetitionInstance) => {
+    const teams = i.stages[0]?.groups?.flatMap((g) => g.teams)
+    return !!teams?.length && !teams.includes(me)
+  }
   const next = Object.values(world.state.competitions)
     .filter(
       (i) =>
         i.status !== "done" &&
         i.end >= earliest &&
         ((i.kind === "world-cup" && !def.nonFifa) ||
-          (i.kind === "continental" && i.confed === def.confed))
+          (i.kind === "continental" && i.confed === def.confed)) &&
+        !drawnWithout(i)
     )
     .sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0))[0]
   c.contractFor = next?.id

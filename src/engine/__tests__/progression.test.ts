@@ -572,6 +572,13 @@ describe("the contract", () => {
     expect(c.contractUntil).toBe(w.state.competitions[c.contractFor!].end)
   })
 
+  it("runs at least a year and a half, in Africa and the Americas too", () => {
+    for (const id of ["MAR", "SUR", "TUR"]) {
+      const c = newWorld(id).state.career
+      expect(c.contractUntil! >= addDays("2026-09-01", CAREER_TUNING.minContractDays)).toBe(true)
+    }
+  })
+
   it("is renewed, extended for a year or ended by the board's confidence", () => {
     const w = newWorld("TUR")
     const c = w.state.career
