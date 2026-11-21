@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.1](https://github.com/orazchollaev/invictus-national-manager/compare/v0.3.0...v0.3.1) (2026-11-21)
+
+### 🚀 New Features
+
+- **ads:** serve AdMob interstitial, app-open and rewarded units ([3f110a7](https://github.com/orazchollaev/invictus-national-manager/commit/3f110a7e8835d7e69c7080a694e369b6cb7530c3))
+- **settings:** add privacy choices button for ad consent ([d94431d](https://github.com/orazchollaev/invictus-national-manager/commit/d94431d378deb65dc11ec1a654d8b415c155b15e))
+
+### 🔧 Maintenance
+
+- bump gradle version ([8660b42](https://github.com/orazchollaev/invictus-national-manager/commit/8660b4284299b13cf834137b745148b8dcef0361))
+
 ## [0.3.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.2.0...v0.3.0) (2026-11-20)
 
 ### 🚀 New Features
