@@ -697,6 +697,7 @@ const es: typeof en = {
     moreOptions: "Más opciones",
     about: "Acerca de",
     aboutBy: "por",
+    privacyOptions: "Opciones de privacidad",
     winter: {
       label: "Efectos de invierno",
       desc: "Copos de nieve que caen y luces de Navidad en la barra de menú, hasta el 10 de enero",

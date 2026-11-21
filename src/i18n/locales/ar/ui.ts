@@ -687,6 +687,7 @@ const ar: typeof en = {
     moreOptions: "المزيد من الخيارات",
     about: "حول",
     aboutBy: "بواسطة",
+    privacyOptions: "خيارات الخصوصية",
     winter: {
       label: "تأثيرات الشتاء",
       desc: "ندف ثلج متساقطة وأضواء عيد الميلاد على شريط القوائم، حتى 10 يناير",

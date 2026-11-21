@@ -698,6 +698,7 @@ const de: typeof en = {
     moreOptions: "Weitere Optionen",
     about: "Über",
     aboutBy: "von",
+    privacyOptions: "Datenschutzoptionen",
     winter: {
       label: "Wintereffekte",
       desc: "Fallende Schneeflocken und Weihnachtslichter an der Menüleiste, bis zum 10. Januar",

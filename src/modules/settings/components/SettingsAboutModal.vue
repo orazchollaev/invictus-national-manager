@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n"
 import { AppButton, AppModal } from "@/components/ui"
 import { openOtherApp } from "@/composables/useOtherApp"
+import { privacyOptionsRequired, showPrivacyOptions } from "@/lib/admobProvider"
 import { OTHER_APP } from "@/lib/otherApp"
 
 defineEmits<{ close: [] }>()
@@ -61,6 +62,15 @@ const CREDITS = [
           </li>
         </ul>
       </div>
+
+      <AppButton
+        v-if="privacyOptionsRequired"
+        variant="text"
+        size="sm"
+        @click="showPrivacyOptions().catch(() => {})"
+      >
+        {{ t("settings.privacyOptions") }}
+      </AppButton>
 
       <p class="about-disclaimer">{{ t("settings.disclaimer") }}</p>
     </div>

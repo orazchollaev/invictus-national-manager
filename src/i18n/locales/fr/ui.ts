@@ -701,6 +701,7 @@ const fr: typeof en = {
     moreOptions: "Plus d'options",
     about: "À propos",
     aboutBy: "par",
+    privacyOptions: "Choix de confidentialité",
     winter: {
       label: "Effets d'hiver",
       desc: "Flocons qui tombent et guirlande de Noël sur la barre de menu, jusqu'au 10 janvier",

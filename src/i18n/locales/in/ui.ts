@@ -695,6 +695,7 @@ const hi: typeof en = {
     moreOptions: "और विकल्प",
     about: "के बारे में",
     aboutBy: "द्वारा",
+    privacyOptions: "गोपनीयता विकल्प",
     winter: {
       label: "सर्दियों के इफ़ेक्ट",
       desc: "गिरते बर्फ़ के फाहे और मेनू बार पर क्रिसमस लाइटें, 10 जनवरी तक",

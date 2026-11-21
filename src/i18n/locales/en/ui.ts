@@ -692,6 +692,7 @@ export default {
     moreOptions: "More options",
     about: "About",
     aboutBy: "by",
+    privacyOptions: "Privacy choices",
     winter: {
       label: "Winter effects",
       desc: "Falling snowflakes and Christmas lights on the menu bar, until 10 January",

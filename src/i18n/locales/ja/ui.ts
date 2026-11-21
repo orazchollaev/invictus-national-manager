@@ -689,6 +689,7 @@ const ja: typeof en = {
     moreOptions: "その他のオプション",
     about: "アプリについて",
     aboutBy: "開発:",
+    privacyOptions: "プライバシーの選択",
     winter: {
       label: "冬のエフェクト",
       desc: "舞い落ちる雪の結晶とメニューバーのクリスマスライト(1月10日まで)",

@@ -695,6 +695,7 @@ const tr: typeof en = {
     moreOptions: "Daha fazla seçenek",
     about: "Hakkında",
     aboutBy: "tarafından",
+    privacyOptions: "Gizlilik seçenekleri",
     winter: {
       label: "Kış efektleri",
       desc: "Yağan kar taneleri ve menü çubuğunda yılbaşı ışıkları, 10 Ocak'a kadar",

@@ -697,6 +697,7 @@ const id: typeof en = {
     moreOptions: "Opsi lainnya",
     about: "Tentang",
     aboutBy: "oleh",
+    privacyOptions: "Pilihan privasi",
     winter: {
       label: "Efek musim dingin",
       desc: "Kepingan salju turun dan lampu Natal di bilah menu, hingga 10 Januari",

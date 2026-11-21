@@ -699,6 +699,7 @@ const it: typeof en = {
     moreOptions: "Altre opzioni",
     about: "Informazioni",
     aboutBy: "di",
+    privacyOptions: "Scelte sulla privacy",
     winter: {
       label: "Effetti invernali",
       desc: "Fiocchi di neve che cadono e luci di Natale sulla barra del menu, fino al 10 gennaio",

@@ -699,6 +699,7 @@ const ptBR: typeof en = {
     moreOptions: "Mais opções",
     about: "Sobre",
     aboutBy: "por",
+    privacyOptions: "Opções de privacidade",
     winter: {
       label: "Efeitos de inverno",
       desc: "Flocos de neve caindo e luzes de Natal na barra de menu, até 10 de janeiro",

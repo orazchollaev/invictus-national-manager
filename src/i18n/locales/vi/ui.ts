@@ -699,6 +699,7 @@ const vi: typeof en = {
     moreOptions: "Tùy chọn khác",
     about: "Giới thiệu",
     aboutBy: "bởi",
+    privacyOptions: "Tùy chọn quyền riêng tư",
     winter: {
       label: "Hiệu ứng mùa đông",
       desc: "Bông tuyết rơi và đèn Giáng sinh trên thanh menu, đến ngày 10 tháng 1",

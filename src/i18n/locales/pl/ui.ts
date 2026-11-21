@@ -697,6 +697,7 @@ const pl: typeof en = {
     moreOptions: "Więcej opcji",
     about: "O aplikacji",
     aboutBy: "autor",
+    privacyOptions: "Ustawienia prywatności",
     winter: {
       label: "Efekty zimowe",
       desc: "Padające płatki śniegu i lampki choinkowe na pasku menu, do 10 stycznia",

@@ -701,6 +701,7 @@ const uz: typeof en = {
     moreOptions: "Boshqa sozlamalar",
     about: "Ilova haqida",
     aboutBy: "muallif",
+    privacyOptions: "Maxfiylik sozlamalari",
     winter: {
       label: "Qishki effektlar",
       desc: "Yog'ayotgan qor parchalari va menyu panelida yangi yil chiroqlari, 10-yanvargacha",

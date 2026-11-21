@@ -701,6 +701,7 @@ const nl: typeof en = {
     moreOptions: "Meer opties",
     about: "Over",
     aboutBy: "door",
+    privacyOptions: "Privacykeuzes",
     winter: {
       label: "Wintereffecten",
       desc: "Vallende sneeuwvlokken en kerstlichtjes op de menubalk, tot 10 januari",
