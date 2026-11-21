@@ -7,7 +7,7 @@ import App from "./App.vue"
 import i18n from "./i18n"
 import { initPush } from "./composables/usePush"
 import { initAppOpenAd } from "./composables/useAppOpenAd"
-import { initAdClock } from "./lib/ads"
+import { initAdClock, setAdProvider } from "./lib/ads"
 import { idbStorage } from "./lib/idbStorage"
 import { initAnalytics, logError, logEvent, logScreen, setUserProperty } from "./lib/analytics"
 import { useSettingsStore } from "./modules/settings/store"
@@ -67,7 +67,8 @@ async function bootstrap() {
   )
 
   void initPush()
-  // No ad network loads at launch (see lib/ads.ts): only the clock starts.
+  // AdMob is registered, not loaded: the SDK starts on the first ad that is due.
+  setAdProvider(() => import("./lib/admobProvider").then((m) => m.createAdMobProvider()))
   initAdClock()
   initAppOpenAd()
 }
