@@ -1605,6 +1605,8 @@ const de: typeof en = {
       momentsShort: "Szenen",
     },
     live: {
+      changes: "Wechsel vorgenommen: {n}",
+      reshuffled: "Positionen getauscht",
       rating: "Note",
       stamina: "Ausdauer",
       ratings: "Noten",
@@ -1668,6 +1670,29 @@ const de: typeof en = {
       myTeam: "Mein Team",
     },
     sub: {
+      title: "Wechsel",
+      windowsLeft: "Unterbrechungen übrig: {n}",
+      tapPitch:
+        "Tippe auf einen Spieler, um ihn auszuwechseln oder umzustellen, oder zieh ihn auf einen anderen.",
+      tapBench:
+        "Jetzt einen Ersatzspieler antippen, oder einen anderen Spieler zum Positionstausch.",
+      tapSwap: "Tippe auf einen anderen Spieler, um die Positionen zu tauschen.",
+      suggested: "Vorschläge des Stabs",
+      use: "Vormerken",
+      reason: {
+        injured: "Verletzt",
+        tired: "Lässt nach: {n}% Ausdauer",
+        booked: "Verwarnt und hitzköpfig: Rot droht",
+        poor: "Schwaches Spiel: Note {r}",
+      },
+      bench: "Ersatzbank",
+      noBench: "Niemand mehr auf der Bank.",
+      notAllowed: "Gerade kein Wechsel möglich. Umstellen kannst du trotzdem.",
+      undo: "Rückgängig",
+      moves: "Spieler auf neuer Position: {n}",
+      together: "Gemeinsame Wechsel kosten nur eine Unterbrechung.",
+      reset: "Zurücksetzen",
+      confirm: "Änderungen bestätigen",
       bookedShort: "Verwarnt",
       whoOn: "Wer kommt rein?",
       whoOff: "Wer geht raus?",

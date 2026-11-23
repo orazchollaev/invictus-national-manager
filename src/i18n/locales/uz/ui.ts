@@ -1602,6 +1602,8 @@ const uz: typeof en = {
       momentsShort: "Muhim",
     },
     live: {
+      changes: "Qilingan o'zgarishlar: {n}",
+      reshuffled: "Pozitsiyalar o'zgardi",
       rating: "Baho",
       stamina: "Chidamlilik",
       ratings: "Baholar",
@@ -1665,6 +1667,29 @@ const uz: typeof en = {
       myTeam: "Mening jamoam",
     },
     sub: {
+      title: "Almashtirishlar",
+      windowsLeft: "Qolgan to'xtashlar: {n}",
+      tapPitch:
+        "Almashtirish yoki joyini o'zgartirish uchun maydondagi o'yinchiga bosing yoki uni boshqasining ustiga torting.",
+      tapBench: "Endi zaxira o'yinchiga yoki o'rin almashtirish uchun boshqa o'yinchiga bosing.",
+      tapSwap: "O'rin almashtirish uchun boshqa o'yinchiga bosing.",
+      suggested: "Shtab takliflari",
+      use: "Qo'shish",
+      reason: {
+        injured: "Jarohatlangan",
+        tired: "Charchayapti: chidamlilik {n}%",
+        booked: "Sariq kartli va jahldor: qizil xavfi",
+        poor: "Yomon o'yin: baho {r}",
+      },
+      bench: "Zaxiradagilar",
+      noBench: "Zaxirada hech kim qolmadi.",
+      notAllowed:
+        "Hozir almashtirish mumkin emas. O'yinchilar joyini baribir o'zgartirishingiz mumkin.",
+      undo: "Bekor qilish",
+      moves: "Joyini o'zgartirayotganlar: {n}",
+      together: "Birga qilingan almashtirishlar bitta to'xtash hisoblanadi.",
+      reset: "Qaytarish",
+      confirm: "O'zgarishlarni tasdiqlash",
       bookedShort: "Sariq kartli",
       whoOn: "Kim maydonga tushadi?",
       whoOff: "Kim maydondan chiqadi?",

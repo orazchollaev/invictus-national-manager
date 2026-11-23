@@ -1603,6 +1603,8 @@ const fr: typeof en = {
       momentsShort: "Temps forts",
     },
     live: {
+      changes: "Changements effectués : {n}",
+      reshuffled: "Postes modifiés",
       rating: "Note",
       stamina: "Endurance",
       ratings: "Notes",
@@ -1666,6 +1668,29 @@ const fr: typeof en = {
       myTeam: "Mon équipe",
     },
     sub: {
+      title: "Remplacements",
+      windowsLeft: "Arrêts de jeu restants : {n}",
+      tapPitch:
+        "Touchez un joueur sur le terrain pour le remplacer ou le déplacer, ou faites-le glisser sur un autre.",
+      tapBench: "Touchez maintenant un remplaçant, ou un autre joueur pour échanger leurs postes.",
+      tapSwap: "Touchez un autre joueur pour échanger leurs postes.",
+      suggested: "Suggestions du staff",
+      use: "Ajouter",
+      reason: {
+        injured: "Blessé",
+        tired: "Fatigue : {n} % d'endurance",
+        booked: "Averti et sanguin : risque le rouge",
+        poor: "Match difficile : note {r}",
+      },
+      bench: "Remplaçants",
+      noBench: "Plus personne sur le banc.",
+      notAllowed:
+        "Aucun remplacement possible pour l'instant. Vous pouvez encore déplacer des joueurs.",
+      undo: "Annuler",
+      moves: "Joueurs qui changent de poste : {n}",
+      together: "Des changements faits ensemble ne comptent que pour un arrêt.",
+      reset: "Réinitialiser",
+      confirm: "Valider les changements",
       bookedShort: "Averti",
       whoOn: "Qui entre ?",
       whoOff: "Qui sort ?",

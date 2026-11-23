@@ -50,6 +50,7 @@ import {
   dismissInjury,
   liveRatings,
   playToEnd,
+  setSlot,
   setTactics,
   step,
   substitute,
@@ -69,6 +70,8 @@ import { surname } from "@/engine/players/ability"
 import type { Msg } from "@/engine/text"
 import { laneCounts } from "@/engine/match/lanes"
 import { FORMATIONS } from "@/engine/match/formations"
+import { WINDOWS } from "@/engine/match/changes"
+import type { Position } from "@/engine/types"
 import { dotsFor } from "@/modules/match/utils/shape"
 import { momentum, scoreAt } from "@/modules/match/utils/momentum"
 import type { Fixture } from "@/engine/competition/types"
@@ -464,11 +467,30 @@ async function quickResult() {
   if (await kickOff()) skipToEnd()
 }
 
-function doSub(outId: string, inId: string) {
-  if (!match.value || !mine.value) return
-  substitute(match.value, mine.value, outId, inId)
-  flash(t("match.live.subbed", { on: names.player(inId), off: names.player(outId) }), "plain")
+/** Make the changes queued in the substitutions sheet: the subs first, then every move. */
+function applyChanges(
+  subs: { outId: string; inId: string }[],
+  moves: { id: string; slot: Position }[]
+) {
+  const m = match.value
+  const s = mine.value
+  if (!m || !s) return
+  const made = subs.filter((x) => substitute(m, s, x.outId, x.inId))
+  const side = m[s]
+  for (const mv of moves) {
+    const p = side.pitch.find((x) => x.id === mv.id)
+    if (p && p.slot !== mv.slot) setSlot(m, s, mv.id, mv.slot)
+  }
+  if (made.length === 1)
+    flash(
+      t("match.live.subbed", { on: names.player(made[0].inId), off: names.player(made[0].outId) }),
+      "plain"
+    )
+  else if (made.length > 1) flash(t("match.live.changes", { n: made.length }), "plain")
+  else if (moves.length) flash(t("match.live.reshuffled"), "plain")
   showSubs.value = false
+  // An injured player left on is carrying on: the match stops asking about him.
+  if (forceOut.value && m.pendingInjuries.includes(forceOut.value)) dismissInjury(m, forceOut.value)
   forceOut.value = null
   refresh()
 }
@@ -699,6 +721,14 @@ const ratings = computed(() => (match.value ? liveRatings(match.value) : {}))
 const liveEvents = computed(() => (match.value ? match.value.events.slice() : []))
 
 const mySide = computed(() => (match.value && mine.value ? match.value[mine.value] : null))
+/** Stoppages left for changes while the ball is in play; null at a break, when changes are free. */
+const windowsLeft = computed(() => {
+  const m = match.value
+  const side = m && mine.value ? m[mine.value] : null
+  if (!m || !side) return null
+  const inPlay = ["first-half", "second-half", "et-first", "et-second"].includes(m.phase)
+  return inPlay ? Math.max(0, WINDOWS - side.windows) : null
+})
 /** On-pitch players placed in their formation roles (gaps where a man is missing). */
 const pitchSlots = computed(() => {
   // Read through `match`, not `mySide`: the side is the same object every tick, so a
@@ -995,13 +1025,18 @@ const pitchSlots = computed(() => {
     <SubSheet
       v-if="showSubs && mySide"
       :side="mySide"
+      :formation="mySide.tactics.formation"
+      :slots="pitchSlots"
+      :player="(id) => world.world?.state.players[id]"
       :name="(id) => names.player(id)"
       :max-subs="match.setup.maxSubs ?? 5"
       :allowed="canChange(match, mySide)"
+      :windows-left="windowsLeft"
+      :minute="match.minute"
       :force-out="forceOut"
       :ratings="ratings"
       @close="closeSubs"
-      @sub="doSub"
+      @apply="applyChanges"
     />
     <StatsSheet
       v-if="showStats && mySide"
