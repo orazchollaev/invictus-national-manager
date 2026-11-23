@@ -41,7 +41,7 @@ import { deriveSeed, makeRng, pick, shuffle, streamFor } from "../rng"
 import { playMatch, type MatchSetup } from "../match/engine"
 import type { MatchReport, SheetSlot, Side, Tactics, TeamSheet } from "../match/types"
 import { advise, scoutReport, type ScoutReport } from "../match/scouting"
-import { expectedResult, rankingUpdate } from "../ranking"
+import { expectedResult, rankingUpdate, rebalance } from "../ranking"
 import {
   aiMentality,
   aiTeamSheet,
@@ -1246,6 +1246,19 @@ export class World {
     }
   }
 
+  /** The FIFA table pulled back toward where it started (engine/ranking.ts). */
+  private rebalanceRanking() {
+    const ids = Object.keys(this.state.nations).filter((id) => {
+      const d = this.defs.get(id)
+      return d && !d.nonFifa
+    })
+    const now = rebalance(
+      ids.map((id) => this.state.nations[id].points),
+      ids.map((id) => this.def(id).points)
+    )
+    ids.forEach((id, i) => (this.state.nations[id].points = now[i]))
+  }
+
   /** Whether `p`'s suspension keeps him out of `f`. */
   suspendedFor(p: Player, f: Pick<Fixture, "compId">): boolean {
     if (!p.banned) return false
@@ -1652,6 +1665,7 @@ export class World {
   private seasonRollover() {
     const s = this.state
     coachesSeason(this)
+    this.rebalanceRanking()
     const season = yearOf(s.date)
     const me = this.userNation
     const rng = streamFor(s.seed, "season", season)

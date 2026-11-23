@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { deriveSeed, gauss, makeRng, pickWeighted, shuffle, clamp } from "../rng"
 import { addDays, daysBetween, formatDate, mondayOnOrAfter, yearOf } from "../calendar/dates"
 import { nextWindow, slots, window, windowAt, windowsForYear } from "../calendar/windows"
-import { expectedResult, rankingUpdate } from "../ranking"
+import { expectedResult, rankingUpdate, rebalance } from "../ranking"
 
 describe("rng", () => {
   it("repeats a stream for the same seed and differs for another", () => {
@@ -103,7 +103,7 @@ describe("FIFA ranking (SUM)", () => {
     expect(loser).toBe(1600)
   })
 
-  it("scores a shootout as 0.75 for the winner and 0.5 for the loser", () => {
+  it("scores a shootout as 0.75 for the winner and 0.25 for the loser", () => {
     const [h, a] = rankingUpdate(
       1500,
       1500,
@@ -112,6 +112,17 @@ describe("FIFA ranking (SUM)", () => {
       true
     )
     expect(h - 1500).toBeCloseTo(6.25)
-    expect(a).toBe(1500)
+    expect(a - 1500).toBeCloseTo(-6.25)
+  })
+
+  it("pulls an inflated, widened table back to the starting mean, keeping its order", () => {
+    const start = [1000, 1200, 1400, 1600, 1800]
+    const now = [1100, 1310, 1520, 1740, 1980]
+    const out = rebalance(now, start)
+    const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+    expect(mean(out)).toBeCloseTo(1400, 1)
+    expect(out[4] - out[0]).toBeLessThan(now[4] - now[0])
+    expect(out[4] - out[0]).toBeGreaterThanOrEqual((now[4] - now[0]) * 0.97 - 0.1)
+    expect([...out].sort((a, b) => a - b)).toEqual(out)
   })
 })

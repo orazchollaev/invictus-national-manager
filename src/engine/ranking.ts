@@ -3,9 +3,14 @@
  *
  *   P = P_before + I × (W − W_e),  W_e = 1 / (10^(−dr/600) + 1)
  *
- * I is the match importance; W is 1 for a win, 0.5 for a draw, 0 for a loss, and
- * 0.75 / 0.5 for winning / losing on penalties. A side knocked out of a final
- * tournament's knockout stage does not lose points.
+ * I is the match importance; W is 1 for a win, 0.5 for a draw, 0 for a loss. A side
+ * knocked out of a final tournament's knockout stage does not lose points.
+ *
+ * Two departures keep the table from drifting over decades. FIFA scores a shootout 0.75
+ * for the winner and 0.5 for the loser, which hands out points from nowhere; here the
+ * loser takes 0.25, so a shootout gives as much as it takes. And once a season the table
+ * is pulled back to the mean it started from, its spread kept near the starting one
+ * (`rebalance`): knockout defeats at finals cost nothing, so points would otherwise climb.
  */
 import type { Importance } from "./competition/types"
 
@@ -44,9 +49,9 @@ export function rankingUpdate(
   let wh: number
   if (result.home > result.away) wh = 1
   else if (result.home < result.away) wh = 0
-  else if (result.shootout) wh = result.shootout === "home" ? 0.75 : 0.5
+  else if (result.shootout) wh = result.shootout === "home" ? 0.75 : 0.25
   else wh = 0.5
-  const wa = result.shootout ? (result.shootout === "away" ? 0.75 : 0.5) : 1 - wh
+  const wa = 1 - wh
   const eh = expectedResult(home, away)
   let dh = I * (wh - eh)
   let da = I * (wa - (1 - eh))
@@ -60,4 +65,25 @@ export function rankingUpdate(
     da = Math.max(0, da)
   }
   return [Math.round((home + dh) * 100) / 100, Math.round((away + da) * 100) / 100]
+}
+
+const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length)
+const sdOf = (xs: number[], m: number) =>
+  Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, xs.length))
+
+/** Most a season's rebalance narrows the spread by. */
+const MAX_SQUEEZE = 0.03
+
+/**
+ * The season's points with their mean moved back to the starting table's (`start`) and,
+ * when they have spread wider than it, narrowed by at most 3%. Order never changes.
+ */
+export function rebalance(points: number[], start: number[]): number[] {
+  if (!points.length || !start.length) return points
+  const m = meanOf(points)
+  const m0 = meanOf(start)
+  const sd = sdOf(points, m)
+  const sd0 = sdOf(start, m0)
+  const k = sd > sd0 ? Math.max(1 - MAX_SQUEEZE, sd0 / sd) : 1
+  return points.map((p) => Math.round((m0 + (p - m) * k) * 100) / 100)
 }
