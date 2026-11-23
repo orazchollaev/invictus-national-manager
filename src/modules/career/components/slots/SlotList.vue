@@ -89,7 +89,11 @@ async function importSave(n: number) {
   if (!text) return
   working.value = true
   try {
-    if (!(await importSlot(n, text))) {
+    // The open game in that slot would write itself over the import on its next save.
+    const ok = await importSlot(n, text, async () => {
+      if (world.slot === n) await world.closeAndSettle()
+    })
+    if (!ok) {
       await showAlert(t("career.slots.importFailed"))
       return
     }

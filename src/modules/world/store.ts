@@ -810,6 +810,15 @@ export const useWorldStore = defineStore(
       touch()
     }
 
+    /**
+     * Close the game and wait out any save still being written, so nothing of it can
+     * land in its slot afterwards (an import over the open slot).
+     */
+    async function closeAndSettle() {
+      close()
+      await (queued ?? inFlight)?.catch(() => false)
+    }
+
     return {
       world,
       tick,
@@ -862,6 +871,7 @@ export const useWorldStore = defineStore(
       setBid,
       markRead,
       close,
+      closeAndSettle,
     }
   },
   {

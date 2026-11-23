@@ -251,8 +251,13 @@ export async function exportSlot(n: number): Promise<{ name: string; parts: stri
 /**
  * Write an exported save into slot n. False when the text is not one: checked for
  * the marker and the parts a world cannot do without, before anything is written.
+ * `beforeWrite` runs once the file has passed, before the slot is touched.
  */
-export async function importSlot(n: number, text: string): Promise<boolean> {
+export async function importSlot(
+  n: number,
+  text: string,
+  beforeWrite?: () => Promise<void>
+): Promise<boolean> {
   let file: ExportedSave
   try {
     file = JSON.parse(text) as ExportedSave
@@ -269,6 +274,7 @@ export async function importSlot(n: number, text: string): Promise<boolean> {
     typeof st.players !== "object"
   )
     return false
+  await beforeWrite?.()
   await set(dataKey(n), await pack(JSON.stringify(st)))
   await setSlotStatics(n, file.statics ?? null)
   await set(metaKey(n), { ...file.meta, slot: n, savedAt: Date.now() })
