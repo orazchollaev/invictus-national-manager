@@ -170,7 +170,7 @@ function place(i: number) {
         <PersonFace
           v-if="slots[i] && player(slots[i]!)"
           :player="player(slots[i]!)"
-          :size="36"
+          :size="compact ? 42 : 36"
           round
           class="slot-face"
         />
@@ -237,14 +237,18 @@ function place(i: number) {
   -webkit-user-select: none;
 }
 
-/* In a sheet the height leads and the width follows, so the field keeps its shape. */
+/* In a sheet: as wide as the sheet allows while the whole field still fits on screen,
+   with bigger tokens and names so each player is easy to read and tap. */
 .pitch--compact {
   align-self: center;
   flex-shrink: 0;
-  width: auto;
-  height: min(44dvh, 380px);
-  max-width: 100%;
+  width: min(100%, 440px, calc(60dvh * 68 / 88));
   max-height: none;
+}
+
+.pitch--compact .slot {
+  width: 76px;
+  gap: 2px;
 }
 
 .pitch-lines span {
@@ -339,8 +343,24 @@ function place(i: number) {
 }
 
 .pitch--compact .slot-dot--face {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
+}
+
+.pitch--compact .slot-value {
+  min-width: 26px;
+  font-size: var(--fs-sm);
+  line-height: 18px;
+}
+
+.pitch--compact .slot-name {
+  max-width: 76px;
+  font-size: var(--fs-sm);
+}
+
+.pitch--compact .slot-stamina {
+  width: 44px;
+  height: 5px;
 }
 
 /* Ability (or the live rating), top right of the token. */
