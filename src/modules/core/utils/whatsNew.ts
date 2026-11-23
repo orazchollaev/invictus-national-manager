@@ -9,7 +9,16 @@
 export const WHATS_NEW_RELEASE = "0.4"
 
 export type WhatsNewIcon =
-  "plans" | "opposition" | "moments" | "ratings" | "climate" | "cards" | "youth"
+  | "plans"
+  | "opposition"
+  | "moments"
+  | "ratings"
+  | "climate"
+  | "cards"
+  | "youth"
+  | "subs"
+  | "tactics"
+  | "callup"
 
 export interface WhatsNewItem {
   key: string
@@ -20,6 +29,9 @@ export interface WhatsNewItem {
 
 /** Newest first. */
 export const WHATS_NEW: readonly WhatsNewItem[] = [
+  { key: "subs", since: "0.4", icon: "subs" },
+  { key: "tactics", since: "0.4", icon: "tactics" },
+  { key: "callup", since: "0.4", icon: "callup" },
   { key: "youth", since: "0.4", icon: "youth" },
   { key: "bookings", since: "0.4", icon: "cards" },
   { key: "plans", since: "0.3", icon: "plans" },

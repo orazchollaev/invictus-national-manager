@@ -330,6 +330,18 @@ const pt: typeof en = {
       deskHint: "O que mudou desde a tua última versão. Dá uma vista de olhos.",
       title: "Novidades",
       items: {
+        subs: {
+          title: "Substituições no relvado",
+          body: "Toque em campo num jogador cansado ou amarelado e depois num suplente ou num colega para trocar. Junte várias mudanças para gastar uma só paragem, ou aceite as sugestões da sua equipa técnica.",
+        },
+        tactics: {
+          title: "Uma nova página de tática",
+          body: "Escolha o sistema pela sua forma, arraste jogadores em campo para os trocar, veja a força de cada setor e quem joga fora de posição, e reveja o onze da sua equipa técnica antes de o usar.",
+        },
+        callup: {
+          title: "Convocatórias mais inteligentes",
+          body: "Procure, ordene e filtre os jogadores, veja quantos tem em cada setor, compare até três jogadores, deixe a equipa técnica completar o resto e veja quem é novo desde a última convocatória.",
+        },
         youth: {
           title: "Torneios de formação",
           body: "Campeonatos continentais de formação e um Mundial de Sub-20 de dois em dois anos. Acompanhe os seus jovens em Competições → Formação e na sua secretária; os destaques aparecem entre as suas promessas.",
@@ -508,7 +520,7 @@ const pt: typeof en = {
         },
         tactics: {
           title: "Tática que conta",
-          body: "Em Elenco → Tática defina as instruções, dê ordens individuais aos jogadores e tenha os Planos B e C prontos. Antes do jogo, mande marcar individualmente ou pressionar um dos jogadores-chave do adversário. Durante o jogo, acompanhe as notas em direto, mude de plano e avance até ao intervalo, até ao fim ou só pelos lances importantes.",
+          body: "Em Elenco → Tática escolha o sistema pela sua forma e arraste jogadores em campo para os trocar. Defina o plano com e sem bola, dê ordens a jogadores concretos e tenha os planos B e C prontos. Antes de um jogo, mande marcar individualmente ou pressionar um jogador-chave do adversário. Durante o jogo, siga as notas em direto, mude de plano e salte para o intervalo, o fim ou só os momentos-chave.",
         },
         welcome: {
           title: "Bem-vindo, mister",
@@ -520,11 +532,11 @@ const pt: typeof en = {
         },
         callup: {
           title: "Escolha a convocatória",
-          body: "Dez dias antes de cada janela internacional convoca entre 23 e 26 jogadores. Sugerir monta um grupo equilibrado; lesionados e jogadores que o clube não liberta não podem vir.",
+          body: "Dez dias antes de cada janela internacional convoca entre 23 e 26 jogadores. Procure, ordene e filtre os jogadores, compare-os e acompanhe a barra que mostra quantos tem em cada setor. A equipa técnica pode completar o resto; os lesionados e quem o clube não liberta não podem vir.",
         },
         match: {
           title: "Dia de jogo",
-          body: "Defina o onze e a tática em Elenco → Tática. Veja o jogo em direto, mude ao intervalo ou fique com o resultado rápido.",
+          body: "Defina o onze e a tática em Elenco → Tática. Veja o jogo em direto e faça mudanças no relvado: toque num jogador e depois num suplente ou num colega. A sua equipa técnica também sugere mudanças. Ou fique com o resultado rápido.",
         },
         desk: {
           title: "Entre jogos",

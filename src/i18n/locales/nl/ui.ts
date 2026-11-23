@@ -333,6 +333,18 @@ const nl: typeof en = {
       deskHint: "Wat er sinds je vorige versie is veranderd. Neem een kijkje.",
       title: "Wat is er nieuw",
       items: {
+        subs: {
+          title: "Wissels op het veld",
+          body: "Tik op het veld op een vermoeide of geboekte speler en dan op een wissel of een ploeggenoot om mee te ruilen. Zet meerdere wissels klaar zodat ze één onderbreking kosten, of volg de voorstellen van je staf.",
+        },
+        tactics: {
+          title: "Een nieuwe tactiekpagina",
+          body: "Kies een formatie aan haar vorm, sleep spelers op het veld om ze te ruilen, zie de kracht van elke linie en wie buiten zijn positie speelt, en bekijk het elftal van je staf voordat je het gebruikt.",
+        },
+        callup: {
+          title: "Slimmere selecties",
+          body: "Zoek, sorteer en filter spelers, zie hoe diep elke linie bezet is, vergelijk tot drie spelers, laat de staf de rest aanvullen en zie wie er nieuw is sinds je vorige selectie.",
+        },
         youth: {
           title: "Jeugdtoernooien",
           body: "Continentale jeugdkampioenschappen en om de twee jaar een WK onder 20. Volg je talenten onder Competities → Jeugd en op je bureau; de uitblinkers staan tussen je talenten.",
@@ -512,7 +524,7 @@ const nl: typeof en = {
         },
         tactics: {
           title: "Tactiek die ertoe doet",
-          body: "Onder Selectie → Tactiek stel je je instructies in, geef je losse spelers opdrachten en houd je Plan B en C achter de hand. Laat voor een wedstrijd een sleutelspeler van de tegenstander mandekken of vroeg storen. Volg tijdens de wedstrijd de live cijfers, wissel van plan en spring naar de rust, het eindsignaal of alleen de hoogtepunten.",
+          body: "Onder Selectie → Tactiek kies je een formatie aan haar vorm en sleep je spelers op het veld om ze te ruilen. Stel je plan in bij balbezit en balverlies, geef losse spelers opdrachten en houd Plan B en C klaar. Laat voor een wedstrijd een sleutelspeler van de tegenstander mandekken of vroeg storen. Volg tijdens de wedstrijd de live cijfers, wissel van plan en spring naar de rust, het einde of alleen de belangrijke momenten.",
         },
         welcome: {
           title: "Welkom, trainer",
@@ -524,11 +536,11 @@ const nl: typeof en = {
         },
         callup: {
           title: "Kies je selectie",
-          body: "Tien dagen voor elke interlandperiode roep je 23 tot 26 spelers op. Voorstel stelt een evenwichtige selectie samen; geblesseerden en spelers die hun club niet vrijgeeft kunnen niet komen.",
+          body: "Tien dagen voor elke interlandperiode roep je 23 tot 26 spelers op. Zoek, sorteer en filter spelers, vergelijk ze en let op de balk die laat zien hoe elke linie bezet is. De staf kan de rest aanvullen; geblesseerden en spelers die hun club niet afstaat kunnen niet komen.",
         },
         match: {
           title: "Wedstrijddag",
-          body: "Stel je elftal en tactiek in bij Selectie → Tactiek. Volg de wedstrijd live, wissel in de rust of neem de snelle uitslag.",
+          body: "Stel je elftal en tactiek in onder Selectie → Tactiek. Volg de wedstrijd live en wissel direct op het veld: tik op een speler en dan op een wissel of ploeggenoot. Je staf stelt ook wissels voor. Of neem de snelle uitslag.",
         },
         desk: {
           title: "Tussen de wedstrijden",

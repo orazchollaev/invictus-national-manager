@@ -332,6 +332,18 @@ const it: typeof en = {
       deskHint: "Cosa è cambiato dalla tua ultima versione. Dai un'occhiata.",
       title: "Novità",
       items: {
+        subs: {
+          title: "Sostituzioni in campo",
+          body: "Tocca in campo un giocatore stanco o ammonito, poi una riserva o un compagno da scambiare. Metti in fila più cambi perché usino una sola interruzione, o segui i consigli del tuo staff.",
+        },
+        tactics: {
+          title: "Una nuova pagina tattica",
+          body: "Scegli il modulo dalla sua forma, trascina i giocatori in campo per scambiarli, guarda la forza di ogni reparto e chi gioca fuori ruolo, e controlla l'undici del tuo staff prima di usarlo.",
+        },
+        callup: {
+          title: "Convocazioni più furbe",
+          body: "Cerca, ordina e filtra i giocatori, guarda quanti ne hai per reparto, confronta fino a tre giocatori, lascia che lo staff completi il resto e vedi chi è nuovo rispetto all'ultima lista.",
+        },
         youth: {
           title: "Tornei giovanili",
           body: "Campionati continentali giovanili e un Mondiale Under 20 ogni due anni. Segui i tuoi giovani in Competizioni → Giovanili e sulla tua scrivania; i migliori compaiono tra i tuoi talenti.",
@@ -510,7 +522,7 @@ const it: typeof en = {
         },
         tactics: {
           title: "Una tattica che conta",
-          body: "In Rosa → Tattica imposta le tue istruzioni, dai ordini ai singoli giocatori e tieni pronti i Piani B e C. Prima della partita, fai marcare a uomo o pressare uno degli uomini chiave avversari. Durante la gara, segui i voti in diretta, cambia piano e salta all'intervallo, al fischio finale o solo ai momenti chiave.",
+          body: "In Rosa → Tattica scegli il modulo dalla sua forma e trascina i giocatori in campo per scambiarli. Imposta il piano con e senza palla, dai istruzioni ai singoli e tieni pronti i piani B e C. Prima di una partita, fai marcare a uomo o pressare un uomo chiave avversario. Durante la gara segui i voti in diretta, cambia piano e salta all'intervallo, alla fine o ai soli momenti chiave.",
         },
         welcome: {
           title: "Benvenuto, mister",
@@ -522,11 +534,11 @@ const it: typeof en = {
         },
         callup: {
           title: "Scegli i convocati",
-          body: "Dieci giorni prima di ogni finestra internazionale convochi da 23 a 26 giocatori. Suggerisci compone una rosa equilibrata; infortunati e giocatori non liberati dal club non possono venire.",
+          body: "Dieci giorni prima di ogni finestra internazionale convochi da 23 a 26 giocatori. Cerca, ordina e filtra i giocatori, confrontali e tieni d'occhio la barra che mostra quanti ne hai per reparto. Lo staff può completare il resto; gli infortunati e chi non viene liberato dal club non possono venire.",
         },
         match: {
           title: "Giorno di partita",
-          body: "Imposta undici e tattica in Rosa → Tattica. Segui la partita dal vivo, cambia qualcosa all’intervallo o prendi il risultato rapido.",
+          body: "Imposta undici e tattica in Rosa → Tattica. Segui la partita in diretta e fai i cambi in campo: tocca un giocatore, poi una riserva o un compagno. Anche il tuo staff suggerisce cambi. Oppure prendi il risultato rapido.",
         },
         desk: {
           title: "Tra una partita e l'altra",

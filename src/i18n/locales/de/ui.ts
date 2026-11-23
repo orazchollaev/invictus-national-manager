@@ -330,6 +330,18 @@ const de: typeof en = {
       deskHint: "Was sich seit deiner letzten Version geändert hat. Schau mal rein.",
       title: "Neuigkeiten",
       items: {
+        subs: {
+          title: "Wechsel auf dem Platz",
+          body: "Tippe auf einen müden oder verwarnten Spieler auf dem Platz, dann auf einen Ersatzspieler oder einen Mitspieler zum Tauschen. Merke mehrere Wechsel vor, damit sie nur eine Unterbrechung kosten, oder nimm die Vorschläge deines Stabs.",
+        },
+        tactics: {
+          title: "Neue Taktikseite",
+          body: "Wähle die Formation nach ihrer Form, zieh Spieler auf dem Platz zum Tauschen, sieh die Stärke jedes Mannschaftsteils und wer fremd spielt, und prüfe die Elf deines Stabs, bevor du sie übernimmst.",
+        },
+        callup: {
+          title: "Klügere Nominierungen",
+          body: "Suche, sortiere und filtere den Pool, sieh die Besetzung jedes Mannschaftsteils, vergleiche bis zu drei Spieler, lass den Stab den Rest auffüllen und sieh, wer seit dem letzten Kader neu ist.",
+        },
         youth: {
           title: "Nachwuchsturniere",
           body: "Kontinentale Nachwuchsmeisterschaften und alle zwei Jahre eine U-20-WM. Verfolge deine Talente unter Wettbewerbe → Nachwuchs und auf deinem Schreibtisch; die Besten erscheinen bei deinen Talenten.",
@@ -509,7 +521,7 @@ const de: typeof en = {
         },
         tactics: {
           title: "Taktik, die zählt",
-          body: "Unter Kader → Taktik legst du deine Vorgaben fest, gibst einzelnen Spielern Anweisungen und hältst Plan B und C bereit. Lass vor dem Spiel einen Schlüsselspieler des Gegners in Manndeckung nehmen oder früh attackieren. Im Spiel verfolgst du die Live-Noten, wechselst den Plan und springst zur Halbzeit, zum Abpfiff oder nur zu den Schlüsselszenen.",
+          body: "Unter Kader → Taktik wählst du die Formation nach ihrer Form und ziehst Spieler auf dem Platz, um sie zu tauschen. Leg deinen Plan mit und gegen den Ball fest, gib einzelnen Spielern Anweisungen und halte Plan B und C bereit. Lass vor einem Spiel einen Schlüsselspieler des Gegners manndecken oder früh stören. Im Spiel verfolgst du die Live-Noten, wechselst den Plan und springst zur Halbzeit, zum Ende oder nur zu den entscheidenden Szenen.",
         },
         welcome: {
           title: "Willkommen, Trainer",
@@ -521,11 +533,11 @@ const de: typeof en = {
         },
         callup: {
           title: "Stelle deinen Kader auf",
-          body: "Zehn Tage vor jedem Länderspielfenster nominierst du 23 bis 26 Spieler. Vorschlag stellt einen ausgewogenen Kader zusammen; Verletzte und Spieler, die ihr Verein nicht abstellt, können nicht kommen.",
+          body: "Zehn Tage vor jedem Länderspielfenster nominierst du 23 bis 26 Spieler. Suche, sortiere und filtere den Pool, vergleiche Spieler und behalte die Leiste im Blick, die zeigt, wie jeder Mannschaftsteil besetzt ist. Den Rest kann dein Stab auffüllen; Verletzte und Spieler, die ihr Verein nicht abstellt, können nicht kommen.",
         },
         match: {
           title: "Spieltag",
-          body: "Lege Startelf und Taktik unter Kader → Taktik fest. Verfolge das Spiel live, ändere zur Pause etwas oder nimm das schnelle Ergebnis.",
+          body: "Stell deine Elf und Taktik unter Kader → Taktik ein. Verfolge das Spiel live und wechsle direkt auf dem Platz: Tippe auf einen Spieler, dann auf einen Ersatzspieler oder Mitspieler. Auch dein Stab schlägt Wechsel vor. Oder nimm das schnelle Ergebnis.",
         },
         desk: {
           title: "Zwischen den Spielen",

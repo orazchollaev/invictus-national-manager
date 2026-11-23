@@ -335,6 +335,18 @@ const uz: typeof en = {
       deskHint: "Oxirgi versiyangizdan beri nima o'zgardi. Ko'zdan kechiring.",
       title: "Yangiliklar",
       items: {
+        subs: {
+          title: "Maydonda almashtirish",
+          body: "Maydonda charchagan yoki sariq kartochka olgan o'yinchiga, so'ng zaxiradagi yoki o'rin almashtiradigan jamoadoshiga bosing. Bir nechta almashtirishni birga qilib bitta to'xtash sarflang yoki shtab takliflarini qabul qiling.",
+        },
+        tactics: {
+          title: "Yangi taktika sahifasi",
+          body: "Sxemani shakliga qarab tanlang, o'rin almashtirish uchun o'yinchilarni maydonda torting, har bir chiziq kuchini va kim pozitsiyasidan tashqarida o'ynayotganini ko'ring, shtab tarkibini ishlatishdan oldin ko'rib chiqing.",
+        },
+        callup: {
+          title: "Aqlliroq chaqiruv",
+          body: "O'yinchilarni qidiring, saralang va filtrlang, har bir chiziq qanchalik to'lganini ko'ring, uchtagacha o'yinchini solishtiring, qolganini shtabga to'ldiring va oldingi tarkibdan beri kim yangiligini ko'ring.",
+        },
         youth: {
           title: "Yoshlar turnirlari",
           body: "Qit'a yoshlar chempionatlari va har ikki yilda U-20 Jahon chempionati. Yoshlaringizni Musobaqalar → Yoshlar bo'limida va stolingizda kuzating; ajralib turganlari istiqbolli o'yinchilar orasida chiqadi.",
@@ -512,7 +524,7 @@ const uz: typeof en = {
         },
         tactics: {
           title: "Taktika hal qiladi",
-          body: "Tarkib → Taktika bo'limida ko'rsatmalarni belgilang, alohida o'yinchilarga topshiriq bering va B hamda C rejalarni tayyor tuting. O'yindan oldin raqibning asosiy o'yinchilaridan biriga shaxsiy vasiylik yoki bosim belgilang. O'yin davomida jonli baholarni kuzating, rejalarni almashtiring va tanaffusgacha, o'yin yakunigacha yoki faqat muhim lahzalarga o'tkazib yuboring.",
+          body: "Tarkib → Taktika bo'limida sxemani shakliga qarab tanlang va o'rin almashtirish uchun o'yinchilarni maydonda torting. To'p bilan va to'psiz rejangizni belgilang, alohida o'yinchilarga ko'rsatma bering va B hamda C rejalarini tayyor tuting. O'yindan oldin raqibning asosiy o'yinchisini shaxsan qo'riqlash yoki bosim ostiga olishni buyuring. O'yin davomida jonli baholarni kuzating, rejani almashtiring va tanaffusga, o'yin oxiriga yoki faqat muhim lahzalarga o'ting.",
         },
         welcome: {
           title: "Xush kelibsiz, murabbiy",
@@ -524,11 +536,11 @@ const uz: typeof en = {
         },
         callup: {
           title: "Tarkibni tuzing",
-          body: "Har bir xalqaro tanaffusdan o‘n kun oldin 23 dan 26 gacha o‘yinchi chaqirasiz. Taklif qilish muvozanatli tarkib tuzadi; jarohatlanganlar va klubi ruxsat bermaganlar kela olmaydi.",
+          body: "Har bir xalqaro oynadan o'n kun oldin 23 dan 26 gacha o'yinchi chaqirasiz. O'yinchilarni qidiring, saralang va filtrlang, solishtiring va har bir chiziq qanchalik to'lganini ko'rsatadigan chiziqni kuzating. Qolganini shtab to'ldira oladi; jarohatlanganlar va klubi qo'yib yubormaganlar kela olmaydi.",
         },
         match: {
           title: "O‘yin kuni",
-          body: "Asosiy tarkib va taktikani Tarkib → Taktika bo‘limida belgilang. O‘yinni jonli kuzating, tanaffusda o‘zgartiring yoki tezkor natijani oling.",
+          body: "Asosiy tarkib va taktikani Tarkib → Taktika bo'limida belgilang. O'yinni jonli tomosha qiling va almashtirishlarni maydonda qiling: o'yinchiga, so'ng zaxiradagi yoki jamoadoshiga bosing. Shtabingiz ham almashtirish taklif qiladi. Yoki tezkor natijani oling.",
         },
         desk: {
           title: "O‘yinlar oralig‘ida",

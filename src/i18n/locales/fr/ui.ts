@@ -332,6 +332,18 @@ const fr: typeof en = {
       deskHint: "Ce qui a changé depuis votre dernière version. Jetez un œil.",
       title: "Nouveautés",
       items: {
+        subs: {
+          title: "Remplacements sur le terrain",
+          body: "Touchez sur le terrain un joueur fatigué ou averti, puis un remplaçant ou un coéquipier pour les échanger. Regroupez plusieurs changements pour n'utiliser qu'un arrêt, ou suivez les suggestions de votre staff.",
+        },
+        tactics: {
+          title: "Une nouvelle page tactique",
+          body: "Choisissez un système à sa forme, faites glisser les joueurs sur le terrain pour les échanger, voyez la force de chaque ligne et qui joue hors poste, et examinez le onze de votre staff avant de le prendre.",
+        },
+        callup: {
+          title: "Des convocations plus malignes",
+          body: "Cherchez, triez et filtrez les joueurs, voyez la profondeur de chaque ligne, comparez jusqu'à trois joueurs, laissez le staff compléter le reste et voyez qui est nouveau depuis votre dernière liste.",
+        },
         youth: {
           title: "Tournois de jeunes",
           body: "Championnats continentaux de jeunes et Coupe du monde U20 tous les deux ans. Suis tes jeunes dans Compétitions → Jeunes et sur ton bureau ; leurs révélations apparaissent parmi tes espoirs.",
@@ -512,7 +524,7 @@ const fr: typeof en = {
         },
         tactics: {
           title: "Une tactique qui compte",
-          body: "Dans Effectif → Tactique, fixez vos consignes, donnez des ordres individuels et gardez les plans B et C sous la main. Avant un match, faites marquer individuellement ou presser l'un des joueurs clés adverses. Pendant le match, suivez les notes en direct, changez de plan et passez directement à la mi-temps, à la fin du match ou aux seuls temps forts.",
+          body: "Dans Effectif → Tactique, choisissez un système à sa forme et faites glisser les joueurs sur le terrain pour les échanger. Réglez votre plan avec et sans le ballon, donnez des consignes à certains joueurs et gardez les plans B et C prêts. Avant un match, faites marquer à la culotte ou presser un joueur clé adverse. Pendant le match, suivez les notes en direct, changez de plan et passez à la mi-temps, à la fin ou aux seuls moments forts.",
         },
         welcome: {
           title: "Bienvenue, coach",
@@ -524,11 +536,11 @@ const fr: typeof en = {
         },
         callup: {
           title: "Convoquez votre groupe",
-          body: "Dix jours avant chaque fenêtre internationale, vous convoquez 23 à 26 joueurs. Suggérer compose un groupe équilibré ; les blessés et ceux que leur club ne libère pas ne peuvent pas venir.",
+          body: "Dix jours avant chaque fenêtre internationale, vous convoquez 23 à 26 joueurs. Cherchez, triez et filtrez les joueurs, comparez-les et surveillez la barre qui montre la profondeur de chaque ligne. Le staff peut compléter le reste ; les blessés et ceux que leur club ne libère pas ne peuvent pas venir.",
         },
         match: {
           title: "Jour de match",
-          body: "Réglez votre onze et votre tactique dans Effectif → Tactique. Suivez le match en direct, changez des choses à la mi-temps ou prenez le résultat rapide.",
+          body: "Réglez votre onze et votre tactique dans Effectif → Tactique. Suivez le match en direct et faites vos changements sur le terrain : touchez un joueur, puis un remplaçant ou un coéquipier. Votre staff propose aussi des changements. Ou prenez le résultat rapide.",
         },
         desk: {
           title: "Entre les matchs",

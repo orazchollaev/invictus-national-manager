@@ -330,6 +330,18 @@ const es: typeof en = {
       deskHint: "Lo que ha cambiado desde tu última versión. Échale un vistazo.",
       title: "Novedades",
       items: {
+        subs: {
+          title: "Cambios sobre el campo",
+          body: "Toca en el campo a un jugador cansado o amonestado y luego a un suplente o a un compañero para intercambiarlos. Junta varios cambios para gastar una sola parada, o acepta las sugerencias de tu cuerpo técnico.",
+        },
+        tactics: {
+          title: "Nueva página de táctica",
+          body: "Elige la formación por su forma, arrastra jugadores en el campo para intercambiarlos, mira la fuerza de cada línea y quién juega fuera de posición, y revisa el once de tu cuerpo técnico antes de usarlo.",
+        },
+        callup: {
+          title: "Convocatorias más inteligentes",
+          body: "Busca, ordena y filtra a los jugadores, mira cuántos tienes por línea, compara hasta tres jugadores, deja que el cuerpo técnico complete el resto y ve quién es nuevo desde la última lista.",
+        },
         youth: {
           title: "Torneos juveniles",
           body: "Campeonatos continentales juveniles y un Mundial Sub-20 cada dos años. Sigue a tus jóvenes en Competiciones → Juveniles y en tu escritorio; los destacados aparecen entre tus promesas.",
@@ -508,7 +520,7 @@ const es: typeof en = {
         },
         tactics: {
           title: "Tácticas que cuentan",
-          body: "En Plantilla → Tácticas define tus instrucciones, da órdenes a jugadores concretos y ten listos los planes B y C. Antes de un partido, marca individualmente o presiona a uno de los hombres clave del rival. Durante el partido, sigue las notas en directo, cambia de plan y salta al descanso, al final o solo a las jugadas clave.",
+          body: "En Plantilla → Tácticas elige la formación por su forma y arrastra jugadores en el campo para intercambiarlos. Define tu plan con y sin balón, da órdenes a jugadores concretos y ten listos los planes B y C. Antes del partido, ordena marcar al hombre o presionar a una figura del rival. Durante el partido, sigue las notas en directo, cambia de plan y salta al descanso, al final o solo a los momentos clave.",
         },
         welcome: {
           title: "Bienvenido, míster",
@@ -520,11 +532,11 @@ const es: typeof en = {
         },
         callup: {
           title: "Elige tu convocatoria",
-          body: "Diez días antes de cada ventana internacional convocas de 23 a 26 jugadores. Sugerir arma una lista equilibrada; los lesionados y los que su club no cede no pueden venir.",
+          body: "Diez días antes de cada ventana internacional convocas de 23 a 26 jugadores. Busca, ordena y filtra a los jugadores, compáralos y vigila la barra que muestra cuántos tienes por línea. El cuerpo técnico puede completar el resto; los lesionados y aquellos cuyos clubes no los ceden no pueden venir.",
         },
         match: {
           title: "Día de partido",
-          body: "Define tu once y tu táctica en Plantilla → Tácticas. Mira el partido en directo, haz cambios en el descanso o toma el resultado rápido.",
+          body: "Prepara tu once y tu táctica en Plantilla → Tácticas. Sigue el partido en directo y haz cambios sobre el campo: toca a un jugador y luego a un suplente o a un compañero. Tu cuerpo técnico también sugiere cambios. O toma el resultado rápido.",
         },
         desk: {
           title: "Entre partidos",

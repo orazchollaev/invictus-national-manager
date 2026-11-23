@@ -333,6 +333,18 @@ const vi: typeof en = {
       deskHint: "Những thay đổi kể từ phiên bản trước của bạn. Hãy xem qua.",
       title: "Có gì mới",
       items: {
+        subs: {
+          title: "Thay người ngay trên sân",
+          body: "Chạm vào cầu thủ mệt hoặc đã nhận thẻ vàng trên sân, rồi chạm vào cầu thủ dự bị hay đồng đội để đổi. Gộp nhiều thay đổi để chỉ tốn một lần dừng, hoặc làm theo gợi ý của ban huấn luyện.",
+        },
+        tactics: {
+          title: "Trang chiến thuật mới",
+          body: "Chọn sơ đồ theo hình dạng, kéo cầu thủ trên sân để đổi chỗ, xem sức mạnh từng tuyến và ai đá trái sở trường, và xem trước đội hình ban huấn luyện chọn trước khi dùng.",
+        },
+        callup: {
+          title: "Triệu tập thông minh hơn",
+          body: "Tìm, sắp xếp và lọc cầu thủ, xem độ dày từng tuyến, so sánh tối đa ba cầu thủ, để ban huấn luyện điền phần còn lại và xem ai là gương mặt mới so với lần trước.",
+        },
         youth: {
           title: "Giải trẻ",
           body: "Các giải trẻ châu lục và U20 World Cup hai năm một lần. Theo dõi cầu thủ trẻ ở Giải đấu → Giải trẻ và trên bàn của bạn; gương mặt nổi bật xuất hiện trong danh sách cầu thủ triển vọng.",
@@ -510,7 +522,7 @@ const vi: typeof en = {
         },
         tactics: {
           title: "Chiến thuật quyết định",
-          body: "Ở Đội hình → Chiến thuật, đặt chỉ đạo chung, giao nhiệm vụ cho từng cầu thủ và chuẩn bị sẵn Phương án B và C. Trước trận, cho người kèm hoặc áp sát một cầu thủ chủ chốt của đối thủ. Trong trận, theo dõi điểm số trực tiếp, đổi phương án và tua đến giờ nghỉ, hết trận hoặc chỉ các tình huống quan trọng.",
+          body: "Ở Đội hình → Chiến thuật, chọn sơ đồ theo hình dạng và kéo cầu thủ trên sân để đổi chỗ. Đặt kế hoạch khi có bóng và khi mất bóng, chỉ đạo riêng từng cầu thủ và chuẩn bị sẵn kế hoạch B và C. Trước trận, cho người kèm chặt hoặc áp sát một trụ cột của đối thủ. Trong trận, theo dõi điểm trực tiếp, đổi kế hoạch và tua tới giờ nghỉ, hết trận hoặc chỉ những khoảnh khắc quan trọng.",
         },
         welcome: {
           title: "Chào mừng HLV",
@@ -522,11 +534,11 @@ const vi: typeof en = {
         },
         callup: {
           title: "Chọn đội hình triệu tập",
-          body: "Mười ngày trước mỗi đợt FIFA Days bạn triệu tập 23 đến 26 cầu thủ. Gợi ý sẽ chọn giúp một đội cân bằng; cầu thủ chấn thương và người CLB không nhả không thể lên tuyển.",
+          body: "Mười ngày trước mỗi đợt tập trung quốc tế, bạn triệu tập từ 23 đến 26 cầu thủ. Tìm, sắp xếp và lọc cầu thủ, so sánh họ và để ý thanh hiển thị độ dày từng tuyến. Ban huấn luyện có thể điền phần còn lại; cầu thủ chấn thương và người bị câu lạc bộ giữ lại không thể lên tuyển.",
         },
         match: {
           title: "Ngày thi đấu",
-          body: "Đặt đội hình và chiến thuật ở Đội hình → Chiến thuật. Xem trực tiếp, điều chỉnh giữa hiệp hoặc lấy kết quả nhanh.",
+          body: "Xếp đội hình và chiến thuật ở Đội hình → Chiến thuật. Xem trận đấu trực tiếp và thay đổi ngay trên sân: chạm vào một cầu thủ, rồi vào cầu thủ dự bị hoặc đồng đội. Ban huấn luyện cũng gợi ý thay người. Hoặc lấy kết quả nhanh.",
         },
         desk: {
           title: "Giữa các trận đấu",

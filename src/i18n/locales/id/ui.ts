@@ -332,6 +332,18 @@ const id: typeof en = {
       deskHint: "Apa yang berubah sejak versi terakhirmu. Coba lihat.",
       title: "Yang baru",
       items: {
+        subs: {
+          title: "Pergantian di lapangan",
+          body: "Ketuk pemain yang lelah atau berkartu kuning di lapangan, lalu pemain cadangan atau rekan untuk ditukar. Antrekan beberapa perubahan agar hanya memakai satu jeda, atau ikuti saran stafmu.",
+        },
+        tactics: {
+          title: "Halaman taktik baru",
+          body: "Pilih formasi dari bentuknya, seret pemain di lapangan untuk menukarnya, lihat kekuatan tiap lini dan siapa yang di luar posisi, dan periksa sebelas pilihan stafmu sebelum memakainya.",
+        },
+        callup: {
+          title: "Pemanggilan lebih cerdas",
+          body: "Cari, urutkan, dan saring pemain, lihat kedalaman tiap lini, bandingkan hingga tiga pemain, biarkan staf melengkapi sisanya, dan lihat siapa yang baru sejak skuad terakhir.",
+        },
         youth: {
           title: "Turnamen kelompok umur",
           body: "Kejuaraan kontinental kelompok umur dan Piala Dunia U-20 setiap dua tahun. Ikuti pemain mudamu di Kompetisi → Kelompok umur dan di mejamu; yang menonjol muncul di daftar pemain mudamu.",
@@ -508,7 +520,7 @@ const id: typeof en = {
         },
         tactics: {
           title: "Taktik yang berpengaruh",
-          body: "Di Skuad → Taktik, atur instruksi, beri perintah untuk pemain tertentu, dan siapkan Rencana B dan C. Sebelum laga, kawal ketat atau tekan salah satu pemain kunci lawan. Selama laga, pantau rating langsung, ganti rencana, dan lompat ke jeda babak, akhir laga, atau momen penting saja.",
+          body: "Di Skuad → Taktik pilih formasi dari bentuknya dan seret pemain di lapangan untuk menukarnya. Atur rencanamu saat menguasai bola dan tanpa bola, beri instruksi ke pemain tertentu, dan siapkan Rencana B dan C. Sebelum laga, perintahkan penjagaan ketat atau tekanan pada pemain kunci lawan. Saat laga, pantau nilai langsung, ganti rencana, dan lompat ke turun minum, akhir laga, atau hanya momen penting.",
         },
         welcome: {
           title: "Selamat datang, pelatih",
@@ -520,11 +532,11 @@ const id: typeof en = {
         },
         callup: {
           title: "Tentukan skuadmu",
-          body: "Sepuluh hari sebelum setiap jeda internasional kamu memanggil 23 sampai 26 pemain. Sarankan menyusun skuad yang seimbang; pemain cedera dan yang tidak dilepas klubnya tidak bisa datang.",
+          body: "Sepuluh hari sebelum tiap jeda internasional kamu memanggil 23 sampai 26 pemain. Cari, urutkan, dan saring pemain, bandingkan mereka, dan perhatikan bilah yang menunjukkan kedalaman tiap lini. Staf bisa melengkapi sisanya; pemain cedera dan yang tidak dilepas klubnya tidak bisa datang.",
         },
         match: {
           title: "Hari pertandingan",
-          body: "Atur susunan pemain dan taktik di Skuad → Taktik. Tonton laga secara langsung, ubah saat jeda, atau ambil hasil cepat.",
+          body: "Atur sebelas pemain dan taktikmu di Skuad → Taktik. Tonton laga secara langsung dan lakukan perubahan di lapangan: ketuk pemain, lalu pemain cadangan atau rekannya. Stafmu juga memberi saran. Atau ambil hasil cepat.",
         },
         desk: {
           title: "Di antara pertandingan",

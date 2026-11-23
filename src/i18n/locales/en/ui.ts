@@ -326,6 +326,18 @@ export default {
       deskHint: "What has changed since your last version. Have a look.",
       title: "What's new",
       items: {
+        subs: {
+          title: "Substitutions on the pitch",
+          body: "Tap a tired or booked player on the pitch, then a substitute or a team mate to swap with. Queue several changes so they use one stoppage, or take your staff's suggestions.",
+        },
+        tactics: {
+          title: "A new tactics page",
+          body: "Pick a formation by its shape, drag players on the pitch to swap them, see each line's strength and who is out of position, and preview your staff's eleven before using it.",
+        },
+        callup: {
+          title: "Smarter call-ups",
+          body: "Search, sort and filter the pool, see how deep each line is, compare up to three players, let the staff fill the rest and check who is new since your last squad.",
+        },
         youth: {
           title: "Youth tournaments",
           body: "Continental youth championships and a U-20 World Cup every two years. Follow your youngsters under Competitions → Youth and on your desk; their standouts appear among your prospects.",
@@ -503,7 +515,7 @@ export default {
         },
         tactics: {
           title: "Tactics that matter",
-          body: "Under Squad → Tactics set your instructions, give single players orders and keep Plans B and C ready. Before a match, have one of the opponent's key men man-marked or closed down. During it, follow the live ratings, switch plans, and skip to half-time, full-time or just the key moments.",
+          body: "Under Squad → Tactics pick a formation by its shape and drag players on the pitch to swap them. Set your plan in and out of possession, give single players orders and keep Plans B and C ready. Before a match, have one of the opponent's key men man-marked or closed down. During it, follow the live ratings, switch plans, and skip to half-time, full-time or just the key moments.",
         },
         welcome: {
           title: "Welcome, coach",
@@ -515,11 +527,11 @@ export default {
         },
         callup: {
           title: "Name your squad",
-          body: "Ten days before each international window you call up 23 to 26 players. Suggest picks a balanced squad for you; injured players and those whose clubs refuse cannot come.",
+          body: "Ten days before each international window you call up 23 to 26 players. Search, sort and filter the pool, compare players and watch the bar that shows each line's depth. The staff can fill the rest; injured players and those whose clubs refuse cannot come.",
         },
         match: {
           title: "Match day",
-          body: "Set your eleven and tactics under Squad → Tactics. Watch the match live, change things at half-time, or take the quick result.",
+          body: "Set your eleven and tactics under Squad → Tactics. Watch the match live and make changes on the pitch: tap a player, then a substitute or a team mate. Your staff suggest changes too. Or take the quick result.",
         },
         desk: {
           title: "Between matches",

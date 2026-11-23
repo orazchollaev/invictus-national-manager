@@ -328,6 +328,18 @@ const tr: typeof en = {
       deskHint: "Son sürümünden bu yana neler değişti, bir göz at.",
       title: "Yenilikler",
       items: {
+        subs: {
+          title: "Sahada oyuncu değişikliği",
+          body: "Sahada yorgun ya da sarı kartlı bir oyuncuya, sonra bir yedeğe veya yer değiştireceği takım arkadaşına dokunun. Birkaç değişikliği birlikte yaparak tek duraksama harcayın ya da ekibinizin önerilerini kullanın.",
+        },
+        tactics: {
+          title: "Yeni taktik sayfası",
+          body: "Dizilişi şekline bakarak seçin, oyuncuları sahada sürükleyerek yer değiştirin, her hattın gücünü ve kimin mevkisi dışında oynadığını görün, ekibinizin ilk on birini kullanmadan önce inceleyin.",
+        },
+        callup: {
+          title: "Daha akıllı kadro seçimi",
+          body: "Oyuncuları arayın, sıralayın ve filtreleyin, her hattın derinliğini görün, üç oyuncuya kadar karşılaştırın, kalanını ekibe doldurtun ve son kadrodan bu yana kimin yeni olduğuna bakın.",
+        },
         youth: {
           title: "Genç turnuvalar",
           body: "Kıtasal genç şampiyonaları ve iki yılda bir U-20 Dünya Kupası. Gençlerini Turnuvalar → Gençler bölümünde ve masanda takip et; öne çıkanlar gençler listende görünür.",
@@ -506,7 +518,7 @@ const tr: typeof en = {
         },
         tactics: {
           title: "Fark yaratan taktikler",
-          body: "Kadro → Taktik ekranında talimatlarını belirle, oyunculara tek tek görev ver ve B ile C planlarını hazır tut. Maçtan önce rakibin kilit oyuncularından birine adam adama markaj ya da baskı uygula. Maç sırasında canlı puanları izle, plan değiştir ve devre arasına, maç sonuna ya da sadece önemli anlara atla.",
+          body: "Kadro → Taktik bölümünde dizilişi şekline bakarak seçin ve oyuncuları sahada sürükleyerek yer değiştirin. Topa sahipken ve top rakipteyken planınızı belirleyin, oyunculara tek tek talimat verin ve B ile C planlarını hazır tutun. Maçtan önce rakibin kilit oyuncusuna adam adama markaj ya da baskı uygulatın. Maç sırasında canlı notları izleyin, plan değiştirin ve devreye, maç sonuna ya da yalnızca kritik anlara atlayın.",
         },
         welcome: {
           title: "Hoş geldin hocam",
@@ -518,11 +530,11 @@ const tr: typeof en = {
         },
         callup: {
           title: "Kadronu belirle",
-          body: "Her milli maç arasından on gün önce 23 ile 26 arası oyuncu çağırırsın. Öner butonu senin için dengeli bir kadro kurar; sakatlar ve kulübünün izin vermediği oyuncular gelemez.",
+          body: "Her milli araya on gün kala 23 ile 26 arası oyuncu çağırırsınız. Oyuncuları arayın, sıralayın ve filtreleyin, karşılaştırın ve her hattın derinliğini gösteren çubuğu takip edin. Kalanını ekip doldurabilir; sakatlar ve kulübünün bırakmadığı oyuncular gelemez.",
         },
         match: {
           title: "Maç günü",
-          body: "İlk 11'ini ve taktiğini Kadro → Taktik ekranından kur. Maçı canlı izle, devre arasında değişiklik yap ya da hızlı sonucu al.",
+          body: "İlk on birinizi ve taktiğinizi Kadro → Taktik bölümünde belirleyin. Maçı canlı izleyin ve değişiklikleri sahada yapın: bir oyuncuya, sonra bir yedeğe veya takım arkadaşına dokunun. Ekibiniz de değişiklik önerir. İsterseniz hızlı sonucu alın.",
         },
         desk: {
           title: "Maçların arasında",

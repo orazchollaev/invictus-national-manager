@@ -329,6 +329,18 @@ const pl: typeof en = {
       deskHint: "Co się zmieniło od twojej ostatniej wersji. Zajrzyj.",
       title: "Nowości",
       items: {
+        subs: {
+          title: "Zmiany na boisku",
+          body: "Stuknij na boisku zmęczonego lub ukaranego kartką zawodnika, a potem rezerwowego albo kolegę do zamiany. Zbierz kilka zmian, by zużyć jedną przerwę, albo skorzystaj z propozycji sztabu.",
+        },
+        tactics: {
+          title: "Nowa strona taktyki",
+          body: "Wybierz ustawienie po jego kształcie, przeciągaj zawodników na boisku, by ich zamienić, zobacz siłę każdej formacji i kto gra poza pozycją, i obejrzyj jedenastkę sztabu, zanim ją przyjmiesz.",
+        },
+        callup: {
+          title: "Mądrzejsze powołania",
+          body: "Szukaj, sortuj i filtruj zawodników, sprawdzaj obsadę każdej formacji, porównuj do trzech zawodników, pozwól sztabowi uzupełnić resztę i zobacz, kto jest nowy od ostatniej kadry.",
+        },
         youth: {
           title: "Turnieje młodzieżowe",
           body: "Młodzieżowe mistrzostwa kontynentów i co dwa lata mistrzostwa świata U-20. Śledź swoich młodych w Rozgrywki → Młodzież i na biurku; wyróżniający się trafiają do talentów.",
@@ -506,7 +518,7 @@ const pl: typeof en = {
         },
         tactics: {
           title: "Taktyka, która ma znaczenie",
-          body: "W Kadra → Taktyka ustal polecenia, wydaj rozkazy pojedynczym zawodnikom i miej w zanadrzu plany B i C. Przed meczem każ kryć indywidualnie lub doskakiwać do jednego z kluczowych zawodników rywala. W trakcie meczu śledź oceny na żywo, zmieniaj plany i przewijaj do przerwy, do końca meczu albo tylko do kluczowych momentów.",
+          body: "W Kadra → Taktyka wybierz ustawienie po jego kształcie i przeciągaj zawodników na boisku, by ich zamienić. Ustal plan z piłką i bez niej, wydaj polecenia pojedynczym zawodnikom i trzymaj w gotowości plany B i C. Przed meczem każ kryć indywidualnie albo atakować kluczowego rywala. W trakcie śledź oceny na żywo, zmieniaj plany i przeskakuj do przerwy, końca lub tylko kluczowych momentów.",
         },
         welcome: {
           title: "Witaj, trenerze",
@@ -518,11 +530,11 @@ const pl: typeof en = {
         },
         callup: {
           title: "Wybierz kadrę",
-          body: "Dziesięć dni przed każdym oknem reprezentacyjnym powołujesz od 23 do 26 zawodników. Zaproponuj ułoży zrównoważoną kadrę; kontuzjowani i niezwolnieni przez klub nie mogą przyjechać.",
+          body: "Dziesięć dni przed każdym oknem reprezentacyjnym powołujesz od 23 do 26 zawodników. Szukaj, sortuj i filtruj zawodników, porównuj ich i pilnuj paska z obsadą każdej formacji. Resztę może uzupełnić sztab; kontuzjowani i niepuszczeni przez kluby nie mogą przyjechać.",
         },
         match: {
           title: "Dzień meczowy",
-          body: "Ustal skład i taktykę w Kadra → Taktyka. Oglądaj mecz na żywo, zmieniaj w przerwie albo weź szybki wynik.",
+          body: "Ustaw jedenastkę i taktykę w Kadra → Taktyka. Oglądaj mecz na żywo i zmieniaj na boisku: stuknij zawodnika, potem rezerwowego albo kolegę. Sztab też proponuje zmiany. Możesz też wziąć szybki wynik.",
         },
         desk: {
           title: "Między meczami",

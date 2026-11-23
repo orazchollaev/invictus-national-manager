@@ -332,6 +332,18 @@ const ptBR: typeof en = {
       deskHint: "O que mudou desde a sua última versão. Dê uma olhada.",
       title: "Novidades",
       items: {
+        subs: {
+          title: "Substituições em campo",
+          body: "Toque em campo em um jogador cansado ou amarelado e depois em um reserva ou em um companheiro para trocar. Junte várias mudanças para gastar uma só parada, ou aceite as sugestões da sua comissão técnica.",
+        },
+        tactics: {
+          title: "Uma nova página de tática",
+          body: "Escolha o esquema pelo desenho, arraste jogadores em campo para trocá-los, veja a força de cada setor e quem joga fora de posição, e confira a escalação da comissão antes de usá-la.",
+        },
+        callup: {
+          title: "Convocações mais espertas",
+          body: "Busque, ordene e filtre os jogadores, veja quantos há em cada setor, compare até três jogadores, deixe a comissão completar o resto e veja quem é novo desde a última lista.",
+        },
         youth: {
           title: "Torneios de base",
           body: "Campeonatos continentais de base e um Mundial Sub-20 a cada dois anos. Acompanhe seus garotos em Competições → Base e na sua mesa; os destaques aparecem entre suas promessas.",
@@ -510,7 +522,7 @@ const ptBR: typeof en = {
         },
         tactics: {
           title: "Tática que faz diferença",
-          body: "Em Elenco → Tática defina as instruções, dê ordens individuais e deixe os Planos B e C prontos. Antes da partida, mande marcar individualmente ou pressionar um dos jogadores-chave do adversário. Durante o jogo, acompanhe as notas ao vivo, troque de plano e avance até o intervalo, até o fim ou só pelos lances importantes.",
+          body: "Em Elenco → Tática escolha o esquema pelo desenho e arraste jogadores em campo para trocá-los. Defina seu plano com e sem a bola, dê ordens a jogadores específicos e deixe os planos B e C prontos. Antes de um jogo, mande marcar individualmente ou pressionar um jogador-chave do adversário. Durante o jogo, acompanhe as notas ao vivo, troque de plano e pule para o intervalo, o fim ou só os lances principais.",
         },
         welcome: {
           title: "Bem-vindo, professor",
@@ -522,11 +534,11 @@ const ptBR: typeof en = {
         },
         callup: {
           title: "Monte sua convocação",
-          body: "Dez dias antes de cada data FIFA você convoca de 23 a 26 jogadores. Sugerir monta um grupo equilibrado; lesionados e quem o clube não libera não podem vir.",
+          body: "Dez dias antes de cada data FIFA você convoca de 23 a 26 jogadores. Busque, ordene e filtre os jogadores, compare-os e fique de olho na barra que mostra quantos há em cada setor. A comissão pode completar o resto; machucados e quem o clube não libera não podem vir.",
         },
         match: {
           title: "Dia de jogo",
-          body: "Defina o time titular e a tática em Elenco → Tática. Assista ao vivo, mexa no intervalo ou pegue o resultado rápido.",
+          body: "Defina sua escalação e tática em Elenco → Tática. Acompanhe o jogo ao vivo e faça mudanças em campo: toque em um jogador e depois em um reserva ou companheiro. Sua comissão técnica também sugere mudanças. Ou fique com o resultado rápido.",
         },
         desk: {
           title: "Entre os jogos",
