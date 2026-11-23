@@ -1,5 +1,48 @@
 # Changelog
 
+## [0.4.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.3.2...v0.4.0) (2026-11-23)
+
+### 🚀 New Features
+
+- **competitions:** define youth championships and the U-20 World Cup with a quick-sim ([79f6607](https://github.com/orazchollaev/invictus-national-manager/commit/79f660749a03541c663a2efec4af8f6f4482d413))
+- **competitions:** youth tournament pages, a Youth filter and standouts among prospects ([7812b33](https://github.com/orazchollaev/invictus-national-manager/commit/7812b33a6c7ec8664896c9d76525f13f898e0074))
+- **discipline:** ban players for two bookings and serve bans only in the matches they count for ([9d8e303](https://github.com/orazchollaev/invictus-national-manager/commit/9d8e303a8b77fe962c1c6ca180378c2dfa0ecb00))
+- **home:** announce the new substitutions, tactics and call-up pages in what's new and the guide ([800de79](https://github.com/orazchollaev/invictus-national-manager/commit/800de79823f5a4f6b0fcaf1cc67ba8a588482316))
+- **home:** show what is new since the last version on the desk until it is read ([ddc6124](https://github.com/orazchollaev/invictus-national-manager/commit/ddc612404ec3ecaf8263b79e615921d2602204ad))
+- **home:** tell players about youth tournaments in what's new and the guide ([4a83e80](https://github.com/orazchollaev/invictus-national-manager/commit/4a83e8019c92df6155c45c63c53d5791920aa1e5))
+- **match:** group the live tactics sheet by phase of play with a formation strip ([56275cd](https://github.com/orazchollaev/invictus-national-manager/commit/56275cdf98ad201b7b847189d08b3cb91e8ba827))
+- **match:** pitch-based substitutions with staff suggestions, queued changes and position swaps ([e52e7b2](https://github.com/orazchollaev/invictus-national-manager/commit/e52e7b20292fcaeb757dee1b218802e9cce533bb))
+- **menu:** lay the main menu out as an even grid with an exit button ([4ceb1b1](https://github.com/orazchollaev/invictus-national-manager/commit/4ceb1b1a7f4dee678e1c66ae0a4924e937c7169d))
+- **news:** report the user's youth sides in the news and on the home desk ([d592cc0](https://github.com/orazchollaev/invictus-national-manager/commit/d592cc08a3b98e29d1789bcda4ca45bd6e7a6825))
+- **squad:** call-up with search, sort and filters, line depth, changes since last squad and compare ([9d85d2f](https://github.com/orazchollaev/invictus-national-manager/commit/9d85d2f092b6eb32ef25a781bdfaef4c3d1e5565))
+- **tactics:** pick a player for a slot from cards grouped by position fit with form and sharpness ([4fbef15](https://github.com/orazchollaev/invictus-national-manager/commit/4fbef15924466e7c05e0e1af4f3cf91ca9dd2634))
+- **tactics:** tabbed page with formation shapes, drag-to-swap pitch and line strength ([6e9442c](https://github.com/orazchollaev/invictus-national-manager/commit/6e9442cb620e5c811981531e86a3589e6aa61a2a))
+- **world:** schedule and play youth tournaments with squads picked by age ([f193695](https://github.com/orazchollaev/invictus-national-manager/commit/f193695a2a3b222b255667467ba2bcc1e7bd7f77))
+
+### 🐛 Bug Fixes
+
+- **ads:** hold the match-end interstitial until home is quiet ([9889f85](https://github.com/orazchollaev/invictus-national-manager/commit/9889f853fd43ef475c6a77f6e6270ca9d4640b22))
+- **ads:** keep app-open ads off matches and draws, pause the live match in background ([b56d397](https://github.com/orazchollaev/invictus-national-manager/commit/b56d3972afbb0c0b21cee1def28be5dcbd2e5e28))
+- **i18n:** set right-to-left direction for arabic and persian ([ea26155](https://github.com/orazchollaev/invictus-national-manager/commit/ea26155a41f9d432ba352c07f40541b2c3fee70d))
+- **match:** draw the substitution pitch wider with bigger players and names ([b45863d](https://github.com/orazchollaev/invictus-national-manager/commit/b45863d6ba1b0d73cab9dbabdccf11f6743bded4))
+- **match:** redraw the live timeline and team sheet as events come in ([1eafbf6](https://github.com/orazchollaev/invictus-national-manager/commit/1eafbf67d465760793ea32459b461c23bd4a61ab))
+- **ranking:** stop fifa points drifting with zero-sum shootouts and a yearly rebalance ([a42b241](https://github.com/orazchollaev/invictus-national-manager/commit/a42b24171aaf56661ba0c76131c0a7fa1aed2f54))
+- **saves:** close the open game before importing over its slot ([d583c14](https://github.com/orazchollaev/invictus-national-manager/commit/d583c142143eba2f0e3c28034b588cc6a0f88b02))
+- **saves:** write at one go when the app is leaving instead of in timer slices ([3729276](https://github.com/orazchollaev/invictus-national-manager/commit/372927610c1aecebbc0039e21c1964d6fab3c4a6))
+- **squad:** hide team tactics while out of work ([42aa671](https://github.com/orazchollaev/invictus-national-manager/commit/42aa6718a4e77f748bb5ec048a96843bfdc16155))
+- **ui:** keep pitch, scores and charts left-to-right in rtl ([282f1d8](https://github.com/orazchollaev/invictus-national-manager/commit/282f1d80dd326b96cf613a058ad8c5c762dea4ee))
+- **ui:** keep the call-up line filter and the sheet pitch in shape on narrow phones ([fd291b6](https://github.com/orazchollaev/invictus-national-manager/commit/fd291b64d0491cc7e62578a150f1b69fa385e782))
+- **ui:** mirror layout with logical css properties in right-to-left languages ([0d26719](https://github.com/orazchollaev/invictus-national-manager/commit/0d26719c0b8c6fcbf8256ec451dfa975986a8f3b))
+- **world:** play each match of a co-hosted tournament in its own host's country ([45bc7a3](https://github.com/orazchollaev/invictus-national-manager/commit/45bc7a31936c196dcbd4d1e21a99685b8f78f37c))
+
+### ♻️ Refactoring
+
+- **squad:** share the youth standouts between prospects and other pages ([56963cf](https://github.com/orazchollaev/invictus-national-manager/commit/56963cf7b3c15703485df09b1b3d09d9e307bf06))
+
+### 🔧 Maintenance
+
+- update gradle version ([7e04bf4](https://github.com/orazchollaev/invictus-national-manager/commit/7e04bf4360a152bf32d2c8d39326e38f8883f362))
+
 ## [0.3.2](https://github.com/orazchollaev/invictus-national-manager/compare/v0.3.1...v0.3.2) (2026-11-23)
 
 ### 🐛 Bug Fixes
