@@ -143,7 +143,7 @@ const motm = computed(() => [...(report.value?.lines ?? [])].sort((a, b) => b.ra
           v-if="tab === 'summary'"
           :home="report.stats[0]"
           :away="report.stats[1]"
-          :lanes="laneCounts(report.events)"
+          :lanes="report.lanes ?? laneCounts(report.events)"
         />
         <CommentaryFeed
           v-else-if="tab === 'feed'"

@@ -4,7 +4,7 @@ import clubRows from "@/data/clubs.json"
 import playerRows from "@/data/players.json"
 import type { NationDef } from "../types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
-import { pruneOldFixtures } from "../world/prune"
+import { pruneOldFixtures, slimOldReports } from "../world/prune"
 import { groupStandings } from "../competition/tables"
 import type { World } from "../world/world"
 
@@ -113,5 +113,36 @@ describe("old fixtures", () => {
       ["EST", 4, 2],
       ["LVA", 0, -5],
     ])
+  })
+})
+
+describe("old match reports", () => {
+  it("slims the user's reports after two seasons, keeping lines, stats and key moments", () => {
+    const s = world.state
+    const f = { ...Object.values(s.fixtures)[0], id: "slim-me", date: "2015-01-01" }
+    s.fixtures[f.id] = f
+    s.reports[f.id] = {
+      result: { home: 1, away: 0, ht: [0, 0] },
+      stats: [{} as never, {} as never],
+      lines: [{ playerId: "x" } as never],
+      events: [
+        { minute: 10, kind: "attack", side: "home", lane: "left" },
+        { minute: 11, kind: "shot-wide", side: "home", lane: "left", xg: 0.1 },
+        { minute: 30, kind: "goal", side: "home", playerId: "x", lane: "centre", xg: 0.4 },
+        { minute: 50, kind: "yellow", side: "away", playerId: "y" },
+      ],
+    }
+    const fresh = { ...f, id: "slim-recent", date: s.date }
+    s.fixtures[fresh.id] = fresh
+    s.reports[fresh.id] = { ...s.reports[f.id], events: [...s.reports[f.id].events] }
+    expect(slimOldReports(world)).toBeGreaterThanOrEqual(1)
+    const r = s.reports[f.id]
+    expect(r.slim).toBe(true)
+    expect(r.events.map((e) => e.kind)).toEqual(["goal", "yellow"])
+    expect(r.events[0].xg).toBeUndefined()
+    expect(r.lanes?.home.left).toBe(2)
+    expect(r.lines).toHaveLength(1)
+    expect(s.reports[fresh.id].slim).toBeUndefined()
+    expect(s.reports[fresh.id].events).toHaveLength(4)
   })
 })

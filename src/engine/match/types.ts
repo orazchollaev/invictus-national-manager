@@ -1,4 +1,5 @@
 import type { Position } from "../types"
+import type { LaneShares } from "./lanes"
 
 export type Side = "home" | "away"
 
@@ -227,4 +228,10 @@ export interface MatchReport {
   events: MatchEvent[]
   stats: [TeamStats, TeamStats]
   lines: PlayerLine[]
+  /**
+   * Set once an old report is slimmed (world/prune.ts): `events` then holds only the
+   * moments worth a line, and the attacks down each flank are kept here as counts.
+   */
+  slim?: true
+  lanes?: LaneShares
 }

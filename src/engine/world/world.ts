@@ -155,7 +155,7 @@ import { crowdBoost, supportOf } from "../career/support"
 import { rivalry } from "./rivals"
 import { recordCleanSheets, recordMatch, recordRanks } from "./records"
 import { expireInvite, maybeInvite, seenInvite } from "./invitational"
-import { pruneOldFixtures } from "./prune"
+import { pruneOldFixtures, slimOldReports } from "./prune"
 import { developmentMinutes, ensureU21, planU21, playU21 } from "./u21"
 
 export interface WorldStatics {
@@ -240,6 +240,7 @@ export class World {
     this.reindex()
     // A long-running save is trimmed on load, not only as time passes.
     pruneOldFixtures(this)
+    slimOldReports(this)
     ensureCoaches(this)
     ensureCareer(this)
     ensureU21(this)
@@ -802,6 +803,7 @@ export class World {
       this.yearTurn()
       rivalsCourt(this)
       pruneOldFixtures(this)
+      slimOldReports(this)
     }
     if (m === 7 && d === 1) this.seasonRollover()
     if (new Date(date + "T00:00:00Z").getUTCDay() === 1) this.clubWeek()
