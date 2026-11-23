@@ -526,12 +526,15 @@ async function confirm() {
       </AppSortFilterMenu>
     </div>
 
-    <AppSubTabBar
-      :model-value="group"
-      :options="groupOptions"
-      size="xs"
-      @update:model-value="(v) => (group = v as Group)"
-    />
+    <!-- Six segments outgrow a 360px screen in some languages: the bar scrolls sideways. -->
+    <div class="groups">
+      <AppSubTabBar
+        :model-value="group"
+        :options="groupOptions"
+        size="xs"
+        @update:model-value="(v) => (group = v as Group)"
+      />
+    </div>
 
     <p v-if="comparing" class="compare-hint">{{ t("squad.callup.compareHint") }}</p>
 
@@ -828,6 +831,15 @@ async function confirm() {
 
 .muted {
   color: var(--text-muted);
+}
+
+.groups {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.groups::-webkit-scrollbar {
+  display: none;
 }
 
 .toolbar {

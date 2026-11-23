@@ -239,6 +239,8 @@ function place(i: number) {
 
 /* In a sheet the height leads and the width follows, so the field keeps its shape. */
 .pitch--compact {
+  align-self: center;
+  flex-shrink: 0;
   width: auto;
   height: min(44dvh, 380px);
   max-width: 100%;
