@@ -198,6 +198,21 @@ function withoutAttrs(h: PlayerSeason): PlayerSeason {
   return { season: h.season, ca: h.ca, clubId: h.clubId, caps: h.caps, goals: h.goals }
 }
 
+/** Seasons of history kept for an international, or anyone of the user's nation. */
+export const FULL_HISTORY = 25
+/**
+ * Seasons kept for everyone else: enough for the ability chart's recent shape and the
+ * season's gain. Some 18,000 players with 25 seasons each were a large part of a
+ * long save, and nearly all of them never play an international.
+ */
+export const SHORT_HISTORY = 4
+
+/** Drop the oldest seasons beyond what this player keeps. */
+function trimHistory(p: Player, userNation: string | null) {
+  const keep = p.caps > 0 || p.nationId === userNation ? FULL_HISTORY : SHORT_HISTORY
+  if (p.history.length > keep) p.history.splice(0, p.history.length - keep)
+}
+
 export class World {
   state: WorldState
   readonly defs = new Map<string, NationDef>()
@@ -235,6 +250,8 @@ export class World {
       // Saves from before only the newest season kept its attributes.
       for (let i = 0; i < p.history.length - 1; i++)
         if (p.history[i].attrs) p.history[i] = withoutAttrs(p.history[i])
+      // Saves from before uncapped players kept only their last few seasons.
+      trimHistory(p, state.career.nationId)
     }
     this.dropRetiredEditions()
     this.reindex()
@@ -1690,7 +1707,7 @@ export class World {
           goals: p.goals,
           ...(p.attrs ? { attrs: { ...p.attrs } } : {}),
         })
-        if (p.history.length > 25) p.history.shift()
+        trimHistory(p, me)
         const gained = developSeason(
           p,
           age,

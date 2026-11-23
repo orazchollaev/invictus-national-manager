@@ -6,7 +6,7 @@ import type { NationDef } from "../types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "../world/create"
 import { pruneOldFixtures, slimOldReports } from "../world/prune"
 import { groupStandings } from "../competition/tables"
-import type { World } from "../world/world"
+import { World } from "../world/world"
 
 let world: World
 
@@ -144,5 +144,35 @@ describe("old match reports", () => {
     expect(r.lines).toHaveLength(1)
     expect(s.reports[fresh.id].slim).toBeUndefined()
     expect(s.reports[fresh.id].events).toHaveLength(4)
+  })
+})
+
+describe("player history", () => {
+  it("keeps every season for internationals and the user's own, a few for the rest", () => {
+    const s = world.state
+    const seasons = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        season: 2000 + i,
+        ca: 50,
+        clubId: "x",
+        caps: 0,
+        goals: 0,
+      }))
+    const players = Object.values(s.players)
+    const [unknown, capped] = players.filter((p) => p.nationId !== "ESP")
+    const mine = players.find((p) => p.nationId === "ESP")!
+    unknown.caps = 0
+    capped.caps = 3
+    mine.caps = 0
+    for (const p of [unknown, capped, mine]) p.history = seasons(25)
+    const again = new World(s, {
+      nations: nations as NationDef[],
+      clubs: clubsFromRows(clubRows as ClubRow[]),
+    })
+    expect(again.state.players[unknown.id].history.map((h) => h.season)).toEqual([
+      2021, 2022, 2023, 2024,
+    ])
+    expect(again.state.players[capped.id].history).toHaveLength(25)
+    expect(again.state.players[mine.id].history).toHaveLength(25)
   })
 })
