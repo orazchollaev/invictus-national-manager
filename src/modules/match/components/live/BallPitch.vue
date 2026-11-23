@@ -70,7 +70,8 @@ const showNames = ref(false)
 </script>
 
 <template>
-  <div class="pitch">
+  <!-- Home attacks from the left in every language, as on the timeline and momentum bar. -->
+  <div class="pitch" dir="ltr">
     <div class="field" :style="{ '--team': team }">
       <!-- Each half in its own side's colour: the left goal is the home side's, the right the away side's. -->
       <span class="half half--home" :style="{ background: homeColor }"></span>

@@ -43,7 +43,7 @@ const half = computed(() => `${(45 / props.length) * 100}%`)
 </script>
 
 <template>
-  <div class="timeline" role="img" :aria-label="t('match.live.timeline')">
+  <div class="timeline" dir="ltr" role="img" :aria-label="t('match.live.timeline')">
     <div class="lane lane--home">
       <span
         v-for="m in marks.filter((x) => x.side === 'home')"

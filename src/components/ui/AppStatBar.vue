@@ -35,7 +35,8 @@ const leads = computed<"home" | "away" | "level">(() => {
 </script>
 
 <template>
-  <div class="stat-bar">
+  <!-- Home on the left in every language, as on the match scoreboard above it. -->
+  <div class="stat-bar" dir="ltr">
     <div class="stat-head">
       <span class="stat-value" :class="{ 'stat-value--lead': leads === 'home' }">
         {{ home }}{{ unit }}
@@ -107,10 +108,12 @@ const leads = computed<"home" | "away" | "level">(() => {
   transition: width var(--dur) var(--ease);
 }
 .stat-fill--home {
-  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  border-start-start-radius: var(--radius-pill);
+  border-end-start-radius: var(--radius-pill);
 }
 .stat-fill--away {
-  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  border-start-end-radius: var(--radius-pill);
+  border-end-end-radius: var(--radius-pill);
   opacity: 0.75;
 }
 

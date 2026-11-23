@@ -47,7 +47,8 @@ function fitClass(i: number) {
 </script>
 
 <template>
-  <div class="pitch">
+  <!-- A drawing of the field: it never mirrors, whatever the language. -->
+  <div class="pitch" dir="ltr">
     <div class="pitch-lines">
       <span class="line-half"></span>
       <span class="circle"></span>

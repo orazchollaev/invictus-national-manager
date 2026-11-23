@@ -18,7 +18,8 @@ const { t } = useI18n()
 <template>
   <div class="board">
     <div v-if="label" class="board-label">{{ label }}</div>
-    <div class="board-row">
+    <!-- Home on the left in every language, to match the pitch and momentum bar below. -->
+    <div class="board-row" dir="ltr">
       <div class="team">
         <NationFlag :id="home" :size="36" />
         <span class="team-code">{{ home }}</span>

@@ -17,7 +17,7 @@ const width = computed(() => `${Math.round(Math.abs(props.value) * 50)}%`)
 <template>
   <div class="momentum" role="img" :aria-label="t('match.live.momentum')">
     <span class="label">{{ t("match.live.momentum") }}</span>
-    <div class="track">
+    <div class="track" dir="ltr">
       <span
         class="fill"
         :class="value >= 0 ? 'fill--home' : 'fill--away'"

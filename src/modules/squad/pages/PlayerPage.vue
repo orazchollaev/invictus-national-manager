@@ -263,7 +263,7 @@ onBeforeUnmount(() => chart?.destroy())
 
     <AppCard padding="md">
       <AppSectionHeader :title="t('squad.player.development')" />
-      <div class="chart"><canvas ref="canvas"></canvas></div>
+      <div class="chart" dir="ltr"><canvas ref="canvas"></canvas></div>
     </AppCard>
 
     <SeasonsCard :player="p" />

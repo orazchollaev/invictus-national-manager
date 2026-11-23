@@ -70,7 +70,7 @@ onBeforeUnmount(() => chart?.destroy())
   <AppCard padding="md">
     <AppSectionHeader :title="t('nation.pointsChart')" />
     <p v-if="!history.length" class="muted">{{ t("nation.pointsEmpty") }}</p>
-    <div v-else class="chart"><canvas ref="canvas"></canvas></div>
+    <div v-else class="chart" dir="ltr"><canvas ref="canvas"></canvas></div>
   </AppCard>
 </template>
 
