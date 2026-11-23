@@ -240,6 +240,19 @@ const engine: typeof en = {
       body: "ผู้ทำประตูของเราในเกมกระชับมิตร U21: {scorers}",
       bodyNone: "ทีม U21 ของเรายิงไม่ได้ในเกมกระชับมิตร",
     },
+    youth: {
+      squad: "{comp}: ประกาศรายชื่อแล้ว",
+      watch: "ผู้เล่นที่น่าจับตา: {list}",
+      through: "{comp} · {stage}: {nation} ผ่านเข้ารอบ",
+      out: "{comp} · {stage}: {nation} ตกรอบ",
+      champions: "{comp}: {nation} คว้าแชมป์!",
+      score: "{home} {score} {away}",
+      pens: "{score} ดวลจุดโทษ {pens}",
+      winner: "{nation} คว้าแชมป์ {comp}",
+      winnerBody: "นัดชิง: {score} ผู้เล่นยอดเยี่ยมของทัวร์นาเมนต์: {name}",
+      qualified: "{nation} ผ่านเข้าไปเล่น {comp}",
+      qualifiedBody: "ผลงานของดาวรุ่งเราในศึกชิงแชมป์ทวีปทำให้ได้สิทธิ์เล่นรอบสุดท้าย",
+    },
     prospects: {
       title: "ดาวรุ่งของคุณในฤดูกาลนี้",
       body: "พัฒนาการของเยาวชนที่คุณติดตามอยู่: {list}",
@@ -449,6 +462,41 @@ const engine: typeof en = {
     "league-c-finals": "รอบชิงลีก C",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "ชิงแชมป์อเมริกาใต้ U20 {year}",
+      short: "ซูดาเมริกาโน U20",
+      plain: "ชิงแชมป์อเมริกาใต้ U20",
+    },
+    "u20-asian-cup": {
+      name: "เอเอฟซี U20 เอเชียนคัพ {year}",
+      short: "U20 เอเชียนคัพ",
+      plain: "เอเอฟซี U20 เอเชียนคัพ",
+    },
+    "u20-ofc": {
+      name: "ชิงแชมป์ OFC U20 {year}",
+      short: "OFC U20",
+      plain: "ชิงแชมป์ OFC U20",
+    },
+    "u20-concacaf": {
+      name: "ชิงแชมป์ CONCACAF U20 {year}",
+      short: "CONCACAF U20",
+      plain: "ชิงแชมป์ CONCACAF U20",
+    },
+    "u20-afcon": {
+      name: "แอฟริกันเนชั่นส์คัพ U20 {year}",
+      short: "แอฟริกา U20",
+      plain: "แอฟริกันเนชั่นส์คัพ U20",
+    },
+    "u21-euro": {
+      name: "ยูฟ่า ยู21 ชิงแชมป์ยุโรป {year}",
+      short: "ยูโร U21",
+      plain: "ยูฟ่า ยู21 ชิงแชมป์ยุโรป",
+    },
+    "u20-wc": {
+      name: "ฟีฟ่า ยู20 เวิลด์คัพ {year}",
+      short: "U20 เวิลด์คัพ",
+      plain: "ฟีฟ่า ยู20 เวิลด์คัพ",
+    },
     wc: {
       name: "ฟุตบอลโลก {year}",
       short: "ฟุตบอลโลก",

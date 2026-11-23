@@ -3,6 +3,7 @@ import clubRows from "@/data/clubs.json"
 import nations from "@/data/nations.json"
 import playerRows from "@/data/players.json"
 import { COMPETITION_DEFS } from "@/engine/competition/defs"
+import { YOUTH_DEFS } from "@/engine/competition/youth/defs"
 import type { NationDef } from "@/engine/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/engine/world/create"
 import { numText, type Msg, type Text } from "@/engine/text"
@@ -53,7 +54,7 @@ describe("locales", () => {
   it("names every competition", () => {
     for (const { value: code } of LOCALES) {
       const m = messages(code)
-      for (const d of COMPETITION_DEFS)
+      for (const d of [...COMPETITION_DEFS, ...YOUTH_DEFS])
         for (const form of ["name", "short", "plain"])
           expect(m[`comp.${d.id}.${form}`]).toBeTruthy()
     }

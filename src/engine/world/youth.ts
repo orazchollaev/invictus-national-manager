@@ -394,10 +394,14 @@ function finish(world: World, t: YouthTournament) {
       )
   }
 
-  // Only the user's squad is kept, for his screens.
+  // Only the user's squad and its figures are kept, for his screens.
   const mine = me ? t.squads?.[me] : undefined
   t.squads = mine ? { [me!]: mine } : undefined
-  delete t.tally
+  const own = Object.fromEntries(
+    (mine ?? []).filter((id) => tally[id]).map((id) => [id, tally[id]])
+  )
+  if (Object.keys(own).length) t.tally = own
+  else delete t.tally
   delete t.power
   pruneYouth(world)
 }

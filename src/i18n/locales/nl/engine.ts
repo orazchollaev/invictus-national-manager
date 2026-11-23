@@ -240,6 +240,20 @@ const engine: typeof en = {
       body: "Onze doelpuntenmakers in de oefenwedstrijd van Jong: {scorers}.",
       bodyNone: "Ons Jong-elftal scoorde niet in de oefenwedstrijd.",
     },
+    youth: {
+      squad: "{comp}: selectie bekend",
+      watch: "Spelers om te volgen: {list}.",
+      through: "{comp} · {stage}: {nation} gaat door",
+      out: "{comp} · {stage}: {nation} uitgeschakeld",
+      champions: "{comp}: {nation} is kampioen!",
+      score: "{home} {score} {away}",
+      pens: "{score}, {pens} na strafschoppen",
+      winner: "{nation} wint het {comp}",
+      winnerBody: "Finale: {score}. Speler van het toernooi: {name}.",
+      qualified: "{nation} plaatst zich voor het {comp}",
+      qualifiedBody:
+        "Het optreden van onze talenten op het continentale kampioenschap levert een plek op het eindtoernooi op.",
+    },
     prospects: {
       title: "Jouw talenten dit seizoen",
       body: "Zo ontwikkelden de jonge spelers die je volgt zich: {list}.",
@@ -451,6 +465,41 @@ const engine: typeof en = {
     "league-c-finals": "Finales Divisie C",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "Zuid-Amerikaans kampioenschap onder 20 {year}",
+      short: "Sudamericano O20",
+      plain: "Zuid-Amerikaans kampioenschap onder 20",
+    },
+    "u20-asian-cup": {
+      name: "AFC Aziatisch kampioenschap onder 20 {year}",
+      short: "Azië Cup O20",
+      plain: "AFC Aziatisch kampioenschap onder 20",
+    },
+    "u20-ofc": {
+      name: "OFC-kampioenschap onder 20 {year}",
+      short: "OFC O20",
+      plain: "OFC-kampioenschap onder 20",
+    },
+    "u20-concacaf": {
+      name: "CONCACAF-kampioenschap onder 20 {year}",
+      short: "CONCACAF O20",
+      plain: "CONCACAF-kampioenschap onder 20",
+    },
+    "u20-afcon": {
+      name: "Afrika Cup onder 20 {year}",
+      short: "Afrika Cup O20",
+      plain: "Afrika Cup onder 20",
+    },
+    "u21-euro": {
+      name: "UEFA EK onder 21 {year}",
+      short: "EK O21",
+      plain: "UEFA EK onder 21",
+    },
+    "u20-wc": {
+      name: "FIFA WK onder 20 {year}",
+      short: "WK O20",
+      plain: "FIFA WK onder 20",
+    },
     wc: {
       name: "WK {year}",
       short: "WK",

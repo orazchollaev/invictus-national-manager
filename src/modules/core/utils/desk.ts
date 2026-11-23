@@ -4,8 +4,12 @@ import { nextTalk, TALK_TUNING } from "@/engine/players/talks"
 import { eligibleFor, nextApproach } from "@/engine/players/heritage"
 import { ageOn, fullName } from "@/engine/players/ability"
 import { addDays } from "@/engine/calendar/dates"
+import { compText, msg, stageText, type Text } from "@/engine/text"
+import { youthTeams } from "@/engine/world/youth"
+import { youthProgress } from "@/modules/competitions/utils/youth"
 
-export type DeskKind = "staff" | "talk" | "comeback" | "eligible" | "promises"
+export type DeskKind =
+  "staff" | "talk" | "comeback" | "eligible" | "promises" | "youth" | "youthDone"
 
 export interface DeskItem {
   kind: DeskKind
@@ -13,7 +17,12 @@ export interface DeskItem {
   /** Where tapping it goes. */
   to: string
   params: Record<string, string | number>
+  /** Parameters that are engine text, put into words by the panel. */
+  texts?: Record<string, Text>
 }
+
+/** A finished youth tournament stays on the desk this long. */
+const YOUTH_DONE_DAYS = 21
 
 /** Below this morale a player who has been called up is worth a word. */
 const LOW_MORALE = 40
@@ -89,9 +98,54 @@ export function deskItems(w: World): DeskItem[] {
       params: { n: eligible.length, name: fullName(eligible[0]) },
     })
 
+  youthItem(w, me, out)
+
   const promises = s.career.talks?.promises.length ?? 0
   if (promises && s.pendingCallup)
     out.push({ kind: "promises", key: "promises", to: "/squad/callup", params: { n: promises } })
 
   return out
+}
+
+/**
+ * The user's youngsters at a youth tournament: drawn in and on their way, or just
+ * finished — with the names worth a look, so he can call them up.
+ */
+function youthItem(w: World, me: string, out: DeskItem[]) {
+  const s = w.state
+  const recent = addDays(s.date, -YOUTH_DONE_DAYS)
+  const t = (s.youth?.tournaments ?? []).find(
+    (y) => (y.status !== "done" || y.end >= recent) && youthTeams(y).includes(me)
+  )
+  if (!t) return
+  const tally = t.tally ?? {}
+  const squad = t.squads?.[me]
+  const players = squad
+    ? squad.map((id) => s.players[id]).filter(Boolean)
+    : w.pool(me).filter((p) => !p.intlRetired && ageOn(p.born, t.start) <= t.maxAge)
+  const names = players
+    .sort(
+      (a, b) =>
+        (tally[b.id]?.[1] ?? 0) - (tally[a.id]?.[1] ?? 0) ||
+        (tally[b.id]?.[0] ?? 0) - (tally[a.id]?.[0] ?? 0) ||
+        b.ca - a.ca
+    )
+    .slice(0, 2)
+    .map((p) => fullName(p))
+    .join(", ")
+  const progress = youthProgress(t, me)
+  const status: Text = progress.champion
+    ? msg("youth.champions")
+    : progress.out
+      ? msg("youth.outAt", { stage: stageText(progress.stage) })
+      : s.date < t.start
+        ? msg("youth.startsOn", { date: t.start })
+        : stageText(progress.stage)
+  out.push({
+    kind: t.status === "done" ? "youthDone" : "youth",
+    key: `youth-${t.id}`,
+    to: `/youth/${t.id}`,
+    params: { names: names || "—" },
+    texts: { comp: compText(t.defId, t.year), status },
+  })
 }

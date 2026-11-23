@@ -239,6 +239,19 @@ const engine: typeof en = {
       body: "U-21親善試合の得点者: {scorers}。",
       bodyNone: "U-21は親善試合で得点できなかった。",
     },
+    youth: {
+      squad: "{comp}: メンバー発表",
+      watch: "注目選手: {list}。",
+      through: "{comp} · {stage}: {nation}が勝ち上がり",
+      out: "{comp} · {stage}: {nation}が敗退",
+      champions: "{comp}: {nation}が優勝！",
+      score: "{home} {score} {away}",
+      pens: "{score}（PK {pens}）",
+      winner: "{nation}が{comp}を制す",
+      winnerBody: "決勝: {score}。大会最優秀選手: {name}。",
+      qualified: "{nation}が{comp}の出場権を獲得",
+      qualifiedBody: "大陸選手権での若手の戦いぶりが本大会への切符をもたらした。",
+    },
     prospects: {
       title: "今シーズンの有望株",
       body: "注目していた若手の成長ぶり: {list}。",
@@ -449,6 +462,41 @@ const engine: typeof en = {
     "league-c-finals": "リーグC決勝ラウンド",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "南米U-20選手権{year}",
+      short: "南米U-20",
+      plain: "南米U-20選手権",
+    },
+    "u20-asian-cup": {
+      name: "AFC U20アジアカップ{year}",
+      short: "U20アジアカップ",
+      plain: "AFC U20アジアカップ",
+    },
+    "u20-ofc": {
+      name: "OFC U-20選手権{year}",
+      short: "OFC U-20",
+      plain: "OFC U-20選手権",
+    },
+    "u20-concacaf": {
+      name: "CONCACAF U-20選手権{year}",
+      short: "CONCACAF U-20",
+      plain: "CONCACAF U-20選手権",
+    },
+    "u20-afcon": {
+      name: "U-20アフリカ・ネイションズカップ{year}",
+      short: "U-20アフリカ杯",
+      plain: "U-20アフリカ・ネイションズカップ",
+    },
+    "u21-euro": {
+      name: "UEFA U-21欧州選手権{year}",
+      short: "U-21欧州選手権",
+      plain: "UEFA U-21欧州選手権",
+    },
+    "u20-wc": {
+      name: "FIFA U-20ワールドカップ{year}",
+      short: "U-20W杯",
+      plain: "FIFA U-20ワールドカップ",
+    },
     wc: {
       name: "ワールドカップ{year}",
       short: "ワールドカップ",

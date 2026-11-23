@@ -11,6 +11,7 @@ import { useRouter } from "vue-router"
 import {
   ChevronRight,
   Globe,
+  GraduationCap,
   Handshake,
   MessageCircle,
   RotateCcw,
@@ -23,6 +24,7 @@ import { useSettingsStore } from "@/modules/settings/store"
 import { deskItems, type DeskItem, type DeskKind } from "@/modules/core/utils/desk"
 import { WHATS_NEW_RELEASE, whatsNewDue } from "@/modules/core/utils/whatsNew"
 import WhatsNewSheet from "@/modules/core/components/WhatsNewSheet.vue"
+import { resolveText } from "@/i18n/text"
 
 const { t } = useI18n()
 const router = useRouter()
@@ -44,6 +46,15 @@ const ICONS: Record<DeskKind, typeof UserCog> = {
   comeback: RotateCcw,
   eligible: Globe,
   promises: Handshake,
+  youth: GraduationCap,
+  youthDone: GraduationCap,
+}
+
+/** An item's parameters, its engine texts put into words. */
+function paramsOf(item: DeskItem) {
+  const out: Record<string, string | number> = { ...item.params }
+  for (const [k, v] of Object.entries(item.texts ?? {})) out[k] = resolveText(v)
+  return out
 }
 </script>
 
@@ -69,8 +80,8 @@ const ICONS: Record<DeskKind, typeof UserCog> = {
     >
       <span class="desk-icon"><component :is="ICONS[item.kind]" :size="18" /></span>
       <span class="desk-text">
-        <span class="desk-title">{{ t(`core.desk.${item.kind}.title`, item.params) }}</span>
-        <span class="desk-hint">{{ t(`core.desk.${item.kind}.hint`, item.params) }}</span>
+        <span class="desk-title">{{ t(`core.desk.${item.kind}.title`, paramsOf(item)) }}</span>
+        <span class="desk-hint">{{ t(`core.desk.${item.kind}.hint`, paramsOf(item)) }}</span>
       </span>
       <ChevronRight :size="18" class="desk-chevron" />
     </button>

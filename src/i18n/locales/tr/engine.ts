@@ -240,6 +240,19 @@ const engine: typeof en = {
       body: "U21 hazırlık maçında gollerimiz: {scorers}.",
       bodyNone: "U21 takımımız hazırlık maçında gol atamadı.",
     },
+    youth: {
+      squad: "{comp}: kadro açıklandı",
+      watch: "Takip edilecek oyuncular: {list}.",
+      through: "{comp} · {stage}: {nation} tur atladı",
+      out: "{comp} · {stage}: {nation} elendi",
+      champions: "{comp}: {nation} şampiyon!",
+      score: "{home} {score} {away}",
+      pens: "{score}, penaltılarda {pens}",
+      winner: "{comp}: şampiyon {nation}",
+      winnerBody: "Final: {score}. Turnuvanın oyuncusu: {name}.",
+      qualified: "{comp}: {nation} finallere katılmaya hak kazandı",
+      qualifiedBody: "Gençlerimizin kıta şampiyonasındaki performansı finallerde bir yer getirdi.",
+    },
     prospects: {
       title: "Bu sezon gençleriniz",
       body: "İzlediğiniz gençler nasıl gelişti: {list}.",
@@ -451,6 +464,41 @@ const engine: typeof en = {
     "league-c-finals": "C Ligi Finalleri",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "{year} Güney Amerika U-20 Şampiyonası",
+      short: "Sudamericano U-20",
+      plain: "Güney Amerika U-20 Şampiyonası",
+    },
+    "u20-asian-cup": {
+      name: "{year} AFC U-20 Asya Kupası",
+      short: "U-20 Asya Kupası",
+      plain: "AFC U-20 Asya Kupası",
+    },
+    "u20-ofc": {
+      name: "{year} OFC U-20 Şampiyonası",
+      short: "OFC U-20",
+      plain: "OFC U-20 Şampiyonası",
+    },
+    "u20-concacaf": {
+      name: "{year} CONCACAF U-20 Şampiyonası",
+      short: "CONCACAF U-20",
+      plain: "CONCACAF U-20 Şampiyonası",
+    },
+    "u20-afcon": {
+      name: "{year} U-20 Afrika Uluslar Kupası",
+      short: "U-20 AUK",
+      plain: "U-20 Afrika Uluslar Kupası",
+    },
+    "u21-euro": {
+      name: "{year} UEFA U-21 Avrupa Şampiyonası",
+      short: "U-21 Avrupa",
+      plain: "UEFA U-21 Avrupa Şampiyonası",
+    },
+    "u20-wc": {
+      name: "{year} FIFA U-20 Dünya Kupası",
+      short: "U-20 Dünya Kupası",
+      plain: "FIFA U-20 Dünya Kupası",
+    },
     wc: {
       name: "{year} Dünya Kupası",
       short: "Dünya Kupası",

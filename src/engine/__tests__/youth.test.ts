@@ -70,7 +70,7 @@ describe("youth tournaments", () => {
       expect(t.stars!.some((s) => s.best)).toBe(true)
       // Only the user's squad stays in the save.
       expect(Object.keys(t.squads ?? {}).every((k) => k === "BRA")).toBe(true)
-      expect(t.tally).toBeUndefined()
+      expect(Object.keys(t.tally ?? {}).every((id) => t.squads?.BRA?.includes(id))).toBe(true)
       const def = youthDef(t.defId)!
       expect(youthTeams(t).length).toBeLessThanOrEqual(def.teams)
     }

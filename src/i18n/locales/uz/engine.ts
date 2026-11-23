@@ -241,6 +241,20 @@ const engine: typeof en = {
       body: "U-21 o'rtoqlik o'yinida gol urganlarimiz: {scorers}.",
       bodyNone: "U-21 jamoamiz o'rtoqlik o'yinida gol urmadi.",
     },
+    youth: {
+      squad: "{comp}: tarkib e'lon qilindi",
+      watch: "E'tibor qaratish kerak: {list}.",
+      through: "{comp} · {stage}: {nation} keyingi bosqichda",
+      out: "{comp} · {stage}: {nation} chiqib ketdi",
+      champions: "{comp}: {nation} — chempion!",
+      score: "{home} {score} {away}",
+      pens: "{score}, penaltilar seriyasida {pens}",
+      winner: "{comp}: g'olib — {nation}",
+      winnerBody: "Final: {score}. Turnirning eng yaxshi o'yinchisi: {name}.",
+      qualified: "{comp}: {nation} final bosqichiga yo'llanma oldi",
+      qualifiedBody:
+        "Yoshlarimizning qit'a chempionatidagi chiqishi final bosqichida o'rin olib berdi.",
+    },
     prospects: {
       title: "Shu mavsumdagi istiqbolli o'yinchilaringiz",
       body: "Siz kuzatayotgan yoshlar qanday rivojlandi: {list}.",
@@ -455,6 +469,41 @@ const engine: typeof en = {
     "league-c-finals": "C-liga finali",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "Janubiy Amerika U-20 chempionati {year}",
+      short: "Sudamericano U-20",
+      plain: "Janubiy Amerika U-20 chempionati",
+    },
+    "u20-asian-cup": {
+      name: "AFC U-20 Osiyo kubogi {year}",
+      short: "U-20 Osiyo kubogi",
+      plain: "AFC U-20 Osiyo kubogi",
+    },
+    "u20-ofc": {
+      name: "OFC U-20 chempionati {year}",
+      short: "OFC U-20",
+      plain: "OFC U-20 chempionati",
+    },
+    "u20-concacaf": {
+      name: "CONCACAF U-20 chempionati {year}",
+      short: "CONCACAF U-20",
+      plain: "CONCACAF U-20 chempionati",
+    },
+    "u20-afcon": {
+      name: "U-20 Afrika millatlar kubogi {year}",
+      short: "U-20 AMK",
+      plain: "U-20 Afrika millatlar kubogi",
+    },
+    "u21-euro": {
+      name: "UEFA U-21 Yevropa chempionati {year}",
+      short: "U-21 Yevro",
+      plain: "UEFA U-21 Yevropa chempionati",
+    },
+    "u20-wc": {
+      name: "FIFA U-20 Jahon chempionati {year}",
+      short: "U-20 JCh",
+      plain: "FIFA U-20 Jahon chempionati",
+    },
     wc: {
       name: "Jahon chempionati {year}",
       short: "Jahon chempionati",

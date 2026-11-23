@@ -60,7 +60,7 @@ export interface YouthTournament {
   squads?: Record<string, string[]>
   /** Each team's strength, worked out when its squad is named. */
   power?: Record<string, number>
-  /** [appearances, goals] per player while it is on; cut to `stars` when it ends. */
+  /** [appearances, goals] per player while it is on; only the user's are kept after. */
   tally?: Record<string, [number, number]>
   stars?: YouthStar[]
   winner?: string

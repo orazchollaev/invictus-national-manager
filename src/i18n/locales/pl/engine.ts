@@ -240,6 +240,20 @@ const engine: typeof en = {
       body: "Nasi strzelcy w sparingu U-21: {scorers}.",
       bodyNone: "Nasza kadra U-21 nie strzeliła gola w sparingu.",
     },
+    youth: {
+      squad: "{comp}: kadra ogłoszona",
+      watch: "Warto obserwować: {list}.",
+      through: "{comp} · {stage}: {nation} awansuje",
+      out: "{comp} · {stage}: {nation} odpada",
+      champions: "{comp}: {nation} mistrzem!",
+      score: "{home} {score} {away}",
+      pens: "{score}, {pens} w rzutach karnych",
+      winner: "{nation} wygrywa {comp}",
+      winnerBody: "Finał: {score}. Najlepszy zawodnik turnieju: {name}.",
+      qualified: "{nation} awansuje na {comp}",
+      qualifiedBody:
+        "Występ naszej młodzieży w mistrzostwach kontynentu dał miejsce w turnieju finałowym.",
+    },
     prospects: {
       title: "Twoje talenty w tym sezonie",
       body: "Jak rozwinęli się młodzi zawodnicy, których obserwujesz: {list}.",
@@ -453,6 +467,41 @@ const engine: typeof en = {
     "league-c-finals": "Finały Ligi C",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "Mistrzostwa Ameryki Południowej U-20 {year}",
+      short: "Sudamericano U-20",
+      plain: "Mistrzostwa Ameryki Południowej U-20",
+    },
+    "u20-asian-cup": {
+      name: "Puchar Azji U-20 AFC {year}",
+      short: "Puchar Azji U-20",
+      plain: "Puchar Azji U-20 AFC",
+    },
+    "u20-ofc": {
+      name: "Mistrzostwa OFC U-20 {year}",
+      short: "OFC U-20",
+      plain: "Mistrzostwa OFC U-20",
+    },
+    "u20-concacaf": {
+      name: "Mistrzostwa CONCACAF U-20 {year}",
+      short: "CONCACAF U-20",
+      plain: "Mistrzostwa CONCACAF U-20",
+    },
+    "u20-afcon": {
+      name: "Puchar Narodów Afryki U-20 {year}",
+      short: "PNA U-20",
+      plain: "Puchar Narodów Afryki U-20",
+    },
+    "u21-euro": {
+      name: "Mistrzostwa Europy U-21 UEFA {year}",
+      short: "Euro U-21",
+      plain: "Mistrzostwa Europy U-21 UEFA",
+    },
+    "u20-wc": {
+      name: "Mistrzostwa świata U-20 FIFA {year}",
+      short: "MŚ U-20",
+      plain: "Mistrzostwa świata U-20 FIFA",
+    },
     wc: {
       name: "Mistrzostwa świata {year}",
       short: "Mistrzostwa świata",

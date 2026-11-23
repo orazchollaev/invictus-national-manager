@@ -6,6 +6,8 @@ import type { NationDef } from "@/engine/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/engine/world/create"
 import { STAFF_ROLES, staffCandidates, hireStaff } from "@/engine/career/staff"
 import { talkTo } from "@/engine/players/talks"
+import { addDays } from "@/engine/calendar/dates"
+import { advanceYouth } from "@/engine/world/youth"
 import { deskItems } from "../desk"
 
 const newWorld = () =>
@@ -16,6 +18,26 @@ const newWorld = () =>
   )
 
 describe("desk", () => {
+  it("follows the user's youngsters through a youth tournament, then shows its standouts", () => {
+    const w = newWorld()
+    const step = (to: string) => {
+      while (w.state.date < to) {
+        advanceYouth(w)
+        w.state.date = addDays(w.state.date, 1)
+      }
+    }
+    const euro = w.state.youth!.tournaments.find((t) => t.id === "u21-euro-2027")!
+    w.state.date = "2027-04-01"
+    step(addDays(euro.drawDate, 1))
+    const during = deskItems(w).find((i) => i.kind === "youth")
+    expect(during?.to).toBe("/youth/u21-euro-2027")
+    step(addDays(euro.end, 2))
+    const after = deskItems(w).find((i) => i.kind === "youthDone")
+    expect(after?.to).toBe("/youth/u21-euro-2027")
+    step(addDays(euro.end, 30))
+    expect(deskItems(w).some((i) => i.key === "youth-u21-euro-2027")).toBe(false)
+  })
+
   it("asks for the backroom while posts are empty, and stops once they are filled", () => {
     const w = newWorld()
     expect(deskItems(w).find((i) => i.kind === "staff")?.params.n).toBe(4)

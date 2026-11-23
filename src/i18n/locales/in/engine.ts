@@ -239,6 +239,20 @@ const engine: typeof en = {
       body: "अंडर-21 दोस्ताना मैच में हमारे गोल: {scorers}।",
       bodyNone: "हमारी अंडर-21 टीम दोस्ताना मैच में गोल नहीं कर पाई।",
     },
+    youth: {
+      squad: "{comp}: टीम घोषित",
+      watch: "इन खिलाड़ियों पर नज़र रखें: {list}।",
+      through: "{comp} · {stage}: {nation} आगे बढ़ा",
+      out: "{comp} · {stage}: {nation} बाहर",
+      champions: "{comp}: {nation} चैंपियन!",
+      score: "{home} {score} {away}",
+      pens: "{score}, पेनल्टी में {pens}",
+      winner: "{nation} ने {comp} जीता",
+      winnerBody: "फ़ाइनल: {score}। टूर्नामेंट का सर्वश्रेष्ठ खिलाड़ी: {name}।",
+      qualified: "{nation} ने {comp} के लिए क्वालीफ़ाई किया",
+      qualifiedBody:
+        "महाद्वीपीय चैंपियनशिप में हमारे युवाओं के प्रदर्शन ने फ़ाइनल टूर्नामेंट में जगह दिलाई।",
+    },
     prospects: {
       title: "इस सीज़न आपके उभरते खिलाड़ी",
       body: "आप जिन युवाओं पर नज़र रख रहे हैं उनका विकास कैसा रहा: {list}।",
@@ -450,6 +464,41 @@ const engine: typeof en = {
     "league-c-finals": "लीग C फ़ाइनल्स",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "दक्षिण अमेरिकी अंडर-20 चैंपियनशिप {year}",
+      short: "सुदामेरिकानो अंडर-20",
+      plain: "दक्षिण अमेरिकी अंडर-20 चैंपियनशिप",
+    },
+    "u20-asian-cup": {
+      name: "AFC अंडर-20 एशियन कप {year}",
+      short: "अंडर-20 एशियन कप",
+      plain: "AFC अंडर-20 एशियन कप",
+    },
+    "u20-ofc": {
+      name: "OFC अंडर-20 चैंपियनशिप {year}",
+      short: "OFC अंडर-20",
+      plain: "OFC अंडर-20 चैंपियनशिप",
+    },
+    "u20-concacaf": {
+      name: "CONCACAF अंडर-20 चैंपियनशिप {year}",
+      short: "CONCACAF अंडर-20",
+      plain: "CONCACAF अंडर-20 चैंपियनशिप",
+    },
+    "u20-afcon": {
+      name: "अंडर-20 अफ़्रीका कप ऑफ़ नेशंस {year}",
+      short: "अंडर-20 अफ़्रीका कप",
+      plain: "अंडर-20 अफ़्रीका कप ऑफ़ नेशंस",
+    },
+    "u21-euro": {
+      name: "UEFA अंडर-21 यूरोपियन चैंपियनशिप {year}",
+      short: "अंडर-21 यूरो",
+      plain: "UEFA अंडर-21 यूरोपियन चैंपियनशिप",
+    },
+    "u20-wc": {
+      name: "FIFA अंडर-20 वर्ल्ड कप {year}",
+      short: "अंडर-20 वर्ल्ड कप",
+      plain: "FIFA अंडर-20 वर्ल्ड कप",
+    },
     wc: {
       name: "वर्ल्ड कप {year}",
       short: "वर्ल्ड कप",

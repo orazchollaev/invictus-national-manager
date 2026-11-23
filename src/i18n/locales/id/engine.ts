@@ -240,6 +240,20 @@ const engine: typeof en = {
       body: "Pencetak gol kita di laga uji coba U-21: {scorers}.",
       bodyNone: "Tim U-21 kita tidak mencetak gol di laga uji coba.",
     },
+    youth: {
+      squad: "{comp}: skuad diumumkan",
+      watch: "Pemain yang patut diperhatikan: {list}.",
+      through: "{comp} · {stage}: {nation} lolos",
+      out: "{comp} · {stage}: {nation} tersingkir",
+      champions: "{comp}: {nation} juara!",
+      score: "{home} {score} {away}",
+      pens: "{score}, {pens} lewat adu penalti",
+      winner: "{nation} menjuarai {comp}",
+      winnerBody: "Final: {score}. Pemain terbaik turnamen: {name}.",
+      qualified: "{nation} lolos ke {comp}",
+      qualifiedBody:
+        "Penampilan pemain muda kita di kejuaraan kontinental membuahkan tempat di putaran final.",
+    },
     prospects: {
       title: "Pemain muda Anda musim ini",
       body: "Perkembangan para pemain muda yang Anda pantau: {list}.",
@@ -453,6 +467,41 @@ const engine: typeof en = {
     "league-c-finals": "Final Liga C",
   },
   comp: {
+    "u20-sudamericano": {
+      name: "Kejuaraan U-20 Amerika Selatan {year}",
+      short: "Sudamericano U-20",
+      plain: "Kejuaraan U-20 Amerika Selatan",
+    },
+    "u20-asian-cup": {
+      name: "Piala Asia U-20 AFC {year}",
+      short: "Piala Asia U-20",
+      plain: "Piala Asia U-20 AFC",
+    },
+    "u20-ofc": {
+      name: "Kejuaraan U-20 OFC {year}",
+      short: "OFC U-20",
+      plain: "Kejuaraan U-20 OFC",
+    },
+    "u20-concacaf": {
+      name: "Kejuaraan U-20 CONCACAF {year}",
+      short: "CONCACAF U-20",
+      plain: "Kejuaraan U-20 CONCACAF",
+    },
+    "u20-afcon": {
+      name: "Piala Afrika U-20 {year}",
+      short: "Piala Afrika U-20",
+      plain: "Piala Afrika U-20",
+    },
+    "u21-euro": {
+      name: "Kejuaraan Eropa U-21 UEFA {year}",
+      short: "Euro U-21",
+      plain: "Kejuaraan Eropa U-21 UEFA",
+    },
+    "u20-wc": {
+      name: "Piala Dunia U-20 FIFA {year}",
+      short: "Piala Dunia U-20",
+      plain: "Piala Dunia U-20 FIFA",
+    },
     wc: {
       name: "Piala Dunia {year}",
       short: "Piala Dunia",
