@@ -2,6 +2,8 @@ import type { ReviewVerdict } from "@/engine/world/types"
 import { adConfig, bumpCount, resetCount, showInterstitialAd } from "@/lib/ads"
 import { countReached } from "@/lib/adPolicy"
 import { AD_UNITS } from "@/lib/adUnits"
+import router from "@/router"
+import { useWorldStore } from "@/modules/world/store"
 import { requestStoreReview } from "./useInAppReview"
 
 const MATCH_COUNT_KEY = "ntm:ad-matches"
@@ -13,6 +15,33 @@ function afterSettle(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, SETTLE_MS))
 }
 
+/** How often a deferred ad looks for a quiet moment, and for how long. */
+const QUIET_POLL_MS = 2_000
+const QUIET_TRIES = 60
+
+/**
+ * Nothing in hand on the home screen: no day being played, nothing the calendar
+ * stopped for, no sheet, popup or dialog open, no review waiting.
+ */
+function quietMoment(): boolean {
+  if (document.visibilityState !== "visible") return false
+  if (router.currentRoute.value.path !== "/home") return false
+  const world = useWorldStore()
+  if (world.busy || world.interrupt.kind !== "none") return false
+  const s = world.world?.state
+  if (s?.pendingReview || s?.pendingSacked) return false
+  return !document.querySelector('[role="dialog"], [role="alertdialog"]')
+}
+
+/** Resolves at the next quiet moment, or false if none comes for a couple of minutes. */
+async function quietSoon(): Promise<boolean> {
+  for (let i = 0; i < QUIET_TRIES; i++) {
+    if (quietMoment()) return true
+    await new Promise((resolve) => setTimeout(resolve, QUIET_POLL_MS))
+  }
+  return false
+}
+
 /**
  * Shows the interstitial for an every-Nth counter once it is due. The counter
  * resets only when an ad really showed, so a moment with no fill (or no ad
@@ -21,7 +50,9 @@ function afterSettle(): Promise<void> {
 async function countedInterstitial(key: string, every: number, unitId: string) {
   if (!countReached(bumpCount(key), every)) return
   await afterSettle()
-  if (document.visibilityState !== "visible") return
+  // Never over a popup, the press or a day still turning: wait for a quiet moment. One
+  // that never comes leaves the counter due for the next time.
+  if (!(await quietSoon())) return
   if (await showInterstitialAd(unitId)) resetCount(key)
 }
 
