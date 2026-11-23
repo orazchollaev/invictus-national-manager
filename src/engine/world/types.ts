@@ -1,3 +1,4 @@
+import type { YouthState } from "../competition/youth/types"
 import type { ISODate, Player } from "../types"
 import type { CompetitionInstance, Fixture, InvitationalFormat } from "../competition/types"
 import type {
@@ -506,6 +507,8 @@ export interface WorldState {
   userTeam: UserTeam | null
   /** The under-21 side of the manager's nation (none while he is out of work). */
   u21?: U21State | null
+  /** Youth tournaments: the continental youth championships and the U-20 World Cup. */
+  youth?: YouthState
   /** The manager's standing with the clubs of his players; saves from before start empty. */
   clubTies?: ClubTies
 }

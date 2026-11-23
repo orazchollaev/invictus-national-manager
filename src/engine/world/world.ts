@@ -157,6 +157,7 @@ import { recordCleanSheets, recordMatch, recordRanks } from "./records"
 import { expireInvite, maybeInvite, seenInvite } from "./invitational"
 import { pruneOldFixtures, slimOldReports } from "./prune"
 import { developmentMinutes, ensureU21, planU21, playU21 } from "./u21"
+import { advanceYouth, ensureYouth, scheduleYouth } from "./youth"
 
 export interface WorldStatics {
   nations: NationDef[]
@@ -261,6 +262,7 @@ export class World {
     ensureCoaches(this)
     ensureCareer(this)
     ensureU21(this)
+    ensureYouth(this)
     ensureClubTies(this)
     ensureHeritage(this)
     this.settleHeldFriendlies()
@@ -792,13 +794,17 @@ export class World {
     this.catchUp()
     this.playRestOfDay()
     playU21(this)
+    advanceYouth(this)
     this.advanceCompetitions()
 
     s.date = addDays(s.date, 1)
     const date = s.date
     const [, m, d] = date.split("-").map(Number)
 
-    if (d === 1 && (m === 1 || m === 7)) this.ensureCompetitions()
+    if (d === 1 && (m === 1 || m === 7)) {
+      this.ensureCompetitions()
+      scheduleYouth(this)
+    }
     this.advanceCompetitions()
     if (d === 1) {
       this.monthEnd()
