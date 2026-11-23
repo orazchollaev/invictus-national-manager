@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * How the game is played, in eight short steps: shown once when a first career
+ * How the game is played, in nine short steps: shown once when a first career
  * opens on Home, and again from More → How to play. The steps follow the loop
  * the player actually goes through — the calendar, the call-up, the match, the
  * days between matches and the people in them, the board — so each one is what
@@ -12,6 +12,7 @@ import {
   CalendarDays,
   ClipboardList,
   Flag,
+  GraduationCap,
   Landmark,
   MessageCircle,
   Play,
@@ -36,6 +37,7 @@ const STEPS: { key: string; icon: Component }[] = [
   { key: "tactics", icon: Swords },
   { key: "desk", icon: ClipboardList },
   { key: "players", icon: MessageCircle },
+  { key: "youth", icon: GraduationCap },
   { key: "board", icon: Landmark },
 ]
 

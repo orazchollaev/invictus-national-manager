@@ -5,7 +5,7 @@
  */
 import { ref, type Component } from "vue"
 import { useI18n } from "vue-i18n"
-import { CloudSun, Layers, Shield, Star, Timer, TriangleAlert } from "@lucide/vue"
+import { CloudSun, GraduationCap, Layers, Shield, Star, Timer, TriangleAlert } from "@lucide/vue"
 import { AppButton, AppSheet } from "@/components/ui"
 import { WHATS_NEW, type WhatsNewIcon } from "@/modules/core/utils/whatsNew"
 
@@ -21,6 +21,7 @@ const ICONS: Record<WhatsNewIcon, Component> = {
   moments: Timer,
   ratings: Star,
   climate: CloudSun,
+  youth: GraduationCap,
 }
 </script>
 
