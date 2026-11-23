@@ -75,7 +75,7 @@ async function exportSave(n: number) {
   try {
     if (world.slot === n && world.world && !(await world.save())) return
     const file = await exportSlot(n)
-    if (file) await exportTextFile(file.name, file.text)
+    if (file) await exportTextFile(file.name, file.parts)
   } catch (e) {
     console.error(e)
   } finally {

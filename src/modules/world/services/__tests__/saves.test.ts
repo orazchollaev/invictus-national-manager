@@ -109,7 +109,7 @@ describe("export and import", () => {
     await saveSlot(1, state)
     const file = await exportSlot(1)
     expect(file?.name).toBe("invictus-Ana-Lima-2027-03-01.json")
-    expect(await importSlot(3, file!.text)).toBe(true)
+    expect(await importSlot(3, file!.parts.join(""))).toBe(true)
     expect(await loadSlot(3)).toEqual(state)
     expect((db.get("ntm:slot:3:meta") as { slot: number }).slot).toBe(3)
   })

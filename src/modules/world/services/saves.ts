@@ -219,20 +219,26 @@ interface ExportedSave {
   statics: SlotStatics | null
 }
 
-/** Slot n as one JSON file: the world, its meta, and the mod dataset if it runs on one. */
-export async function exportSlot(n: number): Promise<{ name: string; text: string } | null> {
+/**
+ * Slot n as one JSON file (an `ExportedSave`): the world, its meta, and the mod dataset
+ * if it runs on one. Returned as pieces whose concatenation is the file. The stored world
+ * text is spliced in as it is: parsing tens of MB only to stringify them again doubled
+ * the memory an export needed, which is what ran low-memory phones out of it.
+ */
+export async function exportSlot(n: number): Promise<{ name: string; parts: string[] } | null> {
   const raw = (await get(dataKey(n))) as Stored | undefined
   const meta = (await get(metaKey(n))) as SlotMeta | undefined
   if (!raw || !meta) return null
-  const state = JSON.parse(await unpack(raw)) as WorldState
-  const file: ExportedSave = {
-    format: EXPORT_FORMAT,
-    meta,
-    state,
-    statics: await loadSlotStatics(n),
-  }
+  const statics = (await get(staticsKey(n))) as Stored | undefined
+  const parts = [
+    `{"format":${JSON.stringify(EXPORT_FORMAT)},"meta":${JSON.stringify(meta)},"state":`,
+    await unpack(raw),
+    `,"statics":`,
+    statics ? await unpack(statics) : "null",
+    "}",
+  ]
   const who = meta.managerName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "save"
-  return { name: `invictus-${who}-${meta.date}.json`, text: JSON.stringify(file) }
+  return { name: `invictus-${who}-${meta.date}.json`, parts }
 }
 
 /**
