@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { FolderOpen, Heart, Play, Plus, Settings, Wrench } from "@lucide/vue"
+import { FolderOpen, Heart, LogOut, Play, Plus, Settings, Wrench } from "@lucide/vue"
 import { AppLogo } from "@/components/layout"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { activeSlot, listSlots, type SlotMeta } from "@/modules/world/services/saves"
@@ -11,6 +11,7 @@ import { nationDef } from "@/modules/world/services/statics"
 import { flagUrl } from "@/lib/flags"
 import { formatDate } from "@/i18n/dates"
 import { openSupport } from "@/composables/useSupport"
+import { confirmExit } from "@/composables/useExitApp"
 
 const { t } = useI18n()
 const version = __APP_VERSION__
@@ -48,11 +49,11 @@ async function resume() {
     </div>
 
     <div class="actions">
-      <button v-if="last" class="item item--primary" @click="resume">
-        <Play :size="22" />
+      <button class="item item--wide item--primary" :disabled="!last" @click="resume">
+        <Play :size="22" class="item-icon" />
         <span class="item-text">
           <span class="item-label">{{ t("career.menu.continue") }}</span>
-          <span class="item-hint">
+          <span v-if="last" class="item-hint">
             <img
               v-if="last.nation && flagUrl(last.nation.flag)"
               :src="flagUrl(last.nation.flag)"
@@ -73,34 +74,28 @@ async function resume() {
         </span>
       </button>
       <button class="item" @click="router.push('/new')">
-        <Plus :size="22" />
-        <span class="item-text">
-          <span class="item-label">{{ t("career.menu.newGame") }}</span>
-        </span>
+        <Plus :size="20" class="item-icon" />
+        <span class="item-label">{{ t("career.menu.newGame") }}</span>
       </button>
       <button class="item" :disabled="!hasSaves" @click="router.push('/load')">
-        <FolderOpen :size="22" />
-        <span class="item-text">
-          <span class="item-label">{{ t("career.menu.loadGame") }}</span>
-        </span>
+        <FolderOpen :size="20" class="item-icon" />
+        <span class="item-label">{{ t("career.menu.loadGame") }}</span>
       </button>
       <button class="item" @click="router.push('/mods')">
-        <Wrench :size="22" />
-        <span class="item-text">
-          <span class="item-label">{{ t("career.menu.mods") }}</span>
-        </span>
+        <Wrench :size="20" class="item-icon" />
+        <span class="item-label">{{ t("career.menu.mods") }}</span>
       </button>
       <button class="item" @click="router.push('/settings')">
-        <Settings :size="22" />
-        <span class="item-text">
-          <span class="item-label">{{ t("career.menu.settings") }}</span>
-        </span>
+        <Settings :size="20" class="item-icon" />
+        <span class="item-label">{{ t("career.menu.settings") }}</span>
       </button>
-      <button class="item" @click="openSupport('menu')">
-        <Heart :size="22" />
-        <span class="item-text">
-          <span class="item-label">{{ t("settings.support.title") }}</span>
-        </span>
+      <button class="item item--wide" @click="openSupport('menu')">
+        <Heart :size="20" class="item-icon item-icon--support" />
+        <span class="item-label">{{ t("settings.support.title") }}</span>
+      </button>
+      <button class="item item--wide item--exit" @click="confirmExit">
+        <LogOut :size="20" class="item-icon item-icon--exit" />
+        <span class="item-label">{{ t("core.more.exit") }}</span>
       </button>
     </div>
   </div>
@@ -161,9 +156,11 @@ async function resume() {
   letter-spacing: 0.12em;
 }
 
+/* One grid: every button is the same height; the wide ones span both columns. */
 .actions {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 60px;
   gap: var(--sp-2);
 }
 
@@ -171,8 +168,8 @@ async function resume() {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-4);
+  min-width: 0;
+  padding: 0 var(--sp-4);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -180,14 +177,32 @@ async function resume() {
   text-align: start;
 }
 
+.item--wide {
+  grid-column: 1 / -1;
+}
+
 .item:disabled {
   opacity: 0.5;
+}
+
+.item-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.item-icon--support,
+.item-icon--exit {
+  color: var(--danger);
 }
 
 .item--primary {
   border-color: transparent;
   background: var(--accent);
   color: var(--on-accent);
+}
+
+.item--primary .item-icon {
+  color: inherit;
 }
 
 .item-text {
@@ -198,8 +213,12 @@ async function resume() {
 }
 
 .item-label {
+  min-width: 0;
+  overflow: hidden;
   font-size: var(--fs-base);
   font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .item-hint {

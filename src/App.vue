@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, onUnmounted, watch } from "vue"
 import { useRouter } from "vue-router"
-import { useI18n } from "vue-i18n"
 import { App } from "@capacitor/app"
 import { AppHeader, AppMobileBottomNav, ErrorBoundary } from "@/components/layout"
 import { AppDialog, AppDirection, AppToast } from "@/components/ui"
@@ -9,7 +8,7 @@ import { useSettingsStore } from "@/modules/settings/store"
 import { useWorldStore } from "@/modules/world/store"
 import { useStatusBar } from "@/composables/useStatusBar"
 import { handleBackPress } from "@/composables/useBackButton"
-import { showConfirm } from "@/composables/useDialog"
+import { confirmExit } from "@/composables/useExitApp"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
 import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
@@ -34,7 +33,6 @@ const { setTheme } = useStatusBar()
 watch(() => settings.theme, setTheme, { immediate: true })
 
 const router = useRouter()
-const { t } = useI18n()
 const ROOT_PATHS = ["/home", "/squad", "/competitions", "/fixtures", "/more", "/menu"]
 
 /** Full-screen flows hide the bottom navigation. */
@@ -68,24 +66,6 @@ watch(hideNav, (hidden) => document.documentElement.classList.toggle("header-pad
 })
 
 let backButtonListener: (() => void) | null = null
-
-/**
- * Back on a root tab used to close the app on the spot, with nothing saved
- * under a weekly or monthly autosave. Now it asks, and saves before it goes.
- */
-let exiting = false
-async function confirmExit() {
-  if (exiting) return
-  exiting = true
-  try {
-    const ok = await showConfirm(t("app.exitConfirm"), { confirmLabel: t("app.exit") })
-    if (!ok) return
-    await world.saveOnLeave()
-    await App.exitApp()
-  } finally {
-    exiting = false
-  }
-}
 
 onMounted(async () => {
   scheduleSupportPrompt()
