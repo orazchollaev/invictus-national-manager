@@ -665,10 +665,19 @@ const elsewhereRows = computed(() => {
 /** Every player who has appeared, rated as the match stands. */
 const ratings = computed(() => (match.value ? liveRatings(match.value) : {}))
 
+/**
+ * The engine pushes onto `match.events` in place, so a child handed that array sees the
+ * same object every tick and never redraws; a copy per tick is a new prop.
+ */
+const liveEvents = computed(() => (match.value ? match.value.events.slice() : []))
+
 const mySide = computed(() => (match.value && mine.value ? match.value[mine.value] : null))
 /** On-pitch players placed in their formation roles (gaps where a man is missing). */
 const pitchSlots = computed(() => {
-  const side = mySide.value
+  // Read through `match`, not `mySide`: the side is the same object every tick, so a
+  // computed over it would never see a substitution.
+  const m = match.value
+  const side = m && mine.value ? m[mine.value] : null
   if (!side) return []
   const used = new Set<string>()
   return FORMATIONS[side.tactics.formation].map((role) => {
@@ -860,11 +869,7 @@ const pitchSlots = computed(() => {
         <AppButton variant="filled" block @click="resume">{{ t("match.page.takePens") }}</AppButton>
       </AppCard>
 
-      <LiveNarration
-        :events="match.events.slice()"
-        :names="names"
-        :verbose="settings.verboseCommentary"
-      />
+      <LiveNarration :events="liveEvents" :names="names" :verbose="settings.verboseCommentary" />
       <BallPitch
         :ball="match.ball"
         :home="fixture.home"
@@ -884,8 +889,8 @@ const pitchSlots = computed(() => {
         :away-color="colors[1]"
       />
       <MomentumBar :value="swing" :home-color="colors[0]" :away-color="colors[1]" />
-      <MatchTimeline :events="match.events" :minute="match.minute" :length="matchLength" />
-      <KeyEvents :events="match.events.slice()" :names="names" />
+      <MatchTimeline :events="liveEvents" :minute="match.minute" :length="matchLength" />
+      <KeyEvents :events="liveEvents" :names="names" />
       <ElsewhereCard v-if="elsewhereRows.length" :rows="elsewhereRows" />
     </div>
 
@@ -975,7 +980,7 @@ const pitchSlots = computed(() => {
       :home="{ ...match.home.stats, possession: livePossession[0] }"
       :away="{ ...match.away.stats, possession: livePossession[1] }"
       :lanes="laneCounts(match.events)"
-      :side="mySide"
+      :side="{ ...mySide }"
       :slots="pitchSlots"
       :player="(id) => world.world?.state.players[id]"
       :name="(id) => names.player(id)"
