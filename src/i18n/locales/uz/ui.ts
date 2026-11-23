@@ -260,6 +260,34 @@ const uz: typeof en = {
     callUpHint:
       "Asosiy tarkibni tanlash vaqti: qo'shish tugmasi bilan U-21 o'yinchisini tarkibga oling.",
   },
+  youth: {
+    title: "Yoshlar turnirlari",
+    filter: "Yoshlar",
+    listHint:
+      "Qit'a yoshlar chempionatlari va U-20 Jahon chempionati, har ikki yilda, xalqaro oynalardan tashqarida.",
+    intro:
+      "Har bir mamlakatning yoshlar terma jamoasi murabbiyi shu yoshdagi eng yaxshi o'yinchilarni tanlaydi; shu haftalarda asosiy terma jamoaga kerak bo'lgan o'yinchi u bilan qoladi. Yaxshi turnir yoshlarning rivojlanishini tezlashtiradi.",
+    ageLimit: "U-{n}",
+    hosts: "Mezbonlar",
+    drawOn: "Qur'a {date} kuni.",
+    champions: "Chempion",
+    runnerUp: "Ikkinchi o'rin",
+    groups: "Guruhlar",
+    knockout: "Pley-off",
+    players: "O'yinchilar",
+    yourSquad: "Yoshlaringiz",
+    squadLater: "Tarkiblar ochilish kuni e'lon qilinadi.",
+    notIn: "Terma jamoangiz qatnashmayapti.",
+    scorers: "To'purarlar",
+    standouts: "Ajralib turganlar",
+    best: "Turnirning eng yaxshi o'yinchisi",
+    notFound: "Bu turnir endi saqlanmaydi.",
+    startsOn: "Boshlanishi: {date}",
+    outAt: "Chiqib ketdi: {stage}",
+    standoutsTitle: "Yoshlar turnirlarining yulduzlari",
+    standoutsHint:
+      "So'nggi bir yilda yoshlar turnirida porlagan yoshlaringiz. Ularni kuzating yoki terma jamoaga chaqiring.",
+  },
   world: {
     building: "Dunyo yaratilmoqda…",
     loading: "Yuklanmoqda…",
@@ -272,6 +300,14 @@ const uz: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Yoshlaringiz: {comp}",
+        hint: "{status} · kuzating: {names}",
+      },
+      youthDone: {
+        title: "{comp}: yoshlaringiz qaytdi",
+        hint: "{status} · ajralib turganlar: {names}",
+      },
       title: "Stolingizda",
       staff: {
         title: "Murabbiylar shtabidagi bo‘sh lavozimlar: {n}",
@@ -299,6 +335,10 @@ const uz: typeof en = {
       deskHint: "Oxirgi versiyangizdan beri nima o'zgardi. Ko'zdan kechiring.",
       title: "Yangiliklar",
       items: {
+        youth: {
+          title: "Yoshlar turnirlari",
+          body: "Qit'a yoshlar chempionatlari va har ikki yilda U-20 Jahon chempionati. Yoshlaringizni Musobaqalar → Yoshlar bo'limida va stolingizda kuzating; ajralib turganlari istiqbolli o'yinchilar orasida chiqadi.",
+        },
         bookings: {
           title: "Sariq kartochkalar yig'iladi",
           body: "Bir musobaqada ikkita sariq kartochka uning keyingi o'yinini o'tkazib yuborishga olib keladi; hisob yarim finaldan oldin tozalanadi. Chaqiruvda kim diskvalifikatsiyaga bir kartochka qolganini ko'rasiz.",
@@ -466,6 +506,10 @@ const uz: typeof en = {
       title: "Qanday o‘ynaladi",
       done: "Boshladik",
       steps: {
+        youth: {
+          title: "Yoshlaringiz",
+          body: "Har ikki yilda yoshlar terma jamoangiz qit'a chempionatida o'ynaydi va U-20 Jahon chempionatiga chiqishi mumkin. O'yinchilarni uning murabbiyi tanlaydi, lekin asosiy terma jamoa ustun turadi. Ajralib turganlarni yangiliklar va stolingizda kuzating, so'ng ularni chaqiring.",
+        },
         tactics: {
           title: "Taktika hal qiladi",
           body: "Tarkib → Taktika bo'limida ko'rsatmalarni belgilang, alohida o'yinchilarga topshiriq bering va B hamda C rejalarni tayyor tuting. O'yindan oldin raqibning asosiy o'yinchilaridan biriga shaxsiy vasiylik yoki bosim belgilang. O'yin davomida jonli baholarni kuzating, rejalarni almashtiring va tanaffusgacha, o'yin yakunigacha yoki faqat muhim lahzalarga o'tkazib yuboring.",

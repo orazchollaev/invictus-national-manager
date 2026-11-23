@@ -257,6 +257,34 @@ const ptBR: typeof en = {
     callUpHint:
       "Há uma convocação pendente: use o botão de adicionar para chamar um jogador da sub-21.",
   },
+  youth: {
+    title: "Torneios de base",
+    filter: "Base",
+    listHint:
+      "Campeonatos continentais de base e o Mundial Sub-20, a cada dois anos fora das datas FIFA.",
+    intro:
+      "O técnico da base de cada país escolhe os melhores jogadores da idade; quem a seleção principal precisar nessas semanas fica com ela. Um bom torneio acelera a evolução dos garotos.",
+    ageLimit: "Sub-{n}",
+    hosts: "Sedes",
+    drawOn: "O sorteio é em {date}.",
+    champions: "Campeão",
+    runnerUp: "Vice",
+    groups: "Grupos",
+    knockout: "Mata-mata",
+    players: "Jogadores",
+    yourSquad: "Seus garotos",
+    squadLater: "As convocações são anunciadas no dia da abertura.",
+    notIn: "Sua seleção não participa.",
+    scorers: "Artilheiros",
+    standouts: "Destaques",
+    best: "Melhor jogador do torneio",
+    notFound: "Este torneio não está mais guardado.",
+    startsOn: "Começa em {date}",
+    outAt: "Eliminada: {stage}",
+    standoutsTitle: "Destaques dos torneios de base",
+    standoutsHint:
+      "Seus garotos que brilharam num torneio de base no último ano. Acompanhe-os ou leve-os para a sua convocação.",
+  },
   world: {
     building: "Construindo o mundo…",
     loading: "Carregando…",
@@ -269,6 +297,14 @@ const ptBR: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Seus garotos no {comp}",
+        hint: "{status} · para acompanhar: {names}",
+      },
+      youthDone: {
+        title: "{comp}: seus garotos voltaram",
+        hint: "{status} · destaques: {names}",
+      },
       title: "Na sua mesa",
       staff: {
         title: "Cargos vagos na comissão técnica: {n}",
@@ -296,6 +332,10 @@ const ptBR: typeof en = {
       deskHint: "O que mudou desde a sua última versão. Dê uma olhada.",
       title: "Novidades",
       items: {
+        youth: {
+          title: "Torneios de base",
+          body: "Campeonatos continentais de base e um Mundial Sub-20 a cada dois anos. Acompanhe seus garotos em Competições → Base e na sua mesa; os destaques aparecem entre suas promessas.",
+        },
         bookings: {
           title: "Os amarelos acumulam",
           body: "Dois cartões amarelos numa competição custam a próxima partida dela; a contagem é zerada antes das semifinais. A convocação mostra quem está pendurado.",
@@ -464,6 +504,10 @@ const ptBR: typeof en = {
       title: "Como jogar",
       done: "Vamos lá",
       steps: {
+        youth: {
+          title: "Seus garotos",
+          body: "A cada dois anos sua seleção de base disputa o campeonato continental e pode chegar ao Mundial Sub-20. O técnico dela escolhe os jogadores, mas a seleção principal tem prioridade. Procure os destaques nas notícias e na sua mesa e convoque-os.",
+        },
         tactics: {
           title: "Tática que faz diferença",
           body: "Em Elenco → Tática defina as instruções, dê ordens individuais e deixe os Planos B e C prontos. Antes da partida, mande marcar individualmente ou pressionar um dos jogadores-chave do adversário. Durante o jogo, acompanhe as notas ao vivo, troque de plano e avance até o intervalo, até o fim ou só pelos lances importantes.",

@@ -257,6 +257,34 @@ const pl: typeof en = {
     callUp: "Powołaj do pierwszej reprezentacji",
     callUpHint: "Czekają powołania: przyciskiem dodaj ściągnij do kadry zawodnika U-21.",
   },
+  youth: {
+    title: "Turnieje młodzieżowe",
+    filter: "Młodzież",
+    listHint:
+      "Młodzieżowe mistrzostwa kontynentów i mistrzostwa świata U-20, co dwa lata poza okienkami reprezentacyjnymi.",
+    intro:
+      "Trener młodzieżówki każdego kraju powołuje najlepszych graczy w tym wieku; kto jest potrzebny pierwszej reprezentacji w tych tygodniach, zostaje z nią. Dobry turniej przyspiesza rozwój młodych.",
+    ageLimit: "U-{n}",
+    hosts: "Gospodarze",
+    drawOn: "Losowanie odbędzie się {date}.",
+    champions: "Mistrz",
+    runnerUp: "Wicemistrz",
+    groups: "Grupy",
+    knockout: "Faza pucharowa",
+    players: "Zawodnicy",
+    yourSquad: "Twoja młodzież",
+    squadLater: "Kadry są ogłaszane w dniu otwarcia.",
+    notIn: "Twoja reprezentacja nie bierze udziału.",
+    scorers: "Najlepsi strzelcy",
+    standouts: "Wyróżniający się",
+    best: "Najlepszy zawodnik turnieju",
+    notFound: "Ten turniej nie jest już przechowywany.",
+    startsOn: "Start: {date}",
+    outAt: "Odpadła: {stage}",
+    standoutsTitle: "Gwiazdy turniejów młodzieżowych",
+    standoutsHint:
+      "Twoi młodzi, którzy zabłysnęli w turnieju młodzieżowym w ostatnim roku. Obserwuj ich albo powołaj do kadry.",
+  },
   world: {
     building: "Budowanie świata…",
     loading: "Wczytywanie…",
@@ -269,6 +297,14 @@ const pl: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Twoja młodzież: {comp}",
+        hint: "{status} · warto obserwować: {names}",
+      },
+      youthDone: {
+        title: "{comp}: twoja młodzież wróciła",
+        hint: "{status} · wyróżnieni: {names}",
+      },
       title: "Na twoim biurku",
       staff: {
         title: "Wolne stanowiska w sztabie: {n}",
@@ -293,6 +329,10 @@ const pl: typeof en = {
       deskHint: "Co się zmieniło od twojej ostatniej wersji. Zajrzyj.",
       title: "Nowości",
       items: {
+        youth: {
+          title: "Turnieje młodzieżowe",
+          body: "Młodzieżowe mistrzostwa kontynentów i co dwa lata mistrzostwa świata U-20. Śledź swoich młodych w Rozgrywki → Młodzież i na biurku; wyróżniający się trafiają do talentów.",
+        },
         bookings: {
           title: "Żółte kartki się sumują",
           body: "Dwie żółte kartki w rozgrywkach oznaczają pauzę w ich następnym meczu; licznik zeruje się przed półfinałami. Powołania pokazują, kto jest zagrożony pauzą.",
@@ -460,6 +500,10 @@ const pl: typeof en = {
       title: "Jak grać",
       done: "Zaczynamy",
       steps: {
+        youth: {
+          title: "Twoja młodzież",
+          body: "Co dwa lata twoja młodzieżówka gra w mistrzostwach kontynentu i może awansować na mistrzostwa świata U-20. Jej trener wybiera zawodników, ale pierwsza reprezentacja ma pierwszeństwo. Szukaj wyróżniających się w wiadomościach i na biurku, a potem ich powołaj.",
+        },
         tactics: {
           title: "Taktyka, która ma znaczenie",
           body: "W Kadra → Taktyka ustal polecenia, wydaj rozkazy pojedynczym zawodnikom i miej w zanadrzu plany B i C. Przed meczem każ kryć indywidualnie lub doskakiwać do jednego z kluczowych zawodników rywala. W trakcie meczu śledź oceny na żywo, zmieniaj plany i przewijaj do przerwy, do końca meczu albo tylko do kluczowych momentów.",

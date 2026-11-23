@@ -254,6 +254,34 @@ export default {
     callUp: "Call up to the senior squad",
     callUpHint: "A senior call-up is due: use the add button to bring an under-21 player into it.",
   },
+  youth: {
+    title: "Youth tournaments",
+    filter: "Youth",
+    listHint:
+      "Continental youth championships and the U-20 World Cup, every two years outside the international windows.",
+    intro:
+      "Each nation's youth coach picks the best players of the age; a player the senior side needs in these weeks stays with it. A good run speeds the youngsters' development.",
+    ageLimit: "Under-{n}",
+    hosts: "Hosts",
+    drawOn: "The draw is on {date}.",
+    champions: "Champions",
+    runnerUp: "Runner-up",
+    groups: "Groups",
+    knockout: "Knockout",
+    players: "Players",
+    yourSquad: "Your youngsters",
+    squadLater: "The squads are named on the opening day.",
+    notIn: "Your nation is not taking part.",
+    scorers: "Top scorers",
+    standouts: "Standouts",
+    best: "Player of the tournament",
+    notFound: "This tournament is no longer kept.",
+    startsOn: "Starts {date}",
+    outAt: "Out: {stage}",
+    standoutsTitle: "Youth tournament standouts",
+    standoutsHint:
+      "Your youngsters who shone at a youth tournament this past year. Watch them, or bring them into your squad.",
+  },
   world: {
     building: "Building the world…",
     loading: "Loading…",
@@ -266,6 +294,14 @@ export default {
   },
   core: {
     desk: {
+      youth: {
+        title: "Your youngsters at the {comp}",
+        hint: "{status} · to watch: {names}",
+      },
+      youthDone: {
+        title: "{comp}: your youngsters are home",
+        hint: "{status} · standouts: {names}",
+      },
       title: "On your desk",
       staff: {
         title: "Empty posts in your backroom: {n}",
@@ -290,6 +326,10 @@ export default {
       deskHint: "What has changed since your last version. Have a look.",
       title: "What's new",
       items: {
+        youth: {
+          title: "Youth tournaments",
+          body: "Continental youth championships and a U-20 World Cup every two years. Follow your youngsters under Competitions → Youth and on your desk; their standouts appear among your prospects.",
+        },
         bookings: {
           title: "Yellow cards add up",
           body: "Two bookings in a competition cost the next match there; the slate is wiped before the semi-finals. The call-up shows who is one booking from a ban.",
@@ -457,6 +497,10 @@ export default {
       title: "How to play",
       done: "Let's go",
       steps: {
+        youth: {
+          title: "Your youngsters",
+          body: "Every two years your youth side plays its continental championship and may reach the U-20 World Cup. Its coach picks the players, but your senior squad comes first. Watch the news and your desk for the standouts, then call them up.",
+        },
         tactics: {
           title: "Tactics that matter",
           body: "Under Squad → Tactics set your instructions, give single players orders and keep Plans B and C ready. Before a match, have one of the opponent's key men man-marked or closed down. During it, follow the live ratings, switch plans, and skip to half-time, full-time or just the key moments.",

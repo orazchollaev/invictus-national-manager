@@ -256,6 +256,34 @@ const tr: typeof en = {
     callUp: "A takım kadrosuna çağır",
     callUpHint: "A takım kadro çağrısı bekliyor: ekle düğmesiyle bir U21 oyuncusunu kadroya al.",
   },
+  youth: {
+    title: "Genç turnuvalar",
+    filter: "Gençler",
+    listHint:
+      "Kıtasal genç şampiyonaları ve U-20 Dünya Kupası, iki yılda bir, milli maç dönemlerinin dışında.",
+    intro:
+      "Her ülkenin genç takım hocası o yaştaki en iyi oyuncuları seçer; A takımın o haftalarda ihtiyaç duyduğu oyuncu A takımda kalır. İyi bir turnuva gençlerin gelişimini hızlandırır.",
+    ageLimit: "U-{n}",
+    hosts: "Ev sahipleri",
+    drawOn: "Kura çekimi {date} tarihinde.",
+    champions: "Şampiyon",
+    runnerUp: "İkinci",
+    groups: "Gruplar",
+    knockout: "Eleme turları",
+    players: "Oyuncular",
+    yourSquad: "Gençlerin",
+    squadLater: "Kadrolar açılış gününde açıklanır.",
+    notIn: "Takımın katılmıyor.",
+    scorers: "Gol krallığı",
+    standouts: "Öne çıkanlar",
+    best: "Turnuvanın oyuncusu",
+    notFound: "Bu turnuva artık saklanmıyor.",
+    startsOn: "Başlangıç: {date}",
+    outAt: "Elendi: {stage}",
+    standoutsTitle: "Genç turnuvaların yıldızları",
+    standoutsHint:
+      "Son bir yılda bir genç turnuvada parlayan gençlerin. Onları izle ya da kadrona çağır.",
+  },
   world: {
     building: "Dünya kuruluyor…",
     loading: "Yükleniyor…",
@@ -268,6 +296,14 @@ const tr: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Gençlerin sahnede: {comp}",
+        hint: "{status} · takip et: {names}",
+      },
+      youthDone: {
+        title: "{comp}: gençlerin döndü",
+        hint: "{status} · öne çıkanlar: {names}",
+      },
       title: "Masandakiler",
       staff: {
         title: "Teknik kadroda boş görev: {n}",
@@ -292,6 +328,10 @@ const tr: typeof en = {
       deskHint: "Son sürümünden bu yana neler değişti, bir göz at.",
       title: "Yenilikler",
       items: {
+        youth: {
+          title: "Genç turnuvalar",
+          body: "Kıtasal genç şampiyonaları ve iki yılda bir U-20 Dünya Kupası. Gençlerini Turnuvalar → Gençler bölümünde ve masanda takip et; öne çıkanlar gençler listende görünür.",
+        },
         bookings: {
           title: "Sarı kartlar birikiyor",
           body: "Bir turnuvada iki sarı kart, oradaki bir sonraki maçı kaçırtır; sayaç yarı finallerden önce sıfırlanır. Kadro ekranı kimin ceza sınırında olduğunu gösterir.",
@@ -460,6 +500,10 @@ const tr: typeof en = {
       title: "Nasıl oynanır",
       done: "Başlayalım",
       steps: {
+        youth: {
+          title: "Gençlerin",
+          body: "İki yılda bir genç takımın kıta şampiyonasında oynar ve U-20 Dünya Kupası'na kalabilir. Oyuncuları kendi hocası seçer ama A takımın önceliklidir. Öne çıkanları haberlerde ve masanda takip et, sonra onları çağır.",
+        },
         tactics: {
           title: "Fark yaratan taktikler",
           body: "Kadro → Taktik ekranında talimatlarını belirle, oyunculara tek tek görev ver ve B ile C planlarını hazır tut. Maçtan önce rakibin kilit oyuncularından birine adam adama markaj ya da baskı uygula. Maç sırasında canlı puanları izle, plan değiştir ve devre arasına, maç sonuna ya da sadece önemli anlara atla.",

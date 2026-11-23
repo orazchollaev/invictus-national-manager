@@ -258,6 +258,34 @@ const es: typeof en = {
     callUpHint:
       "Hay una convocatoria pendiente: usa el botón de añadir para subir a un jugador sub-21.",
   },
+  youth: {
+    title: "Torneos juveniles",
+    filter: "Juveniles",
+    listHint:
+      "Campeonatos continentales juveniles y el Mundial Sub-20, cada dos años fuera de las ventanas internacionales.",
+    intro:
+      "El seleccionador juvenil de cada país elige a los mejores jugadores de la edad; quien necesite la absoluta en esas semanas se queda con ella. Un buen torneo acelera el desarrollo de los jóvenes.",
+    ageLimit: "Sub-{n}",
+    hosts: "Anfitriones",
+    drawOn: "El sorteo es el {date}.",
+    champions: "Campeón",
+    runnerUp: "Subcampeón",
+    groups: "Grupos",
+    knockout: "Eliminatorias",
+    players: "Jugadores",
+    yourSquad: "Tus jóvenes",
+    squadLater: "Las convocatorias se anuncian el día inaugural.",
+    notIn: "Tu selección no participa.",
+    scorers: "Máximos goleadores",
+    standouts: "Destacados",
+    best: "Mejor jugador del torneo",
+    notFound: "Este torneo ya no se conserva.",
+    startsOn: "Empieza el {date}",
+    outAt: "Eliminado: {stage}",
+    standoutsTitle: "Destacados de los torneos juveniles",
+    standoutsHint:
+      "Tus jóvenes que brillaron en un torneo juvenil este último año. Síguelos o llévalos a tu convocatoria.",
+  },
   world: {
     building: "Construyendo el mundo…",
     loading: "Cargando…",
@@ -270,6 +298,14 @@ const es: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Tus jóvenes en el {comp}",
+        hint: "{status} · a seguir: {names}",
+      },
+      youthDone: {
+        title: "{comp}: tus jóvenes ya han vuelto",
+        hint: "{status} · destacados: {names}",
+      },
       title: "En tu mesa",
       staff: {
         title: "Puestos vacíos en el cuerpo técnico: {n}",
@@ -294,6 +330,10 @@ const es: typeof en = {
       deskHint: "Lo que ha cambiado desde tu última versión. Échale un vistazo.",
       title: "Novedades",
       items: {
+        youth: {
+          title: "Torneos juveniles",
+          body: "Campeonatos continentales juveniles y un Mundial Sub-20 cada dos años. Sigue a tus jóvenes en Competiciones → Juveniles y en tu escritorio; los destacados aparecen entre tus promesas.",
+        },
         bookings: {
           title: "Las amarillas se acumulan",
           body: "Dos amarillas en una competición cuestan el siguiente partido de ella; el contador se borra antes de las semifinales. La convocatoria muestra quién está apercibido.",
@@ -462,6 +502,10 @@ const es: typeof en = {
       title: "Cómo jugar",
       done: "Vamos",
       steps: {
+        youth: {
+          title: "Tus jóvenes",
+          body: "Cada dos años tu selección juvenil juega su campeonato continental y puede llegar al Mundial Sub-20. Su seleccionador elige a los jugadores, pero tu absoluta tiene prioridad. Busca a los destacados en las noticias y en tu escritorio y convócalos.",
+        },
         tactics: {
           title: "Tácticas que cuentan",
           body: "En Plantilla → Tácticas define tus instrucciones, da órdenes a jugadores concretos y ten listos los planes B y C. Antes de un partido, marca individualmente o presiona a uno de los hombres clave del rival. Durante el partido, sigue las notas en directo, cambia de plan y salta al descanso, al final o solo a las jugadas clave.",

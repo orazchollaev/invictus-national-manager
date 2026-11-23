@@ -82,6 +82,10 @@ const router = createRouter({
       component: () => import("../modules/competitions/pages/CompetitionPage.vue"),
     },
     {
+      path: "/youth/:id",
+      component: () => import("../modules/competitions/pages/YouthPage.vue"),
+    },
+    {
       path: "/draw/:comp/:stage",
       component: () => import("../modules/competitions/pages/DrawPage.vue"),
     },

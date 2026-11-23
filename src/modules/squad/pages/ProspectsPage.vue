@@ -1,8 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { Eye, EyeOff, Sprout } from "@lucide/vue"
-import { AppCard, AppEmptyState, AppStarRating, AppSubTabBar } from "@/components/ui"
+import { useRouter } from "vue-router"
+import { Eye, EyeOff, Sprout, UserPlus } from "@lucide/vue"
+import {
+  AppButton,
+  AppCard,
+  AppChip,
+  AppEmptyState,
+  AppSectionHeader,
+  AppStarRating,
+  AppSubTabBar,
+} from "@/components/ui"
 import { AcademyCard } from "@/modules/nations/components/academy"
 import { PageShell } from "@/modules/core/components"
 import { PlayerRow } from "@/modules/squad/components/list"
@@ -11,8 +20,11 @@ import { ageOn } from "@/engine/players/ability"
 import { INTL_MINUTES_FULL } from "@/engine/players/lifecycle"
 import { isWonderkid, potentialStars, seasonGain } from "@/modules/squad/utils/stars"
 import type { Player } from "@/engine/types"
+import { addDays } from "@/engine/calendar/dates"
+import { compName } from "@/i18n/text"
 
 const { t } = useI18n()
+const router = useRouter()
 const world = useWorldStore()
 const filter = ref<"all" | "watched" | "uncapped">("all")
 
@@ -47,6 +59,62 @@ const list = computed(() =>
   )
 )
 
+interface Standout {
+  player: Player
+  comp: string
+  apps: number
+  goals: number
+  best: boolean
+  watched: boolean
+}
+
+/**
+ * The user's youngsters who shone at a youth tournament in the last year (or are
+ * shining at one now): the ones to think of calling up.
+ */
+const standouts = world.derive((w) => {
+  const me = w.state.career.nationId
+  if (!me) return []
+  const since = addDays(w.state.date, -365)
+  const watch = new Set(w.state.career.watchlist ?? [])
+  const out = new Map<string, Standout>()
+  for (const y of w.state.youth?.tournaments ?? []) {
+    if (y.status === "upcoming" || y.end < since) continue
+    const rows: { id: string; apps: number; goals: number; best?: boolean }[] =
+      y.status === "done"
+        ? (y.stars ?? []).filter((s) => s.nation === me)
+        : Object.entries(y.tally ?? {})
+            .filter(([id]) => y.squads?.[me]?.includes(id))
+            .map(([id, [apps, goals]]) => ({ id, apps, goals, best: false }))
+            .sort((a, b) => b.goals - a.goals || b.apps - a.apps)
+            .slice(0, 3)
+    for (const r of rows) {
+      const p = w.state.players[r.id]
+      if (!p || p.nationId !== me || out.has(p.id)) continue
+      out.set(p.id, {
+        player: p,
+        comp: compName(y, "short"),
+        apps: r.apps,
+        goals: r.goals,
+        best: !!r.best,
+        watched: watch.has(p.id),
+      })
+    }
+  }
+  return [...out.values()].sort((a, b) => b.goals - a.goals || b.player.ca - a.player.ca)
+}, [] as Standout[])
+
+/** A senior call-up is waiting: a standout can be brought straight into it. */
+const callupDue = world.derive((w) => w.state.pendingCallup?.kind === "callup", false)
+const senior = world.derive(
+  (w) => new Set(w.state.career.nationId ? w.state.nations[w.state.career.nationId].squad : []),
+  new Set<string>()
+)
+
+function callUp(p: Player) {
+  router.push({ path: "/squad/callup", query: { add: p.id } })
+}
+
 /** How much of this season's international-minutes boost a player has banked. */
 const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
 </script>
@@ -61,6 +129,43 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
     <AppCard v-if="world.me" padding="md">
       <AcademyCard :nation-id="world.me" />
     </AppCard>
+    <template v-if="standouts.length">
+      <AppSectionHeader :title="t('youth.standoutsTitle')" />
+      <p class="intro">{{ t("youth.standoutsHint") }}</p>
+      <div class="list">
+        <div v-for="r in standouts" :key="r.player.id" class="item">
+          <PlayerRow :player="r.player">
+            <template #extra>
+              <span class="meta meta--wrap">
+                <AppChip v-if="r.best" size="xs" variant="gold">{{ t("youth.best") }}</AppChip>
+                {{ r.comp }} · {{ t("u21.apps", { caps: r.apps, goals: r.goals }) }}
+              </span>
+            </template>
+          </PlayerRow>
+          <AppButton
+            v-if="callupDue && !senior.has(r.player.id)"
+            variant="tonal"
+            size="sm"
+            class="callup"
+            :aria-label="t('u21.callUp')"
+            @click="callUp(r.player)"
+          >
+            <UserPlus :size="16" />
+          </AppButton>
+          <button
+            class="watch"
+            :class="{ on: r.watched }"
+            :aria-label="
+              r.watched ? t('squad.prospectsPage.stopWatching') : t('squad.prospectsPage.watch')
+            "
+            @click="world.toggleWatch(r.player.id)"
+          >
+            <Eye v-if="r.watched" :size="18" />
+            <EyeOff v-else :size="18" />
+          </button>
+        </div>
+      </div>
+    </template>
     <AppSubTabBar
       :model-value="filter"
       :options="[
@@ -160,6 +265,15 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
 
 .wonder {
   color: var(--gold-text);
+}
+
+.meta--wrap {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.callup {
+  flex-shrink: 0;
 }
 
 .up {

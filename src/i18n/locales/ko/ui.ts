@@ -255,6 +255,33 @@ const ko: typeof en = {
     callUp: "A대표팀에 소집",
     callUpHint: "A대표팀 소집이 필요하다: 추가 버튼으로 U-21 선수를 명단에 넣자.",
   },
+  youth: {
+    title: "연령별 대회",
+    filter: "연령별",
+    listHint: "대륙별 연령별 선수권과 U-20 월드컵, 2년마다 A매치 기간 밖에서 열린다.",
+    intro:
+      "각국 연령별 대표팀 감독이 해당 연령의 최고 선수들을 뽑는다. 그 기간에 A대표팀이 필요로 하는 선수는 A대표팀에 남는다. 좋은 대회는 어린 선수들의 성장을 앞당긴다.",
+    ageLimit: "U-{n}",
+    hosts: "개최국",
+    drawOn: "조 추첨은 {date}.",
+    champions: "우승",
+    runnerUp: "준우승",
+    groups: "조별 리그",
+    knockout: "토너먼트",
+    players: "선수",
+    yourSquad: "당신의 유망주",
+    squadLater: "명단은 개막일에 발표된다.",
+    notIn: "당신의 나라는 참가하지 않는다.",
+    scorers: "득점 순위",
+    standouts: "활약한 선수",
+    best: "대회 최우수 선수",
+    notFound: "이 대회 기록은 더 이상 보관되지 않는다.",
+    startsOn: "{date} 개막",
+    outAt: "탈락: {stage}",
+    standoutsTitle: "연령별 대회 활약 선수",
+    standoutsHint:
+      "지난 1년 동안 연령별 대회에서 빛난 당신의 유망주. 지켜보거나 대표팀에 소집하자.",
+  },
   world: {
     building: "세계를 만드는 중…",
     loading: "불러오는 중…",
@@ -267,6 +294,14 @@ const ko: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "{comp}에 출전 중인 유망주",
+        hint: "{status} · 주목: {names}",
+      },
+      youthDone: {
+        title: "{comp}: 유망주들이 돌아왔다",
+        hint: "{status} · 활약: {names}",
+      },
       title: "당신의 책상 위",
       staff: {
         title: "코칭스태프 공석: {n}",
@@ -291,6 +326,10 @@ const ko: typeof en = {
       deskHint: "지난 버전 이후 바뀐 점입니다. 한번 살펴보세요.",
       title: "새로운 기능",
       items: {
+        youth: {
+          title: "연령별 대회",
+          body: "대륙별 연령별 선수권과 2년마다 열리는 U-20 월드컵. 대회 → 연령별과 책상 위에서 유망주를 지켜보자. 활약한 선수는 유망주 목록에 표시된다.",
+        },
         bookings: {
           title: "경고 누적",
           body: "한 대회에서 경고 2장을 받으면 그 대회 다음 경기에 출전할 수 없습니다. 준결승 전에 초기화됩니다. 소집 화면에서 경고 1장만 더 받으면 정지되는 선수를 볼 수 있습니다.",
@@ -458,6 +497,10 @@ const ko: typeof en = {
       title: "플레이 방법",
       done: "시작하기",
       steps: {
+        youth: {
+          title: "당신의 유망주",
+          body: "2년마다 연령별 대표팀이 대륙 선수권에 나서고 U-20 월드컵에 진출할 수 있다. 선수는 연령별 감독이 뽑지만 A대표팀이 우선이다. 뉴스와 책상 위에서 활약한 선수를 찾아 소집하자.",
+        },
         tactics: {
           title: "전술이 승부를 가른다",
           body: "스쿼드 → 전술에서 지시를 정하고, 선수별 개인 지시를 내리고, 플랜 B와 C를 준비해 두세요. 경기 전에는 상대 핵심 선수 한 명에게 대인 마크나 압박을 붙일 수 있습니다. 경기 중에는 실시간 평점을 확인하고, 플랜을 바꾸고, 하프타임이나 경기 종료, 또는 주요 장면만 골라 건너뛸 수 있습니다.",

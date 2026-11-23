@@ -257,6 +257,34 @@ const id: typeof en = {
     callUp: "Panggil ke timnas senior",
     callUpHint: "Pemanggilan sedang menunggu: gunakan tombol tambah untuk memasukkan pemain U-21.",
   },
+  youth: {
+    title: "Turnamen kelompok umur",
+    filter: "Kelompok umur",
+    listHint:
+      "Kejuaraan kontinental kelompok umur dan Piala Dunia U-20, dua tahun sekali di luar jeda internasional.",
+    intro:
+      "Pelatih tim muda setiap negara memilih pemain terbaik seusia itu; pemain yang dibutuhkan tim senior pada minggu-minggu itu tetap bersama tim senior. Turnamen yang bagus mempercepat perkembangan pemain muda.",
+    ageLimit: "U-{n}",
+    hosts: "Tuan rumah",
+    drawOn: "Undian pada {date}.",
+    champions: "Juara",
+    runnerUp: "Runner-up",
+    groups: "Grup",
+    knockout: "Fase gugur",
+    players: "Pemain",
+    yourSquad: "Pemain mudamu",
+    squadLater: "Skuad diumumkan pada hari pembukaan.",
+    notIn: "Negaramu tidak ikut serta.",
+    scorers: "Pencetak gol terbanyak",
+    standouts: "Pemain menonjol",
+    best: "Pemain terbaik turnamen",
+    notFound: "Turnamen ini sudah tidak disimpan.",
+    startsOn: "Mulai {date}",
+    outAt: "Tersingkir: {stage}",
+    standoutsTitle: "Bintang turnamen kelompok umur",
+    standoutsHint:
+      "Pemain mudamu yang bersinar di turnamen kelompok umur setahun terakhir. Pantau mereka atau panggil ke skuadmu.",
+  },
   world: {
     building: "Membangun dunia…",
     loading: "Memuat…",
@@ -269,6 +297,14 @@ const id: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Pemain mudamu di {comp}",
+        hint: "{status} · pantau: {names}",
+      },
+      youthDone: {
+        title: "{comp}: pemain mudamu sudah pulang",
+        hint: "{status} · menonjol: {names}",
+      },
       title: "Di mejamu",
       staff: {
         title: "Posisi kosong di staf pelatih: {n}",
@@ -296,6 +332,10 @@ const id: typeof en = {
       deskHint: "Apa yang berubah sejak versi terakhirmu. Coba lihat.",
       title: "Yang baru",
       items: {
+        youth: {
+          title: "Turnamen kelompok umur",
+          body: "Kejuaraan kontinental kelompok umur dan Piala Dunia U-20 setiap dua tahun. Ikuti pemain mudamu di Kompetisi → Kelompok umur dan di mejamu; yang menonjol muncul di daftar pemain mudamu.",
+        },
         bookings: {
           title: "Kartu kuning menumpuk",
           body: "Dua kartu kuning dalam satu kompetisi membuat absen di laga berikutnya di kompetisi itu; hitungan dihapus sebelum semifinal. Pemanggilan menunjukkan siapa yang tinggal satu kartu dari skorsing.",
@@ -462,6 +502,10 @@ const id: typeof en = {
       title: "Cara bermain",
       done: "Ayo mulai",
       steps: {
+        youth: {
+          title: "Pemain mudamu",
+          body: "Setiap dua tahun tim mudamu bermain di kejuaraan kontinental dan bisa lolos ke Piala Dunia U-20. Pelatihnya memilih pemain, tetapi tim seniormu didahulukan. Cari pemain menonjol di berita dan di mejamu, lalu panggil mereka.",
+        },
         tactics: {
           title: "Taktik yang berpengaruh",
           body: "Di Skuad → Taktik, atur instruksi, beri perintah untuk pemain tertentu, dan siapkan Rencana B dan C. Sebelum laga, kawal ketat atau tekan salah satu pemain kunci lawan. Selama laga, pantau rating langsung, ganti rencana, dan lompat ke jeda babak, akhir laga, atau momen penting saja.",

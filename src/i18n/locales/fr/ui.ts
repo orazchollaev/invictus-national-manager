@@ -260,6 +260,34 @@ const fr: typeof en = {
     callUp: "Appeler en équipe A",
     callUpHint: "Une liste est attendue : utilise le bouton d'ajout pour y appeler un espoir.",
   },
+  youth: {
+    title: "Tournois de jeunes",
+    filter: "Jeunes",
+    listHint:
+      "Championnats continentaux de jeunes et Coupe du monde U20, tous les deux ans hors des fenêtres internationales.",
+    intro:
+      "Le sélectionneur des jeunes de chaque nation choisit les meilleurs joueurs de l'âge ; un joueur dont l'équipe A a besoin ces semaines-là reste avec elle. Un beau parcours accélère la progression des jeunes.",
+    ageLimit: "Moins de {n} ans",
+    hosts: "Hôtes",
+    drawOn: "Le tirage au sort a lieu le {date}.",
+    champions: "Champion",
+    runnerUp: "Finaliste",
+    groups: "Groupes",
+    knockout: "Phase finale",
+    players: "Joueurs",
+    yourSquad: "Tes jeunes",
+    squadLater: "Les listes sont annoncées le jour de l'ouverture.",
+    notIn: "Ta nation ne participe pas.",
+    scorers: "Meilleurs buteurs",
+    standouts: "Révélations",
+    best: "Joueur du tournoi",
+    notFound: "Ce tournoi n'est plus conservé.",
+    startsOn: "Début le {date}",
+    outAt: "Éliminé : {stage}",
+    standoutsTitle: "Révélations des tournois de jeunes",
+    standoutsHint:
+      "Tes jeunes qui ont brillé dans un tournoi de jeunes cette dernière année. Suis-les ou appelle-les dans ton groupe.",
+  },
   world: {
     building: "Construction du monde…",
     loading: "Chargement…",
@@ -272,6 +300,14 @@ const fr: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Tes jeunes à la {comp}",
+        hint: "{status} · à suivre : {names}",
+      },
+      youthDone: {
+        title: "{comp} : tes jeunes sont rentrés",
+        hint: "{status} · révélations : {names}",
+      },
       title: "Sur ton bureau",
       staff: {
         title: "Postes vacants dans le staff : {n}",
@@ -296,6 +332,10 @@ const fr: typeof en = {
       deskHint: "Ce qui a changé depuis votre dernière version. Jetez un œil.",
       title: "Nouveautés",
       items: {
+        youth: {
+          title: "Tournois de jeunes",
+          body: "Championnats continentaux de jeunes et Coupe du monde U20 tous les deux ans. Suis tes jeunes dans Compétitions → Jeunes et sur ton bureau ; leurs révélations apparaissent parmi tes espoirs.",
+        },
         bookings: {
           title: "Les cartons jaunes s'accumulent",
           body: "Deux avertissements dans une compétition coûtent le match suivant de celle-ci ; le compteur est remis à zéro avant les demi-finales. La convocation indique qui est sous la menace d'une suspension.",
@@ -466,6 +506,10 @@ const fr: typeof en = {
       title: "Comment jouer",
       done: "C'est parti",
       steps: {
+        youth: {
+          title: "Tes jeunes",
+          body: "Tous les deux ans, ta sélection de jeunes dispute son championnat continental et peut atteindre la Coupe du monde U20. Son sélectionneur choisit les joueurs, mais ton équipe A passe en premier. Repère les révélations dans les actualités et sur ton bureau, puis appelle-les.",
+        },
         tactics: {
           title: "Une tactique qui compte",
           body: "Dans Effectif → Tactique, fixez vos consignes, donnez des ordres individuels et gardez les plans B et C sous la main. Avant un match, faites marquer individuellement ou presser l'un des joueurs clés adverses. Pendant le match, suivez les notes en direct, changez de plan et passez directement à la mi-temps, à la fin du match ou aux seuls temps forts.",

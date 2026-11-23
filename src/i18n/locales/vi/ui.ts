@@ -258,6 +258,34 @@ const vi: typeof en = {
     callUp: "Gọi lên đội tuyển",
     callUpHint: "Đang chờ triệu tập: dùng nút thêm để đưa cầu thủ U21 vào danh sách.",
   },
+  youth: {
+    title: "Giải trẻ",
+    filter: "Giải trẻ",
+    listHint:
+      "Các giải trẻ châu lục và U20 World Cup, hai năm một lần, ngoài các đợt tập trung quốc tế.",
+    intro:
+      "HLV đội trẻ mỗi nước chọn những cầu thủ giỏi nhất ở lứa tuổi đó; ai được đội tuyển quốc gia cần trong những tuần ấy sẽ ở lại đội tuyển. Một giải đấu tốt giúp cầu thủ trẻ tiến bộ nhanh hơn.",
+    ageLimit: "U{n}",
+    hosts: "Chủ nhà",
+    drawOn: "Bốc thăm vào {date}.",
+    champions: "Vô địch",
+    runnerUp: "Á quân",
+    groups: "Bảng đấu",
+    knockout: "Loại trực tiếp",
+    players: "Cầu thủ",
+    yourSquad: "Cầu thủ trẻ của bạn",
+    squadLater: "Danh sách được công bố vào ngày khai mạc.",
+    notIn: "Đội tuyển của bạn không tham dự.",
+    scorers: "Vua phá lưới",
+    standouts: "Gương mặt nổi bật",
+    best: "Cầu thủ xuất sắc nhất giải",
+    notFound: "Giải đấu này không còn được lưu.",
+    startsOn: "Bắt đầu {date}",
+    outAt: "Bị loại: {stage}",
+    standoutsTitle: "Gương mặt nổi bật ở giải trẻ",
+    standoutsHint:
+      "Cầu thủ trẻ của bạn đã tỏa sáng ở một giải trẻ trong năm qua. Hãy theo dõi hoặc gọi họ lên đội tuyển.",
+  },
   world: {
     building: "Đang xây dựng thế giới…",
     loading: "Đang tải…",
@@ -270,6 +298,14 @@ const vi: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Cầu thủ trẻ của bạn tại {comp}",
+        hint: "{status} · đáng chú ý: {names}",
+      },
+      youthDone: {
+        title: "{comp}: cầu thủ trẻ của bạn đã trở về",
+        hint: "{status} · nổi bật: {names}",
+      },
       title: "Trên bàn của bạn",
       staff: {
         title: "Vị trí trống trong ban huấn luyện: {n}",
@@ -297,6 +333,10 @@ const vi: typeof en = {
       deskHint: "Những thay đổi kể từ phiên bản trước của bạn. Hãy xem qua.",
       title: "Có gì mới",
       items: {
+        youth: {
+          title: "Giải trẻ",
+          body: "Các giải trẻ châu lục và U20 World Cup hai năm một lần. Theo dõi cầu thủ trẻ ở Giải đấu → Giải trẻ và trên bàn của bạn; gương mặt nổi bật xuất hiện trong danh sách cầu thủ triển vọng.",
+        },
         bookings: {
           title: "Thẻ vàng được cộng dồn",
           body: "Hai thẻ vàng trong một giải sẽ bị treo giò trận kế tiếp của giải đó; số thẻ được xóa trước bán kết. Màn hình triệu tập cho biết ai chỉ còn một thẻ là bị treo giò.",
@@ -464,6 +504,10 @@ const vi: typeof en = {
       title: "Cách chơi",
       done: "Bắt đầu",
       steps: {
+        youth: {
+          title: "Cầu thủ trẻ của bạn",
+          body: "Hai năm một lần đội trẻ của bạn dự giải vô địch châu lục và có thể giành vé dự U20 World Cup. HLV đội trẻ chọn cầu thủ, nhưng đội tuyển quốc gia được ưu tiên. Hãy tìm gương mặt nổi bật trong tin tức và trên bàn của bạn, rồi gọi họ lên.",
+        },
         tactics: {
           title: "Chiến thuật quyết định",
           body: "Ở Đội hình → Chiến thuật, đặt chỉ đạo chung, giao nhiệm vụ cho từng cầu thủ và chuẩn bị sẵn Phương án B và C. Trước trận, cho người kèm hoặc áp sát một cầu thủ chủ chốt của đối thủ. Trong trận, theo dõi điểm số trực tiếp, đổi phương án và tua đến giờ nghỉ, hết trận hoặc chỉ các tình huống quan trọng.",

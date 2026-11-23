@@ -260,6 +260,34 @@ const it: typeof en = {
     callUpHint:
       "C'è una convocazione in sospeso: usa il pulsante aggiungi per portarvi un giocatore dell'Under 21.",
   },
+  youth: {
+    title: "Tornei giovanili",
+    filter: "Giovanili",
+    listHint:
+      "Campionati continentali giovanili e il Mondiale Under 20, ogni due anni fuori dalle finestre internazionali.",
+    intro:
+      "Il ct delle giovanili di ogni nazione sceglie i migliori giocatori dell'età; chi serve alla nazionale maggiore in quelle settimane resta con lei. Un buon torneo accelera la crescita dei giovani.",
+    ageLimit: "Under {n}",
+    hosts: "Paesi ospitanti",
+    drawOn: "Il sorteggio è il {date}.",
+    champions: "Campione",
+    runnerUp: "Seconda",
+    groups: "Gironi",
+    knockout: "Eliminazione diretta",
+    players: "Giocatori",
+    yourSquad: "I tuoi giovani",
+    squadLater: "I convocati vengono annunciati il giorno d'apertura.",
+    notIn: "La tua nazionale non partecipa.",
+    scorers: "Capocannonieri",
+    standouts: "I migliori",
+    best: "Miglior giocatore del torneo",
+    notFound: "Questo torneo non è più conservato.",
+    startsOn: "Inizia il {date}",
+    outAt: "Eliminata: {stage}",
+    standoutsTitle: "I migliori dei tornei giovanili",
+    standoutsHint:
+      "I tuoi giovani che hanno brillato in un torneo giovanile nell'ultimo anno. Seguili o portali nella tua rosa.",
+  },
   world: {
     building: "Creazione del mondo…",
     loading: "Caricamento…",
@@ -272,6 +300,14 @@ const it: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "I tuoi giovani al {comp}",
+        hint: "{status} · da seguire: {names}",
+      },
+      youthDone: {
+        title: "{comp}: i tuoi giovani sono tornati",
+        hint: "{status} · i migliori: {names}",
+      },
       title: "Sulla tua scrivania",
       staff: {
         title: "Ruoli vacanti nello staff: {n}",
@@ -296,6 +332,10 @@ const it: typeof en = {
       deskHint: "Cosa è cambiato dalla tua ultima versione. Dai un'occhiata.",
       title: "Novità",
       items: {
+        youth: {
+          title: "Tornei giovanili",
+          body: "Campionati continentali giovanili e un Mondiale Under 20 ogni due anni. Segui i tuoi giovani in Competizioni → Giovanili e sulla tua scrivania; i migliori compaiono tra i tuoi talenti.",
+        },
         bookings: {
           title: "I gialli si sommano",
           body: "Due ammonizioni in una competizione costano la partita successiva in essa; il conto si azzera prima delle semifinali. La convocazione mostra chi è diffidato.",
@@ -464,6 +504,10 @@ const it: typeof en = {
       title: "Come si gioca",
       done: "Iniziamo",
       steps: {
+        youth: {
+          title: "I tuoi giovani",
+          body: "Ogni due anni la tua nazionale giovanile gioca il campionato continentale e può arrivare al Mondiale Under 20. Il suo ct sceglie i giocatori, ma la nazionale maggiore ha la precedenza. Cerca i migliori nelle notizie e sulla tua scrivania, poi convocali.",
+        },
         tactics: {
           title: "Una tattica che conta",
           body: "In Rosa → Tattica imposta le tue istruzioni, dai ordini ai singoli giocatori e tieni pronti i Piani B e C. Prima della partita, fai marcare a uomo o pressare uno degli uomini chiave avversari. Durante la gara, segui i voti in diretta, cambia piano e salta all'intervallo, al fischio finale o solo ai momenti chiave.",

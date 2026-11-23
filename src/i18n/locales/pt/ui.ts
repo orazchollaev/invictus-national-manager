@@ -258,6 +258,34 @@ const pt: typeof en = {
     callUpHint:
       "Há uma convocatória pendente: usa o botão de adicionar para chamar um jogador sub-21.",
   },
+  youth: {
+    title: "Torneios de formação",
+    filter: "Formação",
+    listHint:
+      "Campeonatos continentais de formação e o Mundial de Sub-20, de dois em dois anos fora das janelas internacionais.",
+    intro:
+      "O selecionador de cada país escolhe os melhores jogadores da idade; quem a seleção A precisar nessas semanas fica com ela. Um bom torneio acelera a evolução dos jovens.",
+    ageLimit: "Sub-{n}",
+    hosts: "Anfitriões",
+    drawOn: "O sorteio é a {date}.",
+    champions: "Campeão",
+    runnerUp: "Finalista vencido",
+    groups: "Grupos",
+    knockout: "Eliminatórias",
+    players: "Jogadores",
+    yourSquad: "Os seus jovens",
+    squadLater: "As convocatórias são anunciadas no dia de abertura.",
+    notIn: "A sua seleção não participa.",
+    scorers: "Melhores marcadores",
+    standouts: "Destaques",
+    best: "Melhor jogador do torneio",
+    notFound: "Este torneio já não está guardado.",
+    startsOn: "Começa a {date}",
+    outAt: "Eliminada: {stage}",
+    standoutsTitle: "Destaques dos torneios de formação",
+    standoutsHint:
+      "Os seus jovens que brilharam num torneio de formação no último ano. Acompanhe-os ou leve-os para a sua convocatória.",
+  },
   world: {
     building: "Construindo o mundo…",
     loading: "Carregando…",
@@ -270,6 +298,14 @@ const pt: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Os seus jovens no {comp}",
+        hint: "{status} · a seguir: {names}",
+      },
+      youthDone: {
+        title: "{comp}: os seus jovens regressaram",
+        hint: "{status} · destaques: {names}",
+      },
       title: "Na sua secretária",
       staff: {
         title: "Cargos vagos na equipa técnica: {n}",
@@ -294,6 +330,10 @@ const pt: typeof en = {
       deskHint: "O que mudou desde a tua última versão. Dá uma vista de olhos.",
       title: "Novidades",
       items: {
+        youth: {
+          title: "Torneios de formação",
+          body: "Campeonatos continentais de formação e um Mundial de Sub-20 de dois em dois anos. Acompanhe os seus jovens em Competições → Formação e na sua secretária; os destaques aparecem entre as suas promessas.",
+        },
         bookings: {
           title: "Os amarelos acumulam",
           body: "Dois cartões amarelos numa competição custam o jogo seguinte nela; a contagem é limpa antes das meias-finais. A convocatória mostra quem está a um amarelo da suspensão.",
@@ -462,6 +502,10 @@ const pt: typeof en = {
       title: "Como jogar",
       done: "Vamos lá",
       steps: {
+        youth: {
+          title: "Os seus jovens",
+          body: "De dois em dois anos a sua seleção jovem disputa o campeonato continental e pode chegar ao Mundial de Sub-20. O selecionador escolhe os jogadores, mas a seleção A tem prioridade. Procure os destaques nas notícias e na sua secretária e convoque-os.",
+        },
         tactics: {
           title: "Tática que conta",
           body: "Em Elenco → Tática defina as instruções, dê ordens individuais aos jogadores e tenha os Planos B e C prontos. Antes do jogo, mande marcar individualmente ou pressionar um dos jogadores-chave do adversário. Durante o jogo, acompanhe as notas em direto, mude de plano e avance até ao intervalo, até ao fim ou só pelos lances importantes.",

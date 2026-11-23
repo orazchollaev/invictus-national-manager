@@ -258,6 +258,34 @@ const de: typeof en = {
     callUpHint:
       "Eine Nominierung steht an: Mit der Hinzufügen-Taste holst du einen U21-Spieler in den Kader.",
   },
+  youth: {
+    title: "Nachwuchsturniere",
+    filter: "Nachwuchs",
+    listHint:
+      "Kontinentale Nachwuchsmeisterschaften und die U-20-WM, alle zwei Jahre außerhalb der Länderspielfenster.",
+    intro:
+      "Der Nachwuchstrainer jeder Nation beruft die besten Spieler des Jahrgangs; wen die A-Mannschaft in diesen Wochen braucht, der bleibt dort. Ein gutes Turnier beschleunigt die Entwicklung der Talente.",
+    ageLimit: "U-{n}",
+    hosts: "Gastgeber",
+    drawOn: "Die Auslosung ist am {date}.",
+    champions: "Meister",
+    runnerUp: "Zweiter",
+    groups: "Gruppen",
+    knockout: "K.-o.-Runde",
+    players: "Spieler",
+    yourSquad: "Deine Talente",
+    squadLater: "Die Kader werden am Eröffnungstag nominiert.",
+    notIn: "Deine Nation nimmt nicht teil.",
+    scorers: "Torschützen",
+    standouts: "Herausragende Spieler",
+    best: "Spieler des Turniers",
+    notFound: "Dieses Turnier ist nicht mehr gespeichert.",
+    startsOn: "Beginnt am {date}",
+    outAt: "Aus: {stage}",
+    standoutsTitle: "Stars der Nachwuchsturniere",
+    standoutsHint:
+      "Deine Talente, die im letzten Jahr bei einem Nachwuchsturnier geglänzt haben. Beobachte sie oder hol sie in deinen Kader.",
+  },
   world: {
     building: "Die Welt wird aufgebaut …",
     loading: "Lädt …",
@@ -270,6 +298,14 @@ const de: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Deine Talente bei der {comp}",
+        hint: "{status} · im Blick: {names}",
+      },
+      youthDone: {
+        title: "{comp}: deine Talente sind zurück",
+        hint: "{status} · herausragend: {names}",
+      },
       title: "Auf deinem Schreibtisch",
       staff: {
         title: "Unbesetzte Posten im Trainerstab: {n}",
@@ -294,6 +330,10 @@ const de: typeof en = {
       deskHint: "Was sich seit deiner letzten Version geändert hat. Schau mal rein.",
       title: "Neuigkeiten",
       items: {
+        youth: {
+          title: "Nachwuchsturniere",
+          body: "Kontinentale Nachwuchsmeisterschaften und alle zwei Jahre eine U-20-WM. Verfolge deine Talente unter Wettbewerbe → Nachwuchs und auf deinem Schreibtisch; die Besten erscheinen bei deinen Talenten.",
+        },
         bookings: {
           title: "Gelbe Karten summieren sich",
           body: "Zwei Verwarnungen in einem Wettbewerb kosten dort das nächste Spiel; vor dem Halbfinale wird gelöscht. Die Nominierung zeigt, wer vorbelastet ist.",
@@ -463,6 +503,10 @@ const de: typeof en = {
       title: "So wird gespielt",
       done: "Los geht's",
       steps: {
+        youth: {
+          title: "Deine Talente",
+          body: "Alle zwei Jahre spielt dein Nachwuchs seine Kontinentalmeisterschaft und kann die U-20-WM erreichen. Sein Trainer wählt die Spieler, aber deine A-Mannschaft hat Vorrang. Achte in den Nachrichten und auf deinem Schreibtisch auf die Besten und berufe sie dann.",
+        },
         tactics: {
           title: "Taktik, die zählt",
           body: "Unter Kader → Taktik legst du deine Vorgaben fest, gibst einzelnen Spielern Anweisungen und hältst Plan B und C bereit. Lass vor dem Spiel einen Schlüsselspieler des Gegners in Manndeckung nehmen oder früh attackieren. Im Spiel verfolgst du die Live-Noten, wechselst den Plan und springst zur Halbzeit, zum Abpfiff oder nur zu den Schlüsselszenen.",

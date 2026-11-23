@@ -258,6 +258,34 @@ const nl: typeof en = {
     callUpHint:
       "Er moet een selectie worden gekozen: haal met de knop toevoegen een speler van Jong erbij.",
   },
+  youth: {
+    title: "Jeugdtoernooien",
+    filter: "Jeugd",
+    listHint:
+      "Continentale jeugdkampioenschappen en het WK onder 20, om de twee jaar buiten de interlandperiodes.",
+    intro:
+      "De jeugdbondscoach van elk land kiest de beste spelers van de leeftijd; wie het A-elftal in die weken nodig heeft, blijft daar. Een goed toernooi versnelt de ontwikkeling van de talenten.",
+    ageLimit: "Onder {n}",
+    hosts: "Gastlanden",
+    drawOn: "De loting is op {date}.",
+    champions: "Kampioen",
+    runnerUp: "Tweede",
+    groups: "Groepen",
+    knockout: "Knock-outfase",
+    players: "Spelers",
+    yourSquad: "Je talenten",
+    squadLater: "De selecties worden op de openingsdag bekendgemaakt.",
+    notIn: "Je land doet niet mee.",
+    scorers: "Topscorers",
+    standouts: "Uitblinkers",
+    best: "Speler van het toernooi",
+    notFound: "Dit toernooi wordt niet meer bewaard.",
+    startsOn: "Begint op {date}",
+    outAt: "Uitgeschakeld: {stage}",
+    standoutsTitle: "Uitblinkers op jeugdtoernooien",
+    standoutsHint:
+      "Je talenten die het afgelopen jaar uitblonken op een jeugdtoernooi. Volg ze of haal ze bij je selectie.",
+  },
   world: {
     building: "De wereld wordt opgebouwd…",
     loading: "Laden…",
@@ -270,6 +298,14 @@ const nl: typeof en = {
   },
   core: {
     desk: {
+      youth: {
+        title: "Je talenten op het {comp}",
+        hint: "{status} · om te volgen: {names}",
+      },
+      youthDone: {
+        title: "{comp}: je talenten zijn terug",
+        hint: "{status} · uitblinkers: {names}",
+      },
       title: "Op je bureau",
       staff: {
         title: "Lege posten in je staf: {n}",
@@ -297,6 +333,10 @@ const nl: typeof en = {
       deskHint: "Wat er sinds je vorige versie is veranderd. Neem een kijkje.",
       title: "Wat is er nieuw",
       items: {
+        youth: {
+          title: "Jeugdtoernooien",
+          body: "Continentale jeugdkampioenschappen en om de twee jaar een WK onder 20. Volg je talenten onder Competities → Jeugd en op je bureau; de uitblinkers staan tussen je talenten.",
+        },
         bookings: {
           title: "Gele kaarten tellen op",
           body: "Twee gele kaarten in een toernooi kosten daar de volgende wedstrijd; vóór de halve finales wordt alles gewist. De selectie toont wie op scherp staat.",
@@ -466,6 +506,10 @@ const nl: typeof en = {
       title: "Zo speel je",
       done: "Aan de slag",
       steps: {
+        youth: {
+          title: "Je talenten",
+          body: "Om de twee jaar speelt je jeugdteam zijn continentale kampioenschap en kan het het WK onder 20 halen. De jeugdbondscoach kiest de spelers, maar je A-selectie gaat voor. Zoek de uitblinkers in het nieuws en op je bureau en roep ze op.",
+        },
         tactics: {
           title: "Tactiek die ertoe doet",
           body: "Onder Selectie → Tactiek stel je je instructies in, geef je losse spelers opdrachten en houd je Plan B en C achter de hand. Laat voor een wedstrijd een sleutelspeler van de tegenstander mandekken of vroeg storen. Volg tijdens de wedstrijd de live cijfers, wissel van plan en spring naar de rust, het eindsignaal of alleen de hoogtepunten.",

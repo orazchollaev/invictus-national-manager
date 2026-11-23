@@ -7,6 +7,7 @@ import { NationFlag } from "@/modules/nations/components/badge"
 import { useWorldStore } from "@/modules/world/store"
 import { formatShort } from "@/i18n/dates"
 import type { CompetitionInstance } from "@/engine/competition/types"
+import type { YouthTournament } from "@/engine/competition/youth/types"
 import { competitionDef } from "@/engine/competition/defs"
 import { AWARDED_HOSTS } from "@/data/start"
 
@@ -29,7 +30,8 @@ const mine = computed(() =>
     .filter((c) => c.status !== "done" && involves(c, world.me))
     .sort((a, b) => (a.start < b.start ? -1 : 1))
 )
-const byFilter = (c: CompetitionInstance) => filter.value === "all" || c.confed === filter.value
+const byFilter = (c: CompetitionInstance) =>
+  filter.value !== "youth" && (filter.value === "all" || c.confed === filter.value)
 const active = computed(() =>
   all.value
     .filter((c) => c.status === "active" && byFilter(c) && !mine.value.includes(c))
@@ -47,6 +49,26 @@ const finished = computed(() =>
     .sort((a, b) => (a.end > b.end ? -1 : 1))
     .slice(0, 20)
 )
+
+/** Youth tournaments, shown on their own under the Youth filter. */
+const youth = world.derive((w) => [...(w.state.youth?.tournaments ?? [])], [] as YouthTournament[])
+const youthLists = computed(() => {
+  const list = youth.value
+  return [
+    [
+      t("competitions.list.inProgress"),
+      list.filter((y) => y.status === "active").sort((a, b) => (a.end < b.end ? -1 : 1)),
+    ],
+    [
+      t("competitions.list.comingUp"),
+      list.filter((y) => y.status === "upcoming").sort((a, b) => (a.start < b.start ? -1 : 1)),
+    ],
+    [
+      t("competitions.list.finished"),
+      list.filter((y) => y.status === "done").sort((a, b) => (a.end > b.end ? -1 : 1)),
+    ],
+  ] as const
+})
 
 /** The host's flag, or for a qualifier the finals' host. */
 function hostOf(c: CompetitionInstance): string | undefined {
@@ -81,13 +103,42 @@ function hostOf(c: CompetitionInstance): string | undefined {
     <AppSubTabBar
       :model-value="filter"
       :options="
-        ['all', 'FIFA', 'UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'].map((v) => ({
+        ['all', 'FIFA', 'UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC', 'youth'].map((v) => ({
           value: v,
-          label: v === 'all' ? t('common.all') : v === 'FIFA' ? t('competitions.ranking.world') : v,
+          label:
+            v === 'all'
+              ? t('common.all')
+              : v === 'FIFA'
+                ? t('competitions.ranking.world')
+                : v === 'youth'
+                  ? t('youth.filter')
+                  : v,
         }))
       "
       @update:model-value="(v) => (filter = v)"
     />
+
+    <template v-if="filter === 'youth'">
+      <p class="muted">{{ t("youth.listHint") }}</p>
+      <template v-for="[title, list] in youthLists" :key="title">
+        <template v-if="list.length">
+          <AppSectionHeader :title="title" />
+          <div class="list">
+            <RouterLink v-for="y in list" :key="y.id" :to="`/youth/${y.id}`" class="row">
+              <div class="row-text">
+                <div class="row-name">{{ $comp(y) }}</div>
+                <div class="muted">
+                  {{ t("youth.ageLimit", { n: y.maxAge }) }} · {{ formatShort(y.start) }}
+                  {{ y.start.slice(0, 4) }}
+                </div>
+              </div>
+              <NationFlag v-if="y.winner" :id="y.winner" :size="26" />
+              <NationFlag v-else-if="y.hosts[0]" :id="y.hosts[0]" :size="18" />
+            </RouterLink>
+          </div>
+        </template>
+      </template>
+    </template>
 
     <template
       v-for="[title, list] in [
