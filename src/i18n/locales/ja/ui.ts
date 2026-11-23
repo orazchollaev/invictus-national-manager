@@ -1297,6 +1297,7 @@ const ja: typeof en = {
       noneDue: "招集の予定はありません",
       suggest: "おすすめ",
       suspendedNext: "次の試合は出場停止",
+      oneBooking: "あと1枚の警告で出場停止",
       announce: "メンバーを発表",
       atLeastAvailable: "出場可能な選手は {n} 人だけです。全員を招集してください。",
       gkAvailable: "出場可能なGKは {n} 人だけです。全員を招集してください。",

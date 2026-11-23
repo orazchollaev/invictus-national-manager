@@ -1309,6 +1309,7 @@ const it: typeof en = {
       noneDue: "Nessuna convocazione in scadenza",
       suggest: "Suggerisci",
       suspendedNext: "Squalificato per la prossima partita",
+      oneBooking: "Diffidato",
       announce: "Annuncia la rosa",
       atLeastAvailable: "Solo {n} giocatori sono disponibili: convocali tutti.",
       gkAvailable: "Solo {n} portieri sono disponibili: convocali tutti.",

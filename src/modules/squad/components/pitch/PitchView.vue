@@ -33,7 +33,7 @@ function status(i: number) {
   const p = id ? props.player(id) : undefined
   return {
     injured: !!p?.injury && p.injury.until > world.date,
-    banned: !!p?.banned,
+    banned: !!p?.banned && (world.world?.suspendedNext(p) ?? true),
   }
 }
 

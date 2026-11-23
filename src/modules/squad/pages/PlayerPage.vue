@@ -144,6 +144,9 @@ onBeforeUnmount(() => chart?.destroy())
         <AppChip v-if="p.banned" variant="danger" size="sm">
           {{ t("squad.player.suspended") }}
         </AppChip>
+        <AppChip v-else-if="world.world?.oneFromBan(p)" variant="warning" size="sm">
+          {{ t("squad.callup.oneBooking") }}
+        </AppChip>
         <!-- A dual national not yet tied: a competitive cap keeps him; none, and he may go. -->
         <AppChip v-if="otherNation" variant="warning" size="sm">
           {{ t("heritage.dual", { nation: nationName(otherNation) }) }}

@@ -741,6 +741,7 @@ describe("the starting eleven", () => {
     const [a, b, c] = sheet.xi.map((s) => w.player(s.playerId))
     a.injury = { until: "2099-01-01", label: "Knee" }
     b.banned = 1
+    b.banComp = "friendly"
     w.state.userTeam.xi = sheet.xi.slice(0, 10)
     const problems = w.lineupProblems(f).map((p) => say(p))
     expect(problems.some((p) => p.includes("injured"))).toBe(true)

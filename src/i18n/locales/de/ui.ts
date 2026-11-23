@@ -1318,6 +1318,7 @@ const de: typeof en = {
       noneDue: "Keine Nominierung fällig",
       suggest: "Vorschlag",
       suspendedNext: "Für das nächste Spiel gesperrt",
+      oneBooking: "Eine Gelbe Karte vor einer Sperre",
       announce: "Kader bekanntgeben",
       atLeastAvailable: "Nur {n} Spieler sind verfügbar: Nominiere alle.",
       gkAvailable: "Nur {n} Torhüter sind verfügbar: Nominiere alle.",

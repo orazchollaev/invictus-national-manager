@@ -1313,6 +1313,7 @@ const tr: typeof en = {
       noneDue: "Bekleyen kadro çağrısı yok",
       suggest: "Öner",
       suspendedNext: "Sonraki maçta cezalı",
+      oneBooking: "Bir sarı kart daha görürse cezalı",
       announce: "Kadroyu açıkla",
       atLeastAvailable: "Yalnızca {n} oyuncu uygun: hepsini kadroya al.",
       gkAvailable: "Yalnızca {n} kaleci uygun: hepsini kadroya al.",

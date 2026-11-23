@@ -1307,6 +1307,7 @@ const pt: typeof en = {
       noneDue: "Nenhuma convocação pendente",
       suggest: "Sugerir",
       suspendedNext: "Suspenso para a próxima partida",
+      oneBooking: "A um amarelo da suspensão",
       announce: "Anunciar convocação",
       atLeastAvailable: "Só há {n} jogadores disponíveis: convoque todos.",
       gkAvailable: "Só há {n} guarda-redes disponíveis: convoque todos.",

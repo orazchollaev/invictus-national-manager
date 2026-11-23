@@ -1316,6 +1316,7 @@ const fr: typeof en = {
       noneDue: "Aucune liste à annoncer",
       suggest: "Suggérer",
       suspendedNext: "Suspendu pour le prochain match",
+      oneBooking: "À un carton jaune d'une suspension",
       announce: "Annoncer la liste",
       atLeastAvailable: "Seuls {n} joueurs sont disponibles : convoquez-les tous.",
       gkAvailable: "Seuls {n} gardiens sont disponibles : convoquez-les tous.",

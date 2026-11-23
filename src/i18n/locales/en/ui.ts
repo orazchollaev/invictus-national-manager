@@ -1302,6 +1302,7 @@ export default {
       noneDue: "No call-up due",
       suggest: "Suggest",
       suspendedNext: "Suspended for the next match",
+      oneBooking: "One booking from a ban",
       announce: "Announce squad",
       atLeastAvailable: "Only {n} players are available: name all of them.",
       gkAvailable: "Only {n} goalkeepers are available: name all of them.",

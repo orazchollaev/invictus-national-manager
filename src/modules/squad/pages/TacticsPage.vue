@@ -251,7 +251,9 @@ async function save() {
   if (xi.length < 11) return showAlert(t("squad.tactics.fillAll"))
   const blocked = unavailableIn(
     xi.map((s) => player(s.playerId)),
-    world.date
+    world.date,
+    true,
+    (p) => world.world?.suspendedNext(p) ?? !!p.banned
   )
   if (blocked.length)
     return showAlert(t("squad.tactics.replaceFirst", { list: blocked.join("; ") }))

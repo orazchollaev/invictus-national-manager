@@ -173,6 +173,8 @@ export interface PlayerTally {
   rn: number
   /** Clean sheets kept in goal. */
   cs: number
+  /** Bookings counting towards a ban (engine/competition/bookings.ts). */
+  y?: number
 }
 
 /** A line of a chart: one player's whole tournament. */

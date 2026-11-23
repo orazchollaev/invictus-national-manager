@@ -233,7 +233,12 @@ async function confirm() {
                 {{ t(`bond.${r.kind}`) }}: {{ r.player.last }}
               </span>
             </div>
-            <div v-else-if="p.banned" class="reason">{{ t("squad.callup.suspendedNext") }}</div>
+            <div v-else-if="world.world?.suspendedNext(p)" class="reason">
+              {{ t("squad.callup.suspendedNext") }}
+            </div>
+            <div v-else-if="world.world?.oneFromBan(p)" class="reason reason--warn">
+              {{ t("squad.callup.oneBooking") }}
+            </div>
           </template>
           <template #trailing>
             <AppChip v-if="promised.has(p.id)" variant="accent" size="xs">
@@ -290,6 +295,10 @@ async function confirm() {
 .reason {
   font-size: var(--fs-xs);
   color: var(--danger);
+}
+
+.reason--warn {
+  color: var(--warning);
 }
 
 .ties {

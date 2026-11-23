@@ -1311,6 +1311,7 @@ const fa: typeof en = {
       noneDue: "دعوتی در پیش نیست",
       suggest: "پیشنهاد",
       suspendedNext: "محروم از بازی بعدی",
+      oneBooking: "یک کارت زرد تا محرومیت",
       announce: "اعلام ترکیب",
       atLeastAvailable: "فقط {n} بازیکن در دسترس است: همه را دعوت کنید.",
       gkAvailable: "فقط {n} دروازه‌بان در دسترس است: همه را دعوت کنید.",

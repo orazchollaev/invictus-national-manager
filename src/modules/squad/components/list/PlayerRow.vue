@@ -21,6 +21,10 @@ const world = useWorldStore()
 const date = computed(() => world.date)
 const club = computed(() => world.world?.clubs.get(props.player.clubId))
 const injured = computed(() => !!props.player.injury && props.player.injury.until > date.value)
+/** Out of his nation's next match (a ban from a competition he is not playing in is not). */
+const suspended = computed(
+  () => !!props.player.banned && (world.world?.suspendedNext(props.player) ?? true)
+)
 </script>
 
 <template>
@@ -36,7 +40,7 @@ const injured = computed(() => !!props.player.injury && props.player.injury.unti
         {{ player.first }}
         <strong>{{ player.last }}</strong>
         <Cross v-if="injured" :size="14" class="prow-icon prow-icon--injury" />
-        <Ban v-if="player.banned" :size="14" class="prow-icon prow-icon--ban" />
+        <Ban v-if="suspended" :size="14" class="prow-icon prow-icon--ban" />
       </div>
       <div v-if="!compact" class="prow-sub">
         {{ age(player, date) }} · {{ club?.name ?? t("squad.freeAgent") }}

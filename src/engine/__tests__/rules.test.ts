@@ -42,11 +42,48 @@ describe("suspensions and injuries", () => {
     hands_off(w)
     const outcast = w.pool("TUR").sort((a, b) => a.ca - b.ca)[0]
     outcast.banned = 1
-    const firstTurkeyMatch = () => w.fixturesOf("TUR").find((f) => f.result)
+    const firstTurkeyMatch = () =>
+      w.fixturesOf("TUR").find((f) => f.result && f.compId !== "friendly")
     while (!firstTurkeyMatch() && w.state.date < "2026-12-31") w.nextDay()
     expect(firstTurkeyMatch()).toBeDefined()
     expect(w.state.nations.TUR.squad).not.toContain(outcast.id)
-    expect(outcast.banned).toBe(0)
+    expect(outcast.banned).toBeFalsy()
+  })
+
+  it("serves a competition's ban only in competitive matches, a friendly's only in friendlies", () => {
+    const w = newWorld()
+    const comp = Object.values(w.state.competitions).find(
+      (c) => c.status !== "done" && w.fixturesOf("TUR").some((f) => f.compId === c.id && !f.result)
+    )!
+    const other = Object.values(w.state.competitions).find((c) => c.id !== comp.id)!
+    const p = w.pool("TUR")[0]
+    p.banned = 1
+    p.banComp = comp.id
+    expect(w.suspendedFor(p, { compId: comp.id })).toBe(true)
+    expect(w.suspendedFor(p, { compId: "friendly" })).toBe(false)
+    // Still to play in its own competition: another one does not serve it.
+    expect(w.suspendedFor(p, { compId: other.id })).toBe(false)
+    p.banComp = "friendly"
+    expect(w.suspendedFor(p, { compId: "friendly" })).toBe(true)
+    expect(w.suspendedFor(p, { compId: comp.id })).toBe(false)
+    // A ban from before 0.4 is served by the next competitive match.
+    delete p.banComp
+    expect(w.suspendedFor(p, { compId: other.id })).toBe(true)
+    expect(w.suspendedFor(p, { compId: "friendly" })).toBe(false)
+  })
+
+  it("bans a player for a second booking and never lets bookings pile up", () => {
+    const w = newWorld()
+    hands_off(w)
+    let bookingBans = 0
+    while (w.state.date < "2027-04-01") {
+      w.nextDay()
+      for (const c of Object.values(w.state.competitions))
+        for (const t of Object.values(c.stats ?? {})) expect(t.y ?? 0).toBeLessThan(2)
+      for (const p of w.pool("TUR").concat(w.pool("GER"), w.pool("BRA")))
+        if (p.banned && p.banComp && p.banComp !== "friendly") bookingBans++
+    }
+    expect(bookingBans).toBeGreaterThan(0)
   })
 
   it("lets injured players recover once their date has passed", () => {

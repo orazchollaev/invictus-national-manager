@@ -1315,6 +1315,7 @@ const vi: typeof en = {
       noneDue: "Không có đợt triệu tập nào đến hạn",
       suggest: "Gợi ý",
       suspendedNext: "Bị treo giò trận kế tiếp",
+      oneBooking: "Thêm một thẻ vàng là bị treo giò",
       announce: "Công bố đội hình",
       atLeastAvailable: "Chỉ có {n} cầu thủ sẵn sàng: hãy triệu tập tất cả.",
       gkAvailable: "Chỉ có {n} thủ môn sẵn sàng: hãy triệu tập tất cả.",

@@ -1304,6 +1304,7 @@ const es: typeof en = {
       noneDue: "No hay convocatoria pendiente",
       suggest: "Sugerir",
       suspendedNext: "Sancionado para el próximo partido",
+      oneBooking: "A una amarilla de la suspensión",
       announce: "Anunciar convocatoria",
       atLeastAvailable: "Solo hay {n} jugadores disponibles: convócalos a todos.",
       gkAvailable: "Solo hay {n} porteros disponibles: convócalos a todos.",

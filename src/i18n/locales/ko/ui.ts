@@ -1300,6 +1300,7 @@ const ko: typeof en = {
       noneDue: "예정된 소집 없음",
       suggest: "추천",
       suspendedNext: "다음 경기 출전 정지",
+      oneBooking: "경고 1장 더 받으면 출전 정지",
       announce: "스쿼드 발표",
       atLeastAvailable: "출전 가능한 선수가 {n}명뿐입니다. 모두 소집하세요.",
       gkAvailable: "출전 가능한 골키퍼가 {n}명뿐입니다. 모두 소집하세요.",

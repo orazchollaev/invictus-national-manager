@@ -1315,6 +1315,7 @@ const id: typeof en = {
       noneDue: "Tidak ada panggilan skuad yang jatuh tempo",
       suggest: "Sarankan",
       suspendedNext: "Diskors untuk laga berikutnya",
+      oneBooking: "Satu kartu kuning lagi dari skorsing",
       announce: "Umumkan skuad",
       atLeastAvailable: "Hanya {n} pemain yang tersedia: panggil semuanya.",
       gkAvailable: "Hanya {n} kiper yang tersedia: panggil semuanya.",

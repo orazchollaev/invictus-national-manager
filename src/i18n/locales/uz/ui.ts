@@ -1316,6 +1316,7 @@ const uz: typeof en = {
       noneDue: "Chaqiriq kutilmayapti",
       suggest: "Taklif qilish",
       suspendedNext: "Keyingi o'yinda diskvalifikatsiya",
+      oneBooking: "Diskvalifikatsiyagacha bitta sariq kartochka",
       announce: "Tarkibni e'lon qilish",
       atLeastAvailable: "Faqat {n} nafar o‘yinchi mavjud: hammasini chaqiring.",
       gkAvailable: "Faqat {n} nafar darvozabon mavjud: hammasini chaqiring.",

@@ -1315,6 +1315,7 @@ const nl: typeof en = {
       noneDue: "Geen oproep gepland",
       suggest: "Voorstel",
       suspendedNext: "Geschorst voor de volgende wedstrijd",
+      oneBooking: "Eén gele kaart van een schorsing",
       announce: "Selectie bekendmaken",
       atLeastAvailable: "Er zijn maar {n} spelers beschikbaar: selecteer ze allemaal.",
       gkAvailable: "Er zijn maar {n} keepers beschikbaar: selecteer ze allemaal.",

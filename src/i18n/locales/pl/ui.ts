@@ -1316,6 +1316,7 @@ const pl: typeof en = {
       noneDue: "Brak powołań do ogłoszenia",
       suggest: "Zaproponuj",
       suspendedNext: "Zawieszony na następny mecz",
+      oneBooking: "Jedna żółta kartka od zawieszenia",
       announce: "Ogłoś kadrę",
       atLeastAvailable: "Dostępnych jest tylko {n} zawodników: powołaj wszystkich.",
       gkAvailable: "Dostępnych jest tylko {n} bramkarzy: powołaj wszystkich.",

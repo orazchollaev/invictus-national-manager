@@ -1289,6 +1289,7 @@ const ar: typeof en = {
       noneDue: "لا استدعاء مستحق",
       suggest: "اقتراح",
       suspendedNext: "موقوف عن المباراة القادمة",
+      oneBooking: "على بُعد إنذار واحد من الإيقاف",
       announce: "أعلن التشكيلة",
       atLeastAvailable: "لا يتوفر سوى {n} لاعبين: استدعِهم جميعًا.",
       gkAvailable: "لا يتوفر سوى {n} حراس مرمى: استدعِهم جميعًا.",

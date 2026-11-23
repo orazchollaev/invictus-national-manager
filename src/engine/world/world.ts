@@ -125,6 +125,7 @@ import {
 import { checkMilestones } from "../career/milestones"
 import { finishLeaders } from "../career/awards"
 import { recordStats } from "../competition/stats"
+import { lateRound, YELLOW_LIMIT } from "../competition/bookings"
 import { judgePromises } from "../players/talks"
 import { checkChallenge } from "../career/challenges"
 import { assistantOnCallup, fitnessOnInjury, gkGrowthBoost } from "../career/staff"
@@ -173,6 +174,12 @@ function stakesOf(f: Fixture): MatchSetup["stakes"] {
     return "final"
   if (rivalry(f.home, f.away)) return "derby"
   return f.knockout ? "knockout" : undefined
+}
+
+/** A one-match ban, served in `compId` ("friendly": in friendlies only). */
+function suspend(p: Player, compId: string) {
+  p.banned = p.banned && p.banComp === compId ? p.banned + 1 : Math.max(1, p.banned ?? 0)
+  p.banComp = compId
 }
 
 const SQUAD_KEY_TOURNAMENT = new Set(["world-cup", "continental", "regional", "super-cup"])
@@ -1153,7 +1160,7 @@ export class World {
     const mentality = aiMentality(this.strengthOf(nationId), this.strengthOf(opp))
     return aiTeamSheet(
       nationId,
-      squad.filter((p) => !p.banned),
+      squad.filter((p) => !this.suspendedFor(p, f)),
       f.date,
       { mentality },
       this.state.nations[nationId].formation
@@ -1206,6 +1213,78 @@ export class World {
       travelled: f.atHome && !hosts.includes(f.home),
       month: Number(f.date.slice(5, 7)),
     })
+  }
+
+  /**
+   * Bookings of a competitive match: a second one (in different matches) brings a
+   * one-match ban in that competition. From the semi-finals on they no longer add up,
+   * and the slate is wiped (engine/competition/bookings.ts).
+   */
+  private countBookings(
+    inst: CompetitionInstance,
+    f: Fixture,
+    report: MatchReport,
+    fresh: Set<string>
+  ) {
+    const stats = inst.stats
+    if (!stats) return
+    if (lateRound(inst, f)) {
+      for (const nationId of [f.home, f.away])
+        for (const p of this.pool(nationId)) if (stats[p.id]?.y) delete stats[p.id].y
+      return
+    }
+    for (const line of report.lines) {
+      const t = stats[line.playerId]
+      if (!t || !line.yellow || line.red) continue
+      t.y = (t.y ?? 0) + 1
+      if (t.y < YELLOW_LIMIT) continue
+      delete t.y
+      const p = this.state.players[line.playerId]
+      if (!p) continue
+      suspend(p, f.compId)
+      fresh.add(p.id)
+    }
+  }
+
+  /** Whether `p`'s suspension keeps him out of `f`. */
+  suspendedFor(p: Player, f: Pick<Fixture, "compId">): boolean {
+    if (!p.banned) return false
+    const c = p.banComp
+    if (f.compId === "friendly") return c === "friendly"
+    if (c === "friendly") return false
+    if (!c || c === f.compId) return true
+    // Banned in a competition that is over for his nation: the next competitive match.
+    return !this.stillIn(p.nationId, c)
+  }
+
+  /** Whether a nation may still play in a competition: matches to come, or stages undrawn. */
+  private stillIn(nationId: string, compId: string): boolean {
+    const inst = this.state.competitions[compId]
+    if (!inst || inst.status === "done") return false
+    if (inst.stages.some((st) => st.status === "waiting")) return true
+    return this.fixturesOf(nationId, this.state.date).some((x) => x.compId === compId && !x.result)
+  }
+
+  /** A nation's next match still to be played. */
+  nextFixture(nationId: string): Fixture | null {
+    return this.fixturesOf(nationId, this.state.date).find((x) => !x.result) ?? null
+  }
+
+  /** Whether a player is suspended for his nation's next match. */
+  suspendedNext(p: Player): boolean {
+    if (!p.banned) return false
+    const f = this.nextFixture(p.nationId)
+    return f ? this.suspendedFor(p, f) : p.banComp !== "friendly"
+  }
+
+  /** One more booking in his nation's next competitive match and he misses the one after. */
+  oneFromBan(p: Player): boolean {
+    const f = this.fixturesOf(p.nationId, this.state.date).find(
+      (x) => !x.result && x.compId !== "friendly"
+    )
+    const inst = f && this.state.competitions[f.compId]
+    if (!f || !inst || lateRound(inst, f) || this.suspendedFor(p, f)) return false
+    return (inst.stats?.[p.id]?.y ?? 0) === YELLOW_LIMIT - 1
   }
 
   /** The nation whose ground a match is played in, or null when nobody's is known. */
@@ -1278,7 +1357,7 @@ export class World {
       if (!squad.has(p.id)) out.push(msg("lineup.notInSquad", { name, pos }))
       else if (p.injury && p.injury.until > f.date)
         out.push(msg("lineup.injured", { name, pos, label: p.injury.label }))
-      else if (p.banned) out.push(msg("lineup.suspended", { name, pos }))
+      else if (this.suspendedFor(p, f)) out.push(msg("lineup.suspended", { name, pos }))
     })
     return out
   }
@@ -1286,7 +1365,7 @@ export class World {
   /** Players the user can pick for a fixture: his squad, fit and not suspended. */
   userSquad(f: Fixture): Player[] {
     const me = this.userNation!
-    return this.squadFor(me, f).filter((p) => !p.banned && available(p, f.date))
+    return this.squadFor(me, f).filter((p) => !this.suspendedFor(p, f) && available(p, f.date))
   }
 
   /**
@@ -1421,7 +1500,7 @@ export class World {
       } else if (e.kind === "red" || e.kind === "second-yellow") {
         events.push({ m: e.minute, k: "r", s: side, p: e.playerId })
         const p = e.playerId ? s.players[e.playerId] : undefined
-        if (p) p.banned = 1
+        if (p) suspend(p, f.compId)
       } else if (e.kind === "injury") {
         events.push({ m: e.minute, k: "i", s: side, p: e.playerId })
         const p = e.playerId ? s.players[e.playerId] : undefined
@@ -1440,7 +1519,12 @@ export class World {
     if (this.isUserFixture(f)) playerMoments(this, f, report)
     recordCleanSheets(report, (id) => s.players[id])
     const tournament = s.competitions[f.compId]
-    if (tournament) recordStats(tournament, report)
+    // Banned in this match: the ban starts with the next one.
+    const fresh = new Set(report.lines.filter((l) => l.red).map((l) => l.playerId))
+    if (tournament) {
+      recordStats(tournament, report)
+      this.countBookings(tournament, f, report, fresh)
+    }
     for (const line of report.lines) {
       const p = s.players[line.playerId]
       if (!p) continue
@@ -1456,12 +1540,16 @@ export class World {
       }
     }
     if (this.isUserFixture(f)) clubsAfterMatch(this, f, report)
-    // A suspension is served by the nation's next match, whether or not the player
-    // is in the squad — otherwise a suspended player could never be picked again.
-    const sentOff = new Set(report.lines.filter((l) => l.red).map((l) => l.playerId))
+    // A suspension is served by the nation's next match it counts for, whether or not
+    // the player is in the squad — otherwise a suspended player could never be picked again.
     for (const nationId of [f.home, f.away]) {
       for (const p of this.pool(nationId)) {
-        if (p.banned && !sentOff.has(p.id)) p.banned = Math.max(0, p.banned - 1)
+        if (!p.banned || fresh.has(p.id) || !this.suspendedFor(p, f)) continue
+        p.banned--
+        if (p.banned <= 0) {
+          delete p.banned
+          delete p.banComp
+        }
       }
     }
 

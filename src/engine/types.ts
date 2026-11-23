@@ -126,9 +126,14 @@ export interface Player {
   eligible?: string[]
   /** Played a senior competitive match: he can no longer change nation. */
   tied?: boolean
-  /** Matches still to serve for a red card. */
+  /** Matches still to serve for a red card or for bookings. */
   banned?: number
-  yellows?: number
+  /**
+   * The competition instance the ban is served in ("friendly" for a red card in a
+   * friendly, served only by friendlies). Once that competition is over for his nation,
+   * or when missing (saves from before 0.4), any competitive match serves it.
+   */
+  banComp?: string
   /** International minutes this season: they speed a youngster's development. */
   intlMin?: number
   /** International match ratings this season: [sum, count]. */
