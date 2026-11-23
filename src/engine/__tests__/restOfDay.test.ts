@@ -53,3 +53,29 @@ describe("the rest of the user's match day", () => {
     }
   )
 })
+
+describe("a busy day played ahead in slices", () => {
+  it("leaves the world exactly as the day played at once", { timeout: 120000 }, () => {
+    const make = () =>
+      createWorld(
+        { seed: 9, start: "2026-09-01", managerName: "Test", nationality: "MEX", nationId: null },
+        statics(),
+        playerRows as unknown as Record<string, PlayerRow[]>
+      )
+    const once = make()
+    const ahead = make()
+    let sliced = 0
+    while (once.state.date < "2026-10-20") {
+      once.nextDay()
+      // As the world store does: today's matches one at a time, then the day itself.
+      if (!ahead.state.date.endsWith("-01")) {
+        const queue = ahead.fixturesOn(ahead.state.date).filter((f) => !f.result)
+        if (queue.length > 8) sliced++
+        for (const f of queue) ahead.playIfDue(f)
+      }
+      ahead.nextDay()
+    }
+    expect(sliced).toBeGreaterThan(0)
+    expect(JSON.stringify(ahead.state)).toBe(JSON.stringify(once.state))
+  })
+})

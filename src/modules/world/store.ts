@@ -67,6 +67,8 @@ const nextFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
 /** Main-thread time one slice of the rest of a match day may take. */
 const DAY_SLICE_MS = 12
+/** A day with more matches than this to play is played a slice at a time. */
+const BUSY_DAY = 8
 
 /**
  * Quiet notices never reach `proceed` as an interrupt, so what the user handed to
@@ -387,6 +389,10 @@ export const useWorldStore = defineStore(
         const settings = useSettingsStore()
         for (let i = 0; i < days; i++) {
           const dayStart = performance.now()
+          await playDayInSlices(w, settings.quietNotices)
+          busy.value = days > 1
+          // Closed or swapped for another career while the day was being played.
+          if (world.value !== w) return interrupt.value
           result = w.advance(1, settings.quietNotices)
           if (settings.quietNotices) settleForAssistant(w, settings)
           // The assistant names the squad; unwatched draws just pass.
@@ -524,6 +530,36 @@ export const useWorldStore = defineStore(
 
     function settleDay() {
       dayLeft?.()
+    }
+
+    /**
+     * Play the day's matches a slice at a time, ahead of `advance`, when there are many:
+     * on a window day some hundred full matches ran in one task and froze the screen.
+     * Only when `advance` would go straight on to play the day (nothing waiting for the
+     * user, no match of his today, not the 1st, when stray fixtures join the day first),
+     * and in the order it would play them, so the world ends exactly the same. Anything
+     * that acts on the world meanwhile finishes the day first (`settleDay`).
+     */
+    async function playDayInSlices(w: World, quiet: boolean) {
+      if (w.state.date.endsWith("-01") || w.pendingInterrupt(quiet) || w.userMatchDue()) return
+      const queue = w.fixturesOn(w.state.date).filter((f) => !f.result)
+      if (queue.length <= BUSY_DAY) return
+      let next = 0
+      const finish = () => {
+        dayLeft = null
+        while (next < queue.length) w.playIfDue(queue[next++])
+      }
+      dayLeft = finish
+      // Held busy meanwhile: the overlay shows the day, and Continue cannot be tapped twice.
+      busy.value = true
+      busyLabel.value = w.state.date
+      while (dayLeft === finish && next < queue.length) {
+        const since = performance.now()
+        while (next < queue.length && performance.now() - since < DAY_SLICE_MS)
+          w.playIfDue(queue[next++])
+        if (next < queue.length) await nextFrame()
+      }
+      if (dayLeft === finish) dayLeft = null
     }
 
     /** Record the user's finished match and move on. */
