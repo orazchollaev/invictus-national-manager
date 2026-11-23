@@ -38,14 +38,20 @@ const breather = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
  * fixtures, reports) are written a few hundred entries at a time with a pause between, so
  * a save of tens of MB never freezes the screen for the whole of it. Returns null if
  * `stale` says the world changed during a pause: a save holds one moment of the world,
- * never half of one day and half of the next. Without `stale` it never pauses.
+ * never half of one day and half of the next. Without `stale` it never pauses, nor once
+ * `rushed` turns true: the app is going away, and a hidden page gets a timer turn about
+ * once a second, so a sliced save could take longer than Android lets it live.
  */
-export async function serialize(state: object, stale?: () => boolean): Promise<string[] | null> {
+export async function serialize(
+  state: object,
+  stale?: () => boolean,
+  rushed?: () => boolean
+): Promise<string[] | null> {
   const out: string[] = ["{"]
   let since = performance.now()
   /** Lets the page run if this slice is used up; true when the world moved meanwhile. */
   const pause = async () => {
-    if (!stale || performance.now() - since < SLICE_MS) return false
+    if (!stale || rushed?.() || performance.now() - since < SLICE_MS) return false
     await breather()
     since = performance.now()
     return stale()
@@ -142,7 +148,8 @@ export async function saveSlot(
   state: WorldState,
   modName?: string,
   nation?: { name: string; flag: string },
-  stale?: () => boolean
+  stale?: () => boolean,
+  rushed?: () => boolean
 ): Promise<boolean> {
   const meta: SlotMeta = {
     ...(modName ? { modName } : {}),
@@ -154,7 +161,7 @@ export async function saveSlot(
     savedAt: Date.now(),
     version: state.version,
   }
-  const parts = await serialize(state, stale)
+  const parts = await serialize(state, stale, rushed)
   if (!parts) return false
   await set(dataKey(n), await pack(parts))
   await set(metaKey(n), meta)

@@ -270,13 +270,15 @@ export const useWorldStore = defineStore(
           const at = tick.value
           // In slices that leave the screen free, starting over if the world moves in a
           // pause; a world that keeps moving is written at one go on the third try.
-          const stale = attempt < 2 ? () => tick.value !== at || world.value !== w : undefined
+          const stale =
+            attempt < 2 && !rushing ? () => tick.value !== at || world.value !== w : undefined
           const done = await saveSlot(
             n,
             w.state,
             mod.value?.modName,
             def && { name: def.name, flag: def.flag },
-            stale
+            stale,
+            () => rushing
           )
           if (done) break
         }
@@ -301,10 +303,17 @@ export const useWorldStore = defineStore(
      */
     let inFlight: Promise<boolean> | null = null
     let queued: Promise<boolean> | null = null
-    function save(): Promise<boolean> {
+    /**
+     * A save asked for with `sliced: false` (the app is leaving) is written at one go, and
+     * turns a sliced save already under way into one too, until no save is left waiting.
+     */
+    let rushing = false
+    function save(opts: { sliced?: boolean } = {}): Promise<boolean> {
+      if (opts.sliced === false) rushing = true
       if (!inFlight) {
         inFlight = write().finally(() => {
           inFlight = null
+          if (!queued) rushing = false
         })
         return inFlight
       }
@@ -326,7 +335,7 @@ export const useWorldStore = defineStore(
     async function saveOnLeave() {
       if (!world.value || useSettingsStore().autoSave === "off") return
       cancelAutoSave()
-      await save()
+      await save({ sliced: false })
     }
 
     /**
