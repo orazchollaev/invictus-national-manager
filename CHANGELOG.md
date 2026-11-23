@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/orazchollaev/invictus-national-manager/compare/v0.3.1...v0.3.2) (2026-11-23)
+
+### 🐛 Bug Fixes
+
+- **android:** rebuild the screen when the webview renderer dies instead of crashing ([461f063](https://github.com/orazchollaev/invictus-national-manager/commit/461f06354fc8cc9693dc1407fcb4361efbf30234))
+- **android:** request a large heap to stop java out-of-memory crashes ([559617a](https://github.com/orazchollaev/invictus-national-manager/commit/559617a8e1cc40f3dd270812c1dcd8832df6bda9))
+
 ## [0.3.1](https://github.com/orazchollaev/invictus-national-manager/compare/v0.3.0...v0.3.1) (2026-11-21)
 
 ### 🚀 New Features
