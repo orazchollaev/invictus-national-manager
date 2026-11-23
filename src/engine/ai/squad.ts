@@ -24,7 +24,8 @@ export function selectionValue(p: Player, date: ISODate): number {
   return matchAbility(p) + p.form * 0.5 + youthBonus + veteran + Math.min(3, p.caps / 40)
 }
 
-const SQUAD_SHAPE: Record<string, number> = { GK: 3, DEF: 9, MID: 8, FWD: 6 }
+/** How many of each line a 26-man squad takes. */
+export const SQUAD_SHAPE: Record<string, number> = { GK: 3, DEF: 9, MID: 8, FWD: 6 }
 
 /**
  * Pick a squad of `size` from the pool: three keepers and a balanced outfield,
