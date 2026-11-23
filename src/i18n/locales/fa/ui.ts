@@ -1280,6 +1280,10 @@ const fa: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} خالی است. آن را از نقشه‌ای دیگر شروع کنید و هرچه لازم است تغییر دهید.",
+      copyFrom: "کپی {plan}",
+      clearPlan: "حذف این نقشه",
+      clearConfirm: "{plan} حذف شود؟ بعداً می‌توانید دوباره آن را بسازید.",
       title: "دستورهای انفرادی",
       hint: "برای هر بازیکن یک دستور. هر دستور سهم او از کار را کمی تغییر می‌دهد، نه توانایی‌اش را.",
       none: "هیچ",
@@ -1493,6 +1497,29 @@ const fa: typeof en = {
       atClub: " در {club}",
     },
     tactics: {
+      tabLineup: "ترکیب",
+      tabPlan: "نقشه تیم",
+      tabOrders: "دستورها",
+      dragHint: "روی بازیکن بزنید تا عوضش کنید، یا او را روی بازیکن دیگری بکشید تا جایشان عوض شود.",
+      lines: "قدرت هر خط",
+      emptySlots: "پست‌های خالی: {n}",
+      offPosition: "خارج از پست: {n}",
+      fitGood: "پست اصلی",
+      fitNear: "می‌تواند بازی کند",
+      fitOff: "خارج از پست",
+      inPossession: "با توپ",
+      outOfPossession: "بدون توپ",
+      transition: "انتقال",
+      nextMatch: "بازی بعدی: {name} · {date}",
+      noNextMatch:
+        "هنوز بازی‌ای برنامه‌ریزی نشده. دستورهای مقابل حریف پس از تعیین بازی باز می‌شوند.",
+      leaders: "کاپیتان و زننده‌ها",
+      ordersEmpty: "اول ترکیب اصلی را بچینید.",
+      staffXI: "ترکیب کادر فنی",
+      staffXIHint: "آنچه تغییر می‌دهند",
+      formationChange: "آرایش: {from} ← {to}",
+      noChanges: "کادر فنی چیزی را تغییر نمی‌دهد.",
+      useStaffXI: "همین ترکیب را بگذار",
       title: "تاکتیک",
       setupTitle: "تیم خود را تنظیم کنید",
       setupNote:
@@ -1630,6 +1657,7 @@ const fa: typeof en = {
       myTeam: "تیم من",
     },
     sub: {
+      bookedShort: "کارت زرد گرفته",
       whoOn: "چه کسی وارد می‌شود؟",
       whoOff: "چه کسی خارج می‌شود؟",
       left: "{n} تعویض باقی مانده | {n} تعویض باقی مانده",

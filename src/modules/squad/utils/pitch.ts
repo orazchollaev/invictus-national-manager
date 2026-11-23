@@ -2,6 +2,13 @@ import type { Position } from "@/engine/types"
 import { FORMATIONS } from "@/engine/match/formations"
 import type { Formation } from "@/engine/match/types"
 
+/** What the live match knows about a player on the pitch, for his token. */
+export interface LiveToken {
+  stamina: number
+  yellow: boolean
+  injured: boolean
+}
+
 /**
  * Where each slot of a formation is drawn on a portrait pitch, as [x, y]
  * percentages, own goal at the bottom. Purely visual: the engine reads roles.

@@ -1279,6 +1279,10 @@ const tr: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} boş. Başka bir plandan başlatın, sonra gerekeni değiştirin.",
+      copyFrom: "{plan} kopyala",
+      clearPlan: "Bu planı sil",
+      clearConfirm: "{plan} silinsin mi? Sonra yeniden kurabilirsiniz.",
       title: "Oyuncu talimatları",
       hint: "Her oyuncuya bir talimat. Her biri oyuncunun üstlendiği işi biraz değiştirir, yeteneğini asla.",
       none: "Yok",
@@ -1495,6 +1499,29 @@ const tr: typeof en = {
       atClub: " {club} kulübünde",
     },
     tactics: {
+      tabLineup: "Kadro",
+      tabPlan: "Takım planı",
+      tabOrders: "Talimatlar",
+      dragHint:
+        "Değiştirmek için oyuncuya dokunun ya da yer değiştirmek için başka birinin üzerine sürükleyin.",
+      lines: "Hatlara göre güç",
+      emptySlots: "Boş mevki: {n}",
+      offPosition: "Mevkisi dışında: {n}",
+      fitGood: "Asıl mevki",
+      fitNear: "Oynayabilir",
+      fitOff: "Mevki dışı",
+      inPossession: "Topa sahipken",
+      outOfPossession: "Top rakipteyken",
+      transition: "Geçiş",
+      nextMatch: "Sıradaki maç: {name} · {date}",
+      noNextMatch: "Henüz planlanmış maç yok. Rakip talimatları bir maç belli olunca açılır.",
+      leaders: "Kaptan ve atıcılar",
+      ordersEmpty: "Önce ilk on biri seçin.",
+      staffXI: "Ekibinizin ilk on biri",
+      staffXIHint: "Neleri değiştirirler",
+      formationChange: "Diziliş: {from} → {to}",
+      noChanges: "Ekibiniz hiçbir şeyi değiştirmezdi.",
+      useStaffXI: "Bu on biri kullan",
       title: "Taktik",
       setupTitle: "Takımını kur",
       setupNote:
@@ -1633,6 +1660,7 @@ const tr: typeof en = {
       myTeam: "Takımım",
     },
     sub: {
+      bookedShort: "Sarı kartlı",
       whoOn: "Kim giriyor?",
       whoOff: "Kim çıkıyor?",
       left: "{n} değişiklik hakkı kaldı | {n} değişiklik hakkı kaldı",

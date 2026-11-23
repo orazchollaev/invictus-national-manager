@@ -1284,6 +1284,11 @@ const de: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan:
+        "{plan} ist leer. Starte ihn aus einem anderen Plan und ändere dann, was nötig ist.",
+      copyFrom: "{plan} kopieren",
+      clearPlan: "Diesen Plan löschen",
+      clearConfirm: "{plan} löschen? Du kannst ihn später neu anlegen.",
       title: "Spieleranweisungen",
       hint: "Eine Anweisung pro Spieler. Sie verschiebt seine Aufgaben ein wenig, nie sein Können.",
       none: "Keine",
@@ -1501,6 +1506,29 @@ const de: typeof en = {
       atClub: " bei {club}",
     },
     tactics: {
+      tabLineup: "Aufstellung",
+      tabPlan: "Spielplan",
+      tabOrders: "Anweisungen",
+      dragHint:
+        "Tippe auf einen Spieler, um ihn zu ersetzen, oder zieh ihn auf einen anderen, um sie zu tauschen.",
+      lines: "Stärke nach Mannschaftsteil",
+      emptySlots: "Freie Positionen: {n}",
+      offPosition: "Nicht auf seiner Position: {n}",
+      fitGood: "Stammposition",
+      fitNear: "Kann er spielen",
+      fitOff: "Fremde Position",
+      inPossession: "Mit Ball",
+      outOfPossession: "Gegen den Ball",
+      transition: "Umschaltspiel",
+      nextMatch: "Nächstes Spiel: {name} · {date}",
+      noNextMatch: "Noch kein Spiel angesetzt. Gegneranweisungen gibt es, sobald eins feststeht.",
+      leaders: "Kapitän und Schützen",
+      ordersEmpty: "Stell zuerst deine Elf auf.",
+      staffXI: "Die Elf deines Stabs",
+      staffXIHint: "Was er ändern würde",
+      formationChange: "Formation: {from} → {to}",
+      noChanges: "Dein Stab würde nichts ändern.",
+      useStaffXI: "Diese Elf übernehmen",
       title: "Taktik",
       setupTitle: "Stelle deine Mannschaft auf",
       setupNote:
@@ -1640,6 +1668,7 @@ const de: typeof en = {
       myTeam: "Mein Team",
     },
     sub: {
+      bookedShort: "Verwarnt",
       whoOn: "Wer kommt rein?",
       whoOff: "Wer geht raus?",
       left: "{n} Wechsel übrig | {n} Wechsel übrig",

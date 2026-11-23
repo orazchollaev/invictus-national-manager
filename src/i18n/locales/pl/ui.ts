@@ -1282,6 +1282,10 @@ const pl: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} jest pusty. Zacznij go od innego planu i zmień, co trzeba.",
+      copyFrom: "Kopiuj: {plan}",
+      clearPlan: "Usuń ten plan",
+      clearConfirm: "Usunąć {plan}? Możesz go później przygotować od nowa.",
       title: "Polecenia indywidualne",
       hint: "Jedno polecenie na zawodnika. Nieco zmienia jego zadania, nigdy jego umiejętności.",
       none: "Brak",
@@ -1498,6 +1502,29 @@ const pl: typeof en = {
       atClub: " w klubie {club}",
     },
     tactics: {
+      tabLineup: "Skład",
+      tabPlan: "Plan gry",
+      tabOrders: "Polecenia",
+      dragHint: "Stuknij zawodnika, by go zmienić, albo przeciągnij go na innego, by ich zamienić.",
+      lines: "Siła formacji",
+      emptySlots: "Pozycje do obsadzenia: {n}",
+      offPosition: "Poza swoją pozycją: {n}",
+      fitGood: "Nominalna",
+      fitNear: "Może grać",
+      fitOff: "Poza pozycją",
+      inPossession: "Przy posiadaniu piłki",
+      outOfPossession: "Bez piłki",
+      transition: "Przejście",
+      nextMatch: "Następny mecz: {name} · {date}",
+      noNextMatch:
+        "Nie ma jeszcze zaplanowanego meczu. Polecenia wobec rywala pojawią się, gdy będzie.",
+      leaders: "Kapitan i wykonawcy",
+      ordersEmpty: "Najpierw wybierz jedenastkę.",
+      staffXI: "Jedenastka twojego sztabu",
+      staffXIHint: "Co by zmienili",
+      formationChange: "Ustawienie: {from} → {to}",
+      noChanges: "Twój sztab niczego by nie zmienił.",
+      useStaffXI: "Weź tę jedenastkę",
       title: "Taktyka",
       setupTitle: "Ustaw swoją drużynę",
       setupNote:
@@ -1636,6 +1663,7 @@ const pl: typeof en = {
       myTeam: "Moja drużyna",
     },
     sub: {
+      bookedShort: "Z żółtą kartką",
       whoOn: "Kto wchodzi?",
       whoOff: "Kto schodzi?",
       left: "Została {n} zmiana | Zostało zmian: {n}",

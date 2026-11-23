@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { FORMATIONS } from "@/engine/match/formations"
 import type { SheetSlot } from "@/engine/match/types"
-import { carryFormation, placePlayer } from "../utils/lineup"
+import { makePlayer } from "@/engine/__tests__/helpers"
+import { carryFormation, lineStrength, lineupDiff, placePlayer, swapSlots } from "../utils/lineup"
 
 const f442 = FORMATIONS["4-4-2"]
 const f532 = FORMATIONS["5-3-2"]
@@ -64,5 +65,45 @@ describe("placePlayer", () => {
     const xi = empty()
     placePlayer(xi, f442, 9, "a")
     expect(xi.every((s) => s.playerId === "")).toBe(true)
+  })
+})
+
+describe("swapSlots", () => {
+  it("swaps two players, or moves one into an empty slot", () => {
+    let xi = placePlayer(empty(), f442, 9, "a")
+    xi = placePlayer(xi, f442, 1, "b")
+    const out = swapSlots(xi, f442, 9, 1)
+    expect(out[9]).toEqual({ playerId: "b", pos: "ST" })
+    expect(out[1]).toEqual({ playerId: "a", pos: "RB" })
+    const moved = swapSlots(xi, f442, 9, 10)
+    expect(moved[9].playerId).toBe("")
+    expect(moved[10].playerId).toBe("a")
+  })
+})
+
+describe("lineStrength", () => {
+  const sharp = { form: 0, sharp: 70, morale: 60 }
+  it("averages each line and counts players out of position", () => {
+    const players = f442.map((pos, i) => makePlayer(`p${i}`, pos, 70, sharp))
+    players[9] = makePlayer("cb", "CB", 70, sharp)
+    const s = lineStrength(players, f442)
+    expect(s.GK.value).toBeCloseTo(70)
+    expect(s.DEF.value).toBeCloseTo(70)
+    expect(s.FWD.offPosition).toBe(1)
+    expect(s.FWD.value!).toBeLessThan(70)
+  })
+
+  it("leaves an empty line empty", () => {
+    expect(lineStrength([], f442).MID.value).toBeNull()
+  })
+})
+
+describe("lineupDiff", () => {
+  it("lists who comes in, drops out and moves", () => {
+    let before = placePlayer(empty(), f442, 9, "a")
+    before = placePlayer(before, f442, 1, "b")
+    let after = placePlayer(empty(), f442, 4, "a")
+    after = placePlayer(after, f442, 10, "c")
+    expect(lineupDiff(before, after)).toEqual({ in: ["c"], out: ["b"], moved: ["a"] })
   })
 })

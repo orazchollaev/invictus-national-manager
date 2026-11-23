@@ -1282,6 +1282,10 @@ const fr: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "Le {plan} est vide. Partez d'un autre plan, puis changez ce qu'il faut.",
+      copyFrom: "Copier le {plan}",
+      clearPlan: "Supprimer ce plan",
+      clearConfirm: "Supprimer le {plan} ? Vous pourrez le refaire plus tard.",
       title: "Consignes individuelles",
       hint: "Une consigne par joueur. Elle modifie un peu sa part du travail, jamais son niveau.",
       none: "Aucune",
@@ -1499,6 +1503,30 @@ const fr: typeof en = {
       atClub: " à {club}",
     },
     tactics: {
+      tabLineup: "Composition",
+      tabPlan: "Plan de jeu",
+      tabOrders: "Consignes",
+      dragHint:
+        "Touchez un joueur pour le changer, ou faites-le glisser sur un autre pour les échanger.",
+      lines: "Force par ligne",
+      emptySlots: "Postes à pourvoir : {n}",
+      offPosition: "Hors de son poste : {n}",
+      fitGood: "Poste naturel",
+      fitNear: "Peut jouer",
+      fitOff: "Hors poste",
+      inPossession: "Avec le ballon",
+      outOfPossession: "Sans le ballon",
+      transition: "Transition",
+      nextMatch: "Prochain match : {name} · {date}",
+      noNextMatch:
+        "Aucun match prévu pour l'instant. Les consignes sur l'adversaire s'ouvrent dès qu'il y en a un.",
+      leaders: "Capitaine et tireurs",
+      ordersEmpty: "Choisissez d'abord votre onze.",
+      staffXI: "Le onze de votre staff",
+      staffXIHint: "Ce qu'il changerait",
+      formationChange: "Système : {from} → {to}",
+      noChanges: "Votre staff ne changerait rien.",
+      useStaffXI: "Prendre ce onze",
       title: "Tactique",
       setupTitle: "Préparez votre équipe",
       setupNote:
@@ -1638,6 +1666,7 @@ const fr: typeof en = {
       myTeam: "Mon équipe",
     },
     sub: {
+      bookedShort: "Averti",
       whoOn: "Qui entre ?",
       whoOff: "Qui sort ?",
       left: "{n} remplacement restant | {n} remplacements restants",

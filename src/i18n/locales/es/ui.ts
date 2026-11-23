@@ -1273,6 +1273,10 @@ const es: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} está vacío. Créalo a partir de otro plan y cambia lo que necesites.",
+      copyFrom: "Copiar {plan}",
+      clearPlan: "Eliminar este plan",
+      clearConfirm: "¿Eliminar {plan}? Podrás prepararlo de nuevo más tarde.",
       title: "Instrucciones individuales",
       hint: "Una orden por jugador. Cambia un poco su reparto del trabajo, nunca su calidad.",
       none: "Ninguna",
@@ -1487,6 +1491,29 @@ const es: typeof en = {
       atClub: " en {club}",
     },
     tactics: {
+      tabLineup: "Alineación",
+      tabPlan: "Plan de equipo",
+      tabOrders: "Órdenes",
+      dragHint: "Toca un jugador para cambiarlo o arrástralo sobre otro para intercambiarlos.",
+      lines: "Fuerza por líneas",
+      emptySlots: "Puestos por cubrir: {n}",
+      offPosition: "Fuera de posición: {n}",
+      fitGood: "Natural",
+      fitNear: "Puede jugar",
+      fitOff: "Fuera de posición",
+      inPossession: "Con balón",
+      outOfPossession: "Sin balón",
+      transition: "Transición",
+      nextMatch: "Próximo partido: {name} · {date}",
+      noNextMatch:
+        "Aún no hay partido programado. Las instrucciones sobre el rival se abren cuando lo haya.",
+      leaders: "Capitán y lanzadores",
+      ordersEmpty: "Elige primero tu once.",
+      staffXI: "El once de tu cuerpo técnico",
+      staffXIHint: "Lo que cambiarían",
+      formationChange: "Formación: {from} → {to}",
+      noChanges: "Tu cuerpo técnico no cambiaría nada.",
+      useStaffXI: "Usar este once",
       title: "Tácticas",
       setupTitle: "Prepara a tu equipo",
       setupNote:
@@ -1625,6 +1652,7 @@ const es: typeof en = {
       myTeam: "Mi equipo",
     },
     sub: {
+      bookedShort: "Amonestado",
       whoOn: "¿Quién entra?",
       whoOff: "¿Quién sale?",
       left: "Queda {n} cambio | Quedan {n} cambios",

@@ -1276,6 +1276,10 @@ const it: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "Il {plan} è vuoto. Partilo da un altro piano, poi cambia ciò che serve.",
+      copyFrom: "Copia {plan}",
+      clearPlan: "Elimina questo piano",
+      clearConfirm: "Eliminare il {plan}? Potrai prepararlo di nuovo più tardi.",
       title: "Istruzioni individuali",
       hint: "Un'istruzione per giocatore. Sposta un po' il suo carico di lavoro, mai le sue qualità.",
       none: "Nessuna",
@@ -1492,6 +1496,29 @@ const it: typeof en = {
       atClub: " — {club}",
     },
     tactics: {
+      tabLineup: "Formazione",
+      tabPlan: "Piano di squadra",
+      tabOrders: "Istruzioni",
+      dragHint: "Tocca un giocatore per cambiarlo, o trascinalo su un altro per scambiarli.",
+      lines: "Forza per reparto",
+      emptySlots: "Ruoli da coprire: {n}",
+      offPosition: "Fuori ruolo: {n}",
+      fitGood: "Ruolo naturale",
+      fitNear: "Può giocarci",
+      fitOff: "Fuori ruolo",
+      inPossession: "In possesso",
+      outOfPossession: "Senza palla",
+      transition: "Transizione",
+      nextMatch: "Prossima partita: {name} · {date}",
+      noNextMatch:
+        "Nessuna partita ancora in calendario. Le istruzioni sull'avversario si aprono quando ce n'è una.",
+      leaders: "Capitano e tiratori",
+      ordersEmpty: "Prima scegli i tuoi undici.",
+      staffXI: "L'undici del tuo staff",
+      staffXIHint: "Cosa cambierebbe",
+      formationChange: "Modulo: {from} → {to}",
+      noChanges: "Il tuo staff non cambierebbe nulla.",
+      useStaffXI: "Usa questo undici",
       title: "Tattica",
       setupTitle: "Imposta la tua squadra",
       setupNote:
@@ -1630,6 +1657,7 @@ const it: typeof en = {
       myTeam: "La mia squadra",
     },
     sub: {
+      bookedShort: "Ammonito",
       whoOn: "Chi entra?",
       whoOff: "Chi esce?",
       left: "{n} sostituzione rimasta | {n} sostituzioni rimaste",

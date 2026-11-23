@@ -2,19 +2,21 @@
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { onBeforeRouteLeave, useRouter } from "vue-router"
-import { Sparkles } from "@lucide/vue"
+import { ArrowDown, ArrowUp, Copy, Move, Sparkles, Trash2, TriangleAlert } from "@lucide/vue"
 import {
   AppButton,
   AppButtonGroup,
   AppCard,
   AppField,
+  AppSectionHeader,
   AppSelect,
   AppSheet,
   AppSubTabBar,
   AppToggle,
 } from "@/components/ui"
 import { PageShell, StatPill, StickyCta } from "@/modules/core/components"
-import { PitchView } from "@/modules/squad/components/pitch"
+import { FormationPicker, PitchView } from "@/modules/squad/components/pitch"
+import { OppositionCard } from "@/modules/match/components/scout"
 import {
   lineOptions,
   mentalityOptions,
@@ -24,17 +26,35 @@ import {
 } from "@/modules/squad/constants"
 import { PlayerRow } from "@/modules/squad/components/list"
 import { useWorldStore } from "@/modules/world/store"
-import { FORMATIONS, FORMATION_LIST } from "@/engine/match/formations"
+import { FORMATIONS } from "@/engine/match/formations"
 import { aiTeamSheet, pickBench } from "@/engine/ai/squad"
-import { matchAbility, positionFit, positionGroup } from "@/engine/players/ability"
-import type { Formation, Level, Mentality, PlayerOrder, Tactics } from "@/engine/match/types"
+import { matchAbility, positionFit, positionGroup, surname } from "@/engine/players/ability"
+import type {
+  Formation,
+  Level,
+  Mentality,
+  OppositionOrder,
+  PlayerOrder,
+  SheetSlot,
+  Tactics,
+} from "@/engine/match/types"
 import type { Player, PositionGroup } from "@/engine/types"
 import type { UserTeam } from "@/engine/world/types"
 import { showAlert, showConfirm } from "@/composables/useDialog"
 import { unavailableIn } from "@/modules/squad/utils/availability"
 import { spiritLabel, spiritOf } from "@/engine/players/bonds"
 import { bondLines, chemistryWith, signed } from "@/modules/squad/utils/chemistry"
-import { carryFormation, placePlayer } from "@/modules/squad/utils/lineup"
+import {
+  carryFormation,
+  lineStrength,
+  lineupDiff,
+  placePlayer,
+  swapSlots,
+  type Line,
+} from "@/modules/squad/utils/lineup"
+import { abilityTone } from "@/modules/core/utils/format"
+import { formatDate } from "@/i18n/dates"
+import { nationName } from "@/i18n/text"
 import { useSettingsStore } from "@/modules/settings/store"
 
 const { t } = useI18n()
@@ -53,6 +73,10 @@ const squad = world.derive((w) => {
 
 const byId = computed(() => new Map(squad.value.map((p) => [p.id, p])))
 const player = (id: string) => byId.value.get(id) ?? world.world?.state.players[id]
+const nameOf = (id: string) => {
+  const p = player(id)
+  return p ? surname(p) : "—"
+}
 
 // Out of work there is no team to set up: the squad page says so.
 if (!world.me) void router.replace("/squad")
@@ -75,6 +99,14 @@ const team = ref(initial())
 const formationChosen = ref(!setup)
 const selectedSlot = ref<number | null>(null)
 
+type Tab = "lineup" | "plan" | "orders"
+const tab = ref<Tab>("lineup")
+const TABS = computed(() => [
+  { value: "lineup", label: t("squad.tactics.tabLineup") },
+  { value: "plan", label: t("squad.tactics.tabPlan") },
+  { value: "orders", label: t("squad.tactics.tabOrders") },
+])
+
 /** Leaving with edits that were never saved would play the old eleven; ask first. */
 let baseline = JSON.stringify(team.value)
 let saved = false
@@ -94,6 +126,11 @@ function setFormation(f: Formation) {
   formationChosen.value = true
   team.value.tactics.formation = f
   team.value.xi = carryFormation(team.value.xi, FORMATIONS[f])
+}
+
+function swap(a: number, b: number) {
+  team.value.xi = swapSlots(team.value.xi, positions.value, a, b)
+  selectedSlot.value = null
 }
 
 const GROUP_OPTIONS = [
@@ -147,23 +184,62 @@ function chem(p: Player): number {
   return chemistryWith(p, eleven.value, holder)
 }
 
-function auto() {
+// ── Strength by line ────────────────────────────────────────────────────────
+
+const LINES: Line[] = ["GK", "DEF", "MID", "FWD"]
+const strength = computed(() =>
+  lineStrength(
+    slots.value.map((id) => (id ? player(id) : undefined)),
+    positions.value
+  )
+)
+const offPosition = computed(() => LINES.reduce((n, l) => n + strength.value[l].offPosition, 0))
+const empty = computed(() => slots.value.filter((s) => !s).length)
+
+// ── The staff's eleven ──────────────────────────────────────────────────────
+
+function staffSheet() {
   const me = world.world?.state.career.nationId
-  if (!me) return
+  if (!me) return null
   // Before a formation is chosen the staff pick the one that suits the squad.
   const { formation: _formation, ...instructions } = team.value.tactics
-  const sheet = aiTeamSheet(
+  return aiTeamSheet(
     me,
     squad.value,
     world.date,
     formationChosen.value ? team.value.tactics : instructions
   )
+}
+
+type Sheet = NonNullable<ReturnType<typeof staffSheet>>
+/** The staff's pick, waiting for the user's yes before it replaces his eleven. */
+const proposal = ref<Sheet | null>(null)
+const proposalDiff = computed(() => {
+  const p = proposal.value
+  if (!p) return null
+  const before: SheetSlot[] = slots.value.map((id, i) => ({
+    playerId: id ?? "",
+    pos: positions.value[i],
+  }))
+  return lineupDiff(before, p.xi)
+})
+
+function applySheet(sheet: Sheet) {
   team.value.tactics.formation = sheet.tactics.formation
   formationChosen.value = true
   team.value.xi = sheet.xi
   team.value.captainId = sheet.captainId
   team.value.penaltyTakerId = sheet.penaltyTakerId
   team.value.setPieceTakerId = sheet.setPieceTakerId
+  proposal.value = null
+}
+
+/** An empty sheet takes the staff's eleven at once; a full one sees the changes first. */
+function auto() {
+  const sheet = staffSheet()
+  if (!sheet) return
+  if (!formationChosen.value || inXI.value.size === 0) applySheet(sheet)
+  else proposal.value = sheet
 }
 
 // A beginner's first visit opens on the staff's recommendation instead of a blank sheet.
@@ -184,21 +260,49 @@ const xiOptions = computed(() =>
 type PlanKey = "a" | "b" | "c"
 /** The plan whose instructions the card below edits; Plan A is the one the side starts with. */
 const plan = ref<PlanKey>("a")
-const PLAN_OPTIONS = [
-  { value: "a", label: t("squad.orders.planA") },
-  { value: "b", label: t("squad.orders.planB") },
-  { value: "c", label: t("squad.orders.planC") },
-]
-/** The tactics being edited: Plan A, or Plan B or C once started. */
-const cur = computed<Tactics | null>(() =>
-  plan.value === "a" ? team.value.tactics : (team.value.plans?.[plan.value] ?? null)
+const PLAN_KEYS: PlanKey[] = ["a", "b", "c"]
+const planLabel = (k: PlanKey) => t(`squad.orders.plan${k.toUpperCase()}`)
+const planOf = (k: PlanKey): Tactics | null =>
+  k === "a" ? team.value.tactics : (team.value.plans?.[k] ?? null)
+const PLAN_OPTIONS = computed(() =>
+  PLAN_KEYS.map((k) => ({
+    value: k,
+    label: planOf(k) ? planLabel(k) : `${planLabel(k)} +`,
+  }))
 )
+/** The tactics being edited: Plan A, or Plan B or C once started. */
+const cur = computed<Tactics | null>(() => planOf(plan.value))
 const tac = () => cur.value ?? team.value.tactics
+/** Plans that exist and can seed the one being started. */
+const sources = computed(() => PLAN_KEYS.filter((k) => k !== plan.value && planOf(k)))
 
-function startPlan() {
+function copyPlan(from: PlanKey) {
   if (plan.value === "a") return
-  team.value.plans = { ...team.value.plans, [plan.value]: { ...team.value.tactics } }
+  const src = planOf(from)
+  if (!src) return
+  team.value.plans = { ...team.value.plans, [plan.value]: { ...src } }
 }
+
+async function clearPlan() {
+  const k = plan.value
+  if (k === "a") return
+  const ok = await showConfirm(t("squad.orders.clearConfirm", { plan: planLabel(k) }), {
+    confirmLabel: t("squad.orders.clearPlan"),
+    dangerous: true,
+  })
+  if (!ok) return
+  const plans = { ...team.value.plans }
+  delete plans[k]
+  team.value.plans = plans
+}
+
+/** Plan formations, marked in the formation strip so the user sees his alternatives. */
+const planFormations = computed(
+  () =>
+    (["b", "c"] as const)
+      .map((k) => team.value.plans?.[k]?.formation)
+      .filter((f) => !!f) as Formation[]
+)
 
 // ── Individual instructions ─────────────────────────────────────────────────
 
@@ -247,6 +351,26 @@ const tempo = computed({
   set: (v: string) => (tac().tempo = Number(v) as Level),
 })
 
+// ── Opposition: the next match's key men ────────────────────────────────────
+
+const next = world.derive((w) => {
+  const me = w.state.career.nationId
+  const f = me ? w.nextFixture(me) : null
+  if (!f || !w.userNation) return null
+  const report = w.scout(f)
+  return report ? { fixture: f, keys: report.key, opp: f.home === me ? f.away : f.home } : null
+}, null)
+
+const opposition = computed<OppositionOrder | null>(() => {
+  const o = team.value.opposition
+  return o && o.fixtureId === next.value?.fixture.id ? { playerId: o.playerId, kind: o.kind } : null
+})
+function setOpposition(order: OppositionOrder | null) {
+  const f = next.value?.fixture
+  if (!f) return
+  team.value.opposition = order ? { ...order, fixtureId: f.id } : undefined
+}
+
 async function save() {
   if (!formationChosen.value) return showAlert(t("squad.tactics.chooseFormation"))
   const xi = FORMATIONS[team.value.tactics.formation]
@@ -287,168 +411,268 @@ async function save() {
       </AppButton>
     </template>
 
-    <AppSelect
-      :model-value="formationChosen ? team.tactics.formation : ''"
-      :options="FORMATION_LIST.map((f) => ({ value: f, label: f }))"
-      :placeholder="t('squad.tactics.chooseFormation')"
-      @update:model-value="(v) => setFormation(v as Formation)"
+    <AppSubTabBar
+      :model-value="tab"
+      :options="TABS"
+      size="sm"
+      @update:model-value="(v) => (tab = v as Tab)"
     />
 
-    <PitchView
-      v-if="formationChosen"
-      :formation="team.tactics.formation"
-      :slots="slots"
-      :player="player"
-      :selected="selectedSlot"
-      @select="(i) => (selectedSlot = i)"
-    />
-
-    <AppCard padding="md" class="chemistry">
-      <details>
-        <summary class="fold-title">
-          {{ t("squad.tactics.chemistry") }} · {{ $tx(spiritLabel(spirit)) }}
-        </summary>
-        <div class="fold-body">
-          <span class="tie-note">{{ t("squad.tactics.chemistryNote") }}</span>
-          <ul v-if="ties.length" class="ties">
-            <li v-for="tie in ties" :key="tie.key" class="tie" :class="`tie--${tie.kind}`">
-              <span class="tie-points">{{ signed(tie.points) }}</span>
-              {{ tie.text }}
-            </li>
-          </ul>
-          <p v-else class="tie-note">{{ t("squad.tactics.noTies") }}</p>
-        </div>
-      </details>
-    </AppCard>
-
-    <AppCard padding="md" class="instructions">
-      <AppField :label="t('squad.orders.plans')" :hint="t('squad.orders.plansHint')" layout="stack">
-        <AppButtonGroup
-          :model-value="plan"
-          block
-          :options="PLAN_OPTIONS"
-          @update:model-value="(v) => (plan = v as PlanKey)"
+    <!-- ── Line-up ── -->
+    <template v-if="tab === 'lineup'">
+      <section class="block">
+        <span class="block-label">{{ t("match.tactics.formation") }}</span>
+        <FormationPicker
+          :model-value="formationChosen ? team.tactics.formation : ''"
+          :marked="planFormations"
+          @update:model-value="setFormation"
         />
-      </AppField>
-      <AppButton v-if="!cur" variant="tonal" block @click="startPlan">
-        {{ t("squad.orders.copyA") }}
-      </AppButton>
+      </section>
+
+      <p v-if="!formationChosen" class="assistant-note">{{ t("squad.tactics.chooseFormation") }}</p>
       <template v-else>
-        <AppField v-if="plan !== 'a'" :label="t('match.tactics.formation')" layout="stack">
+        <PitchView
+          :formation="team.tactics.formation"
+          :slots="slots"
+          :player="player"
+          :selected="selectedSlot"
+          draggable
+          @select="(i) => (selectedSlot = i)"
+          @swap="swap"
+        />
+        <p class="hint">
+          <Move :size="14" />
+          {{ t("squad.tactics.dragHint") }}
+        </p>
+
+        <AppCard padding="md" class="lines">
+          <AppSectionHeader :title="t('squad.tactics.lines')" />
+          <div class="line-grid">
+            <div v-for="l in LINES" :key="l" class="line-cell">
+              <span class="line-name">{{ t(`squad.pos.${l}`) }}</span>
+              <StatPill
+                :value="strength[l].value === null ? '–' : Math.round(strength[l].value as number)"
+                :tone="
+                  strength[l].value === null
+                    ? 'var(--text-muted)'
+                    : abilityTone(strength[l].value as number)
+                "
+              />
+            </div>
+          </div>
+          <p v-if="empty" class="warn">
+            <TriangleAlert :size="14" />
+            {{ t("squad.tactics.emptySlots", { n: empty }) }}
+          </p>
+          <p v-if="offPosition" class="warn">
+            <TriangleAlert :size="14" />
+            {{ t("squad.tactics.offPosition", { n: offPosition }) }}
+          </p>
+          <p class="legend-line">
+            <span class="fit-dot fit-dot--good"></span>
+            {{ t("squad.tactics.fitGood") }}
+            <span class="fit-dot fit-dot--near"></span>
+            {{ t("squad.tactics.fitNear") }}
+            <span class="fit-dot fit-dot--off"></span>
+            {{ t("squad.tactics.fitOff") }}
+          </p>
+        </AppCard>
+
+        <AppCard padding="md" class="chemistry">
+          <details>
+            <summary class="fold-title">
+              {{ t("squad.tactics.chemistry") }} · {{ $tx(spiritLabel(spirit)) }}
+            </summary>
+            <div class="fold-body">
+              <span class="tie-note">{{ t("squad.tactics.chemistryNote") }}</span>
+              <ul v-if="ties.length" class="ties">
+                <li v-for="tie in ties" :key="tie.key" class="tie" :class="`tie--${tie.kind}`">
+                  <span class="tie-points">{{ signed(tie.points) }}</span>
+                  {{ tie.text }}
+                </li>
+              </ul>
+              <p v-else class="tie-note">{{ t("squad.tactics.noTies") }}</p>
+            </div>
+          </details>
+        </AppCard>
+      </template>
+    </template>
+
+    <!-- ── Team plan ── -->
+    <template v-else-if="tab === 'plan'">
+      <AppCard padding="md" class="instructions">
+        <AppField
+          :label="t('squad.orders.plans')"
+          :hint="t('squad.orders.plansHint')"
+          layout="stack"
+        >
+          <AppButtonGroup
+            :model-value="plan"
+            block
+            :options="PLAN_OPTIONS"
+            @update:model-value="(v) => (plan = v as PlanKey)"
+          />
+        </AppField>
+        <div v-if="!cur" class="start-plan">
+          <p class="tie-note">{{ t("squad.orders.emptyPlan", { plan: planLabel(plan) }) }}</p>
+          <AppButton v-for="k in sources" :key="k" variant="tonal" block @click="copyPlan(k)">
+            <Copy :size="16" />
+            {{ t("squad.orders.copyFrom", { plan: planLabel(k) }) }}
+          </AppButton>
+        </div>
+        <template v-else>
+          <template v-if="plan !== 'a'">
+            <span class="block-label">{{ t("match.tactics.formation") }}</span>
+            <FormationPicker
+              :model-value="cur.formation"
+              @update:model-value="(f) => (cur!.formation = f)"
+            />
+          </template>
+          <AppField
+            :label="t('squad.tactics.mentality')"
+            :hint="t('squad.orders.mentalityHint')"
+            layout="stack"
+          >
+            <AppSelect v-model="mentality" :options="mentalityOptions()" />
+          </AppField>
+        </template>
+      </AppCard>
+
+      <template v-if="cur">
+        <AppCard padding="md" class="instructions">
+          <AppSectionHeader :title="t('squad.tactics.inPossession')" />
+          <AppField
+            :label="t('squad.tactics.tempo')"
+            :hint="t('squad.orders.tempoHint')"
+            layout="stack"
+          >
+            <AppButtonGroup v-model="tempo" block :options="tempoOptions()" />
+          </AppField>
+          <AppField
+            :label="t('squad.tactics.width')"
+            :hint="t('squad.orders.widthHint')"
+            layout="stack"
+          >
+            <AppButtonGroup v-model="width" block :options="widthOptions()" />
+          </AppField>
+        </AppCard>
+
+        <AppCard padding="md" class="instructions">
+          <AppSectionHeader :title="t('squad.tactics.outOfPossession')" />
+          <AppField
+            :label="t('squad.tactics.pressing')"
+            :hint="t('squad.orders.pressingHint')"
+            layout="stack"
+          >
+            <AppButtonGroup v-model="pressing" block :options="pressingOptions()" />
+          </AppField>
+          <AppField
+            :label="t('squad.tactics.line')"
+            :hint="t('squad.orders.lineHint')"
+            layout="stack"
+          >
+            <AppButtonGroup v-model="line" block :options="lineOptions()" />
+          </AppField>
+        </AppCard>
+
+        <AppCard padding="md" class="instructions">
+          <AppSectionHeader :title="t('squad.tactics.transition')" />
+          <AppField
+            :label="t('squad.tactics.counter')"
+            :hint="t('squad.orders.counterHint')"
+            layout="row"
+          >
+            <AppToggle v-model="counter" :aria-label="t('squad.tactics.counter')" />
+          </AppField>
+        </AppCard>
+
+        <AppButton v-if="plan !== 'a'" variant="text" block class="danger" @click="clearPlan">
+          <Trash2 :size="16" />
+          {{ t("squad.orders.clearPlan") }}
+        </AppButton>
+      </template>
+    </template>
+
+    <!-- ── Orders: the opponent, single players and the takers ── -->
+    <template v-else>
+      <template v-if="next && !settings.assistantPicks">
+        <p class="next-line">
+          {{
+            t("squad.tactics.nextMatch", {
+              name: nationName(next.opp),
+              date: formatDate(next.fixture.date),
+            })
+          }}
+        </p>
+        <OppositionCard
+          :keys="next.keys"
+          :name="(id) => nameOf(id)"
+          :value="opposition"
+          @change="setOpposition"
+        />
+      </template>
+      <p v-else-if="!next" class="tie-note">{{ t("squad.tactics.noNextMatch") }}</p>
+
+      <AppCard padding="md" class="instructions">
+        <AppSectionHeader :title="t('squad.tactics.leaders')" />
+        <AppField
+          :label="t('squad.tactics.captain')"
+          :hint="t('squad.orders.captainHint')"
+          layout="stack"
+        >
           <AppSelect
-            :model-value="cur.formation"
-            :options="FORMATION_LIST.map((f) => ({ value: f, label: f }))"
-            @update:model-value="(v) => (cur!.formation = v as Formation)"
+            :model-value="team.captainId ?? ''"
+            :options="xiOptions"
+            :placeholder="t('squad.tactics.choose')"
+            @update:model-value="(v) => (team.captainId = v)"
+          />
+        </AppField>
+        <AppField :label="t('squad.tactics.penalties')" layout="stack">
+          <AppSelect
+            :model-value="team.penaltyTakerId ?? ''"
+            :options="xiOptions"
+            :placeholder="t('squad.tactics.choose')"
+            @update:model-value="(v) => (team.penaltyTakerId = v)"
           />
         </AppField>
         <AppField
-          :label="t('squad.tactics.mentality')"
-          :hint="t('squad.orders.mentalityHint')"
+          :label="t('squad.tactics.setPieces')"
+          :hint="t('squad.orders.setPiecesHint')"
           layout="stack"
         >
-          <AppSelect v-model="mentality" :options="mentalityOptions()" />
+          <AppSelect
+            :model-value="team.setPieceTakerId ?? ''"
+            :options="xiOptions"
+            :placeholder="t('squad.tactics.choose')"
+            @update:model-value="(v) => (team.setPieceTakerId = v)"
+          />
         </AppField>
-        <details class="custom">
-          <summary class="fold-title">{{ t("squad.tactics.customize") }}</summary>
-          <div class="fold-body">
-            <AppField
-              :label="t('squad.tactics.pressing')"
-              :hint="t('squad.orders.pressingHint')"
-              layout="stack"
-            >
-              <AppButtonGroup v-model="pressing" block :options="pressingOptions()" />
-            </AppField>
-            <AppField
-              :label="t('squad.tactics.tempo')"
-              :hint="t('squad.orders.tempoHint')"
-              layout="stack"
-            >
-              <AppButtonGroup v-model="tempo" block :options="tempoOptions()" />
-            </AppField>
-            <AppField
-              :label="t('squad.tactics.line')"
-              :hint="t('squad.orders.lineHint')"
-              layout="stack"
-            >
-              <AppButtonGroup v-model="line" block :options="lineOptions()" />
-            </AppField>
-            <AppField
-              :label="t('squad.tactics.width')"
-              :hint="t('squad.orders.widthHint')"
-              layout="stack"
-            >
-              <AppButtonGroup v-model="width" block :options="widthOptions()" />
-            </AppField>
-            <AppField
-              :label="t('squad.tactics.counter')"
-              :hint="t('squad.orders.counterHint')"
-              layout="row"
-            >
-              <AppToggle v-model="counter" :aria-label="t('squad.tactics.counter')" />
-            </AppField>
-            <AppField
-              :label="t('squad.tactics.captain')"
-              :hint="t('squad.orders.captainHint')"
-              layout="stack"
-            >
-              <AppSelect
-                :model-value="team.captainId ?? ''"
-                :options="xiOptions"
-                :placeholder="t('squad.tactics.choose')"
-                @update:model-value="(v) => (team.captainId = v)"
-              />
-            </AppField>
-            <AppField :label="t('squad.tactics.penalties')" layout="stack">
-              <AppSelect
-                :model-value="team.penaltyTakerId ?? ''"
-                :options="xiOptions"
-                :placeholder="t('squad.tactics.choose')"
-                @update:model-value="(v) => (team.penaltyTakerId = v)"
-              />
-            </AppField>
-            <AppField
-              :label="t('squad.tactics.setPieces')"
-              :hint="t('squad.orders.setPiecesHint')"
-              layout="stack"
-            >
-              <AppSelect
-                :model-value="team.setPieceTakerId ?? ''"
-                :options="xiOptions"
-                :placeholder="t('squad.tactics.choose')"
-                @update:model-value="(v) => (team.setPieceTakerId = v)"
-              />
-            </AppField>
-          </div>
-        </details>
-      </template>
-    </AppCard>
+      </AppCard>
 
-    <AppCard v-if="formationChosen && outfield.length" padding="md" class="instructions">
-      <details>
-        <summary class="fold-title">{{ t("squad.orders.title") }}</summary>
-        <div class="fold-body">
-          <span class="tie-note">{{ t("squad.orders.hint") }}</span>
-          <AppField
-            v-for="o in outfield"
-            :key="o.id"
-            :label="`${o.pos} · ${player(o.id)?.last ?? ''}`"
-            layout="row"
-          >
-            <AppSelect
-              :model-value="String(team.orders?.[o.id] ?? 'none')"
-              :options="orderOptions"
-              @update:model-value="(v) => setOrder(o.id, String(v))"
-            />
-          </AppField>
-          <ul class="legend">
-            <li v-for="o in ORDERS" :key="o">
-              <strong>{{ t(`squad.orders.${o}`) }}</strong>
-              — {{ t(`squad.orders.${o}Hint`) }}
-            </li>
-          </ul>
-        </div>
-      </details>
-    </AppCard>
+      <AppCard padding="md" class="instructions">
+        <AppSectionHeader :title="t('squad.orders.title')" />
+        <span class="tie-note">{{ t("squad.orders.hint") }}</span>
+        <p v-if="!outfield.length" class="tie-note">{{ t("squad.tactics.ordersEmpty") }}</p>
+        <AppField
+          v-for="o in outfield"
+          :key="o.id"
+          :label="`${o.pos} · ${player(o.id)?.last ?? ''}`"
+          layout="row"
+        >
+          <AppSelect
+            :model-value="String(team.orders?.[o.id] ?? 'none')"
+            :options="orderOptions"
+            @update:model-value="(v) => setOrder(o.id, String(v))"
+          />
+        </AppField>
+        <ul class="legend">
+          <li v-for="o in ORDERS" :key="o">
+            <strong>{{ t(`squad.orders.${o}`) }}</strong>
+            — {{ t(`squad.orders.${o}Hint`) }}
+          </li>
+        </ul>
+      </AppCard>
+    </template>
 
     <StickyCta above-nav>
       <AppButton variant="filled" block @click="save">{{ t("squad.tactics.save") }}</AppButton>
@@ -500,14 +724,162 @@ async function save() {
         </button>
       </div>
     </AppSheet>
+
+    <AppSheet
+      v-if="proposal && proposalDiff"
+      :title="t('squad.tactics.staffXI')"
+      :subtitle="t('squad.tactics.staffXIHint')"
+      max-height="min(640px, 85dvh)"
+      max-height-mobile="85dvh"
+      @close="proposal = null"
+    >
+      <div class="proposal">
+        <p v-if="proposal.tactics.formation !== team.tactics.formation" class="change">
+          {{
+            t("squad.tactics.formationChange", {
+              from: team.tactics.formation,
+              to: proposal.tactics.formation,
+            })
+          }}
+        </p>
+        <p
+          v-if="
+            !proposalDiff.in.length &&
+            !proposalDiff.moved.length &&
+            proposal.tactics.formation === team.tactics.formation
+          "
+          class="tie-note"
+        >
+          {{ t("squad.tactics.noChanges") }}
+        </p>
+        <ul class="changes">
+          <li v-for="(id, i) in proposalDiff.in" :key="id" class="change-row">
+            <span class="change-in">
+              <ArrowUp :size="14" />
+              {{ nameOf(id) }}
+            </span>
+            <span v-if="proposalDiff.out[i]" class="change-out">
+              <ArrowDown :size="14" />
+              {{ nameOf(proposalDiff.out[i]) }}
+            </span>
+          </li>
+          <li v-for="id in proposalDiff.out.slice(proposalDiff.in.length)" :key="id">
+            <span class="change-out">
+              <ArrowDown :size="14" />
+              {{ nameOf(id) }}
+            </span>
+          </li>
+          <li v-for="id in proposalDiff.moved" :key="`m-${id}`" class="change-moved">
+            <Move :size="14" />
+            {{ nameOf(id) }} → {{ proposal.xi.find((s) => s.playerId === id)?.pos }}
+          </li>
+        </ul>
+        <div class="proposal-actions">
+          <AppButton variant="outlined" @click="proposal = null">
+            {{ t("common.cancel") }}
+          </AppButton>
+          <AppButton variant="filled" @click="applySheet(proposal)">
+            {{ t("squad.tactics.useStaffXI") }}
+          </AppButton>
+        </div>
+      </div>
+    </AppSheet>
   </PageShell>
 </template>
 
 <style scoped>
-.chemistry :deep(.card-body) {
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.block-label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.lines :deep(.card-body),
+.chemistry :deep(.card-body),
+.instructions :deep(.card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
+}
+
+.instructions :deep(.card-body) {
+  gap: var(--sp-3);
+}
+
+.line-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+}
+
+.line-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.line-name {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.warn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--warning);
+}
+
+.legend-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.fit-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: -4px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+
+.fit-dot--good {
+  border-color: var(--fit-good);
+}
+
+.fit-dot--near {
+  border-color: var(--fit-near);
+}
+
+.fit-dot--off {
+  border-color: var(--fit-off);
 }
 
 .fold-title {
@@ -522,8 +894,20 @@ async function save() {
   margin-top: var(--sp-2);
 }
 
-.custom {
-  margin-top: var(--sp-1);
+.start-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.next-line {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
 }
 
 .tie-note {
@@ -565,12 +949,6 @@ async function save() {
 
 .chem--down {
   color: var(--danger);
-}
-
-.instructions :deep(.card-body) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
 }
 
 .pick-filter {
@@ -624,5 +1002,63 @@ async function save() {
   background: var(--accent-subtle);
   color: var(--accent);
   font-size: var(--fs-sm);
+}
+
+.proposal {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-3) calc(var(--sp-3) + var(--safe-bottom));
+}
+
+.change {
+  margin: 0;
+  font-weight: 700;
+}
+
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.change-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-3);
+}
+
+.change-in,
+.change-out,
+.change-moved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.change-in {
+  color: var(--success);
+}
+
+.change-out {
+  color: var(--danger);
+}
+
+.change-moved {
+  color: var(--text-muted);
+}
+
+.proposal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
 }
 </style>

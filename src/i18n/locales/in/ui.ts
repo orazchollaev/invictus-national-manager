@@ -1277,6 +1277,10 @@ const hi: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} खाली है। इसे किसी दूसरी योजना से शुरू करें, फिर ज़रूरी बदलाव करें।",
+      copyFrom: "{plan} कॉपी करें",
+      clearPlan: "यह योजना हटाएँ",
+      clearConfirm: "{plan} हटाएँ? आप इसे बाद में फिर बना सकते हैं।",
       title: "खिलाड़ी निर्देश",
       hint: "हर खिलाड़ी को एक निर्देश। इससे उसका काम थोड़ा बदलता है, उसकी काबिलियत कभी नहीं।",
       none: "कोई नहीं",
@@ -1491,6 +1495,29 @@ const hi: typeof en = {
       atClub: " {club} में",
     },
     tactics: {
+      tabLineup: "लाइन-अप",
+      tabPlan: "टीम योजना",
+      tabOrders: "निर्देश",
+      dragHint:
+        "खिलाड़ी बदलने के लिए उस पर टैप करें, या अदला-बदली के लिए उसे दूसरे खिलाड़ी पर खींचें।",
+      lines: "हर लाइन की ताकत",
+      emptySlots: "खाली पोज़िशन: {n}",
+      offPosition: "अपनी पोज़िशन से बाहर: {n}",
+      fitGood: "स्वाभाविक",
+      fitNear: "खेल सकता है",
+      fitOff: "पोज़िशन से बाहर",
+      inPossession: "गेंद पास होने पर",
+      outOfPossession: "गेंद न होने पर",
+      transition: "ट्रांज़िशन",
+      nextMatch: "अगला मैच: {name} · {date}",
+      noNextMatch: "अभी कोई मैच तय नहीं है। मैच तय होते ही विरोधी निर्देश खुलेंगे।",
+      leaders: "कप्तान और टेकर",
+      ordersEmpty: "पहले अपनी ग्यारह चुनें।",
+      staffXI: "आपके स्टाफ़ की ग्यारह",
+      staffXIHint: "वे क्या बदलेंगे",
+      formationChange: "फ़ॉर्मेशन: {from} → {to}",
+      noChanges: "आपका स्टाफ़ कुछ नहीं बदलेगा।",
+      useStaffXI: "यही ग्यारह रखें",
       title: "रणनीति",
       setupTitle: "अपनी टीम तैयार करें",
       setupNote:
@@ -1628,6 +1655,7 @@ const hi: typeof en = {
       myTeam: "मेरी टीम",
     },
     sub: {
+      bookedShort: "पीला कार्ड",
       whoOn: "कौन अंदर आएगा?",
       whoOff: "कौन बाहर जाएगा?",
       left: "{n} बदलाव बाकी | {n} बदलाव बाकी",

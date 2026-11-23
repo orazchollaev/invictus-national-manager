@@ -1275,6 +1275,10 @@ const ptBR: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "O {plan} está vazio. Comece a partir de outro plano e mude o que precisar.",
+      copyFrom: "Copiar {plan}",
+      clearPlan: "Remover este plano",
+      clearConfirm: "Remover o {plan}? Você pode montá-lo de novo depois.",
       title: "Instruções individuais",
       hint: "Uma ordem por jogador. Cada uma muda um pouco a função dele, nunca a qualidade.",
       none: "Nenhuma",
@@ -1491,6 +1495,30 @@ const ptBR: typeof en = {
       atClub: " no {club}",
     },
     tactics: {
+      tabLineup: "Escalação",
+      tabPlan: "Plano do time",
+      tabOrders: "Ordens",
+      dragHint:
+        "Toque em um jogador para trocá-lo, ou arraste-o sobre outro para inverter as posições.",
+      lines: "Força por setor",
+      emptySlots: "Posições a preencher: {n}",
+      offPosition: "Fora de posição: {n}",
+      fitGood: "Natural",
+      fitNear: "Pode jogar",
+      fitOff: "Fora de posição",
+      inPossession: "Com a bola",
+      outOfPossession: "Sem a bola",
+      transition: "Transição",
+      nextMatch: "Próximo jogo: {name} · {date}",
+      noNextMatch:
+        "Ainda não há jogo marcado. As instruções sobre o adversário abrem quando houver.",
+      leaders: "Capitão e cobradores",
+      ordersEmpty: "Escolha seus onze primeiro.",
+      staffXI: "A escalação da sua comissão",
+      staffXIHint: "O que eles mudariam",
+      formationChange: "Esquema: {from} → {to}",
+      noChanges: "Sua comissão técnica não mudaria nada.",
+      useStaffXI: "Usar esta escalação",
       title: "Tática",
       setupTitle: "Monte seu time",
       setupNote:
@@ -1629,6 +1657,7 @@ const ptBR: typeof en = {
       myTeam: "Meu time",
     },
     sub: {
+      bookedShort: "Com amarelo",
       whoOn: "Quem entra?",
       whoOff: "Quem sai?",
       left: "{n} substituição restante | {n} substituições restantes",

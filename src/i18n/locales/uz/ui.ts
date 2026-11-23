@@ -1281,6 +1281,10 @@ const uz: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} bo'sh. Uni boshqa rejadan boshlang va keragini o'zgartiring.",
+      copyFrom: "{plan}dan nusxa",
+      clearPlan: "Bu rejani o'chirish",
+      clearConfirm: "{plan} o'chirilsinmi? Keyin uni qayta tuzishingiz mumkin.",
       title: "O'yinchi ko'rsatmalari",
       hint: "Har bir o'yinchiga bitta ko'rsatma. U o'yinchining vazifasini biroz o'zgartiradi, mahoratini esa hech qachon.",
       none: "Yo'q",
@@ -1499,6 +1503,30 @@ const uz: typeof en = {
       atClub: " {club} klubida",
     },
     tactics: {
+      tabLineup: "Tarkib",
+      tabPlan: "Jamoa rejasi",
+      tabOrders: "Ko'rsatmalar",
+      dragHint:
+        "O'yinchini almashtirish uchun ustiga bosing yoki o'rin almashtirish uchun boshqasining ustiga torting.",
+      lines: "Chiziqlar bo'yicha kuch",
+      emptySlots: "Bo'sh pozitsiyalar: {n}",
+      offPosition: "O'z pozitsiyasidan tashqarida: {n}",
+      fitGood: "Asosiy",
+      fitNear: "O'ynay oladi",
+      fitOff: "Pozitsiyadan tashqari",
+      inPossession: "To'p bizda",
+      outOfPossession: "To'p raqibda",
+      transition: "O'tish",
+      nextMatch: "Keyingi o'yin: {name} · {date}",
+      noNextMatch:
+        "Hali o'yin belgilanmagan. Raqib bo'yicha ko'rsatmalar o'yin belgilangach ochiladi.",
+      leaders: "Sardor va zarba beruvchilar",
+      ordersEmpty: "Avval asosiy tarkibni tanlang.",
+      staffXI: "Shtabingiz tanlagan tarkib",
+      staffXIHint: "Ular nimani o'zgartirardi",
+      formationChange: "Sxema: {from} → {to}",
+      noChanges: "Shtabingiz hech narsani o'zgartirmasdi.",
+      useStaffXI: "Shu tarkibni olish",
       title: "Taktika",
       setupTitle: "Jamoangizni sozlang",
       setupNote:
@@ -1637,6 +1665,7 @@ const uz: typeof en = {
       myTeam: "Mening jamoam",
     },
     sub: {
+      bookedShort: "Sariq kartli",
       whoOn: "Kim maydonga tushadi?",
       whoOff: "Kim maydondan chiqadi?",
       left: "{n} ta almashtirish qoldi | {n} ta almashtirish qoldi",

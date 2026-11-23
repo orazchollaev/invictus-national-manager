@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Hospital } from "@lucide/vue"
 import type { Player } from "@/engine/types"
@@ -7,7 +7,7 @@ import { useWorldStore } from "@/modules/world/store"
 import type { Formation } from "@/engine/match/types"
 import { positionFit } from "@/engine/players/ability"
 import { FORMATIONS } from "@/engine/match/formations"
-import { slotPositions } from "@/modules/squad/utils/pitch"
+import { slotPositions, type LiveToken } from "@/modules/squad/utils/pitch"
 import { PersonFace } from "@/modules/core/components/face"
 
 const props = defineProps<{
@@ -18,9 +18,17 @@ const props = defineProps<{
   selected?: number | null
   /** Rating per player (live match), shown instead of ability. */
   ratings?: Record<string, number>
+  /** In a live match: stamina, booking and knocks per player id, drawn on each token. */
+  live?: Record<string, LiveToken>
+  /** A mark per slot: a player coming on, one moved, or one about to come off. */
+  marks?: Record<number, "in" | "moved" | "out">
+  /** Tokens can be dragged onto each other to swap them. */
+  draggable?: boolean
+  /** A shorter pitch for a sheet. */
+  compact?: boolean
 }>()
 
-const emit = defineEmits<{ select: [index: number] }>()
+const emit = defineEmits<{ select: [index: number]; swap: [from: number, to: number] }>()
 
 const { t } = useI18n()
 const world = useWorldStore()
@@ -30,10 +38,15 @@ const roles = computed(() => FORMATIONS[props.formation])
 /** Why the player in a slot cannot play today, for the badge on his token. */
 function status(i: number) {
   const id = props.slots[i]
+  if (id && props.live) {
+    const l = props.live[id]
+    return { injured: !!l?.injured, banned: false, yellow: !!l?.yellow }
+  }
   const p = id ? props.player(id) : undefined
   return {
     injured: !!p?.injury && p.injury.until > world.date,
     banned: !!p?.banned && (world.world?.suspendedNext(p) ?? true),
+    yellow: false,
   }
 }
 
@@ -44,11 +57,88 @@ function fitClass(i: number) {
   const fit = positionFit(p, roles.value[i])
   return fit >= 1 ? "fit" : fit >= 0.88 ? "near" : "off"
 }
+
+function staminaTone(s: number) {
+  return s >= 70 ? "var(--fit-good)" : s >= 45 ? "var(--fit-near)" : "var(--fit-off)"
+}
+
+// ── Drag to swap ────────────────────────────────────────────────────────────
+// The pointer is followed by the token; on release it swaps with the nearest slot.
+// No hit-testing of the DOM: the slots' own coordinates say which one is closest.
+
+const pitchEl = ref<HTMLElement | null>(null)
+const drag = ref<{ from: number; x: number; y: number; moved: boolean } | null>(null)
+let start: { x: number; y: number; rect: DOMRect } | null = null
+/** A drag ends in a click on the same button; that click must not select it. */
+let swallowClick = false
+
+function pct(e: PointerEvent) {
+  const r = start!.rect
+  return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }
+}
+
+/** The slot nearest a point on the pitch, if it is close enough to mean it. */
+function nearest(x: number, y: number, except: number): number | null {
+  let best: number | null = null
+  let bestD = 14 * 14
+  coords.value.forEach(([cx, cy], i) => {
+    if (i === except) return
+    const d = (cx - x) ** 2 + ((cy - y) * 0.8) ** 2
+    if (d < bestD) {
+      best = i
+      bestD = d
+    }
+  })
+  return best
+}
+
+const target = computed(() =>
+  drag.value?.moved ? nearest(drag.value.x, drag.value.y, drag.value.from) : null
+)
+
+function down(e: PointerEvent, i: number) {
+  if (!props.draggable || !props.slots[i] || !pitchEl.value) return
+  start = { x: e.clientX, y: e.clientY, rect: pitchEl.value.getBoundingClientRect() }
+  drag.value = { from: i, ...pct(e), moved: false }
+  ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+}
+
+function move(e: PointerEvent) {
+  if (!drag.value || !start) return
+  if (!drag.value.moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) return
+  drag.value = { ...drag.value, ...pct(e), moved: true }
+}
+
+function up() {
+  const d = drag.value
+  if (d?.moved) {
+    swallowClick = true
+    const to = target.value
+    if (to !== null) emit("swap", d.from, to)
+  }
+  drag.value = null
+  start = null
+}
+
+function click(i: number) {
+  if (swallowClick) {
+    swallowClick = false
+    return
+  }
+  emit("select", i)
+}
+
+function place(i: number) {
+  const d = drag.value
+  if (d?.moved && d.from === i) return { left: `${d.x}%`, top: `${d.y}%` }
+  const c = coords.value[i]
+  return { left: `${c[0]}%`, top: `${c[1]}%` }
+}
 </script>
 
 <template>
   <!-- A drawing of the field: it never mirrors, whatever the language. -->
-  <div class="pitch" dir="ltr">
+  <div ref="pitchEl" class="pitch" :class="{ 'pitch--compact': compact }" dir="ltr">
     <div class="pitch-lines">
       <span class="line-half"></span>
       <span class="circle"></span>
@@ -56,12 +146,25 @@ function fitClass(i: number) {
       <span class="box box--bottom"></span>
     </div>
     <button
-      v-for="(c, i) in coords"
+      v-for="(_, i) in coords"
       :key="i"
       class="slot"
-      :class="[fitClass(i), { 'slot--on': selected === i }]"
-      :style="{ left: `${c[0]}%`, top: `${c[1]}%` }"
-      @click="emit('select', i)"
+      :class="[
+        fitClass(i),
+        marks?.[i] ? `slot--${marks[i]}` : '',
+        {
+          'slot--on': selected === i,
+          'slot--drag': drag?.moved && drag.from === i,
+          'slot--target': target === i,
+          'slot--grab': draggable && slots[i],
+        },
+      ]"
+      :style="place(i)"
+      @pointerdown="down($event, i)"
+      @pointermove="move"
+      @pointerup="up"
+      @pointercancel="up"
+      @click="click(i)"
     >
       <span class="slot-dot" :class="{ 'slot-dot--face': slots[i] && player(slots[i]!) }">
         <PersonFace
@@ -78,7 +181,7 @@ function fitClass(i: number) {
           </template>
           <template v-else>{{ Math.round(player(slots[i]!)?.ca ?? 0) }}</template>
         </span>
-        <span v-if="status(i).injured || status(i).banned" class="slot-badges">
+        <span v-if="status(i).injured || status(i).banned || status(i).yellow" class="slot-badges">
           <span
             v-if="status(i).injured"
             class="badge-injury"
@@ -93,10 +196,29 @@ function fitClass(i: number) {
             role="img"
             :aria-label="t('squad.status.suspended')"
           ></span>
+          <span
+            v-if="status(i).yellow"
+            class="badge-card badge-card--yellow"
+            role="img"
+            :aria-label="t('match.sub.bookedShort')"
+          ></span>
         </span>
       </span>
       <span class="slot-name">{{ slots[i] ? player(slots[i]!)?.last : roles[i] }}</span>
-      <span class="slot-role">{{ roles[i] }}</span>
+      <span
+        v-if="live && slots[i] && live[slots[i]!]"
+        class="slot-stamina"
+        role="img"
+        :aria-label="`${t('match.live.stamina')} ${Math.round(live[slots[i]!].stamina)}%`"
+      >
+        <span
+          :style="{
+            width: `${Math.max(4, live[slots[i]!].stamina)}%`,
+            background: staminaTone(live[slots[i]!].stamina),
+          }"
+        ></span>
+      </span>
+      <span v-else class="slot-role">{{ roles[i] }}</span>
     </button>
   </div>
 </template>
@@ -111,6 +233,16 @@ function fitClass(i: number) {
   border-radius: var(--radius);
   background: repeating-linear-gradient(0deg, var(--pitch-a) 0 10%, var(--pitch-b) 10% 20%);
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* In a sheet the height leads and the width follows, so the field keeps its shape. */
+.pitch--compact {
+  width: auto;
+  height: min(44dvh, 380px);
+  max-width: 100%;
+  max-height: none;
 }
 
 .pitch-lines span {
@@ -162,6 +294,26 @@ function fitClass(i: number) {
   color: var(--pitch-ink);
 }
 
+.slot--grab {
+  touch-action: none;
+  cursor: grab;
+}
+
+.slot--drag {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+.slot--drag .slot-dot {
+  transform: scale(1.12);
+  box-shadow: 0 6px 14px var(--pitch-shadow);
+}
+
+.slot--target .slot-dot {
+  outline: 3px dashed var(--pitch-ink);
+  outline-offset: 3px;
+}
+
 .slot-dot {
   position: relative;
   display: flex;
@@ -182,6 +334,11 @@ function fitClass(i: number) {
   width: 42px;
   height: 42px;
   background: var(--surface);
+}
+
+.pitch--compact .slot-dot--face {
+  width: 38px;
+  height: 38px;
 }
 
 /* Ability (or the live rating), top right of the token. */
@@ -221,6 +378,23 @@ function fitClass(i: number) {
   outline-offset: 2px;
 }
 
+/* Changes waiting to be made: who comes on, who moves, who is picked to come off. */
+.slot--in .slot-dot {
+  box-shadow:
+    0 0 0 3px var(--pitch-a),
+    0 0 0 5px var(--fit-good);
+}
+
+.slot--moved .slot-dot {
+  box-shadow:
+    0 0 0 3px var(--pitch-a),
+    0 0 0 5px var(--pitch-ink);
+}
+
+.slot--out {
+  opacity: 0.55;
+}
+
 /* Unavailable: a hospital for an injury, a red card for a suspension, bottom left. */
 .slot-badges {
   position: absolute;
@@ -251,6 +425,10 @@ function fitClass(i: number) {
   box-shadow: 0 1px 3px var(--pitch-shadow);
 }
 
+.badge-card--yellow {
+  background: var(--fit-near);
+}
+
 .slot-name {
   max-width: 64px;
   overflow: hidden;
@@ -269,5 +447,20 @@ function fitClass(i: number) {
   font-size: var(--fs-xs);
   opacity: 0.8;
   text-shadow: 0 1px 2px var(--pitch-shadow);
+}
+
+/* Stamina under a live token. */
+.slot-stamina {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pitch-shadow);
+  overflow: hidden;
+}
+
+.slot-stamina span {
+  display: block;
+  height: 100%;
 }
 </style>

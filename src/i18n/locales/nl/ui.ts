@@ -1280,6 +1280,10 @@ const nl: typeof en = {
   },
   squad: {
     orders: {
+      emptyPlan: "{plan} is leeg. Begin vanuit een ander plan en pas aan wat nodig is.",
+      copyFrom: "{plan} kopiëren",
+      clearPlan: "Dit plan verwijderen",
+      clearConfirm: "{plan} verwijderen? Je kunt het later opnieuw maken.",
       title: "Spelersinstructies",
       hint: "Eén opdracht per speler. Die verschuift zijn taken een beetje, nooit zijn kwaliteit.",
       none: "Geen",
@@ -1498,6 +1502,29 @@ const nl: typeof en = {
       atClub: " bij {club}",
     },
     tactics: {
+      tabLineup: "Opstelling",
+      tabPlan: "Teamplan",
+      tabOrders: "Opdrachten",
+      dragHint: "Tik op een speler om hem te wisselen, of sleep hem op een ander om ze te ruilen.",
+      lines: "Kracht per linie",
+      emptySlots: "Open posities: {n}",
+      offPosition: "Buiten zijn positie: {n}",
+      fitGood: "Eigen positie",
+      fitNear: "Kan spelen",
+      fitOff: "Buiten positie",
+      inPossession: "Bij balbezit",
+      outOfPossession: "Bij balverlies",
+      transition: "Omschakeling",
+      nextMatch: "Volgende wedstrijd: {name} · {date}",
+      noNextMatch:
+        "Nog geen wedstrijd gepland. Opdrachten voor de tegenstander komen zodra er een is.",
+      leaders: "Aanvoerder en nemers",
+      ordersEmpty: "Kies eerst je elftal.",
+      staffXI: "Het elftal van je staf",
+      staffXIHint: "Wat ze zouden veranderen",
+      formationChange: "Formatie: {from} → {to}",
+      noChanges: "Je staf zou niets veranderen.",
+      useStaffXI: "Dit elftal gebruiken",
       title: "Tactiek",
       setupTitle: "Stel je team op",
       setupNote:
@@ -1636,6 +1663,7 @@ const nl: typeof en = {
       myTeam: "Mijn team",
     },
     sub: {
+      bookedShort: "Geel gehad",
       whoOn: "Wie komt erin?",
       whoOff: "Wie gaat eruit?",
       left: "{n} wissel over | {n} wissels over",
