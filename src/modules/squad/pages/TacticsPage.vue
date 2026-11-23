@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { onBeforeRouteLeave, useRouter } from "vue-router"
 import { ArrowDown, ArrowUp, Copy, Move, Sparkles, Trash2, TriangleAlert } from "@lucide/vue"
@@ -15,7 +15,7 @@ import {
   AppToggle,
 } from "@/components/ui"
 import { PageShell, StatPill, StickyCta } from "@/modules/core/components"
-import { FormationPicker, PitchView } from "@/modules/squad/components/pitch"
+import { FormationPicker, PitchView, SlotPickSheet } from "@/modules/squad/components/pitch"
 import { OppositionCard } from "@/modules/match/components/scout"
 import {
   lineOptions,
@@ -24,11 +24,10 @@ import {
   tempoOptions,
   widthOptions,
 } from "@/modules/squad/constants"
-import { PlayerRow } from "@/modules/squad/components/list"
 import { useWorldStore } from "@/modules/world/store"
 import { FORMATIONS } from "@/engine/match/formations"
 import { aiTeamSheet, pickBench } from "@/engine/ai/squad"
-import { matchAbility, positionFit, positionGroup, surname } from "@/engine/players/ability"
+import { surname } from "@/engine/players/ability"
 import type {
   Formation,
   Level,
@@ -38,7 +37,7 @@ import type {
   SheetSlot,
   Tactics,
 } from "@/engine/match/types"
-import type { Player, PositionGroup } from "@/engine/types"
+import type { Player, Position } from "@/engine/types"
 import type { UserTeam } from "@/engine/world/types"
 import { showAlert, showConfirm } from "@/composables/useDialog"
 import { unavailableIn } from "@/modules/squad/utils/availability"
@@ -133,31 +132,11 @@ function swap(a: number, b: number) {
   selectedSlot.value = null
 }
 
-const GROUP_OPTIONS = [
-  { value: "ALL", label: t("common.all") },
-  { value: "GK", label: t("squad.pos.GK") },
-  { value: "DEF", label: t("squad.pos.DEF") },
-  { value: "MID", label: t("squad.pos.MID") },
-  { value: "FWD", label: t("squad.pos.FWD") },
-]
-
-/** Opens on the tapped slot's line; "ALL" shows the whole squad. */
-const groupFilter = ref<PositionGroup | "ALL">("ALL")
-watch(selectedSlot, (i) => {
-  if (i !== null) groupFilter.value = positionGroup(FORMATIONS[team.value.tactics.formation][i])
-})
-
-const candidates = computed(() => {
-  if (selectedSlot.value === null) return []
-  const pos = FORMATIONS[team.value.tactics.formation][selectedSlot.value]
-  const g = groupFilter.value
-  const pool =
-    g === "ALL"
-      ? squad.value
-      : squad.value.filter((p) => [p.pos, ...p.alt].some((q) => positionGroup(q) === g))
-  return [...pool].sort(
-    (a, b) => matchAbility(b) * positionFit(b, pos) - matchAbility(a) * positionFit(a, pos)
-  )
+/** Where each player of the eleven plays now, for the pick sheet. */
+const xiRoles = computed(() => {
+  const m = new Map<string, Position>()
+  slots.value.forEach((id, i) => id && m.set(id, positions.value[i]))
+  return m
 })
 
 function choose(p: Player) {
@@ -678,52 +657,16 @@ async function save() {
       <AppButton variant="filled" block @click="save">{{ t("squad.tactics.save") }}</AppButton>
     </StickyCta>
 
-    <AppSheet
+    <SlotPickSheet
       v-if="selectedSlot !== null"
-      :title="t('squad.tactics.pick', { pos: FORMATIONS[team.tactics.formation][selectedSlot] })"
-      max-height="min(640px, 85dvh)"
-      max-height-mobile="85dvh"
+      :role="positions[selectedSlot]"
+      :players="squad"
+      :holder-id="slots[selectedSlot]"
+      :xi-roles="xiRoles"
+      :chem="chem"
       @close="selectedSlot = null"
-    >
-      <div class="pick-filter">
-        <AppSubTabBar
-          :model-value="groupFilter"
-          :options="GROUP_OPTIONS"
-          size="sm"
-          @update:model-value="(v) => (groupFilter = v as PositionGroup | 'ALL')"
-        />
-      </div>
-      <div class="pick-list">
-        <button v-for="p in candidates" :key="p.id" class="pick" @click="choose(p)">
-          <PlayerRow :player="p" static compact>
-            <template #trailing>
-              <span
-                v-if="signed(chem(p))"
-                class="chem"
-                :class="chem(p) > 0 ? 'chem--up' : 'chem--down'"
-                :title="t('squad.tactics.chemWith')"
-              >
-                {{ signed(chem(p)) }}
-              </span>
-              <span v-if="inXI.has(p.id)" class="in-xi">{{ t("squad.tactics.inXI") }}</span>
-              <StatPill
-                :value="
-                  Math.round(
-                    matchAbility(p) *
-                      positionFit(p, FORMATIONS[team.tactics.formation][selectedSlot!])
-                  )
-                "
-                :tone="
-                  positionFit(p, FORMATIONS[team.tactics.formation][selectedSlot!]) >= 1
-                    ? 'var(--success)'
-                    : 'var(--warning)'
-                "
-              />
-            </template>
-          </PlayerRow>
-        </button>
-      </div>
-    </AppSheet>
+      @choose="choose"
+    />
 
     <AppSheet
       v-if="proposal && proposalDiff"
@@ -936,52 +879,6 @@ async function save() {
 
 .tie--feud .tie-points {
   color: var(--danger);
-}
-
-.chem {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-}
-
-.chem--up {
-  color: var(--success);
-}
-
-.chem--down {
-  color: var(--danger);
-}
-
-.pick-filter {
-  flex-shrink: 0;
-  padding: var(--sp-2) var(--sp-3);
-  border-bottom: 1px solid var(--border-light);
-}
-
-.pick-list {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-.pick {
-  display: block;
-  width: 100%;
-  flex-shrink: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  text-align: start;
-}
-
-.in-xi {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--accent);
 }
 
 .legend {
