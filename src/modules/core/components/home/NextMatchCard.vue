@@ -9,7 +9,7 @@ import { useWorldStore } from "@/modules/world/store"
 import { daysBetween } from "@/engine/calendar/dates"
 import { formatDate } from "@/i18n/dates"
 import type { Fixture } from "@/engine/competition/types"
-import { venueOf } from "@/engine/world/stadiums"
+
 import { rivalry } from "@/engine/world/rivals"
 
 const { t } = useI18n()
@@ -36,13 +36,8 @@ const meta = world.derive((w) => {
     : f.home === me
       ? t("core.nextMatch.home")
       : t("core.nextMatch.away")
-  // Hosted tournaments are played in the hosts' grounds; everything else at the home side's.
-  const inst = w.state.competitions[f.compId]
-  const hosted = inst && inst.kind !== "qualifier" && inst.hosts.length ? inst.hosts : null
-  const grounds = (hosted ?? (f.atHome ? [f.home] : [])).flatMap(
-    (h) => w.state.nations[h]?.stadiums ?? []
-  )
-  const ground = venueOf(grounds, f.id, f.importance !== "friendly")
+  // Hosted tournaments are played in the grounds of the host given the match.
+  const ground = w.groundOf(f)
   return {
     compInst,
     homeRank: w.fifaRank(f.home),

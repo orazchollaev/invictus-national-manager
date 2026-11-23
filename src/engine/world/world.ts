@@ -82,6 +82,7 @@ import {
   initialStadiums,
   prepareToHost,
   stadiumLevel,
+  venueOf,
   withProjects,
   yearlyInvestment,
   type HostLevel,
@@ -103,6 +104,7 @@ import type {
   NationState,
   NewsItem,
   NewsKind,
+  Stadium,
   UserTeam,
   WorldState,
 } from "./types"
@@ -1196,7 +1198,7 @@ export class World {
   /** Altitude, heat and travel at this match's ground, for the side not used to them. */
   conditionsFor(f: Fixture): Conditions {
     const hosts = this.state.competitions[f.compId]?.hosts ?? []
-    const venue = f.atHome ? f.home : (hosts[0] ?? null)
+    const venue = f.atHome ? f.home : (f.venue ?? hosts[0] ?? null)
     return venueConditions(f.home, f.away, {
       venue,
       cityOf: (id) => this.state.nations[id]?.stadiums?.[0]?.city ?? CAPITALS[id] ?? "",
@@ -1204,6 +1206,19 @@ export class World {
       travelled: f.atHome && !hosts.includes(f.home),
       month: Number(f.date.slice(5, 7)),
     })
+  }
+
+  /** The nation whose ground a match is played in, or null when nobody's is known. */
+  hostOf(f: Fixture): string | null {
+    if (f.atHome) return f.home
+    return f.venue ?? this.state.competitions[f.compId]?.hosts[0] ?? null
+  }
+
+  /** The stadium a match is played in: a ground of the nation it is played in. */
+  groundOf(f: Fixture): Stadium | null {
+    const host = this.hostOf(f)
+    const grounds = host ? (this.state.nations[host]?.stadiums ?? []) : []
+    return venueOf(grounds, f.id, f.importance !== "friendly")
   }
 
   /**

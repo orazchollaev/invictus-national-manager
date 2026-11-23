@@ -105,6 +105,12 @@ const opp = computed(() =>
       : fixture.value.home
     : null
 )
+/** The stadium and city the match is played in (a co-hosted tournament's own host). */
+const ground = computed(() => {
+  const f = fixture.value
+  const g = f && world.world?.groundOf(f)
+  return g ? `${g.name}, ${g.city}` : ""
+})
 const compName = computed(() =>
   fixture.value?.compId === "friendly"
     ? t("match.friendly")
@@ -724,6 +730,7 @@ const pitchSlots = computed(() => {
         }}
         <template v-if="fixture.knockout?.decisive">{{ t("match.page.extraTime") }}</template>
       </p>
+      <p v-if="ground" class="muted venue venue--ground">{{ ground }}</p>
     </AppCard>
 
     <AppCard v-if="opp" padding="md">
@@ -1039,6 +1046,10 @@ const pitchSlots = computed(() => {
 .venue {
   text-align: center;
   margin: var(--sp-3) 0 0;
+}
+
+.venue--ground {
+  margin-top: var(--sp-1);
 }
 
 .form {

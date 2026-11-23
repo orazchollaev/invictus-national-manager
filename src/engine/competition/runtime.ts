@@ -250,17 +250,25 @@ export function freeDate(
   return d
 }
 
+/**
+ * Home, away and ground of a match. On neutral ground a host always plays "at home";
+ * with co-hosts, a match between guests goes to the host `slot` picks (a group, a round),
+ * the main host (the first) keeping the decisive ones (`slot` -1).
+ */
 function venueFor(
   inst: CompetitionInstance,
   home: string,
   away: string,
-  mode: "home-away" | "neutral"
-) {
+  mode: "home-away" | "neutral",
+  slot = 0
+): Pick<Fixture, "home" | "away" | "atHome" | "venue"> {
   if (mode === "home-away") return { home, away, atHome: true }
-  // On neutral ground a host always plays "at home".
   if (inst.hosts.includes(away) && !inst.hosts.includes(home))
     return { home: away, away: home, atHome: true }
-  return { home, away, atHome: inst.hosts.includes(home) }
+  if (inst.hosts.includes(home)) return { home, away, atHome: true }
+  const hosts = inst.hosts
+  if (hosts.length < 2) return { home, away, atHome: false }
+  return { home, away, atHome: false, venue: slot < 0 ? hosts[0] : hosts[slot % hosts.length] }
 }
 
 function drawGroupStage(
@@ -293,7 +301,7 @@ function drawGroupStage(
     const dates = own?.dates ?? gp.dates
     ;(own?.rounds ?? fitRounds(list, gp.legs, dates.length)).forEach((pairs, r) => {
       for (const [h, a] of pairs) {
-        const v = venueFor(inst, h, a, gp.venue)
+        const v = venueFor(inst, h, a, gp.venue, gi)
         const day = addDays(roundDate(dates, r), offset(gi, teams.length, own ? 1 : gp.spread))
         // The opening match is the only one on its day.
         const alone = !opener || r > 0 || h === opener || a === opener
@@ -412,7 +420,9 @@ function makeTie(
   let last: ISODate | null = null
   roundPlan.dates.forEach((date, leg) => {
     const [h, w] = leg === 0 ? [a, b] : [b, a]
-    const v = venueFor(inst, h, w, kp.venue)
+    // The final and third-place match at the main host; earlier rounds shared out.
+    const showpiece = third || round === kp.rounds.length - 1
+    const v = venueFor(inst, h, w, kp.venue, showpiece ? -1 : round + index)
     const f: Fixture = {
       id: `${tie.id}:${leg + 1}`,
       compId: inst.id,
