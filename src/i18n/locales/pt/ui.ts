@@ -289,6 +289,37 @@ const pt: typeof en = {
         hint: "Cumpra a palavra nesta convocatória, ou não vão esquecer.",
       },
     },
+    whatsNew: {
+      deskTitle: "Novidades da {version}",
+      deskHint: "O que mudou desde a tua última versão. Dá uma vista de olhos.",
+      title: "Novidades",
+      items: {
+        bookings: {
+          title: "Os amarelos acumulam",
+          body: "Dois cartões amarelos numa competição custam o jogo seguinte nela; a contagem é limpa antes das meias-finais. A convocatória mostra quem está a um amarelo da suspensão.",
+        },
+        plans: {
+          title: "Planos A, B e C",
+          body: "Prepara até três planos de jogo em Tática e alterna entre eles durante o jogo.",
+        },
+        opposition: {
+          title: "Instruções para o adversário",
+          body: "Diz aos teus jogadores como lidar com as figuras do adversário.",
+        },
+        moments: {
+          title: "Momentos-chave",
+          body: "Salta para o intervalo ou para o fim, ou vê só os momentos que contam.",
+        },
+        ratings: {
+          title: "Notas ao vivo",
+          body: "A nota de cada jogador durante o jogo, nas estatísticas e nas substituições.",
+        },
+        climate: {
+          title: "Altitude, calor e viagens",
+          body: "Cansam a equipa que não está habituada; o relatório do olheiro avisa-te antes do jogo.",
+        },
+      },
+    },
     notFound: "Página não encontrada",
     home: {
       draw: "Sorteio",

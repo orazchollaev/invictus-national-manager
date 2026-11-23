@@ -289,6 +289,37 @@ const de: typeof en = {
         hint: "Halte in diesem Kader dein Wort, sonst vergessen sie es nicht.",
       },
     },
+    whatsNew: {
+      deskTitle: "Neu in {version}",
+      deskHint: "Was sich seit deiner letzten Version geändert hat. Schau mal rein.",
+      title: "Neuigkeiten",
+      items: {
+        bookings: {
+          title: "Gelbe Karten summieren sich",
+          body: "Zwei Verwarnungen in einem Wettbewerb kosten dort das nächste Spiel; vor dem Halbfinale wird gelöscht. Die Nominierung zeigt, wer vorbelastet ist.",
+        },
+        plans: {
+          title: "Pläne A, B und C",
+          body: "Lege unter Taktik bis zu drei Spielpläne an und wechsle im Spiel zwischen ihnen.",
+        },
+        opposition: {
+          title: "Anweisungen gegen den Gegner",
+          body: "Sag deinen Spielern, wie sie mit den Schlüsselspielern des Gegners umgehen.",
+        },
+        moments: {
+          title: "Schlüsselszenen",
+          body: "Spring zur Halbzeit oder zum Abpfiff, oder sieh nur die wichtigen Szenen.",
+        },
+        ratings: {
+          title: "Live-Noten",
+          body: "Die Note jedes Spielers während des Spiels, in der Statistik und bei den Wechseln.",
+        },
+        climate: {
+          title: "Höhe, Hitze und Reisen",
+          body: "Sie ermüden das Team, das sie nicht gewohnt ist; der Scoutbericht warnt dich vor dem Spiel.",
+        },
+      },
+    },
     notFound: "Seite nicht gefunden",
     home: {
       draw: "Auslosung",

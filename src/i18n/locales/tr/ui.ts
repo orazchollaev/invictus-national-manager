@@ -287,6 +287,37 @@ const tr: typeof en = {
         hint: "Bu kadroda sözünü tut, yoksa unutmazlar.",
       },
     },
+    whatsNew: {
+      deskTitle: "{version} sürümünde yeni",
+      deskHint: "Son sürümünden bu yana neler değişti, bir göz at.",
+      title: "Yenilikler",
+      items: {
+        bookings: {
+          title: "Sarı kartlar birikiyor",
+          body: "Bir turnuvada iki sarı kart, oradaki bir sonraki maçı kaçırtır; sayaç yarı finallerden önce sıfırlanır. Kadro ekranı kimin ceza sınırında olduğunu gösterir.",
+        },
+        plans: {
+          title: "A, B ve C planları",
+          body: "Taktik bölümünde üç oyun planına kadar hazırla ve maç sırasında aralarında geçiş yap.",
+        },
+        opposition: {
+          title: "Rakibe özel talimatlar",
+          body: "Oyuncularına rakibin kilit isimlerine karşı nasıl oynayacaklarını söyle.",
+        },
+        moments: {
+          title: "Önemli anlar",
+          body: "Devre arasına ya da maç sonuna atla veya sadece önemli anları izle.",
+        },
+        ratings: {
+          title: "Canlı reytingler",
+          body: "Her oyuncunun maç boyunca reytingi, istatistiklerde ve oyuncu değişikliklerinde.",
+        },
+        climate: {
+          title: "Rakım, sıcak ve yolculuk",
+          body: "Alışık olmayan takımı yorar; gözlemci raporu maçtan önce seni uyarır.",
+        },
+      },
+    },
     notFound: "Sayfa bulunamadı",
     home: {
       draw: "Kura",

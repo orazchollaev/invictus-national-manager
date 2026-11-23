@@ -288,6 +288,37 @@ const pl: typeof en = {
         hint: "Dotrzymaj słowa w tej kadrze, inaczej nie zapomną.",
       },
     },
+    whatsNew: {
+      deskTitle: "Nowości w {version}",
+      deskHint: "Co się zmieniło od twojej ostatniej wersji. Zajrzyj.",
+      title: "Nowości",
+      items: {
+        bookings: {
+          title: "Żółte kartki się sumują",
+          body: "Dwie żółte kartki w rozgrywkach oznaczają pauzę w ich następnym meczu; licznik zeruje się przed półfinałami. Powołania pokazują, kto jest zagrożony pauzą.",
+        },
+        plans: {
+          title: "Plany A, B i C",
+          body: "Przygotuj w Taktyce do trzech planów gry i przełączaj je w trakcie meczu.",
+        },
+        opposition: {
+          title: "Instrukcje na rywala",
+          body: "Powiedz piłkarzom, jak radzić sobie z kluczowymi graczami rywala.",
+        },
+        moments: {
+          title: "Kluczowe momenty",
+          body: "Przeskocz do przerwy lub końca albo oglądaj tylko ważne akcje.",
+        },
+        ratings: {
+          title: "Oceny na żywo",
+          body: "Ocena każdego piłkarza w trakcie meczu, w statystykach i przy zmianach.",
+        },
+        climate: {
+          title: "Wysokość, upał i podróże",
+          body: "Męczą drużynę, która nie jest do nich przyzwyczajona; raport skauta ostrzega przed meczem.",
+        },
+      },
+    },
     notFound: "Nie znaleziono strony",
     home: {
       draw: "Losowanie",

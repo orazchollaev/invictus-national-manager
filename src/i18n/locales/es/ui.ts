@@ -289,6 +289,37 @@ const es: typeof en = {
         hint: "Cumple tu palabra en esta convocatoria o no lo olvidarán.",
       },
     },
+    whatsNew: {
+      deskTitle: "Novedades de la {version}",
+      deskHint: "Lo que ha cambiado desde tu última versión. Échale un vistazo.",
+      title: "Novedades",
+      items: {
+        bookings: {
+          title: "Las amarillas se acumulan",
+          body: "Dos amarillas en una competición cuestan el siguiente partido de ella; el contador se borra antes de las semifinales. La convocatoria muestra quién está apercibido.",
+        },
+        plans: {
+          title: "Planes A, B y C",
+          body: "Prepara hasta tres planes de juego en Táctica y cambia entre ellos durante el partido.",
+        },
+        opposition: {
+          title: "Instrucciones sobre el rival",
+          body: "Indica a tus jugadores cómo tratar a las figuras del rival.",
+        },
+        moments: {
+          title: "Momentos clave",
+          body: "Salta al descanso o al final, o mira solo las jugadas que importan.",
+        },
+        ratings: {
+          title: "Notas en directo",
+          body: "La nota de cada jugador durante el partido, en las estadísticas y los cambios.",
+        },
+        climate: {
+          title: "Altitud, calor y viajes",
+          body: "Cansan al equipo que no está acostumbrado; el informe del ojeador te avisa antes del partido.",
+        },
+      },
+    },
     notFound: "Página no encontrada",
     home: {
       draw: "Sorteo",

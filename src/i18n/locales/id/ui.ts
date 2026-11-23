@@ -291,6 +291,37 @@ const id: typeof en = {
         hint: "Tepati janjimu di skuad ini, atau mereka tidak akan lupa.",
       },
     },
+    whatsNew: {
+      deskTitle: "Baru di {version}",
+      deskHint: "Apa yang berubah sejak versi terakhirmu. Coba lihat.",
+      title: "Yang baru",
+      items: {
+        bookings: {
+          title: "Kartu kuning menumpuk",
+          body: "Dua kartu kuning dalam satu kompetisi membuat absen di laga berikutnya di kompetisi itu; hitungan dihapus sebelum semifinal. Pemanggilan menunjukkan siapa yang tinggal satu kartu dari skorsing.",
+        },
+        plans: {
+          title: "Rencana A, B, dan C",
+          body: "Siapkan hingga tiga rencana main di Taktik dan ganti di tengah pertandingan.",
+        },
+        opposition: {
+          title: "Instruksi untuk lawan",
+          body: "Beri tahu pemainmu cara menghadapi pemain kunci lawan.",
+        },
+        moments: {
+          title: "Momen penting",
+          body: "Lompat ke turun minum atau akhir laga, atau tonton momen pentingnya saja.",
+        },
+        ratings: {
+          title: "Rating langsung",
+          body: "Rating setiap pemain selama laga, di statistik dan lembar pergantian.",
+        },
+        climate: {
+          title: "Ketinggian, panas, dan perjalanan",
+          body: "Membuat lelah tim yang tak terbiasa; laporan pemandu bakat memperingatkanmu sebelum laga.",
+        },
+      },
+    },
     notFound: "Halaman tidak ditemukan",
     home: {
       draw: "Undian",

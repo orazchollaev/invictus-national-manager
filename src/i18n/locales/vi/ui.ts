@@ -292,6 +292,37 @@ const vi: typeof en = {
         hint: "Hãy giữ lời ở đợt triệu tập này, nếu không họ sẽ không quên.",
       },
     },
+    whatsNew: {
+      deskTitle: "Có gì mới ở bản {version}",
+      deskHint: "Những thay đổi kể từ phiên bản trước của bạn. Hãy xem qua.",
+      title: "Có gì mới",
+      items: {
+        bookings: {
+          title: "Thẻ vàng được cộng dồn",
+          body: "Hai thẻ vàng trong một giải sẽ bị treo giò trận kế tiếp của giải đó; số thẻ được xóa trước bán kết. Màn hình triệu tập cho biết ai chỉ còn một thẻ là bị treo giò.",
+        },
+        plans: {
+          title: "Phương án A, B và C",
+          body: "Soạn tối đa ba phương án chiến thuật trong Chiến thuật và đổi giữa chúng trong trận.",
+        },
+        opposition: {
+          title: "Chỉ đạo đối phó đối thủ",
+          body: "Dặn cầu thủ cách đối phó với những người quan trọng của đối thủ.",
+        },
+        moments: {
+          title: "Khoảnh khắc chính",
+          body: "Tua tới giờ nghỉ hoặc hết trận, hoặc chỉ xem các khoảnh khắc quan trọng.",
+        },
+        ratings: {
+          title: "Điểm số trực tiếp",
+          body: "Điểm của từng cầu thủ trong trận, ở phần thống kê và thay người.",
+        },
+        climate: {
+          title: "Độ cao, nắng nóng và di chuyển",
+          body: "Làm đội không quen bị mệt; báo cáo trinh sát cảnh báo trước trận.",
+        },
+      },
+    },
     notFound: "Không tìm thấy trang",
     home: {
       draw: "Bốc thăm",

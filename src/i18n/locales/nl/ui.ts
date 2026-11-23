@@ -292,6 +292,37 @@ const nl: typeof en = {
         hint: "Houd je woord in deze selectie, anders vergeten ze het niet.",
       },
     },
+    whatsNew: {
+      deskTitle: "Nieuw in {version}",
+      deskHint: "Wat er sinds je vorige versie is veranderd. Neem een kijkje.",
+      title: "Wat is er nieuw",
+      items: {
+        bookings: {
+          title: "Gele kaarten tellen op",
+          body: "Twee gele kaarten in een toernooi kosten daar de volgende wedstrijd; vóór de halve finales wordt alles gewist. De selectie toont wie op scherp staat.",
+        },
+        plans: {
+          title: "Plan A, B en C",
+          body: "Stel onder Tactiek tot drie spelplannen op en wissel ertussen tijdens de wedstrijd.",
+        },
+        opposition: {
+          title: "Instructies tegen de tegenstander",
+          body: "Vertel je spelers hoe ze met de sleutelspelers van de tegenstander omgaan.",
+        },
+        moments: {
+          title: "Hoogtepunten",
+          body: "Spring naar de rust of het einde, of bekijk alleen de momenten die ertoe doen.",
+        },
+        ratings: {
+          title: "Live cijfers",
+          body: "Het cijfer van elke speler tijdens de wedstrijd, in de statistieken en bij de wissels.",
+        },
+        climate: {
+          title: "Hoogte, hitte en reizen",
+          body: "Ze vermoeien de ploeg die er niet aan gewend is; het scoutingsrapport waarschuwt je vooraf.",
+        },
+      },
+    },
     notFound: "Pagina niet gevonden",
     home: {
       draw: "Loting",

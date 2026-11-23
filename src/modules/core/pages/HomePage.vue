@@ -16,6 +16,7 @@ import {
 } from "@lucide/vue"
 import { AppButton, AppButtonGroup, AppSectionHeader } from "@/components/ui"
 import { GuideSheet, PageShell, StickyCta } from "@/modules/core/components"
+import { WHATS_NEW_RELEASE } from "@/modules/core/utils/whatsNew"
 import {
   ChallengeCard,
   DeskPanel,
@@ -130,6 +131,8 @@ const guideOpen = ref(!settings.guideSeen)
 function closeGuide() {
   guideOpen.value = false
   settings.guideSeen = true
+  // A new player has just been shown the game: nothing in it is "new" to him.
+  settings.whatsNewSeen = WHATS_NEW_RELEASE
 }
 
 // The one place the notification permission is asked for: a career is open, so

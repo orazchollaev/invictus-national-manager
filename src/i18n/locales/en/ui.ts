@@ -285,6 +285,37 @@ export default {
         hint: "Keep your word in this squad, or they will not forget it.",
       },
     },
+    whatsNew: {
+      deskTitle: "New in {version}",
+      deskHint: "What has changed since your last version. Have a look.",
+      title: "What's new",
+      items: {
+        bookings: {
+          title: "Yellow cards add up",
+          body: "Two bookings in a competition cost the next match there; the slate is wiped before the semi-finals. The call-up shows who is one booking from a ban.",
+        },
+        plans: {
+          title: "Plans A, B and C",
+          body: "Set up to three game plans under Tactics and switch between them during a match.",
+        },
+        opposition: {
+          title: "Opposition instructions",
+          body: "Tell your players how to deal with the other side's key men.",
+        },
+        moments: {
+          title: "Key moments",
+          body: "Skip to half-time or full-time, or watch only the moments that matter.",
+        },
+        ratings: {
+          title: "Live ratings",
+          body: "Every player's rating as the match goes, in the stats and substitution sheets.",
+        },
+        climate: {
+          title: "Altitude, heat and travel",
+          body: "They tire the side not used to them; the scout's report warns you before the match.",
+        },
+      },
+    },
     notFound: "Page not found",
     home: {
       draw: "Draw",

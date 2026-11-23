@@ -291,6 +291,37 @@ const it: typeof en = {
         hint: "Mantieni la parola in questa convocazione, o non lo dimenticheranno.",
       },
     },
+    whatsNew: {
+      deskTitle: "Novità della {version}",
+      deskHint: "Cosa è cambiato dalla tua ultima versione. Dai un'occhiata.",
+      title: "Novità",
+      items: {
+        bookings: {
+          title: "I gialli si sommano",
+          body: "Due ammonizioni in una competizione costano la partita successiva in essa; il conto si azzera prima delle semifinali. La convocazione mostra chi è diffidato.",
+        },
+        plans: {
+          title: "Piani A, B e C",
+          body: "Prepara fino a tre piani di gioco in Tattica e passa dall'uno all'altro durante la partita.",
+        },
+        opposition: {
+          title: "Istruzioni sull'avversario",
+          body: "Di' ai tuoi giocatori come trattare gli uomini chiave avversari.",
+        },
+        moments: {
+          title: "Momenti chiave",
+          body: "Salta all'intervallo o alla fine, o guarda solo i momenti che contano.",
+        },
+        ratings: {
+          title: "Voti in diretta",
+          body: "Il voto di ogni giocatore durante la partita, nelle statistiche e nelle sostituzioni.",
+        },
+        climate: {
+          title: "Altitudine, caldo e viaggi",
+          body: "Stancano la squadra non abituata; il rapporto dell'osservatore ti avvisa prima della partita.",
+        },
+      },
+    },
     notFound: "Pagina non trovata",
     home: {
       draw: "Sorteggio",

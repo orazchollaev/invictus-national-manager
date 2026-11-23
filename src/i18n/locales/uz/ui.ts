@@ -294,6 +294,37 @@ const uz: typeof en = {
         hint: "Shu tarkibda va’dangizni bajaring, aks holda unutishmaydi.",
       },
     },
+    whatsNew: {
+      deskTitle: "{version} versiyasida yangi",
+      deskHint: "Oxirgi versiyangizdan beri nima o'zgardi. Ko'zdan kechiring.",
+      title: "Yangiliklar",
+      items: {
+        bookings: {
+          title: "Sariq kartochkalar yig'iladi",
+          body: "Bir musobaqada ikkita sariq kartochka uning keyingi o'yinini o'tkazib yuborishga olib keladi; hisob yarim finaldan oldin tozalanadi. Chaqiruvda kim diskvalifikatsiyaga bir kartochka qolganini ko'rasiz.",
+        },
+        plans: {
+          title: "A, B va C rejalar",
+          body: "Taktikada uchtagacha o'yin rejasini tuzing va o'yin davomida ular orasida almashing.",
+        },
+        opposition: {
+          title: "Raqibga qarshi ko'rsatmalar",
+          body: "O'yinchilaringizga raqibning asosiy futbolchilariga qanday qarshi turishni ayting.",
+        },
+        moments: {
+          title: "Muhim lahzalar",
+          body: "Tanaffusga yoki o'yin oxiriga o'ting yoki faqat muhim lahzalarni ko'ring.",
+        },
+        ratings: {
+          title: "Jonli baholar",
+          body: "Har bir o'yinchining o'yin davomidagi bahosi statistika va almashtirishlarda.",
+        },
+        climate: {
+          title: "Balandlik, issiqlik va safar",
+          body: "Ko'nikmagan jamoani charchatadi; skaut hisoboti o'yindan oldin ogohlantiradi.",
+        },
+      },
+    },
     notFound: "Sahifa topilmadi",
     home: {
       draw: "Qur'a",

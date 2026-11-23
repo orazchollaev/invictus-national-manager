@@ -291,6 +291,37 @@ const fr: typeof en = {
         hint: "Tiens parole pour ce groupe, sinon ils ne l'oublieront pas.",
       },
     },
+    whatsNew: {
+      deskTitle: "Nouveautés de la {version}",
+      deskHint: "Ce qui a changé depuis votre dernière version. Jetez un œil.",
+      title: "Nouveautés",
+      items: {
+        bookings: {
+          title: "Les cartons jaunes s'accumulent",
+          body: "Deux avertissements dans une compétition coûtent le match suivant de celle-ci ; le compteur est remis à zéro avant les demi-finales. La convocation indique qui est sous la menace d'une suspension.",
+        },
+        plans: {
+          title: "Plans A, B et C",
+          body: "Préparez jusqu'à trois plans de jeu dans Tactique et passez de l'un à l'autre en plein match.",
+        },
+        opposition: {
+          title: "Consignes sur l'adversaire",
+          body: "Dites à vos joueurs comment traiter les hommes clés adverses.",
+        },
+        moments: {
+          title: "Temps forts",
+          body: "Passez directement à la mi-temps ou à la fin, ou ne regardez que les moments importants.",
+        },
+        ratings: {
+          title: "Notes en direct",
+          body: "La note de chaque joueur pendant le match, dans les statistiques et les remplacements.",
+        },
+        climate: {
+          title: "Altitude, chaleur et voyages",
+          body: "Ils fatiguent l'équipe qui n'y est pas habituée ; le rapport du recruteur vous prévient avant le match.",
+        },
+      },
+    },
     notFound: "Page introuvable",
     home: {
       draw: "Tirage",

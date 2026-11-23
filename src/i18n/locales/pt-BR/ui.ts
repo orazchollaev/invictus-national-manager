@@ -291,6 +291,37 @@ const ptBR: typeof en = {
         hint: "Cumpra a palavra nesta convocação, ou eles não vão esquecer.",
       },
     },
+    whatsNew: {
+      deskTitle: "Novidades da {version}",
+      deskHint: "O que mudou desde a sua última versão. Dê uma olhada.",
+      title: "Novidades",
+      items: {
+        bookings: {
+          title: "Os amarelos acumulam",
+          body: "Dois cartões amarelos numa competição custam a próxima partida dela; a contagem é zerada antes das semifinais. A convocação mostra quem está pendurado.",
+        },
+        plans: {
+          title: "Planos A, B e C",
+          body: "Monte até três planos de jogo em Tática e alterne entre eles durante a partida.",
+        },
+        opposition: {
+          title: "Instruções contra o adversário",
+          body: "Diga aos seus jogadores como lidar com os destaques do rival.",
+        },
+        moments: {
+          title: "Momentos decisivos",
+          body: "Pule para o intervalo ou para o fim, ou veja só os lances que importam.",
+        },
+        ratings: {
+          title: "Notas ao vivo",
+          body: "A nota de cada jogador durante a partida, nas estatísticas e nas substituições.",
+        },
+        climate: {
+          title: "Altitude, calor e viagens",
+          body: "Cansam o time que não está acostumado; o relatório do olheiro avisa antes do jogo.",
+        },
+      },
+    },
     notFound: "Página não encontrada",
     home: {
       draw: "Sorteio",

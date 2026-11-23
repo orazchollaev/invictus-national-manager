@@ -72,6 +72,8 @@ export const useSettingsStore = defineStore("settings", () => {
   const quietNotices = ref(true)
   /** The How to play guide has been through once (it opens by itself until then). */
   const guideSeen = ref(false)
+  /** The release whose "What's new" list was last closed (core/utils/whatsNew.ts). */
+  const whatsNewSeen = ref("")
   /** Stop the commentary on goals and red cards so they are not scrolled past. */
   const pauseOnKeyEvents = ref(true)
   /** Show the minor commentary lines (fouls, corners, offsides) in the feed. */
@@ -149,6 +151,7 @@ export const useSettingsStore = defineStore("settings", () => {
 
   return {
     guideSeen,
+    whatsNewSeen,
     theme,
     locale,
     liveMatchSpeed,
