@@ -71,3 +71,14 @@ export function parseAdConfig(values: Record<string, string>, defaults = AD_CONF
 export function countReached(count: number, every: number): boolean {
   return every > 0 && count >= every
 }
+
+/**
+ * Screens an app-open ad must never cover on the way back: the live match, the call-up,
+ * a draw and the federation's review are the middle of something.
+ */
+const NO_APP_OPEN = [/^\/match\//, /^\/squad\/callup/, /^\/draw\//, /^\/career\/review\//]
+
+/** Whether coming back to this route may show an app-open ad. */
+export function appOpenAllowedOn(path: string): boolean {
+  return !NO_APP_OPEN.some((re) => re.test(path))
+}

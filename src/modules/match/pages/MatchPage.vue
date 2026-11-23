@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, shallowRef, triggerRef, watch } from "vue"
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router"
+import { App } from "@capacitor/app"
 import { useI18n } from "vue-i18n"
 import {
   ArrowLeftRight,
@@ -532,10 +533,30 @@ function finish() {
   router.replace(`/report/${f.id}`)
 }
 
+/**
+ * The app went to the background: the match stops where it is, and stays stopped on the
+ * way back, so nothing is missed while the user was away (and no ad lands on it).
+ */
+function pauseForBackground() {
+  if (!running.value) return
+  running.value = false
+  if (timer) clearTimeout(timer)
+  timer = null
+}
+const onVisibility = () => {
+  if (document.visibilityState === "hidden") pauseForBackground()
+}
+document.addEventListener("visibilitychange", onVisibility)
+const appState = App.addListener("appStateChange", ({ isActive }) => {
+  if (!isActive) pauseForBackground()
+})
+
 onBeforeUnmount(() => {
   if (timer) clearTimeout(timer)
   if (toastTimer) clearTimeout(toastTimer)
   stopCrowd()
+  document.removeEventListener("visibilitychange", onVisibility)
+  void appState.then((h) => h.remove()).catch(() => undefined)
 })
 
 // Walking out (back button included) must not undo a match that is being played: the rest

@@ -1,6 +1,8 @@
 import { App } from "@capacitor/app"
 import { Capacitor } from "@capacitor/core"
 import { adConfig, adsAvailable, launchCount, showAppOpenAd } from "@/lib/ads"
+import { appOpenAllowedOn } from "@/lib/adPolicy"
+import router from "@/router"
 import { AD_UNITS } from "@/lib/adUnits"
 
 const LAST_SHOWN_KEY = "ntm:ad-app-open-last"
@@ -32,6 +34,7 @@ function writeLastShown(at: number) {
 async function showIfDue(coldStart: boolean) {
   const now = Date.now()
   if (!coldStart && now - backgroundedAt < MIN_BACKGROUND_MS) return
+  if (!appOpenAllowedOn(router.currentRoute.value.path)) return
   if (now - readLastShown() < adConfig.ad_app_open_interval_hours * 60 * 60_000) return
   if (await showAppOpenAd(AD_UNITS.appOpen)) writeLastShown(Date.now())
 }

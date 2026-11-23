@@ -55,9 +55,17 @@ const neighboursFor = ref<T | null>(null)
 /** True from touch start until the pane settles; only then do resting neighbours paint. */
 const armed = ref(false)
 
+/**
+ * Panes are laid out along the reading direction, like the tab strip above them: in
+ * Arabic and Persian the next tab sits to the left, so every offset is flipped.
+ */
+function flip() {
+  return typeof document !== "undefined" && document.documentElement.dir === "rtl" ? -1 : 1
+}
+
 const settledIdx = computed(() => props.tabs.indexOf(settled.value))
 
-/** +1 when the target sits right of the settled pane, -1 when left. */
+/** +1 when the target comes after the settled pane, -1 when before. */
 const direction = computed(() => {
   if (target.value === null) return 0
   return props.tabs.indexOf(target.value) > settledIdx.value ? 1 : -1
@@ -103,7 +111,7 @@ function paneStyle(tab: T) {
   // page turns white on Android, so neighbours only paint once a touch starts.
   // (The parked transform is 2D, which does not promote a layer.)
   if (target.value === null && !armed.value) return PARKED
-  return { transform: `translate3d(calc(${slot} * (100% + ${props.gap}px)), 0, 0)` }
+  return { transform: `translate3d(calc(${slot * flip()} * (100% + ${props.gap}px)), 0, 0)` }
 }
 
 // ---- track motion --------------------------------------------------------
@@ -125,7 +133,7 @@ function setTrack(transform: string, ms = 0) {
 }
 
 function slotTransform(slots: number) {
-  return `translate3d(calc(${slots} * (100% + ${props.gap}px)), 0, 0)`
+  return `translate3d(calc(${slots * flip()} * (100% + ${props.gap}px)), 0, 0)`
 }
 
 /** Moves the track, then runs `done` — on transitionend, or a timer if none comes. */
@@ -273,12 +281,14 @@ function onTouchMove(e: TouchEvent) {
   const g = gesture
   if (!g || g.locked === "y") return
   const t = e.touches[0]
-  const dx = t.clientX - g.startX
+  const rawDx = t.clientX - g.startX
+  // Along the reading direction: negative always heads for the next tab.
+  const dx = rawDx * flip()
   const dy = t.clientY - g.startY
 
   if (g.locked === null) {
     if (Math.abs(dx) < LOCK_PX && Math.abs(dy) < LOCK_PX) return
-    if (Math.abs(dy) >= Math.abs(dx) || innerScrollerTakes(g.origin, dx)) {
+    if (Math.abs(dy) >= Math.abs(dx) || innerScrollerTakes(g.origin, rawDx)) {
       gesture = null
       armed.value = false
       return
@@ -297,7 +307,7 @@ function onTouchMove(e: TouchEvent) {
   if (!dragFrame) {
     dragFrame = requestAnimationFrame(() => {
       dragFrame = 0
-      if (gesture?.locked === "x") setTrack(`translate3d(${gesture.dx}px, 0, 0)`)
+      if (gesture?.locked === "x") setTrack(`translate3d(${gesture.dx * flip()}px, 0, 0)`)
     })
   }
 }
@@ -315,7 +325,7 @@ function onTouchEnd(e: TouchEvent) {
   const first = g.samples[0]
   const last = g.samples[g.samples.length - 1]
   const dt = Math.max(1, (e.timeStamp || last.t) - first.t)
-  const velocity = (last.x - first.x) / dt
+  const velocity = ((last.x - first.x) / dt) * flip()
 
   let step = 0
   if (Math.abs(g.dx) > g.width * DISTANCE_RATIO || Math.abs(velocity) > FLICK_VELOCITY) {
@@ -364,7 +374,10 @@ function innerScrollerTakes(origin: EventTarget | null, dx: number) {
       const overflowX = getComputedStyle(el).overflowX
       if (overflowX === "auto" || overflowX === "scroll") {
         const max = el.scrollWidth - el.clientWidth
-        if (dx < 0 ? el.scrollLeft < max - 1 : el.scrollLeft > 1) return true
+        // Right-to-left scrollers count scrollLeft from 0 at the right edge down to -max.
+        const rtl = getComputedStyle(el).direction === "rtl"
+        const left = rtl ? max + el.scrollLeft : el.scrollLeft
+        if (dx < 0 ? left < max - 1 : left > 1) return true
       }
     }
     el = el.parentElement

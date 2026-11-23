@@ -1,5 +1,20 @@
 import { describe, expect, it } from "vitest"
-import { AD_CONFIG_DEFAULTS, countReached, fullscreenAllowed, parseAdConfig } from "@/lib/adPolicy"
+import {
+  AD_CONFIG_DEFAULTS,
+  appOpenAllowedOn,
+  countReached,
+  fullscreenAllowed,
+  parseAdConfig,
+} from "@/lib/adPolicy"
+
+describe("appOpenAllowedOn", () => {
+  it("never covers a match, the call-up, a draw or a review", () => {
+    for (const path of ["/match/f1", "/squad/callup", "/draw/wc/groups", "/career/review/x"])
+      expect(appOpenAllowedOn(path)).toBe(false)
+    for (const path of ["/home", "/squad", "/squad/tactics", "/report/f1"])
+      expect(appOpenAllowedOn(path)).toBe(true)
+  })
+})
 
 const MIN = 60_000
 const cfg = { ad_min_gap_minutes: 4, ad_grace_minutes: 15 }
