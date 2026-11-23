@@ -354,7 +354,7 @@ function setBid(level: HostLevel, on: boolean) {
 }
 
 .new {
-  margin-left: var(--sp-1);
+  margin-inline-start: var(--sp-1);
   color: var(--success);
   font-weight: 700;
 }

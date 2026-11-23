@@ -154,7 +154,8 @@ function onClose() {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-1) 0 var(--sp-1) var(--sp-3);
+  padding-block: var(--sp-1);
+  padding-inline: var(--sp-3) 0;
   border-bottom: 1px solid var(--border-light);
 }
 

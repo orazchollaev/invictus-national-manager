@@ -90,7 +90,7 @@ withDefaults(
   background: var(--bg-hover);
 }
 .card-header {
-  margin-left: -1px;
+  margin-inline-start: -1px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 

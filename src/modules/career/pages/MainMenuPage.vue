@@ -128,7 +128,7 @@ async function resume() {
 .version {
   position: absolute;
   top: calc(var(--safe-top) + var(--sp-3));
-  left: var(--sp-4);
+  inset-inline-start: var(--sp-4);
   font-size: var(--fs-xs);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;

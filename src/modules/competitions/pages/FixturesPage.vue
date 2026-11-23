@@ -125,7 +125,9 @@ const link = (f: Fixture) => (f.result ? `/report/${f.id}` : `/match/${f.id}`)
   padding: var(--sp-3) var(--sp-4);
   border: 1px solid var(--border-light);
   border-inline-start: 4px solid var(--border-light);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  border-radius: 0;
+  border-start-end-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--text);
   text-decoration: none;

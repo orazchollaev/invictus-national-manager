@@ -196,6 +196,13 @@ onBeforeUnmount(() => ro?.disconnect())
   .btn-group.fade-start {
     mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
   }
+  /* Right to left the strip starts at the right edge, so the fades swap sides. */
+  [dir="rtl"] .btn-group.fade-end {
+    mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+  }
+  [dir="rtl"] .btn-group.fade-start {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
   .btn-group.fade-start.fade-end {
     mask-image: linear-gradient(
       to right,

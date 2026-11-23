@@ -120,7 +120,7 @@
 @keyframes banner-slide {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(calc(-14px * var(--dir)));
   }
   to {
     opacity: 1;
@@ -199,19 +199,19 @@
 }
 .slide-left-enter-from {
   opacity: 0;
-  transform: translateX(24px);
+  transform: translateX(calc(24px * var(--dir)));
 }
 .slide-left-leave-to {
   opacity: 0;
-  transform: translateX(-24px);
+  transform: translateX(calc(-24px * var(--dir)));
 }
 .slide-right-enter-from {
   opacity: 0;
-  transform: translateX(-24px);
+  transform: translateX(calc(-24px * var(--dir)));
 }
 .slide-right-leave-to {
   opacity: 0;
-  transform: translateX(24px);
+  transform: translateX(calc(24px * var(--dir)));
 }
 
 .fade-enter-active,
@@ -231,11 +231,11 @@
 }
 .tab-enter-from {
   opacity: 0;
-  transform: translateX(10px);
+  transform: translateX(calc(10px * var(--dir)));
 }
 .tab-leave-to {
   opacity: 0;
-  transform: translateX(-10px);
+  transform: translateX(calc(-10px * var(--dir)));
 }
 
 .list-enter-active {
@@ -274,4 +274,15 @@
 .standing-row-enter-from {
   opacity: 0;
   transform: translateY(-6px);
+}
+
+/* ── Right-to-left icons ─────────────────────────────────────── */
+/* Back, forward and "open" glyphs point along the reading direction, so they flip
+   in Arabic and Persian. Media controls (play, skip) and the pitch arrows do not. */
+[dir="rtl"] .lucide-chevron-left,
+[dir="rtl"] .lucide-chevron-right,
+[dir="rtl"] .lucide-arrow-left,
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-log-out {
+  transform: scaleX(-1);
 }

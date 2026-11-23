@@ -112,7 +112,7 @@ const groups = computed<{ group: AttrGroup; rows: Row[] }[]>(() => {
 
 .value {
   font-weight: 700;
-  text-align: right;
+  text-align: end;
 }
 
 .change {

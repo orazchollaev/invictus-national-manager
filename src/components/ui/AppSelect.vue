@@ -156,7 +156,7 @@ function onOpenChange(open: boolean) {
 .asel-value {
   flex: 1;
   min-width: 0;
-  text-align: left;
+  text-align: start;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -225,7 +225,7 @@ function onOpenChange(open: boolean) {
 }
 
 .asel-item-check {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   color: var(--accent);
   flex-shrink: 0;

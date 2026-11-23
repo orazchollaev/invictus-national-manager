@@ -172,8 +172,7 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
 
 .boost {
   position: absolute;
-  left: var(--sp-3);
-  right: 56px;
+  inset-inline: var(--sp-3) 56px;
   bottom: 0;
   height: 2px;
   background: transparent;

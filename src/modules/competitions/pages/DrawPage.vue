@@ -401,6 +401,10 @@ function finish() {
   float: right;
   font-variant-numeric: tabular-nums;
 }
+/* float: inline-end is too new for older Android WebViews. */
+[dir="rtl"] .pot-count {
+  float: left;
+}
 
 .slot-fill {
   display: inline-flex;

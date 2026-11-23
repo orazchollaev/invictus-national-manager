@@ -137,9 +137,10 @@ defineExpose({ close })
   }
 }
 
+/* The drawer sits at the inline end: in from the right, or from the left in RTL. */
 @keyframes drawer-in {
   from {
-    transform: translateX(100%);
+    transform: translateX(calc(100% * var(--dir)));
   }
   to {
     transform: translateX(0);
@@ -151,7 +152,7 @@ defineExpose({ close })
     transform: translateX(0);
   }
   to {
-    transform: translateX(100%);
+    transform: translateX(calc(100% * var(--dir)));
   }
 }
 

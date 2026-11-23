@@ -7,6 +7,9 @@
    here — they are defined in design.css, which re-points this file and
    loads after it. */
 :root {
+  /* 1 left to right, -1 right to left: multiplies sideways motion so it follows the
+     reading direction (slide-ins, drawers, the toggle knob). */
+  --dir: 1;
   /* One height for every field-like control (input, select, segmented group). */
   --control-h: 40px;
   --accent: #0b7264;
@@ -151,6 +154,10 @@
   --z-overlay: 300;
   --z-modal: 1000;
   --z-toast: 9000;
+}
+
+[dir="rtl"] {
+  --dir: -1;
 }
 
 [data-theme="dark"] {

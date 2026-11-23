@@ -101,7 +101,7 @@ onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) 
 }
 
 .item.unread {
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
 }
 
 .item-head {

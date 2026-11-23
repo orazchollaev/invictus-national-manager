@@ -150,7 +150,8 @@ const status = computed(() =>
 
 .bar span {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline-start: 0;
   border-radius: inherit;
   transition: width var(--dur) var(--ease);
 }

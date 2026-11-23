@@ -269,7 +269,8 @@ function onClose() {
   width: 100%;
   margin: 0;
   padding: var(--sp-3);
-  border-radius: var(--radius) var(--radius) var(--radius) 2px;
+  border-radius: var(--radius);
+  border-end-start-radius: 2px;
   background: var(--surface-2);
   border: 1px solid var(--border-light);
   font-size: var(--fs-md);

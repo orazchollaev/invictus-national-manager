@@ -81,7 +81,8 @@ function onKey(e: KeyboardEvent) {
   align-items: center;
   gap: var(--sp-3);
   min-width: 0;
-  padding: var(--sp-2) var(--sp-1) var(--sp-2) var(--sp-3);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-3) var(--sp-1);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -165,7 +166,8 @@ function onKey(e: KeyboardEvent) {
     "trail trail";
   align-items: center;
   gap: var(--sp-1);
-  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-3) var(--sp-2);
 }
 
 .li--grid .li-lead {

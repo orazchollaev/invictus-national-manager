@@ -323,7 +323,8 @@ async function copy(key: "payId" | "address", text: string) {
 }
 .support-steps {
   margin: 0;
-  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-6);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-6) var(--sp-3);
   border-radius: var(--radius);
   background: var(--surface-2);
   font-size: var(--fs-sm);
