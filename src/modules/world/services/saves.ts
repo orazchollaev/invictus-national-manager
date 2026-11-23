@@ -15,21 +15,86 @@ export const SLOT_COUNT = 3
  */
 type Stored = string | Uint8Array | ArrayBuffer
 
-const canCompress = typeof CompressionStream === "function"
-
-export async function pack(json: string | string[]): Promise<Stored> {
-  const parts = typeof json === "string" ? [json] : json
-  if (!canCompress) return parts.join("")
-  const stream = new Blob(parts).stream().pipeThrough(new CompressionStream("gzip"))
-  return new Uint8Array(await new Response(stream).arrayBuffer())
-}
+const canCompress =
+  typeof CompressionStream === "function" && typeof TextEncoderStream === "function"
 
 /** Records with more entries than this are written a slice at a time. */
 const SLICED_KEYS = 200
 /** Main-thread time serialising may take before the page gets a turn. */
 const SLICE_MS = 8
-/** Text gathered into one piece before the clock is checked. */
+/** Text gathered into one piece before the clock is checked (and before it is encoded). */
 const PIECE_CHARS = 1 << 16
+
+/** Where text being stored goes, a piece at a time. */
+interface Sink {
+  write(text: string): Promise<void>
+  /** Everything written, as it is stored. */
+  finish(): Promise<Stored>
+  abort(): void
+}
+
+/**
+ * Text gzipped as it arrives: each piece is encoded and compressed and then let go, so
+ * a save never holds the whole world as one string, nor as one uncompressed buffer, on
+ * top of the world itself; only the compressed bytes pile up. The encoder keeps a
+ * character split across two pieces whole.
+ */
+function gzipSink(): Sink {
+  const encoder = new TextEncoderStream()
+  const bytes = new Response(
+    encoder.readable.pipeThrough(new CompressionStream("gzip"))
+  ).arrayBuffer()
+  bytes.catch(() => undefined)
+  const writer = encoder.writable.getWriter()
+  let buffer = ""
+  const flush = async () => {
+    if (!buffer) return
+    const text = buffer
+    buffer = ""
+    await writer.write(text)
+  }
+  return {
+    async write(text) {
+      buffer += text
+      if (buffer.length >= PIECE_CHARS) await flush()
+    },
+    async finish() {
+      await flush()
+      await writer.close()
+      return new Uint8Array(await bytes)
+    },
+    abort() {
+      buffer = ""
+      writer.abort().catch(() => undefined)
+    },
+  }
+}
+
+/** Without compression streams (old WebViews) a slot is plain text. */
+function textSink(): Sink {
+  let parts: string[] = []
+  return {
+    async write(text) {
+      parts.push(text)
+    },
+    async finish() {
+      return parts.join("")
+    },
+    abort() {
+      parts = []
+    },
+  }
+}
+
+const newSink = () => (canCompress ? gzipSink() : textSink())
+
+export async function pack(json: string | string[]): Promise<Stored> {
+  const sink = newSink()
+  for (const part of typeof json === "string" ? [json] : json)
+    for (let i = 0; i < part.length; i += PIECE_CHARS)
+      await sink.write(part.slice(i, i + PIECE_CHARS))
+  return sink.finish()
+}
 
 const breather = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
@@ -47,7 +112,19 @@ export async function serialize(
   stale?: () => boolean,
   rushed?: () => boolean
 ): Promise<string[] | null> {
-  const out: string[] = ["{"]
+  const out: string[] = []
+  const done = await serializeTo(state, async (s) => void out.push(s), stale, rushed)
+  return done ? out : null
+}
+
+/** `serialize`, each piece handed to `emit` as it is made. False when it gave up. */
+async function serializeTo(
+  state: object,
+  emit: (piece: string) => Promise<void>,
+  stale?: () => boolean,
+  rushed?: () => boolean
+): Promise<boolean> {
+  await emit("{")
   let since = performance.now()
   /** Lets the page run if this slice is used up; true when the world moved meanwhile. */
   const pause = async () => {
@@ -66,12 +143,12 @@ export async function serialize(
     if (!sliced) {
       const text = JSON.stringify(value) as string | undefined
       if (text === undefined) continue
-      out.push(`${first ? "" : ","}${JSON.stringify(key)}:${text}`)
+      await emit(`${first ? "" : ","}${JSON.stringify(key)}:${text}`)
       first = false
-      if (await pause()) return null
+      if (await pause()) return false
       continue
     }
-    out.push(`${first ? "" : ","}${JSON.stringify(key)}:{`)
+    await emit(`${first ? "" : ","}${JSON.stringify(key)}:{`)
     first = false
     let firstEntry = true
     let piece = ""
@@ -81,24 +158,28 @@ export async function serialize(
       piece += `${firstEntry ? "" : ","}${JSON.stringify(k)}:${text}`
       firstEntry = false
       if (piece.length >= PIECE_CHARS) {
-        out.push(piece)
+        await emit(piece)
         piece = ""
-        if (await pause()) return null
+        if (await pause()) return false
       }
     }
-    out.push(`${piece}}`)
+    await emit(`${piece}}`)
   }
-  out.push("}")
-  return out
+  await emit("}")
+  return true
 }
 
 export async function unpack(raw: Stored): Promise<string> {
   if (typeof raw === "string") return raw
   const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw)
-  const stream = new Blob([bytes as Uint8Array<ArrayBuffer>])
-    .stream()
-    .pipeThrough(new DecompressionStream("gzip"))
-  return new Response(stream).text()
+  // Streamed straight from the stored bytes: a Blob would first copy all of them.
+  const source = new ReadableStream<Uint8Array<ArrayBuffer>>({
+    start(controller) {
+      controller.enqueue(bytes as Uint8Array<ArrayBuffer>)
+      controller.close()
+    },
+  })
+  return new Response(source.pipeThrough(new DecompressionStream("gzip"))).text()
 }
 
 export interface SlotMeta {
@@ -161,20 +242,26 @@ export async function saveSlot(
     savedAt: Date.now(),
     version: state.version,
   }
-  const parts = await serialize(state, stale, rushed)
-  if (!parts) return false
-  await set(dataKey(n), await pack(parts))
+  const sink = newSink()
+  if (!(await serializeTo(state, (piece) => sink.write(piece), stale, rushed))) {
+    sink.abort()
+    return false
+  }
+  await set(dataKey(n), await sink.finish())
   await set(metaKey(n), meta)
   await set(ACTIVE_KEY, n)
   return true
 }
 
 export async function loadSlot(n: number): Promise<WorldState | null> {
-  const raw = (await get(dataKey(n))) as Stored | undefined
+  let raw = (await get(dataKey(n))) as Stored | undefined
   if (!raw) return null
+  const text = await unpack(raw)
+  // The compressed copy can go before the parse, which needs the most memory.
+  raw = undefined
   // Parsed first, marked active after: a slot that cannot be read must not become
   // the one every screen tries to resume (the router guard resumes the active slot).
-  const state = JSON.parse(await unpack(raw)) as WorldState
+  const state = JSON.parse(text) as WorldState
   await set(ACTIVE_KEY, n)
   return state
 }

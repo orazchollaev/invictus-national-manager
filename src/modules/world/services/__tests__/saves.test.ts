@@ -42,6 +42,9 @@ describe("save slots", () => {
   it("round-trips text through pack and unpack", async () => {
     const text = JSON.stringify({ s: "ü".repeat(10000) })
     expect(await unpack(await pack(text))).toBe(text)
+    // A character split between two pieces stays whole.
+    const odd = `a${"😀".repeat(40000)}`
+    expect(await unpack(await pack(odd))).toBe(odd)
   })
 })
 
@@ -64,6 +67,12 @@ describe("serialising in slices", () => {
     const parts = await serialize(big, () => false)
     expect(parts!.join("")).toBe(JSON.stringify(big))
     expect((await serialize(big))!.join("")).toBe(JSON.stringify(big))
+  })
+
+  it("streams a big world into the slot and reads it back unchanged", async () => {
+    const world = { ...big, career: state.career } as unknown as WorldState
+    expect(await saveSlot(1, world)).toBe(true)
+    expect(await loadSlot(1)).toEqual(JSON.parse(JSON.stringify(world)))
   })
 
   it("gives up when the world moves during a pause", async () => {
