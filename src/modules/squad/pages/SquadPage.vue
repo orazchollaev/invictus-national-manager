@@ -70,7 +70,7 @@ const list = computed(() => {
     :title="t('squad.title')"
     :subtitle="me ? t('squad.subtitle', { squad: squad.length, pool: pool.length }) : ''"
   >
-    <template #actions>
+    <template v-if="me" #actions>
       <AppButton variant="tonal" @click="router.push('/squad/tactics')">
         <ClipboardList :size="16" />
         {{ t("squad.tacticsBtn") }}

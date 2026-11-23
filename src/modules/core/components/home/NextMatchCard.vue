@@ -65,7 +65,7 @@ const countdown = computed(() => {
       <span class="eyebrow">{{ t("core.nextMatch.eyebrow") }}</span>
     </div>
     <p class="none">{{ t("core.nextMatch.none") }}</p>
-    <div class="foot foot--end">
+    <div v-if="world.me" class="foot foot--end">
       <AppButton variant="tonal" @click="router.push('/squad/tactics')">
         <ClipboardList :size="16" />
         {{ t("core.nextMatch.teamTactics") }}

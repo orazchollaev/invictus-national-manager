@@ -54,6 +54,9 @@ const squad = world.derive((w) => {
 const byId = computed(() => new Map(squad.value.map((p) => [p.id, p])))
 const player = (id: string) => byId.value.get(id) ?? world.world?.state.players[id]
 
+// Out of work there is no team to set up: the squad page says so.
+if (!world.me) void router.replace("/squad")
+
 /** No eleven saved yet: the first visit is the set-up, starting from a blank sheet. */
 const setup = !world.world?.state.userTeam
 
@@ -145,11 +148,12 @@ function chem(p: Player): number {
 }
 
 function auto() {
-  const w = world.world!
+  const me = world.world?.state.career.nationId
+  if (!me) return
   // Before a formation is chosen the staff pick the one that suits the squad.
   const { formation: _formation, ...instructions } = team.value.tactics
   const sheet = aiTeamSheet(
-    w.state.career.nationId!,
+    me,
     squad.value,
     world.date,
     formationChosen.value ? team.value.tactics : instructions
