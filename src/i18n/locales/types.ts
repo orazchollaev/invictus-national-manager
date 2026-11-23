@@ -6,6 +6,8 @@ export interface LocaleMeta {
   name: string
   /** Circle-flag code of the country shown beside the name in the language picker. */
   flag: string
+  /** Written right to left (Arabic, Persian): the page mirrors when it is chosen. */
+  rtl?: boolean
 }
 
 /** What a language folder under `locales/<code>/index.ts` exports. */

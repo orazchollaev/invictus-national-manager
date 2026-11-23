@@ -4,6 +4,7 @@ import type { LocaleMeta } from "../types"
 const meta: LocaleMeta = {
   name: "فارسی",
   flag: "ir",
+  rtl: true,
 }
 
 export default meta

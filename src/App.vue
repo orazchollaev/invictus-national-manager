@@ -4,7 +4,7 @@ import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { App } from "@capacitor/app"
 import { AppHeader, AppMobileBottomNav, ErrorBoundary } from "@/components/layout"
-import { AppDialog, AppToast } from "@/components/ui"
+import { AppDialog, AppDirection, AppToast } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useWorldStore } from "@/modules/world/store"
 import { useStatusBar } from "@/composables/useStatusBar"
@@ -117,26 +117,28 @@ onUnmounted(() => backButtonListener?.())
 </script>
 
 <template>
-  <div class="app-root">
-    <!-- No route, header or tab-bar animations: screens swap in place, without sliding
-         or fading, so nothing on screen moves under the user's eyes. -->
-    <AppHeader v-if="!hideNav" />
-    <main class="app-main" :class="{ 'app-main--no-nav': hideNav }">
-      <ErrorBoundary>
-        <RouterView />
-      </ErrorBoundary>
-    </main>
-    <template v-if="winter">
-      <WinterSnow />
-      <WinterLights />
-    </template>
-    <AppDialog />
-    <AppToast />
-    <GamePopups />
-    <BusyOverlay />
-    <SettingsSupportModal v-if="supportOpen" @close="supportOpen = false" />
-    <AppMobileBottomNav v-if="!hideNav" />
-  </div>
+  <AppDirection>
+    <div class="app-root">
+      <!-- No route, header or tab-bar animations: screens swap in place, without sliding
+           or fading, so nothing on screen moves under the user's eyes. -->
+      <AppHeader v-if="!hideNav" />
+      <main class="app-main" :class="{ 'app-main--no-nav': hideNav }">
+        <ErrorBoundary>
+          <RouterView />
+        </ErrorBoundary>
+      </main>
+      <template v-if="winter">
+        <WinterSnow />
+        <WinterLights />
+      </template>
+      <AppDialog />
+      <AppToast />
+      <GamePopups />
+      <BusyOverlay />
+      <SettingsSupportModal v-if="supportOpen" @close="supportOpen = false" />
+      <AppMobileBottomNav v-if="!hideNav" />
+    </div>
+  </AppDirection>
 </template>
 
 <style>

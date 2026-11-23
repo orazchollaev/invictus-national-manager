@@ -93,6 +93,11 @@ export function commentaryText(): CommentaryText | undefined {
   return modules[i18n.global.locale.value]?.commentary
 }
 
+/** Arabic and Persian read right to left: the whole page mirrors for them. */
+export function isRtl(locale: Locale): boolean {
+  return known[locale]?.rtl === true
+}
+
 let wanted: Locale = DEFAULT_LOCALE
 
 /** Switch language once its messages are in; until then the screen stays as it is. */
@@ -104,7 +109,10 @@ export async function setLocale(locale: Locale) {
   if (wanted !== locale) return
   if (!modules[locale]) locale = DEFAULT_LOCALE
   i18n.global.locale.value = locale
-  if (typeof document !== "undefined") document.documentElement.lang = locale
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = locale
+    document.documentElement.dir = isRtl(locale) ? "rtl" : "ltr"
+  }
 }
 
 export default i18n

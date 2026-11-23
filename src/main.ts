@@ -4,7 +4,7 @@ import { createPersistedStatePlugin } from "pinia-plugin-persistedstate-2"
 
 import router from "./router"
 import App from "./App.vue"
-import i18n from "./i18n"
+import i18n, { setLocale } from "./i18n"
 import { initPush } from "./composables/usePush"
 import { initAppOpenAd } from "./composables/useAppOpenAd"
 import { initAdClock, setAdProvider } from "./lib/ads"
@@ -40,7 +40,10 @@ async function bootstrap() {
   const settings = useSettingsStore()
   try {
     const timeout = new Promise((resolve) => setTimeout(resolve, 3000))
-    await Promise.race([settings.$persistedState.isReady(), timeout])
+    // The saved language (and its reading direction) is in before the first paint, so an
+    // Arabic or Persian player never sees the screen flip from left-to-right.
+    const ready = settings.$persistedState.isReady().then(() => setLocale(settings.locale))
+    await Promise.race([ready, timeout])
   } catch {}
 
   app.mount("#app")
