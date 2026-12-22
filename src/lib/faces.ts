@@ -588,8 +588,10 @@ function render(face: FaceConfig): string {
   if (!stage) {
     stage = document.createElement("div")
     stage.setAttribute("aria-hidden", "true")
+    // Fixed, not parked far off screen: Arabic and Persian pages extend to the left, so a
+    // box at -10000px made them that much wider and pushed every popup out of view.
     stage.style.cssText =
-      "position:absolute;left:-10000px;top:0;width:400px;height:600px;visibility:hidden;pointer-events:none"
+      "position:fixed;left:0;top:0;width:400px;height:600px;visibility:hidden;pointer-events:none"
     document.body.appendChild(stage)
   }
   display(stage, face)
