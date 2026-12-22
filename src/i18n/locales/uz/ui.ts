@@ -169,6 +169,11 @@ const uz: typeof en = {
       startFree: "Ishsiz boshlash",
       takeCharge: "{name} jamoasini boshqarish",
       pickNation: "Davlat tanlang",
+      suspended: "Chetlatilgan",
+      liftBan: "{name} musobaqalardan chetlatilgan. Bu karyerada chetlatish bekor qilinsinmi?",
+      liftBanConfirm: "Bekor qilish",
+      liftBanNote:
+        "Jamoa qur'asi hali tashlanmagan musobaqalarda qatnashadi, boshlanganlarida emas.",
       yourName: "Ismingiz",
       managerName: "Murabbiy ismi",
       nationality: "Fuqarolik",

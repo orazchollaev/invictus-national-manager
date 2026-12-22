@@ -168,6 +168,11 @@ const ptBR: typeof en = {
       startFree: "Começar desempregado",
       takeCharge: "Assumir {name}",
       pickNation: "Escolha uma seleção",
+      suspended: "Suspensa",
+      liftBan: "{name}: seleção suspensa das competições. Retirar a suspensão nesta carreira?",
+      liftBanConfirm: "Retirar",
+      liftBanNote:
+        "Ela entra nas competições ainda não sorteadas, não nas que já estão em andamento.",
       yourName: "Seu nome",
       managerName: "Nome do técnico",
       nationality: "Nacionalidade",

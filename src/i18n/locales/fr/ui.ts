@@ -170,6 +170,12 @@ const fr: typeof en = {
       startFree: "Commencer sans emploi",
       takeCharge: "Prendre en main {name}",
       pickNation: "Choisissez une nation",
+      suspended: "Suspendue",
+      liftBan:
+        "{name} : sélection suspendue des compétitions. Lever la suspension dans cette carrière ?",
+      liftBanConfirm: "Lever",
+      liftBanNote:
+        "Elle participera aux compétitions pas encore tirées au sort, pas à celles déjà en cours.",
       yourName: "Votre nom",
       managerName: "Nom du sélectionneur",
       nationality: "Nationalité",

@@ -169,6 +169,11 @@ const de: typeof en = {
       startFree: "Arbeitslos starten",
       takeCharge: "{name} übernehmen",
       pickNation: "Nation wählen",
+      suspended: "Gesperrt",
+      liftBan: "{name} ist von Wettbewerben gesperrt. Sperre in dieser Karriere aufheben?",
+      liftBanConfirm: "Aufheben",
+      liftBanNote:
+        "Das Team nimmt an Wettbewerben teil, die noch ausgelost werden, nicht an bereits laufenden.",
       yourName: "Dein Name",
       managerName: "Trainername",
       nationality: "Nationalität",

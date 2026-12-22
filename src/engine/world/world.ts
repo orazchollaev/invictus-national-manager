@@ -239,7 +239,8 @@ export class World {
 
   constructor(state: WorldState, statics: WorldStatics) {
     this.state = state
-    for (const n of statics.nations) this.defs.set(n.id, n)
+    for (const n of statics.nations)
+      this.defs.set(n.id, state.bansLifted?.includes(n.id) ? { ...n, banned: undefined } : n)
     for (const c of statics.clubs) this.clubs.set(c.id, c)
     this.clubIndex = indexClubs(statics.clubs)
     for (const n of Object.values(state.nations)) {

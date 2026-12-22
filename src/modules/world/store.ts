@@ -162,6 +162,8 @@ export const useWorldStore = defineStore(
         face?: string
         /** No sacking, no contract end. */
         jobSecurity?: boolean
+        /** Suspended nations let back into competitions for this career. */
+        bansLifted?: string[]
         /** Start from a mod instead of the bundled dataset. */
         modId?: string | null
         /** A challenge career (engine/career/challenges.ts), by id. */

@@ -168,6 +168,11 @@ const pl: typeof en = {
       startFree: "Zacznij bez pracy",
       takeCharge: "Obejmij reprezentację: {name}",
       pickNation: "Wybierz reprezentację",
+      suspended: "Zawieszona",
+      liftBan: "{name}: reprezentacja zawieszona w rozgrywkach. Znieść zawieszenie w tej karierze?",
+      liftBanConfirm: "Znieś",
+      liftBanNote:
+        "Zagra w rozgrywkach, które czekają na losowanie, ale nie w tych już trwających.",
       yourName: "Twoje imię",
       managerName: "Imię selekcjonera",
       nationality: "Narodowość",

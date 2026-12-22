@@ -505,6 +505,8 @@ export interface WorldState {
   friendlyRequests: Record<ISODate, string>
   /** The user's own team selection and instructions, kept between matches. */
   userTeam: UserTeam | null
+  /** Nations whose suspension the player lifted when the career began. */
+  bansLifted?: string[]
   /** The under-21 side of the manager's nation (none while he is out of work). */
   u21?: U21State | null
   /** Youth tournaments: the continental youth championships and the U-20 World Cup. */

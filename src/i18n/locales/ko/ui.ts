@@ -169,6 +169,11 @@ const ko: typeof en = {
       startFree: "무직으로 시작",
       takeCharge: "{name} 맡기",
       pickNation: "국가 선택",
+      suspended: "출전 정지",
+      liftBan: "{name}: 대회 출전이 정지된 팀입니다. 이 커리어에서 징계를 해제할까요?",
+      liftBanConfirm: "해제",
+      liftBanNote:
+        "아직 추첨하지 않은 대회부터 참가하며, 이미 진행 중인 대회에는 참가하지 않습니다.",
       yourName: "이름",
       managerName: "감독 이름",
       nationality: "국적",

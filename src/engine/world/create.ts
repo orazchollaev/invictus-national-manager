@@ -99,6 +99,8 @@ export interface NewWorldOptions {
   face?: string
   /** No sacking, no contract end. */
   jobSecurity?: boolean
+  /** Suspended nations let back into competitions for this career. */
+  bansLifted?: string[]
 }
 
 /** 20 for the smallest job, 80 for the best-ranked nation. */
@@ -166,6 +168,7 @@ export function createWorld(
     pendingCallup: null,
     friendlyRequests: {},
     userTeam: null,
+    bansLifted: opts.bansLifted?.length ? opts.bansLifted : undefined,
   }
   for (const def of statics.nations) {
     const n = initialNationState(def, opts.seed, opts.start)

@@ -6,6 +6,7 @@ import {
   AppButton,
   AppButtonGroup,
   AppCard,
+  AppChip,
   AppField,
   AppSearchInput,
   AppSelect,
@@ -25,6 +26,7 @@ import { CONFEDS, type Confed, type NationDef } from "@/engine/types"
 import { homeNation } from "@/modules/career/utils/homeNation"
 import { CHALLENGES, challengeNation } from "@/engine/career/challenges"
 import { useAdMoments } from "@/composables/useAdMoments"
+import { showConfirm } from "@/composables/useDialog"
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -145,7 +147,9 @@ const nationalityOptions = computed(() =>
 
 const list = computed(() => {
   const q = query.value.trim().toLowerCase()
-  return byPoints.value.filter((n) =>
+  // Suspended nations are listed too, so nobody has to wonder where theirs went.
+  const all = [...nations.value].sort((a, b) => b.points - a.points)
+  return all.filter((n) =>
     q
       ? n.name.toLowerCase().includes(q) || nationName(n.id).toLowerCase().includes(q)
       : n.confed === confed.value
@@ -154,8 +158,21 @@ const list = computed(() => {
 
 /** Stars for how big a job it is, from the team's strength. */
 function stars(id: string) {
-  const r = strengthOf.value.get(id) ?? byPoints.value.length
+  const points = nations.value.find((n) => n.id === id)?.points ?? 0
+  const r = strengthOf.value.get(id) ?? byPoints.value.filter((n) => n.points > points).length + 1
   return r <= 10 ? 5 : r <= 30 ? 4 : r <= 70 ? 3 : r <= 130 ? 2 : 1
+}
+
+/** Take a nation; a suspended one only once the player agrees to lift its suspension. */
+async function pickNation(n: NationDef) {
+  if (n.banned && chosen.value !== n.id) {
+    const lift = await showConfirm(t("career.newGame.liftBan", { name: nationName(n.id) }), {
+      confirmLabel: t("career.newGame.liftBanConfirm"),
+      note: t("career.newGame.liftBanNote"),
+    })
+    if (!lift) return
+  }
+  chosen.value = n.id
 }
 
 const TITLES = [
@@ -207,10 +224,13 @@ async function start() {
   if (!canStart.value || !slot.value) return
   const free = mode.value === "free"
   const challenge = mode.value === "challenge"
+  const nationId = free ? null : challenge ? challengeNationId.value : chosen.value
+  const suspended = nations.value.some((n) => n.id === nationId && n.banned)
   await world.newGame(slot.value, {
     managerName: name.value.trim(),
     nationality: nationality.value,
-    nationId: free ? null : challenge ? challengeNationId.value : chosen.value,
+    nationId,
+    bansLifted: nationId && suspended ? [nationId] : undefined,
     reputation: free ? Number(reputation.value) : undefined,
     face: face.value,
     // A challenge is played for real: the board can sack him, and that ends it.
@@ -363,10 +383,13 @@ async function start() {
             :key="n.id"
             class="nation-row"
             :class="{ 'nation-row--on': chosen === n.id }"
-            @click="chosen = n.id"
+            @click="pickNation(n)"
           >
             <span class="nation-rank">{{ rankOf.get(n.id) ?? "—" }}</span>
             <NationFlag :id="n.id" :size="28" name />
+            <AppChip v-if="n.banned && chosen !== n.id" variant="danger" size="sm">
+              {{ t("career.newGame.suspended") }}
+            </AppChip>
             <span class="nation-stars">{{ "★".repeat(stars(n.id)) }}</span>
           </button>
         </div>

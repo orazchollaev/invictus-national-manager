@@ -169,6 +169,12 @@ const es: typeof en = {
       startFree: "Empezar sin equipo",
       takeCharge: "Dirigir a {name}",
       pickNation: "Elige una nación",
+      suspended: "Suspendida",
+      liftBan:
+        "{name}: selección suspendida de las competiciones. ¿Levantar la suspensión en esta carrera?",
+      liftBanConfirm: "Levantar",
+      liftBanNote:
+        "Entrará en las competiciones aún por sortear, no en las que ya están en marcha.",
       yourName: "Tu nombre",
       managerName: "Nombre del seleccionador",
       nationality: "Nacionalidad",

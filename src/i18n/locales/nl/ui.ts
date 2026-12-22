@@ -168,6 +168,11 @@ const nl: typeof en = {
       startFree: "Begin zonder baan",
       takeCharge: "Neem {name} onder je hoede",
       pickNation: "Kies een land",
+      suspended: "Geschorst",
+      liftBan: "{name} is geschorst voor competities. De schorsing in deze carrière opheffen?",
+      liftBanConfirm: "Opheffen",
+      liftBanNote:
+        "Het team doet mee aan competities die nog geloot worden, niet aan competities die al bezig zijn.",
       yourName: "Je naam",
       managerName: "Naam bondscoach",
       nationality: "Nationaliteit",
