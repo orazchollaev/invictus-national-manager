@@ -76,13 +76,14 @@ const { inSeason } = useWinter()
         v-if="inSeason"
         :label="t('settings.winter.label')"
         :hint="t('settings.winter.desc')"
+        layout="split"
       >
         <AppToggle v-model="settings.winterEffects" :aria-label="t('settings.winter.label')" />
       </AppField>
-      <AppField :label="t('settings.sound.sfx')">
+      <AppField :label="t('settings.sound.sfx')" layout="split">
         <AppToggle v-model="settings.sfxEnabled" :aria-label="t('settings.sound.sfx')" />
       </AppField>
-      <AppField :label="t('settings.sound.music')">
+      <AppField :label="t('settings.sound.music')" layout="split">
         <AppToggle v-model="settings.musicEnabled" :aria-label="t('settings.sound.music')" />
       </AppField>
     </AppCard>
@@ -138,7 +139,7 @@ const { inSeason } = useWinter()
           @update:model-value="(v) => (settings.liveMatchSpeed = Number(v) as LiveMatchSpeed)"
         />
       </AppField>
-      <AppField :label="t('settings.pauseOnKey')">
+      <AppField :label="t('settings.pauseOnKey')" layout="split">
         <AppToggle v-model="settings.pauseOnKeyEvents" :aria-label="t('settings.pauseOnKey')" />
       </AppField>
     </AppCard>
@@ -148,34 +149,62 @@ const { inSeason } = useWinter()
       <details class="more">
         <summary class="more-title">{{ t("settings.moreOptions") }}</summary>
         <div class="more-body">
-          <AppField :label="t('settings.quietNotices')" :hint="t('settings.quietNoticesHint')">
+          <AppField
+            :label="t('settings.quietNotices')"
+            :hint="t('settings.quietNoticesHint')"
+            layout="split"
+          >
             <AppToggle v-model="settings.quietNotices" :aria-label="t('settings.quietNotices')" />
           </AppField>
-          <AppField :label="t('settings.assistantPicks')" :hint="t('settings.assistantPicksHint')">
+          <AppField
+            :label="t('settings.assistantPicks')"
+            :hint="t('settings.assistantPicksHint')"
+            layout="split"
+          >
             <AppToggle
               v-model="settings.assistantPicks"
               :aria-label="t('settings.assistantPicks')"
             />
           </AppField>
-          <AppField :label="t('settings.watchDraws')" :hint="t('settings.watchDrawsHint')">
+          <AppField
+            :label="t('settings.watchDraws')"
+            :hint="t('settings.watchDrawsHint')"
+            layout="split"
+          >
             <AppToggle v-model="settings.watchDraws" :aria-label="t('settings.watchDraws')" />
           </AppField>
-          <AppField :label="t('settings.assistantBoard')" :hint="t('settings.assistantBoardHint')">
+          <AppField
+            :label="t('settings.assistantBoard')"
+            :hint="t('settings.assistantBoardHint')"
+            layout="split"
+          >
             <AppToggle
               v-model="settings.assistantBoard"
               :aria-label="t('settings.assistantBoard')"
             />
           </AppField>
-          <AppField :label="t('settings.assistantPress')" :hint="t('settings.assistantPressHint')">
+          <AppField
+            :label="t('settings.assistantPress')"
+            :hint="t('settings.assistantPressHint')"
+            layout="split"
+          >
             <AppToggle
               v-model="settings.assistantPress"
               :aria-label="t('settings.assistantPress')"
             />
           </AppField>
-          <AppField :label="t('settings.showIntake')" :hint="t('settings.showIntakeHint')">
+          <AppField
+            :label="t('settings.showIntake')"
+            :hint="t('settings.showIntakeHint')"
+            layout="split"
+          >
             <AppToggle v-model="settings.showIntake" :aria-label="t('settings.showIntake')" />
           </AppField>
-          <AppField :label="t('settings.fullCommentary')" :hint="t('settings.fullCommentaryHint')">
+          <AppField
+            :label="t('settings.fullCommentary')"
+            :hint="t('settings.fullCommentaryHint')"
+            layout="split"
+          >
             <AppToggle
               v-model="settings.verboseCommentary"
               :aria-label="t('settings.fullCommentary')"

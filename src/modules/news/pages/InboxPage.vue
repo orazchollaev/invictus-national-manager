@@ -52,17 +52,16 @@ onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) 
       </button>
     </div>
     <AppEmptyState v-if="!shown.length" :icon="Mail" :title="t('inbox.empty')" />
-    <div v-else class="list">
+    <div v-else class="group-list">
       <component
         :is="n.link ? 'RouterLink' : 'div'"
         v-for="n in shown"
         :key="n.id"
         :to="n.link"
         class="item"
-        :class="{ unread: !n.read }"
       >
         <div class="item-head">
-          <span class="item-title">{{ $tx(n.title) }}</span>
+          <span class="item-title" :class="{ 'unread-dot': !n.read }">{{ $tx(n.title) }}</span>
           <span class="item-date">{{ formatDate(n.date) }}</span>
         </div>
         <div class="item-body">{{ $tx(n.body) }}</div>
@@ -86,22 +85,14 @@ onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) 
   background: none;
 }
 
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .item {
   display: block;
   padding: var(--sp-3);
   border-bottom: 1px solid var(--border-light);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
   color: var(--text);
   text-decoration: none;
-}
-
-.item.unread {
-  border-inline-start: 3px solid var(--accent);
 }
 
 .item-head {
