@@ -337,6 +337,14 @@ const vi: typeof en = {
       deskHint: "Những thay đổi kể từ phiên bản trước của bạn. Hãy xem qua.",
       title: "Có gì mới",
       items: {
+        camp: {
+          title: "Trại tập huấn",
+          body: "Công bố đội hình rồi chọn một nội dung để tập trước trận. Chỉ cần một chạm và luôn không bắt buộc.",
+        },
+        legacy: {
+          title: "Di sản huấn luyện viên",
+          body: "Danh hiệu, quốc gia và sao từ mọi sự nghiệp ở một nơi, cùng 15 thử thách mới để mở khóa.",
+        },
         subs: {
           title: "Thay người ngay trên sân",
           body: "Chạm vào cầu thủ mệt hoặc đã nhận thẻ vàng trên sân, rồi chạm vào cầu thủ dự bị hay đồng đội để đổi. Gộp nhiều thay đổi để chỉ tốn một lần dừng, hoặc làm theo gợi ý của ban huấn luyện.",
@@ -1900,7 +1908,158 @@ const vi: typeof en = {
       tooOld: "Đã quá tuổi để trở lại",
     },
   },
+  camp: {
+    title: "Trại tập huấn",
+    optional: "Không bắt buộc. Nếu bỏ qua, trợ lý sẽ dẫn một đợt nhẹ hơn.",
+    intro: "Chọn nội dung tập. Có ích trong ba trận tới.",
+    recommended: "Ban huấn luyện gợi ý",
+    start: "Bắt đầu",
+    left: "Số trận còn lại: {n}",
+    star: "Ngôi sao tập huấn",
+    decision: "Bạn quyết định",
+    good: "Có hiệu quả.",
+    bad: "Phản tác dụng.",
+    paidOff: "Tập huấn đã có kết quả: {focus}",
+    focus: {
+      attack: {
+        title: "Tấn công",
+        hint: "Nguy hiểm hơn phía trên.",
+      },
+      defence: {
+        title: "Phòng ngự",
+        hint: "Khó bị xuyên thủng hơn.",
+      },
+      setPieces: {
+        title: "Bóng chết",
+        hint: "Phạt góc và đá phạt tốt hơn.",
+      },
+      fitness: {
+        title: "Thể lực",
+        hint: "Đôi chân sung sức hơn cuối trận.",
+      },
+      spirit: {
+        title: "Tinh thần đồng đội",
+        hint: "Tinh thần tăng, mâu thuẫn bớt gây hại.",
+      },
+      climate: {
+        title: "Thích nghi khí hậu",
+        hint: "Độ cao, nắng nóng và di chuyển bớt gây mệt.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} và {b} cãi nhau to trong buổi tập. Cả đội đều nghe thấy.",
+        a: "Cho họ ngồi lại nói chuyện",
+        b: "Phạt chạy thêm cả hai",
+      },
+      club: {
+        body: "{club} gọi điện. Họ muốn {a} tập ít hơn.",
+        a: "Cho anh ấy nghỉ",
+        b: "Tập như mọi người",
+      },
+      youngster: {
+        body: "{a} đang làm các đàn anh khổ sở trong buổi tập.",
+        a: "Cho tập với đội hình chính",
+        b: "Từng bước một",
+      },
+      curfew: {
+        body: "{a} về khách sạn muộn hơn nhiều so với giờ giới nghiêm.",
+        a: "Cười cho qua",
+        b: "Phạt tiền",
+      },
+      fans: {
+        body: "Cổ động viên đứng ở cổng, mong được xem tập.",
+        a: "Mở cổng",
+        b: "Tập kín",
+      },
+    },
+    effect: {
+      morale: "Tinh thần",
+      form: "Phong độ",
+      fans: "Cổ động viên",
+      club: "Câu lạc bộ",
+      camp: "Hiệu quả tập huấn",
+    },
+  },
+  legacy: {
+    title: "Di sản huấn luyện viên",
+    careers: "Sự nghiệp",
+    trophies: "Danh hiệu",
+    nations: "Quốc gia",
+    challenges: "Thử thách",
+    stars: "Sao",
+    points: "{n} điểm",
+    next: "Cấp tiếp theo: {level} khi đạt {n} điểm",
+    noTrophies: "Chưa có danh hiệu. Tủ cúp đang chờ.",
+    nationsHint:
+      "Dẫn dắt một đội tuyển trong một trận để thắp sáng lá cờ. Giành cúp cùng họ và lá cờ hóa vàng.",
+    locked: "Mở khi có {n} sao",
+    record: "{p} trận, thắng {w}",
+    unranked: "Mod hoặc đã sửa",
+    level: {
+      l0: "Người mới",
+      l1: "Có tiếng",
+      l2: "Được kính trọng",
+      l3: "Bậc thầy",
+      l4: "Đại sư",
+      l5: "Huyền thoại",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Vô địch cùng {nation}: {comp}.",
+      "reach-comp": "Đưa {nation} đến giải này: {comp}.",
+      ranking: "Đưa {nation} lên hạng {count} FIFA hoặc cao hơn trong {years} năm.",
+      unbeaten: "Bất bại {count} trận chính thức liên tiếp cùng {nation} trong {years} năm.",
+      "beat-top":
+        "Thắng một đội trong top {count} ở trận chính thức cùng {nation} trong {years} năm.",
+      trophies: "Giành {count} danh hiệu cùng {nation} trong {years} năm.",
+    },
+    homeSoil: {
+      title: "Sân nhà",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Bóng đá tổng lực",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Hổ ngủ",
+    },
+    geyser: {
+      title: "Núi lửa",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Vượt tường thành",
+    },
+    fortress: {
+      title: "Pháo đài",
+    },
+    giantKiller: {
+      title: "Kẻ hạ gã khổng lồ",
+    },
+    comingHome: {
+      title: "Trở về nhà",
+    },
+    blueWave: {
+      title: "Làn sóng xanh",
+    },
+    dream: {
+      title: "Giấc mơ lớn",
+    },
+    dynasty: {
+      title: "Vương triều",
+    },
+    invincible: {
+      title: "Bất khả chiến bại",
+    },
     minnow: {
       title: "Kẻ yếu thế",
       goal: "Thắng một trận chính thức cùng {nation} trong {years} năm.",

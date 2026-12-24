@@ -18,6 +18,7 @@ import { AppButton, AppButtonGroup, AppSectionHeader } from "@/components/ui"
 import { GuideSheet, PageShell, StickyCta } from "@/modules/core/components"
 import { WHATS_NEW_RELEASE } from "@/modules/core/utils/whatsNew"
 import {
+  CampCard,
   ChallengeCard,
   DeskPanel,
   GroupSnapshot,
@@ -227,6 +228,7 @@ const cta = computed(() => {
 
     <NextMatchCard v-if="me" />
     <template v-if="me">
+      <CampCard />
       <MatchStrip />
       <GroupSnapshot />
       <DeskPanel />

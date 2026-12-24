@@ -1,5 +1,6 @@
 import type { Position } from "../types"
 import type { LaneShares } from "./lanes"
+import type { CampFocus } from "../career/camp"
 
 export type Side = "home" | "away"
 
@@ -233,5 +234,7 @@ export interface MatchReport {
    * moments worth a line, and the attacks down each flank are kept here as counts.
    */
   slim?: true
+  /** What the manager's side had worked on in camp (engine/career/camp.ts). */
+  camp?: CampFocus
   lanes?: LaneShares
 }

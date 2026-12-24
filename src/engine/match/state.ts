@@ -6,6 +6,7 @@ import type { ISODate, Player, Position } from "../types"
 import { pickWeighted, type Rng } from "../rng"
 import type { Modifiers } from "../players/style"
 import type { Multipliers } from "./matchup"
+import type { CampBoost } from "../career/camp"
 import { LANES, laneAffinity, laneOfSlot } from "./lanes"
 import { situationOf } from "./situations"
 import type {
@@ -154,6 +155,8 @@ export interface MatchSetup {
   maxSubs?: number
   /** Altitude, heat and travel, for the side not used to them. */
   conditions?: { home?: Strain; away?: Strain }
+  /** What a training camp gives one side. */
+  camp?: CampBoost
 }
 
 /**
@@ -204,6 +207,11 @@ export interface MatchState {
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
 export const other = (s: Side): Side => (s === "home" ? "away" : "home")
+
+/** The training camp of `s`, if that side held one. */
+export function campOf(state: MatchState, s: Side): CampBoost | undefined {
+  return state.setup.camp?.side === s ? state.setup.camp : undefined
+}
 
 export function sideOf(state: MatchState, s: Side): LiveSide {
   return s === "home" ? state.home : state.away

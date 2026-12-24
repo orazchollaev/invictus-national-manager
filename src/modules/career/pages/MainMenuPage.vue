@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { FolderOpen, Heart, LogOut, Play, Plus, Settings, Wrench } from "@lucide/vue"
+import { Award, FolderOpen, Heart, LogOut, Play, Plus, Settings, Wrench } from "@lucide/vue"
 import { AppLogo } from "@/components/layout"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { activeSlot, listSlots, type SlotMeta } from "@/modules/world/services/saves"
@@ -85,17 +85,21 @@ async function resume() {
         <Wrench :size="20" class="item-icon" />
         <span class="item-label">{{ t("career.menu.mods") }}</span>
       </button>
+      <button class="item" @click="router.push('/legacy')">
+        <Award :size="20" class="item-icon" />
+        <span class="item-label">{{ t("legacy.title") }}</span>
+      </button>
       <button class="item" @click="router.push('/settings')">
         <Settings :size="20" class="item-icon" />
         <span class="item-label">{{ t("career.menu.settings") }}</span>
       </button>
+      <button class="item item--exit" @click="confirmExit">
+        <LogOut :size="20" class="item-icon item-icon--exit" />
+        <span class="item-label">{{ t("core.more.exit") }}</span>
+      </button>
       <button class="item item--wide" @click="openSupport('menu')">
         <Heart :size="20" class="item-icon item-icon--support" />
         <span class="item-label">{{ t("settings.support.title") }}</span>
-      </button>
-      <button class="item item--wide item--exit" @click="confirmExit">
-        <LogOut :size="20" class="item-icon item-icon--exit" />
-        <span class="item-label">{{ t("core.more.exit") }}</span>
       </button>
     </div>
   </div>
@@ -217,8 +221,8 @@ async function resume() {
   overflow: hidden;
   font-size: var(--fs-base);
   font-weight: 700;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .item-hint {

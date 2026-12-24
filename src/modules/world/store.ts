@@ -13,6 +13,7 @@ import { pickSquad } from "@/engine/ai/squad"
 import { askForMinutes, type AskOutcome } from "@/engine/clubs/dealings"
 import { talkTo, type TalkKind, type TalkOutcome } from "@/engine/players/talks"
 import { startChallenge } from "@/engine/career/challenges"
+import { answerCamp, holdCamp, type CampFocus } from "@/engine/career/camp"
 import { approach } from "@/engine/players/heritage"
 import { hireStaff, releaseStaff, type StaffMember, type StaffRole } from "@/engine/career/staff"
 import { answerPress, assistantPress, finishPress } from "@/engine/career/press"
@@ -39,6 +40,7 @@ import {
 import { nationDef, setActiveNations, startingPlayers, statics } from "./services/statics"
 import { clubsFromRows } from "@/engine/world/create"
 import { useSettingsStore } from "@/modules/settings/store"
+import { useLegacyStore } from "@/modules/legacy/store"
 import { daysBetween } from "@/engine/calendar/dates"
 import { i18n } from "@/i18n"
 
@@ -216,6 +218,8 @@ export const useWorldStore = defineStore(
         const from = await loadSlotStatics(n)
         adopt(new World(s, from ?? statics()), n, from)
         savedOn = s.date
+        // A career from before the legacy existed joins it the first time it is opened.
+        remember()
         void logEvent("career_load", {
           nation: s.career.nationId ?? undefined,
           year: Number(s.date.slice(0, 4)),
@@ -242,6 +246,11 @@ export const useWorldStore = defineStore(
       } finally {
         busy.value = false
       }
+    }
+
+    /** Keep what this career has earned in the manager's legacy, apart from its save. */
+    function remember() {
+      if (world.value) void useLegacyStore().remember(world.value, !!mod.value)
     }
 
     async function resume(): Promise<boolean> {
@@ -296,6 +305,7 @@ export const useWorldStore = defineStore(
       }
       saveFailing = false
       savedOn = date
+      remember()
       return true
     }
 
@@ -483,6 +493,7 @@ export const useWorldStore = defineStore(
       const w = world.value
       if (!w || slot.value === null) return
       const { statics: changed } = applyEdits(w, data)
+      w.state.career.edited = true
       if (changed) {
         const from: SlotStatics = {
           modName: mod.value?.modName ?? i18n.global.t("editor.modName"),
@@ -804,6 +815,27 @@ export const useWorldStore = defineStore(
       return out
     }
 
+    /** Work on something in the squad's training camp (engine/career/camp.ts). */
+    function runCamp(focus: CampFocus) {
+      settleDay()
+      const w = world.value
+      if (!w || !holdCamp(w, focus)) return
+      void logEvent("camp_held", { focus, story: w.state.camp?.story?.kind })
+      touch()
+      autoSave()
+    }
+
+    /** Settle what came up in the camp. */
+    function settleCamp(option: 0 | 1) {
+      settleDay()
+      const w = world.value
+      const story = w ? answerCamp(w, option) : null
+      if (!story) return
+      void logEvent("camp_story", { kind: story.kind, option })
+      touch()
+      autoSave()
+    }
+
     function askClub(playerId: string): AskOutcome {
       settleDay()
       const w = world.value
@@ -902,6 +934,8 @@ export const useWorldStore = defineStore(
       seenInvitation,
       toggleWatch,
       askClub,
+      runCamp,
+      settleCamp,
       talk,
       hire,
       release,

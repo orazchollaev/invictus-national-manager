@@ -17,6 +17,7 @@ import { OPPOSITION } from "./orders"
 import type { Side, Tactics } from "./types"
 import {
   ROLE_WEIGHTS,
+  campOf,
   refreshOutfield,
   sideOf,
   other,
@@ -226,8 +227,13 @@ function units(state: MatchState, s: Side): Units {
   }
   const play = side.play
   const home = homeLift(state, s)
+  const camp = campOf(state, s)
   return {
-    def: (unit(d, wd, NORM[0]) * keeperUnit[0] * (1 - 0.03 * mentality) * play.def + home) * short,
+    def:
+      (unit(d, wd, NORM[0]) * keeperUnit[0] * (1 - 0.03 * mentality) * play.def +
+        home +
+        (camp?.def ?? 0)) *
+      short,
     mid:
       (unit(m, wm, NORM[1]) *
         keeperUnit[1] *
@@ -236,7 +242,11 @@ function units(state: MatchState, s: Side): Units {
         OPPOSITION.mid[targetOnPitch(state, s) ?? "press"] +
         home) *
       short,
-    att: (unit(a, wa, NORM[2]) * keeperUnit[2] * (1 + 0.04 * mentality) * play.att + home) * short,
+    att:
+      (unit(a, wa, NORM[2]) * keeperUnit[2] * (1 + 0.04 * mentality) * play.att +
+        home +
+        (camp?.att ?? 0)) *
+      short,
     gk: gk + home * 0.5,
   }
 }

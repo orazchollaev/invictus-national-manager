@@ -33,6 +33,7 @@ import { aiBreak, aiManage, planChanges } from "./touchline"
 import { playShootout } from "./shootout"
 import { buildReport } from "./report"
 import {
+  campOf,
   emit,
   goalDiff,
   refreshOutfield,
@@ -117,10 +118,13 @@ function livePlayer(
   return live
 }
 
-function bondPointsFor(setup: MatchSetup): LiveSide["bondPoints"] {
+function bondPointsFor(setup: MatchSetup, sheet: TeamSheet): LiveSide["bondPoints"] {
   // Keyed lower id → higher id → points. Asked ~110 times per rebond (kickoff and
   // every change of the eleven), so no key string is built per pair.
   const cache = new Map<string, Map<string, number>>()
+  // A camp spent on team spirit takes the edge off feuds.
+  const camp = setup.camp
+  const peace = camp && setup[camp.side] === sheet ? camp.peace : 0
   return (a, b) => {
     const low = a < b ? a : b
     const high = a < b ? b : a
@@ -129,7 +133,7 @@ function bondPointsFor(setup: MatchSetup): LiveSide["bondPoints"] {
     let v = row.get(high)
     if (v === undefined) {
       const kind = bondBetween(setup.player(a), setup.player(b))
-      v = kind ? BOND_POINTS[kind] : 0
+      v = kind ? BOND_POINTS[kind] * (kind === "feud" ? 1 - peace : 1) : 0
       row.set(high, v)
     }
     return v
@@ -147,7 +151,7 @@ function buildSide(sheet: TeamSheet, setup: MatchSetup, rng: Rng): LiveSide {
   const t = sheet.tactics
   const side: LiveSide = {
     sheet,
-    bondPoints: bondPointsFor(setup),
+    bondPoints: bondPointsFor(setup, sheet),
     tactics: { ...t },
     baseMentality: t.mentality,
     baseTempo: t.tempo,
@@ -366,7 +370,8 @@ function prepare(state: MatchState, s: Side, out: MatchEvent[], extra: boolean) 
     (1 + 0.1 * (side.tactics.tempo - 1)) *
     (extra ? EXTRA_TIME_DRAIN : 1) *
     OPPOSITION.drain[targetOnPitch(state, s) ?? "mark"] *
-    (state.setup.conditions?.[s]?.drain ?? 1)
+    (state.setup.conditions?.[s]?.drain ?? 1) *
+    (campOf(state, s)?.drain ?? 1)
   for (const p of side.pitch) {
     const own =
       drain * p.mod.drain * (p.age >= TIRES_EARLY_AGE ? 1.12 : 1) * (p.slot === "GK" ? 0.3 : 1)

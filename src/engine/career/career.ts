@@ -1285,6 +1285,7 @@ export function acceptOffer(world: World, nationId: string) {
   // eleven stopped every kick-off with eleven "not in squad" errors.
   world.state.pendingCallup = null
   world.state.userTeam = null
+  world.state.camp = null
   // The staff were the old federation's.
   c.staff = {}
   c.confidence = 60

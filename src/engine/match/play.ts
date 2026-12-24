@@ -31,6 +31,7 @@ import {
   keeperAbility,
 } from "./strength"
 import {
+  campOf,
   choose,
   emit,
   goalDiff,
@@ -835,6 +836,9 @@ function aerialTarget(rng: Rng, side: LiveSide): LivePlayer | null {
   return choose(rng, side.outfield, (p) => HEADER_WEIGHT[p.slot] * p.mod.header * (p.eff / 70))
 }
 
+/** How much more often a drilled side finds a head from a corner, and how much better the chance. */
+const DRILL = { header: 0.09, xg: 0.35 }
+
 function corner(state: MatchState, out: MatchEvent[], s: Side) {
   const rng = state.rng
   const side = sideOf(state, s)
@@ -842,11 +846,12 @@ function corner(state: MatchState, out: MatchEvent[], s: Side) {
   emit(state, out, "corner", s)
   const lane: Lane = rng() < 0.5 ? "left" : "right"
   hand(state, s, 3, "settled", lane)
-  const r = rng()
+  const drill = campOf(state, s)?.setPiece ?? 0
+  const r = rng() - DRILL.header * drill
   if (r < 0.17) {
     const header = aerialTarget(rng, side)
     if (header) {
-      const xg = 0.04 + rng() * 0.09
+      const xg = (0.04 + rng() * 0.09) * (1 + DRILL.xg * drill)
       shoot(
         state,
         out,
@@ -882,12 +887,13 @@ function setPiece(state: MatchState, out: MatchEvent[], s: Side, victim: LivePla
   const rng = state.rng
   const side = sideOf(state, s)
   emit(state, out, "free-kick", s, { playerId: victim?.id })
+  const drilled = 1 + DRILL.xg * (campOf(state, s)?.setPiece ?? 0)
   const r = rng()
   if (r < 0.16) {
     const taker = setPieceTaker(side)
     if (taker) {
       const skill = clamp(taker.mod.assist, 0.8, 1.5)
-      const xg = (SHOT["free-kick"].xg[0] + rng() * SHOT["free-kick"].xg[1]) * skill
+      const xg = (SHOT["free-kick"].xg[0] + rng() * SHOT["free-kick"].xg[1]) * skill * drilled
       shoot(state, out, s, taker, null, "free-kick", xg, undefined, "set-piece")
     }
     return
@@ -902,7 +908,7 @@ function setPiece(state: MatchState, out: MatchEvent[], s: Side, victim: LivePla
         header,
         setPieceTaker(side, header),
         "header",
-        0.03 + rng() * 0.08,
+        (0.03 + rng() * 0.08) * drilled,
         undefined,
         "set-piece"
       )

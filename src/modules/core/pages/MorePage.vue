@@ -3,6 +3,7 @@ import { ref, type Component } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import {
+  Award,
   BookOpen,
   Briefcase,
   Mail,
@@ -42,6 +43,7 @@ const groups = [
   // My team.
   [
     link("/career", Briefcase, "career"),
+    { to: "/legacy", icon: Award, label: t("legacy.title") },
     link("/staff", UserCog, "staff"),
     link("/coaches", Users, "coaches"),
   ],

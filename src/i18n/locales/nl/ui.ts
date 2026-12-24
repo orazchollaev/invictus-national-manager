@@ -338,6 +338,14 @@ const nl: typeof en = {
       deskHint: "Wat er sinds je vorige versie is veranderd. Neem een kijkje.",
       title: "Wat is er nieuw",
       items: {
+        camp: {
+          title: "Trainingskamp",
+          body: "Maak je selectie bekend en kies dan één ding om vóór de wedstrijd aan te werken. Eén tik is genoeg en het is altijd optioneel.",
+        },
+        legacy: {
+          title: "Nalatenschap",
+          body: "Prijzen, landen en sterren uit al je carrières op één plek, met 15 nieuwe uitdagingen om vrij te spelen.",
+        },
         subs: {
           title: "Wissels op het veld",
           body: "Tik op het veld op een vermoeide of geboekte speler en dan op een wissel of een ploeggenoot om mee te ruilen. Zet meerdere wissels klaar zodat ze één onderbreking kosten, of volg de voorstellen van je staf.",
@@ -1905,7 +1913,160 @@ const nl: typeof en = {
       tooOld: "Hij is te oud om terug te komen",
     },
   },
+  camp: {
+    title: "Trainingskamp",
+    optional: "Optioneel. Sla je het over, dan leidt je assistent een lichter kamp.",
+    intro: "Kies waaraan jullie werken. Het helpt in de volgende drie wedstrijden.",
+    recommended: "Advies van de staf",
+    start: "Kamp starten",
+    left: "Resterende wedstrijden: {n}",
+    star: "Ster van het kamp",
+    decision: "Jouw beslissing",
+    good: "Het werkte.",
+    bad: "Het pakte verkeerd uit.",
+    paidOff: "Het kamp wierp vruchten af: {focus}",
+    focus: {
+      attack: {
+        title: "Aanval",
+        hint: "Meer gevaar voorin.",
+      },
+      defence: {
+        title: "Verdediging",
+        hint: "Moeilijker te kraken.",
+      },
+      setPieces: {
+        title: "Standaardsituaties",
+        hint: "Betere hoekschoppen en vrije trappen.",
+      },
+      fitness: {
+        title: "Fitheid",
+        hint: "Frissere benen in de slotfase.",
+      },
+      spirit: {
+        title: "Teamgeest",
+        hint: "Meer moraal, en ruzies doen minder kwaad.",
+      },
+      climate: {
+        title: "Acclimatiseren",
+        hint: "Hoogte, hitte en reizen vermoeien jullie minder.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} en {b} kregen luid ruzie op de training. De hele selectie hoorde het.",
+        a: "Laat ze het uitpraten",
+        b: "Extra rondjes voor allebei",
+      },
+      club: {
+        body: "{club} hangt aan de lijn. {a} moet van hen minder trainen.",
+        a: "Geef hem rust",
+        b: "Hij traint zoals iedereen",
+      },
+      youngster: {
+        body: "{a} speelt de ervaren spelers op de training zoek.",
+        a: "Zet hem bij de basisspelers",
+        b: "Stap voor stap",
+      },
+      curfew: {
+        body: "{a} kwam ver na de avondklok terug in het hotel.",
+        a: "Lach erom",
+        b: "Geef hem een boete",
+      },
+      fans: {
+        body: "Er staan fans aan het hek die de training willen zien.",
+        a: "Open de hekken",
+        b: "Train achter gesloten deuren",
+      },
+    },
+    effect: {
+      morale: "Moraal",
+      form: "Vorm",
+      fans: "Fans",
+      club: "Club",
+      camp: "Kampeffect",
+    },
+  },
+  legacy: {
+    title: "Nalatenschap",
+    careers: "Carrières",
+    trophies: "Prijzen",
+    nations: "Landen",
+    challenges: "Uitdagingen",
+    stars: "Sterren",
+    points: "{n} punten",
+    next: "Volgend niveau: {level} bij {n} punten",
+    noTrophies: "Nog geen prijzen. De kast wacht.",
+    nationsHint:
+      "Leid een land in een wedstrijd en de vlag licht op. Win er een prijs mee en hij wordt goud.",
+    locked: "Opent bij {n} sterren",
+    record: "{p} wedstrijden, {w} gewonnen",
+    unranked: "Mod of bewerkt",
+    level: {
+      l0: "Nieuwkomer",
+      l1: "Bekende naam",
+      l2: "Gerespecteerd",
+      l3: "Meester",
+      l4: "Grootmeester",
+      l5: "Legende",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Win met {nation}: {comp}.",
+      "reach-comp": "Breng {nation} naar dit toernooi: {comp}.",
+      ranking:
+        "Breng {nation} binnen {years} jaar naar plek {count} of hoger op de FIFA-ranglijst.",
+      unbeaten:
+        "Blijf met {nation} binnen {years} jaar {count} officiële wedstrijden op rij ongeslagen.",
+      "beat-top":
+        "Versla met {nation} binnen {years} jaar een ploeg uit de top {count} in een officiële wedstrijd.",
+      trophies: "Win met {nation} binnen {years} jaar {count} prijzen.",
+    },
+    homeSoil: {
+      title: "Eigen bodem",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Totaalvoetbal",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Slapende tijgers",
+    },
+    geyser: {
+      title: "Vulkaan",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Over de muur",
+    },
+    fortress: {
+      title: "Het fort",
+    },
+    giantKiller: {
+      title: "Reuzendoder",
+    },
+    comingHome: {
+      title: "Terug naar huis",
+    },
+    blueWave: {
+      title: "Blauwe golf",
+    },
+    dream: {
+      title: "De grote droom",
+    },
+    dynasty: {
+      title: "De dynastie",
+    },
+    invincible: {
+      title: "Onoverwinnelijk",
+    },
     minnow: {
       title: "De underdog",
       goal: "Win binnen {years} jaar een officiële wedstrijd met {nation}.",

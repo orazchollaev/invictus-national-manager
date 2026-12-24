@@ -330,6 +330,14 @@ export default {
       deskHint: "What has changed since your last version. Have a look.",
       title: "What's new",
       items: {
+        camp: {
+          title: "Training camp",
+          body: "Name a squad, then pick one thing to work on before the match. One tap is enough, and it is always optional.",
+        },
+        legacy: {
+          title: "Manager legacy",
+          body: "Trophies, nations and stars from all your careers in one place, with 15 new challenges to unlock.",
+        },
         subs: {
           title: "Substitutions on the pitch",
           body: "Tap a tired or booked player on the pitch, then a substitute or a team mate to swap with. Queue several changes so they use one stoppage, or take your staff's suggestions.",
@@ -1887,7 +1895,159 @@ export default {
       tooOld: "He is too old to come back",
     },
   },
+  camp: {
+    title: "Training camp",
+    optional: "Optional. If you skip it, your assistant runs a lighter one.",
+    intro: "Pick what to work on. It helps in your next three matches.",
+    recommended: "Staff pick",
+    start: "Start camp",
+    left: "Matches left: {n}",
+    star: "Star of the camp",
+    decision: "Your call",
+    good: "It worked.",
+    bad: "It backfired.",
+    paidOff: "The camp paid off: {focus}",
+    focus: {
+      attack: {
+        title: "Attack",
+        hint: "More danger going forward.",
+      },
+      defence: {
+        title: "Defence",
+        hint: "Harder to break down.",
+      },
+      setPieces: {
+        title: "Set pieces",
+        hint: "Better corners and free kicks.",
+      },
+      fitness: {
+        title: "Fitness",
+        hint: "Fresher legs late in the match.",
+      },
+      spirit: {
+        title: "Team spirit",
+        hint: "A morale lift, and feuds hurt less.",
+      },
+      climate: {
+        title: "Acclimatisation",
+        hint: "Altitude, heat and travel tire you less.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} and {b} had a loud row in training. The whole squad heard it.",
+        a: "Sit them down to talk it out",
+        b: "Extra laps for both",
+      },
+      club: {
+        body: "{club} are on the phone. They want {a} to train less.",
+        a: "Give him a rest",
+        b: "He trains like everyone else",
+      },
+      youngster: {
+        body: "{a} is running rings around the seniors in training.",
+        a: "Put him with the starters",
+        b: "One step at a time",
+      },
+      curfew: {
+        body: "{a} came back to the hotel well after curfew.",
+        a: "Laugh it off",
+        b: "Fine him",
+      },
+      fans: {
+        body: "Fans are at the gates, hoping to watch training.",
+        a: "Open the gates",
+        b: "Train behind closed doors",
+      },
+    },
+    effect: {
+      morale: "Morale",
+      form: "Form",
+      fans: "Fans",
+      club: "Club",
+      camp: "Camp effect",
+    },
+  },
+  legacy: {
+    title: "Manager legacy",
+    careers: "Careers",
+    trophies: "Trophies",
+    nations: "Nations",
+    challenges: "Challenges",
+    stars: "Stars",
+    points: "{n} points",
+    next: "Next level: {level} at {n} points",
+    noTrophies: "No trophies yet. The cabinet is waiting.",
+    nationsHint:
+      "Lead a nation in a match to light up its flag. Win a trophy with it and it turns gold.",
+    locked: "Opens at {n} stars",
+    record: "{p} matches, {w} won",
+    unranked: "Mod or edited",
+    level: {
+      l0: "Newcomer",
+      l1: "Known name",
+      l2: "Respected",
+      l3: "Master",
+      l4: "Great",
+      l5: "Legend",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Win this with {nation}: {comp}.",
+      "reach-comp": "Take {nation} to this tournament: {comp}.",
+      ranking:
+        "Take {nation} to number {count} or better in the FIFA ranking within {years} years.",
+      unbeaten: "Go {count} competitive matches unbeaten with {nation} within {years} years.",
+      "beat-top":
+        "Beat a top {count} side in a competitive match with {nation} within {years} years.",
+      trophies: "Win {count} trophies with {nation} within {years} years.",
+    },
+    homeSoil: {
+      title: "Home soil",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Total football",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Sleeping tigers",
+    },
+    geyser: {
+      title: "Volcano",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Over the wall",
+    },
+    fortress: {
+      title: "The fortress",
+    },
+    giantKiller: {
+      title: "Giant killer",
+    },
+    comingHome: {
+      title: "Coming home",
+    },
+    blueWave: {
+      title: "Blue wave",
+    },
+    dream: {
+      title: "The big dream",
+    },
+    dynasty: {
+      title: "The dynasty",
+    },
+    invincible: {
+      title: "Invincible",
+    },
     minnow: {
       title: "The minnow",
       goal: "Win a competitive match with {nation} within {years} years.",

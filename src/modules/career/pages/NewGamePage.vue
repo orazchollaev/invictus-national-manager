@@ -24,7 +24,9 @@ import { nationName } from "@/i18n/text"
 import { useWorldStore } from "@/modules/world/store"
 import { CONFEDS, type Confed, type NationDef } from "@/engine/types"
 import { homeNation } from "@/modules/career/utils/homeNation"
-import { CHALLENGES, challengeNation } from "@/engine/career/challenges"
+import { CHALLENGES, challengeNation, challengeOpen } from "@/engine/career/challenges"
+import { ChallengeList } from "@/modules/legacy/components/challenges"
+import { useLegacyStore } from "@/modules/legacy/store"
 import { useAdMoments } from "@/composables/useAdMoments"
 import { showConfirm } from "@/composables/useDialog"
 
@@ -50,9 +52,12 @@ const confed = ref<Confed>(home?.confed ?? "UEFA")
 const query = ref("")
 const chosen = ref<string | null>(null)
 /** Take a job now, or start out of work and wait for offers. */
-const mode = ref<"job" | "free" | "challenge">("job")
+const mode = ref<"job" | "free" | "challenge">(route.query.challenge ? "challenge" : "job")
+const legacy = useLegacyStore()
 /** The challenge picked in challenge mode (engine/career/challenges.ts). */
-const challengeId = ref<string | null>(null)
+const challengeId = ref<string | null>(
+  typeof route.query.challenge === "string" ? route.query.challenge : null
+)
 /** The board never sacks the manager and his contract never runs out. */
 const jobSecurity = ref(false)
 
@@ -199,7 +204,10 @@ const challenges = computed(() =>
   )
 )
 const challengeNationId = computed(
-  () => challenges.value.find((c) => c.def.id === challengeId.value)?.nationId ?? null
+  () =>
+    challenges.value.find(
+      (c) => c.def.id === challengeId.value && challengeOpen(c.def, legacy.summary.stars)
+    )?.nationId ?? null
 )
 
 const canStart = computed(
@@ -332,26 +340,11 @@ async function start() {
 
       <div v-if="mode === 'challenge'" class="challenges">
         <p class="hint">{{ t("career.newGame.challengeHint") }}</p>
-        <button
-          v-for="c in challenges"
-          :key="c.def.id"
-          class="challenge"
-          :class="{ 'challenge--on': challengeId === c.def.id }"
-          @click="challengeId = c.def.id"
-        >
-          <NationFlag :id="c.nationId" :size="32" />
-          <span class="challenge-text">
-            <span class="challenge-title">{{ t(`challenge.${c.def.id}.title`) }}</span>
-            <span class="challenge-goal">
-              {{
-                t(`challenge.${c.def.id}.goal`, {
-                  nation: nationName(c.nationId),
-                  years: c.def.years,
-                })
-              }}
-            </span>
-          </span>
-        </button>
+        <ChallengeList
+          :challenges="challenges"
+          :chosen="challengeId"
+          @pick="(id) => (challengeId = id)"
+        />
       </div>
 
       <AppCard v-if="mode === 'free'" padding="md" class="form">
@@ -488,39 +481,6 @@ async function start() {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
-}
-
-.challenge {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--text);
-  text-align: start;
-}
-
-.challenge--on {
-  border-color: var(--accent);
-  background: var(--accent-subtle);
-}
-
-.challenge-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.challenge-title {
-  font-weight: 700;
-}
-
-.challenge-goal {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
 }
 
 .nation-row--on {

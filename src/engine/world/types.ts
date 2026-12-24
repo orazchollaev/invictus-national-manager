@@ -13,6 +13,7 @@ import type { Text } from "../text"
 import type { ClubTies } from "../clubs/ties"
 import type { ChallengeState } from "../career/challenges"
 import type { StaffMember, StaffRole } from "../career/staff"
+import type { CampState } from "../career/camp"
 
 export interface RecentResult {
   fixture: string
@@ -356,6 +357,8 @@ export interface CareerState {
   talks?: { last: Record<string, ISODate>; promises: string[] }
   /** A challenge career (engine/career/challenges.ts): its goal, deadline and outcome. */
   challenge?: ChallengeState
+  /** The save editor changed this career: it is remembered, but earns no stars. */
+  edited?: boolean
   /** Dual nationals he has approached, and when (engine/players/heritage.ts). */
   approaches?: Record<string, ISODate>
   /** The backroom staff of the federation he works for (engine/career/staff.ts). */
@@ -505,6 +508,8 @@ export interface WorldState {
   friendlyRequests: Record<ISODate, string>
   /** The user's own team selection and instructions, kept between matches. */
   userTeam: UserTeam | null
+  /** The training camp of the manager's current squad (engine/career/camp.ts). */
+  camp?: CampState | null
   /** Nations whose suspension the player lifted when the career began. */
   bansLifted?: string[]
   /** The under-21 side of the manager's nation (none while he is out of work). */

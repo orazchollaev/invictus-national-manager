@@ -11,7 +11,7 @@ import { NationFlag } from "@/modules/nations/components/badge"
 import { challengeDef } from "@/engine/career/challenges"
 import { daysBetween } from "@/engine/calendar/dates"
 import { formatDate } from "@/i18n/dates"
-import { nationName } from "@/i18n/text"
+import { challengeGoal } from "@/modules/career/utils/challenge"
 import { useWorldStore } from "@/modules/world/store"
 
 const { t } = useI18n()
@@ -35,6 +35,7 @@ const variant = computed(() =>
     <div class="head">
       <component :is="icon" :size="18" class="icon" />
       <span class="label">{{ t("challenge.card.title") }}</span>
+      <span class="stars" aria-hidden="true">{{ "★".repeat(def.stars) }}</span>
       <AppChip :variant="variant" size="xs">{{ t(`challenge.card.${ch.status}`) }}</AppChip>
     </div>
     <div class="body">
@@ -42,7 +43,7 @@ const variant = computed(() =>
       <div class="text">
         <strong class="title">{{ t(`challenge.${ch.id}.title`) }}</strong>
         <span class="goal">
-          {{ t(`challenge.${ch.id}.goal`, { nation: nationName(ch.nationId), years: def.years }) }}
+          {{ challengeGoal(def, ch.nationId) }}
         </span>
       </div>
     </div>
@@ -94,6 +95,11 @@ const variant = computed(() =>
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: var(--fs-sm);
 }
 
 .body {

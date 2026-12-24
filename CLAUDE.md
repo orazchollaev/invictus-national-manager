@@ -38,13 +38,13 @@ src/
     clubs/        Club profiles (city, colours, reputation, academy) and the manager's
                   goodwill with clubs: who they release for friendlies, who they give minutes.
     ai/           Squad and line-up selection for AI coaches.
-    career/       Objectives, confidence, sacking, job offers.
+    career/       Objectives, confidence, sacking, job offers, training camp, legacy.
     world/        The world state, the day-by-day loop, federations and stadiums.
   i18n/           vue-i18n setup. One folder per language in locales/<code>/ (index.ts,
                   ui.ts, engine.ts, commentary.ts): a new folder is picked up by itself.
   lib/            Infrastructure adapters (IndexedDB, flags).
-  modules/        Feature modules (career, clubs, coaches, competitions, core, match, nations, news,
-                  settings, squad, stadiums, world).
+  modules/        Feature modules (career, clubs, coaches, competitions, core, legacy, match,
+                  nations, news, settings, squad, stadiums, world).
   router/
 ```
 

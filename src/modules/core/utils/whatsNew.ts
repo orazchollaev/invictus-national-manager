@@ -6,7 +6,7 @@
  */
 
 /** The release the list was last brought up to date for. */
-export const WHATS_NEW_RELEASE = "0.4"
+export const WHATS_NEW_RELEASE = "0.5"
 
 export type WhatsNewIcon =
   | "plans"
@@ -19,6 +19,8 @@ export type WhatsNewIcon =
   | "subs"
   | "tactics"
   | "callup"
+  | "camp"
+  | "legacy"
 
 export interface WhatsNewItem {
   key: string
@@ -29,6 +31,8 @@ export interface WhatsNewItem {
 
 /** Newest first. */
 export const WHATS_NEW: readonly WhatsNewItem[] = [
+  { key: "camp", since: "0.5", icon: "camp" },
+  { key: "legacy", since: "0.5", icon: "legacy" },
   { key: "subs", since: "0.4", icon: "subs" },
   { key: "tactics", since: "0.4", icon: "tactics" },
   { key: "callup", since: "0.4", icon: "callup" },

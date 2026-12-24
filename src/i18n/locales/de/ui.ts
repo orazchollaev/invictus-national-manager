@@ -335,6 +335,14 @@ const de: typeof en = {
       deskHint: "Was sich seit deiner letzten Version geändert hat. Schau mal rein.",
       title: "Neuigkeiten",
       items: {
+        camp: {
+          title: "Trainingslager",
+          body: "Nominiere den Kader und wähle dann eine Sache, an der ihr vor dem Spiel arbeitet. Ein Tipp genügt, und es ist immer freiwillig.",
+        },
+        legacy: {
+          title: "Trainer-Vermächtnis",
+          body: "Trophäen, Nationen und Sterne aus allen Karrieren an einem Ort, dazu 15 neue Herausforderungen.",
+        },
         subs: {
           title: "Wechsel auf dem Platz",
           body: "Tippe auf einen müden oder verwarnten Spieler auf dem Platz, dann auf einen Ersatzspieler oder einen Mitspieler zum Tauschen. Merke mehrere Wechsel vor, damit sie nur eine Unterbrechung kosten, oder nimm die Vorschläge deines Stabs.",
@@ -1911,7 +1919,160 @@ const de: typeof en = {
       tooOld: "Er ist zu alt für ein Comeback",
     },
   },
+  camp: {
+    title: "Trainingslager",
+    optional: "Freiwillig. Lässt du es aus, leitet dein Assistent ein leichteres.",
+    intro: "Wähle, woran ihr arbeitet. Es hilft in den nächsten drei Spielen.",
+    recommended: "Tipp des Stabs",
+    start: "Lager starten",
+    left: "Verbleibende Spiele: {n}",
+    star: "Star des Lagers",
+    decision: "Deine Entscheidung",
+    good: "Es hat geklappt.",
+    bad: "Der Schuss ging nach hinten los.",
+    paidOff: "Das Lager hat sich gelohnt: {focus}",
+    focus: {
+      attack: {
+        title: "Angriff",
+        hint: "Mehr Gefahr nach vorne.",
+      },
+      defence: {
+        title: "Abwehr",
+        hint: "Schwerer zu knacken.",
+      },
+      setPieces: {
+        title: "Standards",
+        hint: "Bessere Ecken und Freistöße.",
+      },
+      fitness: {
+        title: "Fitness",
+        hint: "Frischere Beine in der Schlussphase.",
+      },
+      spirit: {
+        title: "Teamgeist",
+        hint: "Mehr Moral, und Streit schadet weniger.",
+      },
+      climate: {
+        title: "Akklimatisierung",
+        hint: "Höhe, Hitze und Reisen ermüden euch weniger.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} und {b} sind im Training laut aneinandergeraten. Der ganze Kader hat es gehört.",
+        a: "Beide zum Gespräch bitten",
+        b: "Extrarunden für beide",
+      },
+      club: {
+        body: "{club} ist am Telefon. {a} soll weniger trainieren.",
+        a: "Ihm eine Pause geben",
+        b: "Er trainiert wie alle anderen",
+      },
+      youngster: {
+        body: "{a} spielt im Training die Älteren schwindelig.",
+        a: "Zu den Stammspielern stellen",
+        b: "Schritt für Schritt",
+      },
+      curfew: {
+        body: "{a} kam lange nach der Sperrstunde ins Hotel zurück.",
+        a: "Darüber lachen",
+        b: "Geldstrafe verhängen",
+      },
+      fans: {
+        body: "Fans stehen am Tor und wollen das Training sehen.",
+        a: "Die Tore öffnen",
+        b: "Unter Ausschluss der Fans trainieren",
+      },
+    },
+    effect: {
+      morale: "Moral",
+      form: "Form",
+      fans: "Fans",
+      club: "Verein",
+      camp: "Lagereffekt",
+    },
+  },
+  legacy: {
+    title: "Trainer-Vermächtnis",
+    careers: "Karrieren",
+    trophies: "Trophäen",
+    nations: "Nationen",
+    challenges: "Herausforderungen",
+    stars: "Sterne",
+    points: "{n} Punkte",
+    next: "Nächste Stufe: {level} ab {n} Punkten",
+    noTrophies: "Noch keine Trophäen. Der Schrank wartet.",
+    nationsHint:
+      "Betreue eine Nation in einem Spiel, und ihre Flagge leuchtet auf. Gewinne mit ihr eine Trophäe, und sie wird golden.",
+    locked: "Öffnet sich bei {n} Sternen",
+    record: "{p} Spiele, {w} Siege",
+    unranked: "Mod oder bearbeitet",
+    level: {
+      l0: "Neuling",
+      l1: "Bekannter Name",
+      l2: "Angesehen",
+      l3: "Meister",
+      l4: "Großmeister",
+      l5: "Legende",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Gewinne mit {nation}: {comp}.",
+      "reach-comp": "Führe {nation} zu diesem Turnier: {comp}.",
+      ranking:
+        "Führe {nation} innerhalb von {years} Jahren mindestens auf Platz {count} der FIFA-Rangliste.",
+      unbeaten:
+        "Bleib mit {nation} innerhalb von {years} Jahren {count} Pflichtspiele in Folge ungeschlagen.",
+      "beat-top":
+        "Schlage mit {nation} innerhalb von {years} Jahren ein Top-{count}-Team in einem Pflichtspiel.",
+      trophies: "Gewinne mit {nation} innerhalb von {years} Jahren {count} Trophäen.",
+    },
+    homeSoil: {
+      title: "Heimvorteil",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Totaler Fußball",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Schlafende Tiger",
+    },
+    geyser: {
+      title: "Vulkan",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Über die Mauer",
+    },
+    fortress: {
+      title: "Die Festung",
+    },
+    giantKiller: {
+      title: "Favoritenschreck",
+    },
+    comingHome: {
+      title: "Coming Home",
+    },
+    blueWave: {
+      title: "Blaue Welle",
+    },
+    dream: {
+      title: "Der große Traum",
+    },
+    dynasty: {
+      title: "Die Dynastie",
+    },
+    invincible: {
+      title: "Unbesiegbar",
+    },
     minnow: {
       title: "Der Underdog",
       goal: "Gewinne mit {nation} innerhalb von {years} Jahren ein Pflichtspiel.",

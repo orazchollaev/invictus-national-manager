@@ -334,6 +334,14 @@ const pl: typeof en = {
       deskHint: "Co się zmieniło od twojej ostatniej wersji. Zajrzyj.",
       title: "Nowości",
       items: {
+        camp: {
+          title: "Zgrupowanie",
+          body: "Ogłoś kadrę, a potem wybierz jedną rzecz do pracy przed meczem. Wystarczy jedno dotknięcie i zawsze możesz to pominąć.",
+        },
+        legacy: {
+          title: "Dorobek selekcjonera",
+          body: "Trofea, kraje i gwiazdki ze wszystkich karier w jednym miejscu oraz 15 nowych wyzwań do odblokowania.",
+        },
         subs: {
           title: "Zmiany na boisku",
           body: "Stuknij na boisku zmęczonego lub ukaranego kartką zawodnika, a potem rezerwowego albo kolegę do zamiany. Zbierz kilka zmian, by zużyć jedną przerwę, albo skorzystaj z propozycji sztabu.",
@@ -1904,7 +1912,158 @@ const pl: typeof en = {
       tooOld: "Jest za stary na powrót",
     },
   },
+  camp: {
+    title: "Zgrupowanie",
+    optional: "Nieobowiązkowe. Jeśli je pominiesz, asystent poprowadzi lżejsze.",
+    intro: "Wybierz, nad czym pracować. Pomoże w trzech najbliższych meczach.",
+    recommended: "Rada sztabu",
+    start: "Rozpocznij",
+    left: "Pozostałe mecze: {n}",
+    star: "Gwiazda zgrupowania",
+    decision: "Twoja decyzja",
+    good: "Udało się.",
+    bad: "Obróciło się przeciwko tobie.",
+    paidOff: "Zgrupowanie się opłaciło: {focus}",
+    focus: {
+      attack: {
+        title: "Atak",
+        hint: "Większe zagrożenie z przodu.",
+      },
+      defence: {
+        title: "Obrona",
+        hint: "Trudniej was złamać.",
+      },
+      setPieces: {
+        title: "Stałe fragmenty",
+        hint: "Lepsze rożne i rzuty wolne.",
+      },
+      fitness: {
+        title: "Kondycja",
+        hint: "Świeższe nogi w końcówce.",
+      },
+      spirit: {
+        title: "Duch zespołu",
+        hint: "Wyższe morale, a konflikty mniej szkodzą.",
+      },
+      climate: {
+        title: "Aklimatyzacja",
+        hint: "Wysokość, upał i podróże mniej męczą.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} i {b} głośno pokłócili się na treningu. Słyszała cała kadra.",
+        a: "Posadzić ich do rozmowy",
+        b: "Dodatkowe okrążenia dla obu",
+      },
+      club: {
+        body: "Dzwoni {club}. Klub chce, żeby {a} mniej trenował.",
+        a: "Dać mu odpocząć",
+        b: "Trenuje jak wszyscy",
+      },
+      youngster: {
+        body: "{a} ogrywa na treningu starszych kolegów.",
+        a: "Dać go do podstawowego składu",
+        b: "Krok po kroku",
+      },
+      curfew: {
+        body: "{a} wrócił do hotelu długo po ciszy nocnej.",
+        a: "Obrócić to w żart",
+        b: "Ukarać go grzywną",
+      },
+      fans: {
+        body: "Kibice stoją pod bramą i chcą zobaczyć trening.",
+        a: "Otworzyć bramy",
+        b: "Trenować za zamkniętymi drzwiami",
+      },
+    },
+    effect: {
+      morale: "Morale",
+      form: "Forma",
+      fans: "Kibice",
+      club: "Klub",
+      camp: "Efekt zgrupowania",
+    },
+  },
+  legacy: {
+    title: "Dorobek selekcjonera",
+    careers: "Kariery",
+    trophies: "Trofea",
+    nations: "Kraje",
+    challenges: "Wyzwania",
+    stars: "Gwiazdki",
+    points: "Punkty: {n}",
+    next: "Następny poziom: {level} od {n} pkt",
+    noTrophies: "Jeszcze bez trofeów. Gablota czeka.",
+    nationsHint:
+      "Poprowadź reprezentację w meczu, a jej flaga się zapali. Zdobądź z nią trofeum, a stanie się złota.",
+    locked: "Wymagane gwiazdki: {n}",
+    record: "Mecze: {p}, wygrane: {w}",
+    unranked: "Mod lub edycja",
+    level: {
+      l0: "Nowicjusz",
+      l1: "Znane nazwisko",
+      l2: "Szanowany",
+      l3: "Mistrz",
+      l4: "Arcymistrz",
+      l5: "Legenda",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "{nation}: wygraj te rozgrywki – {comp}.",
+      "reach-comp": "{nation}: awansuj na ten turniej – {comp}.",
+      ranking: "{nation}: w ciągu {years} lat zajmij miejsce {count} lub wyższe w rankingu FIFA.",
+      unbeaten: "{nation}: w ciągu {years} lat zagraj {count} meczów o stawkę z rzędu bez porażki.",
+      "beat-top":
+        "{nation}: w ciągu {years} lat pokonaj w meczu o stawkę drużynę z czołowej {count} rankingu.",
+      trophies: "{nation}: w ciągu {years} lat zdobądź trofea – {count}.",
+    },
+    homeSoil: {
+      title: "Na własnej ziemi",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Futbol totalny",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Uśpione tygrysy",
+    },
+    geyser: {
+      title: "Wulkan",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Za murem",
+    },
+    fortress: {
+      title: "Twierdza",
+    },
+    giantKiller: {
+      title: "Pogromca gigantów",
+    },
+    comingHome: {
+      title: "Powrót do domu",
+    },
+    blueWave: {
+      title: "Błękitna fala",
+    },
+    dream: {
+      title: "Wielki sen",
+    },
+    dynasty: {
+      title: "Dynastia",
+    },
+    invincible: {
+      title: "Niezwyciężony",
+    },
     minnow: {
       title: "Kopciuszek",
       goal: "Wygraj oficjalny mecz z {nation} w ciągu {years} lat.",

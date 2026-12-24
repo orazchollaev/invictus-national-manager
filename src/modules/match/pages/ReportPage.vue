@@ -14,6 +14,8 @@ import { formatDate } from "@/i18n/dates"
 import { matchRatingTone } from "@/modules/core/utils/format"
 import type { Side } from "@/engine/match/types"
 import { shortName } from "@/engine/players/ability"
+import { campPaidOff } from "@/modules/match/utils/camp"
+import { CAMP_ICONS } from "@/modules/core/utils/camp"
 import { useAdMoments } from "@/composables/useAdMoments"
 
 const { t } = useI18n()
@@ -84,6 +86,13 @@ function lines(side: Side) {
 }
 
 const motm = computed(() => [...(report.value?.lines ?? [])].sort((a, b) => b.rating - a.rating)[0])
+/** What the side had worked on in camp, when the match shows it. */
+const paidOff = computed(() => {
+  const f = fixture.value
+  if (!f || !report.value) return null
+  const side = f.home === world.me ? "home" : f.away === world.me ? "away" : null
+  return side && campPaidOff(report.value, side)
+})
 </script>
 
 <template>
@@ -126,6 +135,10 @@ const motm = computed(() => [...(report.value?.lines ?? [])].sort((a, b) => b.ra
         <span class="muted">{{ t("match.report.motm") }}</span>
         <strong>{{ playerName(motm.playerId) }}</strong>
         <StatPill :value="motm.rating.toFixed(1)" :tone="matchRatingTone(motm.rating)" />
+      </AppCard>
+      <AppCard v-if="paidOff" padding="md" class="motm">
+        <component :is="CAMP_ICONS[paidOff]" :size="18" class="camp-icon" />
+        <strong>{{ t("camp.paidOff", { focus: t(`camp.focus.${paidOff}.title`) }) }}</strong>
       </AppCard>
       <AppSubTabBar
         :model-value="tab"
@@ -196,6 +209,11 @@ const motm = computed(() => [...(report.value?.lines ?? [])].sort((a, b) => b.ra
 </template>
 
 <style scoped>
+.camp-icon {
+  flex: none;
+  color: var(--success);
+}
+
 .score {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

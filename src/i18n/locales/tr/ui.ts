@@ -332,6 +332,14 @@ const tr: typeof en = {
       deskHint: "Son sürümünden bu yana neler değişti, bir göz at.",
       title: "Yenilikler",
       items: {
+        camp: {
+          title: "Milli takım kampı",
+          body: "Kadroyu açıklayın, sonra maçtan önce çalışılacak tek bir konu seçin. Tek dokunuş yeter ve her zaman isteğe bağlıdır.",
+        },
+        legacy: {
+          title: "Menajer mirası",
+          body: "Tüm kariyerlerinizin kupaları, ülkeleri ve yıldızları tek yerde. Açılacak 15 yeni görev de var.",
+        },
         subs: {
           title: "Sahada oyuncu değişikliği",
           body: "Sahada yorgun ya da sarı kartlı bir oyuncuya, sonra bir yedeğe veya yer değiştireceği takım arkadaşına dokunun. Birkaç değişikliği birlikte yaparak tek duraksama harcayın ya da ekibinizin önerilerini kullanın.",
@@ -1901,7 +1909,159 @@ const tr: typeof en = {
       tooOld: "Geri dönmek için çok yaşlı",
     },
   },
+  camp: {
+    title: "Milli takım kampı",
+    optional: "İsteğe bağlı. Atlarsanız yardımcınız daha hafif bir kamp yapar.",
+    intro: "Neye çalışılacağını seçin. Sonraki üç maçınızda işe yarar.",
+    recommended: "Ekibin önerisi",
+    start: "Kampı başlat",
+    left: "Kalan maç: {n}",
+    star: "Kampın yıldızı",
+    decision: "Karar sizin",
+    good: "İşe yaradı.",
+    bad: "Ters tepti.",
+    paidOff: "Kamp meyvesini verdi: {focus}",
+    focus: {
+      attack: {
+        title: "Hücum",
+        hint: "İleride daha tehlikeli olursunuz.",
+      },
+      defence: {
+        title: "Savunma",
+        hint: "Kaleniz daha zor aşılır.",
+      },
+      setPieces: {
+        title: "Duran toplar",
+        hint: "Daha iyi kornerler ve frikikler.",
+      },
+      fitness: {
+        title: "Kondisyon",
+        hint: "Maç sonunda daha diri bacaklar.",
+      },
+      spirit: {
+        title: "Takım ruhu",
+        hint: "Moral yükselir, küslükler daha az zarar verir.",
+      },
+      climate: {
+        title: "İklime alışma",
+        hint: "Rakım, sıcak ve yolculuk sizi daha az yorar.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} ile {b} antrenmanda sert biçimde tartıştı. Bütün kadro duydu.",
+        a: "Oturtup konuştur",
+        b: "İkisine de ek tur koştur",
+      },
+      club: {
+        body: "{club} telefonda. {a} için daha hafif antrenman istiyorlar.",
+        a: "Dinlendir",
+        b: "Herkes gibi çalışsın",
+      },
+      youngster: {
+        body: "{a} antrenmanda tecrübelileri peşinden koşturuyor.",
+        a: "İlk on birle çalıştır",
+        b: "Adım adım ilerlesin",
+      },
+      curfew: {
+        body: "{a} otele yasak saatinden çok sonra döndü.",
+        a: "Gülüp geç",
+        b: "Ceza kes",
+      },
+      fans: {
+        body: "Taraftarlar kapıda, antrenmanı izlemek istiyor.",
+        a: "Kapıları aç",
+        b: "Kapalı kapılar ardında çalış",
+      },
+    },
+    effect: {
+      morale: "Moral",
+      form: "Form",
+      fans: "Taraftar",
+      club: "Kulüp",
+      camp: "Kamp etkisi",
+    },
+  },
+  legacy: {
+    title: "Menajer mirası",
+    careers: "Kariyer",
+    trophies: "Kupalar",
+    nations: "Ülkeler",
+    challenges: "Görevler",
+    stars: "Yıldızlar",
+    points: "{n} puan",
+    next: "Sonraki seviye: {level}, {n} puanda",
+    noTrophies: "Henüz kupa yok. Dolap sizi bekliyor.",
+    nationsHint:
+      "Bir ülkeyi maça çıkarın, bayrağı aydınlansın. Onunla kupa kazanın, altına dönsün.",
+    locked: "{n} yıldızda açılır",
+    record: "{p} maç, {w} galibiyet",
+    unranked: "Mod veya düzenlenmiş",
+    level: {
+      l0: "Çaylak",
+      l1: "Tanınan isim",
+      l2: "Saygın",
+      l3: "Usta",
+      l4: "Büyük usta",
+      l5: "Efsane",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "{nation} ile kazanın: {comp}.",
+      "reach-comp": "{nation} ile bu turnuvaya katılın: {comp}.",
+      ranking:
+        "{nation} ile {years} yıl içinde FIFA sıralamasında {count}. sıraya veya üstüne çıkın.",
+      unbeaten: "{nation} ile {years} yıl içinde {count} resmî maç üst üste yenilmeyin.",
+      "beat-top":
+        "{nation} ile {years} yıl içinde bir resmî maçta ilk {count} içindeki bir takımı yenin.",
+      trophies: "{nation} ile {years} yıl içinde {count} kupa kazanın.",
+    },
+    homeSoil: {
+      title: "Kendi evinde",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Total futbol",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Uyuyan kaplanlar",
+    },
+    geyser: {
+      title: "Yanardağ",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Seddin ötesi",
+    },
+    fortress: {
+      title: "Kale",
+    },
+    giantKiller: {
+      title: "Dev avcısı",
+    },
+    comingHome: {
+      title: "Eve dönüş",
+    },
+    blueWave: {
+      title: "Mavi dalga",
+    },
+    dream: {
+      title: "Büyük rüya",
+    },
+    dynasty: {
+      title: "Hanedan",
+    },
+    invincible: {
+      title: "Yenilmez",
+    },
     minnow: {
       title: "Ezilenlerin zaferi",
       goal: "{years} yıl içinde {nation} ile resmi bir maç kazan.",

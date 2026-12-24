@@ -11,7 +11,7 @@ function isMissingChunk(error: unknown): boolean {
 }
 
 /** Routes that work without a game loaded. */
-const OPEN = new Set(["/menu", "/load", "/new", "/settings"])
+const OPEN = new Set(["/menu", "/load", "/new", "/settings", "/legacy"])
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -40,6 +40,7 @@ const router = createRouter({
       path: "/career/achievements",
       component: () => import("../modules/career/pages/AchievementsPage.vue"),
     },
+    { path: "/legacy", component: () => import("../modules/legacy/pages/LegacyPage.vue") },
     { path: "/staff", component: () => import("../modules/career/pages/StaffPage.vue") },
     {
       path: "/squad/eligible",

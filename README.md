@@ -47,6 +47,11 @@ for Android; it also runs in the browser.
 - **Career** — board objectives per competition, a confidence meter that results move,
   the sack when it runs out, and job offers from other federations when your reputation
   is there.
+- **Training camp** — once a squad is named, choose what to work on for its next three
+  matches and settle what comes up between the players. Optional: your assistant runs a
+  lighter camp if you skip it.
+- **Manager legacy** — trophies, nations and stars from every career in one place, with
+  levels to climb and twenty challenges, some of them locked until you have the stars.
 - **A world that keeps going** — players develop, decline and retire, youngsters come
   through every January, clubs trade every summer, federations grow and rebuild their
   stadiums, and future hosts are announced years ahead.

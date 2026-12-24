@@ -59,6 +59,47 @@ describe("challenges", () => {
     expect(w.state.career.challenge!.status).toBe("won")
   })
 
+  it("names only competitions the game holds", () => {
+    const w = challenge("minnow")
+    for (const { id, comp } of CHALLENGES)
+      if (comp) expect(w.state.competitions[`${comp.defId}-${comp.year}`], id).toBeTruthy()
+  })
+
+  it("about one competition is settled the day it ends", () => {
+    for (const [winner, status] of [
+      ["SEN", "won"],
+      ["MAR", "lost"],
+    ]) {
+      const w = challenge("teranga")
+      const cup = w.state.competitions["afcon-2027"]
+      cup.status = "done"
+      cup.outcome.winner = winner
+      checkChallenge(w)
+      expect(w.state.career.challenge!.status).toBe(status)
+    }
+  })
+
+  it("counts an unbeaten run, trophies and the scalp of a top side", () => {
+    const u = challenge("fortress")
+    u.state.career.unbeaten = 11
+    checkChallenge(u)
+    expect(u.state.career.challenge!.status).toBe("open")
+    u.state.career.unbeaten = 12
+    checkChallenge(u)
+    expect(u.state.career.challenge!.status).toBe("won")
+
+    const d = challenge("dynasty")
+    d.state.career.history[0].trophies.push("a", "b", "c")
+    checkChallenge(d)
+    expect(d.state.career.challenge!.status).toBe("won")
+
+    const g = challenge("giantKiller")
+    checkChallenge(g, result("LUX", "SMR", 2, 0))
+    expect(g.state.career.challenge!.status).toBe("open")
+    checkChallenge(g, result("LUX", "ESP", 1, 0))
+    expect(g.state.career.challenge!.status).toBe("won")
+  })
+
   it("is lost by leaving the nation", () => {
     const w = challenge("pressure")
     acceptOffer(w, "FRA")

@@ -107,6 +107,22 @@ kick-by-kick shootout. The AI touchline chases games late, sits on leads and mak
 planned changes; the user's side is left alone (injuries wait for him). Calibration is
 pinned in `__tests__/engine.test.ts` (≈2.6 goals, ≈12 shots a side, realistic upsets).
 
+## Training camp
+
+`engine/career/camp.ts`. Naming a squad opens one camp for it, which counts for three
+matches. It is never an interrupt: Home shows a row, and on match morning the assistant runs
+a half-strength camp if nobody did. Each focus is worth a few hundredths of a point per match
+(`CAMP_TUNING`), so none is the obvious pick and skipping it is not punished. A camp may
+bring one story with two answers, never the same kind twice running.
+
+## Manager legacy
+
+`engine/career/legacy.ts` reduces a career to a short record (jobs, trophies, challenge),
+keyed by the world's seed. `modules/legacy/store.ts` keeps the records outside the save
+slots, so deleting a save loses nothing; a record is refreshed when its save is loaded or
+written, and merging never takes anything away. Edited or modded careers are listed but earn
+no points or stars. Stars open the harder challenges (`career/challenges.ts`).
+
 ## Competitions
 
 `engine/competition/runtime.ts` is format-agnostic: a competition is a list of stages

@@ -327,6 +327,14 @@ const ja: typeof en = {
       deskHint: "前のバージョンからの変更点です。ご覧ください。",
       title: "新機能",
       items: {
+        camp: {
+          title: "代表合宿",
+          body: "メンバー発表後、試合前に取り組むテーマを1つ選べます。タップ1回で済み、いつでも任意です。",
+        },
+        legacy: {
+          title: "監督の軌跡",
+          body: "すべてのキャリアのトロフィー、代表国、スターを1か所に。解放できる新チャレンジも15個。",
+        },
         subs: {
           title: "ピッチ上で選手交代",
           body: "疲れた選手や警告を受けた選手をピッチ上でタップし、控え選手か入れ替える味方をタップ。複数の交代をまとめれば交代機会は1回、スタッフの提案にも従えます。",
@@ -1879,7 +1887,157 @@ const ja: typeof en = {
       tooOld: "復帰するには年齢が高すぎる",
     },
   },
+  camp: {
+    title: "代表合宿",
+    optional: "任意です。行わない場合はアシスタントが軽めの合宿を行います。",
+    intro: "重点テーマを選んでください。次の3試合で効果があります。",
+    recommended: "スタッフ推薦",
+    start: "合宿を始める",
+    left: "残り試合数: {n}",
+    star: "合宿のスター",
+    decision: "あなたの判断",
+    good: "うまくいきました。",
+    bad: "裏目に出ました。",
+    paidOff: "合宿の成果: {focus}",
+    focus: {
+      attack: {
+        title: "攻撃",
+        hint: "前線の迫力が増します。",
+      },
+      defence: {
+        title: "守備",
+        hint: "崩されにくくなります。",
+      },
+      setPieces: {
+        title: "セットプレー",
+        hint: "コーナーキックとフリーキックが良くなります。",
+      },
+      fitness: {
+        title: "フィットネス",
+        hint: "試合終盤も足が動きます。",
+      },
+      spirit: {
+        title: "団結力",
+        hint: "士気が上がり、不仲の影響が減ります。",
+      },
+      climate: {
+        title: "環境順応",
+        hint: "高地・暑さ・移動による疲れが減ります。",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a}と{b}が練習中に激しく口論しました。チーム全員が聞いていました。",
+        a: "話し合わせる",
+        b: "2人に追加の走り込み",
+      },
+      club: {
+        body: "{club}から電話です。{a}の練習量を減らしてほしいそうです。",
+        a: "休ませる",
+        b: "全員と同じ練習をさせる",
+      },
+      youngster: {
+        body: "{a}が練習でベテランを翻弄しています。",
+        a: "主力組に入れる",
+        b: "一歩ずつ進める",
+      },
+      curfew: {
+        body: "{a}が門限を大きく過ぎてホテルに戻りました。",
+        a: "笑って済ませる",
+        b: "罰金を科す",
+      },
+      fans: {
+        body: "ファンが門の前で練習の見学を望んでいます。",
+        a: "門を開ける",
+        b: "非公開で練習する",
+      },
+    },
+    effect: {
+      morale: "士気",
+      form: "調子",
+      fans: "ファン",
+      club: "クラブ",
+      camp: "合宿の効果",
+    },
+  },
+  legacy: {
+    title: "監督の軌跡",
+    careers: "キャリア",
+    trophies: "トロフィー",
+    nations: "代表国",
+    challenges: "チャレンジ",
+    stars: "スター",
+    points: "{n}ポイント",
+    next: "次のレベル: {level}（{n}ポイント）",
+    noTrophies: "トロフィーはまだありません。棚が待っています。",
+    nationsHint:
+      "代表チームを率いて試合をすると国旗が点灯します。トロフィーを獲得すると金色になります。",
+    locked: "スター{n}個で解放",
+    record: "{p}試合 {w}勝",
+    unranked: "MODまたは編集済み",
+    level: {
+      l0: "新人",
+      l1: "注目株",
+      l2: "実力者",
+      l3: "名将",
+      l4: "大名将",
+      l5: "伝説",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "{nation}で優勝する: {comp}",
+      "reach-comp": "{nation}をこの大会に導く: {comp}",
+      ranking: "{years}年以内に{nation}をFIFAランキング{count}位以上に導く。",
+      unbeaten: "{years}年以内に{nation}で公式戦{count}試合連続無敗を達成する。",
+      "beat-top": "{years}年以内に{nation}で公式戦で上位{count}位以内のチームに勝つ。",
+      trophies: "{years}年以内に{nation}でトロフィーを{count}個獲得する。",
+    },
+    homeSoil: {
+      title: "自国開催",
+    },
+    teranga: {
+      title: "テランガ",
+    },
+    oranje: {
+      title: "トータルフットボール",
+    },
+    elTri: {
+      title: "エル・トリ",
+    },
+    tigers: {
+      title: "眠れる虎",
+    },
+    geyser: {
+      title: "火山",
+    },
+    vinotinto: {
+      title: "ビノティント",
+    },
+    wall: {
+      title: "長城を越えて",
+    },
+    fortress: {
+      title: "要塞",
+    },
+    giantKiller: {
+      title: "ジャイアントキラー",
+    },
+    comingHome: {
+      title: "母国への帰還",
+    },
+    blueWave: {
+      title: "青い波",
+    },
+    dream: {
+      title: "大いなる夢",
+    },
+    dynasty: {
+      title: "王朝",
+    },
+    invincible: {
+      title: "無敵",
+    },
     minnow: {
       title: "小国の挑戦",
       goal: "{years}年以内に{nation}で公式戦に勝利する。",

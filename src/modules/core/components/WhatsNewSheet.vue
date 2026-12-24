@@ -7,12 +7,14 @@ import { ref, type Component } from "vue"
 import { useI18n } from "vue-i18n"
 import {
   ArrowLeftRight,
+  Award,
   ClipboardList,
   CloudSun,
   GraduationCap,
   Layers,
   Shield,
   Star,
+  Tent,
   Timer,
   TriangleAlert,
   Users,
@@ -36,6 +38,8 @@ const ICONS: Record<WhatsNewIcon, Component> = {
   subs: ArrowLeftRight,
   tactics: ClipboardList,
   callup: Users,
+  camp: Tent,
+  legacy: Award,
 }
 </script>
 

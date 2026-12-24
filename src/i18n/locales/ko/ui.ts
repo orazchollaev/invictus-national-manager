@@ -331,6 +331,14 @@ const ko: typeof en = {
       deskHint: "지난 버전 이후 바뀐 점입니다. 한번 살펴보세요.",
       title: "새로운 기능",
       items: {
+        camp: {
+          title: "대표팀 훈련 캠프",
+          body: "명단을 발표한 뒤 경기 전에 집중할 한 가지를 고르세요. 한 번만 누르면 되고 언제나 선택 사항입니다.",
+        },
+        legacy: {
+          title: "감독의 유산",
+          body: "모든 커리어의 트로피, 국가, 별을 한곳에서 보세요. 새로운 도전 15개도 열 수 있습니다.",
+        },
         subs: {
           title: "피치 위에서 교체",
           body: "피치에서 지치거나 경고를 받은 선수를 탭한 뒤, 교체 선수나 자리를 바꿀 동료를 탭하세요. 여러 교체를 한꺼번에 하면 교체 기회 한 번만 쓰며, 코칭스태프의 제안도 받을 수 있습니다.",
@@ -1883,7 +1891,156 @@ const ko: typeof en = {
       tooOld: "복귀하기엔 나이가 많습니다",
     },
   },
+  camp: {
+    title: "대표팀 훈련 캠프",
+    optional: "선택 사항입니다. 건너뛰면 수석코치가 가벼운 캠프를 진행합니다.",
+    intro: "집중할 훈련을 고르세요. 다음 세 경기에 도움이 됩니다.",
+    recommended: "코치진 추천",
+    start: "캠프 시작",
+    left: "남은 경기: {n}",
+    star: "캠프의 스타",
+    decision: "감독님의 결정",
+    good: "효과가 있었습니다.",
+    bad: "역효과가 났습니다.",
+    paidOff: "캠프의 성과: {focus}",
+    focus: {
+      attack: {
+        title: "공격",
+        hint: "전방이 더 위협적입니다.",
+      },
+      defence: {
+        title: "수비",
+        hint: "뚫기가 더 어려워집니다.",
+      },
+      setPieces: {
+        title: "세트피스",
+        hint: "코너킥과 프리킥이 좋아집니다.",
+      },
+      fitness: {
+        title: "체력",
+        hint: "경기 막판까지 발이 가볍습니다.",
+      },
+      spirit: {
+        title: "팀 정신",
+        hint: "사기가 오르고 불화의 피해가 줄어듭니다.",
+      },
+      climate: {
+        title: "환경 적응",
+        hint: "고도, 더위, 이동으로 덜 지칩니다.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} 선수와 {b} 선수가 훈련 중 크게 다퉜습니다. 선수단 전체가 들었습니다.",
+        a: "앉혀서 대화시키기",
+        b: "둘 다 추가 달리기",
+      },
+      club: {
+        body: "{club}에서 전화가 왔습니다. {a} 선수의 훈련을 줄여 달라고 합니다.",
+        a: "휴식을 준다",
+        b: "모두와 똑같이 훈련한다",
+      },
+      youngster: {
+        body: "{a} 선수가 훈련에서 고참들을 압도하고 있습니다.",
+        a: "주전 조에 넣는다",
+        b: "한 걸음씩 간다",
+      },
+      curfew: {
+        body: "{a} 선수가 통금 시간을 한참 넘겨 호텔에 돌아왔습니다.",
+        a: "웃어넘긴다",
+        b: "벌금을 물린다",
+      },
+      fans: {
+        body: "팬들이 훈련을 보려고 정문에 모였습니다.",
+        a: "문을 연다",
+        b: "비공개로 훈련한다",
+      },
+    },
+    effect: {
+      morale: "사기",
+      form: "컨디션",
+      fans: "팬",
+      club: "클럽",
+      camp: "캠프 효과",
+    },
+  },
+  legacy: {
+    title: "감독의 유산",
+    careers: "커리어",
+    trophies: "트로피",
+    nations: "국가",
+    challenges: "도전",
+    stars: "별",
+    points: "{n}점",
+    next: "다음 단계: {level} ({n}점)",
+    noTrophies: "아직 트로피가 없습니다. 진열장이 기다립니다.",
+    nationsHint: "대표팀을 맡아 경기를 치르면 국기가 켜집니다. 트로피를 따면 금색으로 바뀝니다.",
+    locked: "별 {n}개에 열림",
+    record: "{p}경기 {w}승",
+    unranked: "모드 또는 편집됨",
+    level: {
+      l0: "신인",
+      l1: "알려진 이름",
+      l2: "존경받는 감독",
+      l3: "명장",
+      l4: "대명장",
+      l5: "전설",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "{nation}(으)로 우승하세요: {comp}",
+      "reach-comp": "{nation}을(를) 이 대회로 이끄세요: {comp}",
+      ranking: "{years}년 안에 {nation}을(를) FIFA 랭킹 {count}위 이상으로 올리세요.",
+      unbeaten: "{years}년 안에 {nation}(으)로 공식전 {count}경기 연속 무패를 기록하세요.",
+      "beat-top": "{years}년 안에 {nation}(으)로 공식전에서 상위 {count}위 이내의 팀을 이기세요.",
+      trophies: "{years}년 안에 {nation}(으)로 트로피 {count}개를 따내세요.",
+    },
+    homeSoil: {
+      title: "안방에서",
+    },
+    teranga: {
+      title: "테랑가",
+    },
+    oranje: {
+      title: "토털 풋볼",
+    },
+    elTri: {
+      title: "엘 트리",
+    },
+    tigers: {
+      title: "잠자는 호랑이",
+    },
+    geyser: {
+      title: "화산",
+    },
+    vinotinto: {
+      title: "비노틴토",
+    },
+    wall: {
+      title: "장벽을 넘어",
+    },
+    fortress: {
+      title: "요새",
+    },
+    giantKiller: {
+      title: "거인 사냥꾼",
+    },
+    comingHome: {
+      title: "집으로",
+    },
+    blueWave: {
+      title: "푸른 물결",
+    },
+    dream: {
+      title: "큰 꿈",
+    },
+    dynasty: {
+      title: "왕조",
+    },
+    invincible: {
+      title: "무적",
+    },
     minnow: {
       title: "약체의 반란",
       goal: "{years}년 안에 {nation}로 공식전 1승을 거두세요.",

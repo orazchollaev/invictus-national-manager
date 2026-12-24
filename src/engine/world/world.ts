@@ -39,7 +39,7 @@ import { profileOf, type ClubProfile } from "../clubs/profile"
 import { NEUTRAL, relOf, settle, withholds } from "../clubs/ties"
 import { deriveSeed, makeRng, pick, shuffle, streamFor } from "../rng"
 import { playMatch, type MatchSetup } from "../match/engine"
-import type { MatchReport, SheetSlot, Side, Tactics, TeamSheet } from "../match/types"
+import type { MatchReport, SheetSlot, Side, Strain, Tactics, TeamSheet } from "../match/types"
 import { advise, scoutReport, type ScoutReport } from "../match/scouting"
 import { expectedResult, rankingUpdate, rebalance } from "../ranking"
 import {
@@ -129,6 +129,7 @@ import { lateRound, YELLOW_LIMIT } from "../competition/bookings"
 import { judgePromises } from "../players/talks"
 import { checkChallenge } from "../career/challenges"
 import { assistantOnCallup, fitnessOnInjury, gkGrowthBoost } from "../career/staff"
+import { assistantCamp, campAfterMatch, campBoost, campStrain, openCamp } from "../career/camp"
 import {
   assignHeritage,
   ensureHeritage,
@@ -834,6 +835,7 @@ export class World {
     this.planFriendlies()
     maybeInvite(this)
     this.callUps()
+    assistantCamp(this)
   }
 
   /**
@@ -1151,6 +1153,7 @@ export class World {
       judgePromises(this, ids)
       assistantOnCallup(this, ids)
       arrangePress(this, key)
+      openCamp(this, nationId, key)
     }
   }
 
@@ -1498,11 +1501,23 @@ export class World {
         f.importance === "world-cup" ||
         rivalry(f.home, f.away) === 2,
       stakes: stakesOf(f),
-      conditions: (({ home, away }) => (home || away ? { home, away } : undefined))(
-        this.conditionsFor(f)
-      ),
+      conditions: this.strainsFor(f),
+      camp: campBoost(this, f),
       seed: deriveSeed(this.state.seed, "match", f.id),
     }
+  }
+
+  /** What the conditions take from each side; a camp in the climate has eased it for the user's. */
+  private strainsFor(f: Fixture): MatchSetup["conditions"] {
+    const { home, away } = this.conditionsFor(f)
+    if (!home && !away) return undefined
+    const me = this.userNation
+    const eased = campStrain(this, f)
+    const ease = (strain: Strain | undefined, nation: string) =>
+      strain && nation === me && eased < 1
+        ? { points: strain.points * eased, drain: 1 + (strain.drain - 1) * eased }
+        : strain
+    return { home: ease(home, f.home), away: ease(away, f.away) }
   }
 
   private playAi(f: Fixture) {
@@ -1552,6 +1567,7 @@ export class World {
       }
     }
     f.events = events
+    if (this.isUserFixture(f)) campAfterMatch(this, f, report)
     if (keepFull) s.reports[f.id] = report
 
     // Players: debuts and landmarks, then caps, goals, minutes and bans served.
@@ -1969,6 +1985,7 @@ export class World {
     if (inst) reputationAfter(inst, this.state.nations)
     if (inst) finishLeaders(this, inst)
     afterCompetition(this, id)
+    checkChallenge(this)
   }
 
   private recordHonour(id: string) {

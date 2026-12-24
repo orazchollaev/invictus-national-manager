@@ -340,6 +340,14 @@ const uz: typeof en = {
       deskHint: "Oxirgi versiyangizdan beri nima o'zgardi. Ko'zdan kechiring.",
       title: "Yangiliklar",
       items: {
+        camp: {
+          title: "O'quv yig'ini",
+          body: "Tarkibni e'lon qiling, so'ng o'yindan oldin ishlash uchun bitta narsani tanlang. Bir marta bosish kifoya va bu doim ixtiyoriy.",
+        },
+        legacy: {
+          title: "Murabbiy merosi",
+          body: "Barcha karyeralaringizdagi kuboklar, mamlakatlar va yulduzlar bir joyda, ochiladigan 15 ta yangi sinov bilan.",
+        },
         subs: {
           title: "Maydonda almashtirish",
           body: "Maydonda charchagan yoki sariq kartochka olgan o'yinchiga, so'ng zaxiradagi yoki o'rin almashtiradigan jamoadoshiga bosing. Bir nechta almashtirishni birga qilib bitta to'xtash sarflang yoki shtab takliflarini qabul qiling.",
@@ -1908,7 +1916,158 @@ const uz: typeof en = {
       tooOld: "Qaytish uchun juda keksa",
     },
   },
+  camp: {
+    title: "O'quv yig'ini",
+    optional: "Ixtiyoriy. O'tkazib yuborsangiz, yordamchingiz yengilroq yig'in o'tkazadi.",
+    intro: "Nima ustida ishlashni tanlang. Keyingi uchta o'yinda yordam beradi.",
+    recommended: "Shtab tavsiyasi",
+    start: "Yig'inni boshlash",
+    left: "Qolgan o'yinlar: {n}",
+    star: "Yig'in yulduzi",
+    decision: "Qaror sizniki",
+    good: "Ish berdi.",
+    bad: "Teskari natija berdi.",
+    paidOff: "Yig'in o'zini oqladi: {focus}",
+    focus: {
+      attack: {
+        title: "Hujum",
+        hint: "Oldinda ko'proq xavf.",
+      },
+      defence: {
+        title: "Himoya",
+        hint: "Sizni yorib o'tish qiyinroq.",
+      },
+      setPieces: {
+        title: "Standart holatlar",
+        hint: "Burchak va jarima to'plari yaxshiroq.",
+      },
+      fitness: {
+        title: "Jismoniy tayyorgarlik",
+        hint: "O'yin oxirida oyoqlar tetikroq.",
+      },
+      spirit: {
+        title: "Jamoa ruhi",
+        hint: "Kayfiyat ko'tariladi, janjallar kamroq zarar qiladi.",
+      },
+      climate: {
+        title: "Iqlimga moslashish",
+        hint: "Balandlik, issiqlik va safar kamroq charchatadi.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} va {b} mashg'ulotda qattiq janjallashdi. Butun tarkib eshitdi.",
+        a: "O'tqazib gaplashtirish",
+        b: "Ikkalasiga qo'shimcha yugurish",
+      },
+      club: {
+        body: "{club} qo'ng'iroq qildi. {a} kamroq mashq qilishini xohlashadi.",
+        a: "Unga dam berish",
+        b: "U hamma kabi mashq qiladi",
+      },
+      youngster: {
+        body: "{a} mashg'ulotda tajribali o'yinchilarni dog'da qoldiryapti.",
+        a: "Asosiy tarkibga qo'shish",
+        b: "Bosqichma-bosqich",
+      },
+      curfew: {
+        body: "{a} mehmonxonaga belgilangan vaqtdan ancha kech qaytdi.",
+        a: "Hazilga burish",
+        b: "Jarima solish",
+      },
+      fans: {
+        body: "Muxlislar darvoza oldida, mashg'ulotni ko'rmoqchi.",
+        a: "Darvozani ochish",
+        b: "Yopiq eshiklar ortida mashq qilish",
+      },
+    },
+    effect: {
+      morale: "Kayfiyat",
+      form: "Forma",
+      fans: "Muxlislar",
+      club: "Klub",
+      camp: "Yig'in ta'siri",
+    },
+  },
+  legacy: {
+    title: "Murabbiy merosi",
+    careers: "Karyera",
+    trophies: "Kuboklar",
+    nations: "Mamlakatlar",
+    challenges: "Sinovlar",
+    stars: "Yulduzlar",
+    points: "{n} ochko",
+    next: "Keyingi daraja: {level}, {n} ochkoda",
+    noTrophies: "Hali kubok yo'q. Javon kutmoqda.",
+    nationsHint:
+      "Terma jamoani o'yinga olib chiqing, bayrog'i yonadi. U bilan kubok yuting, bayroq oltinga aylanadi.",
+    locked: "{n} yulduzda ochiladi",
+    record: "{p} o'yin, {w} g'alaba",
+    unranked: "Mod yoki tahrirlangan",
+    level: {
+      l0: "Yangi kelgan",
+      l1: "Taniqli nom",
+      l2: "Hurmatli",
+      l3: "Usta",
+      l4: "Buyuk usta",
+      l5: "Afsona",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "{nation} bilan yuting: {comp}.",
+      "reach-comp": "{nation} bilan shu turnirga chiqing: {comp}.",
+      ranking:
+        "{nation} bilan {years} yil ichida FIFA reytingida {count}-o'rin yoki undan yuqoriga chiqing.",
+      unbeaten: "{nation} bilan {years} yil ichida ketma-ket {count} ta rasmiy o'yinda yutqazmang.",
+      "beat-top": "{nation} bilan {years} yil ichida rasmiy o'yinda top-{count} jamoasini yenging.",
+      trophies: "{nation} bilan {years} yil ichida {count} ta kubok yuting.",
+    },
+    homeSoil: {
+      title: "O'z uyida",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Total futbol",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Uxlayotgan yo'lbarslar",
+    },
+    geyser: {
+      title: "Vulqon",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Devor ortida",
+    },
+    fortress: {
+      title: "Qal'a",
+    },
+    giantKiller: {
+      title: "Gigantlar kushandasi",
+    },
+    comingHome: {
+      title: "Uyga qaytish",
+    },
+    blueWave: {
+      title: "Moviy to'lqin",
+    },
+    dream: {
+      title: "Katta orzu",
+    },
+    dynasty: {
+      title: "Sulola",
+    },
+    invincible: {
+      title: "Yengilmas",
+    },
     minnow: {
       title: "Kichkintoy",
       goal: "{years} yil ichida {nation} bilan rasmiy o‘yinda g‘alaba qozoning.",

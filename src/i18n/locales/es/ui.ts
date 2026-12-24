@@ -336,6 +336,14 @@ const es: typeof en = {
       deskHint: "Lo que ha cambiado desde tu última versión. Échale un vistazo.",
       title: "Novedades",
       items: {
+        camp: {
+          title: "Concentración",
+          body: "Da la convocatoria y elige una sola cosa que trabajar antes del partido. Basta un toque y siempre es opcional.",
+        },
+        legacy: {
+          title: "Tu legado",
+          body: "Trofeos, selecciones y estrellas de todas tus carreras en un solo lugar, con 15 desafíos nuevos por desbloquear.",
+        },
         subs: {
           title: "Cambios sobre el campo",
           body: "Toca en el campo a un jugador cansado o amonestado y luego a un suplente o a un compañero para intercambiarlos. Junta varios cambios para gastar una sola parada, o acepta las sugerencias de tu cuerpo técnico.",
@@ -1894,7 +1902,159 @@ const es: typeof en = {
       tooOld: "Es demasiado mayor para volver",
     },
   },
+  camp: {
+    title: "Concentración",
+    optional: "Opcional. Si la omites, tu asistente dirige una más ligera.",
+    intro: "Elige qué trabajar. Ayuda en los próximos tres partidos.",
+    recommended: "Consejo del cuerpo técnico",
+    start: "Empezar",
+    left: "Partidos restantes: {n}",
+    star: "Estrella de la concentración",
+    decision: "Tú decides",
+    good: "Ha funcionado.",
+    bad: "Ha salido mal.",
+    paidOff: "La concentración dio frutos: {focus}",
+    focus: {
+      attack: {
+        title: "Ataque",
+        hint: "Más peligro arriba.",
+      },
+      defence: {
+        title: "Defensa",
+        hint: "Más difíciles de superar.",
+      },
+      setPieces: {
+        title: "Balón parado",
+        hint: "Mejores córners y faltas.",
+      },
+      fitness: {
+        title: "Físico",
+        hint: "Piernas más frescas al final del partido.",
+      },
+      spirit: {
+        title: "Espíritu de equipo",
+        hint: "Sube la moral y las enemistades dañan menos.",
+      },
+      climate: {
+        title: "Aclimatación",
+        hint: "La altitud, el calor y los viajes os cansan menos.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} y {b} discutieron a gritos en el entrenamiento. Lo oyó toda la plantilla.",
+        a: "Sentarlos a hablar",
+        b: "Vueltas extra para los dos",
+      },
+      club: {
+        body: "{club} está al teléfono. Quiere que {a} entrene menos.",
+        a: "Darle descanso",
+        b: "Entrena como todos",
+      },
+      youngster: {
+        body: "{a} está volviendo locos a los veteranos en el entrenamiento.",
+        a: "Ponerlo con los titulares",
+        b: "Paso a paso",
+      },
+      curfew: {
+        body: "{a} volvió al hotel mucho después de la hora límite.",
+        a: "Tomárselo a risa",
+        b: "Multarlo",
+      },
+      fans: {
+        body: "Hay aficionados en la puerta que quieren ver el entrenamiento.",
+        a: "Abrir las puertas",
+        b: "Entrenar a puerta cerrada",
+      },
+    },
+    effect: {
+      morale: "Moral",
+      form: "Forma",
+      fans: "Afición",
+      club: "Club",
+      camp: "Efecto de la concentración",
+    },
+  },
+  legacy: {
+    title: "Tu legado",
+    careers: "Carreras",
+    trophies: "Trofeos",
+    nations: "Selecciones",
+    challenges: "Desafíos",
+    stars: "Estrellas",
+    points: "{n} puntos",
+    next: "Siguiente nivel: {level} con {n} puntos",
+    noTrophies: "Aún no hay trofeos. La vitrina te espera.",
+    nationsHint:
+      "Dirige a una selección en un partido y su bandera se ilumina. Gana un trofeo con ella y se vuelve dorada.",
+    locked: "Se abre con {n} estrellas",
+    record: "{p} partidos, {w} ganados",
+    unranked: "Mod o editada",
+    level: {
+      l0: "Novato",
+      l1: "Nombre conocido",
+      l2: "Respetado",
+      l3: "Maestro",
+      l4: "Gran maestro",
+      l5: "Leyenda",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Gana con {nation}: {comp}.",
+      "reach-comp": "Lleva a {nation} a este torneo: {comp}.",
+      ranking:
+        "Lleva a {nation} al puesto {count} o mejor de la clasificación FIFA en {years} años.",
+      unbeaten: "Encadena {count} partidos oficiales invicto con {nation} en {years} años.",
+      "beat-top":
+        "Gana con {nation} un partido oficial a un equipo del top {count} en {years} años.",
+      trophies: "Gana {count} trofeos con {nation} en {years} años.",
+    },
+    homeSoil: {
+      title: "En casa",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Fútbol total",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Tigres dormidos",
+    },
+    geyser: {
+      title: "Volcán",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Al otro lado de la muralla",
+    },
+    fortress: {
+      title: "La fortaleza",
+    },
+    giantKiller: {
+      title: "Matagigantes",
+    },
+    comingHome: {
+      title: "Vuelve a casa",
+    },
+    blueWave: {
+      title: "Ola azul",
+    },
+    dream: {
+      title: "El gran sueño",
+    },
+    dynasty: {
+      title: "La dinastía",
+    },
+    invincible: {
+      title: "Invencible",
+    },
     minnow: {
       title: "El pequeño",
       goal: "Gana un partido oficial con {nation} en {years} años.",

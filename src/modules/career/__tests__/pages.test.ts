@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { createSSRApp, h, type Component } from "vue"
 import { renderToString } from "vue/server-renderer"
 import { createPinia, setActivePinia } from "pinia"
 import { createRouter, createMemoryHistory, RouterView } from "vue-router"
-import i18n from "@/i18n"
+import i18n, { setLocale } from "@/i18n"
+import { useSettingsStore } from "@/modules/settings/store"
 import { useWorldStore } from "@/modules/world/store"
 import type { World } from "@/engine/world/world"
 import { createWorld, type PlayerRow } from "@/engine/world/create"
@@ -11,7 +12,13 @@ import { statics } from "@/modules/world/services/statics"
 import playerRows from "@/data/players.json"
 import { leaveJob } from "@/engine/career/career"
 import { award } from "@/engine/career/milestones"
+import { holdCamp } from "@/engine/career/camp"
 import type { CareerReview } from "@/engine/world/types"
+
+// The ads reach for the app's own router, which needs a browser.
+vi.mock("@/composables/useAdMoments", () => ({
+  useAdMoments: () => new Proxy({}, { get: () => () => {} }),
+}))
 
 function newWorld() {
   return createWorld(
@@ -62,6 +69,9 @@ async function render(w: World, path: string, url: string, loader: () => Promise
   const pinia = createPinia()
   app.use(pinia).use(router).use(i18n)
   setActivePinia(pinia)
+  // English whatever the language of the machine the tests run on.
+  useSettingsStore().locale = "en"
+  await setLocale("en")
   const store = useWorldStore()
   store.world = w
   store.touch()
@@ -120,6 +130,31 @@ describe("career pages", () => {
     )
     expect(p.errors).toEqual([])
     expect(p.html).toContain("Prospects")
+  })
+
+  it("renders the camp on the home page and the legacy of past careers", async () => {
+    const w = newWorld()
+    while (!w.state.pendingCallup) w.nextDay()
+    const due = w.state.pendingCallup
+    if (due.kind === "callup") w.aiCallUp("TUR", due.squadFor)
+    const home = () => import("@/modules/core/pages/HomePage.vue")
+    const open = await render(w, "/home", "/home", home)
+    expect(open.errors).toEqual([])
+    expect(open.html).toContain("Training camp")
+    holdCamp(w, "setPieces")
+    const held = await render(w, "/home", "/home", home)
+    expect(held.errors).toEqual([])
+    expect(held.html).toContain("Matches left: 3")
+
+    const l = await render(
+      w,
+      "/legacy",
+      "/legacy",
+      () => import("@/modules/legacy/pages/LegacyPage.vue")
+    )
+    expect(l.errors).toEqual([])
+    expect(l.html).toContain("Newcomer")
+    expect(l.html).toContain("No trophies yet")
   })
 
   it("renders the farewell once the job is lost", async () => {

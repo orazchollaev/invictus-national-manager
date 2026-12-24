@@ -336,6 +336,14 @@ const id: typeof en = {
       deskHint: "Apa yang berubah sejak versi terakhirmu. Coba lihat.",
       title: "Yang baru",
       items: {
+        camp: {
+          title: "Pemusatan latihan",
+          body: "Umumkan skuad, lalu pilih satu hal untuk dilatih sebelum laga. Cukup sekali ketuk dan selalu opsional.",
+        },
+        legacy: {
+          title: "Warisan pelatih",
+          body: "Trofi, negara, dan bintang dari semua kariermu di satu tempat, dengan 15 tantangan baru untuk dibuka.",
+        },
         subs: {
           title: "Pergantian di lapangan",
           body: "Ketuk pemain yang lelah atau berkartu kuning di lapangan, lalu pemain cadangan atau rekan untuk ditukar. Antrekan beberapa perubahan agar hanya memakai satu jeda, atau ikuti saran stafmu.",
@@ -1902,7 +1910,158 @@ const id: typeof en = {
       tooOld: "Terlalu tua untuk kembali",
     },
   },
+  camp: {
+    title: "Pemusatan latihan",
+    optional: "Opsional. Jika dilewati, asistenmu memimpin yang lebih ringan.",
+    intro: "Pilih yang mau dilatih. Berguna di tiga laga berikutnya.",
+    recommended: "Saran staf",
+    start: "Mulai latihan",
+    left: "Sisa laga: {n}",
+    star: "Bintang latihan",
+    decision: "Keputusanmu",
+    good: "Berhasil.",
+    bad: "Malah jadi bumerang.",
+    paidOff: "Latihan membuahkan hasil: {focus}",
+    focus: {
+      attack: {
+        title: "Serangan",
+        hint: "Lebih berbahaya di depan.",
+      },
+      defence: {
+        title: "Pertahanan",
+        hint: "Lebih sulit ditembus.",
+      },
+      setPieces: {
+        title: "Bola mati",
+        hint: "Sepak pojok dan tendangan bebas lebih baik.",
+      },
+      fitness: {
+        title: "Kebugaran",
+        hint: "Kaki lebih segar di akhir laga.",
+      },
+      spirit: {
+        title: "Semangat tim",
+        hint: "Moral naik dan perselisihan tak terlalu merugikan.",
+      },
+      climate: {
+        title: "Aklimatisasi",
+        hint: "Ketinggian, panas, dan perjalanan tak terlalu melelahkan.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} dan {b} bertengkar keras saat latihan. Seluruh skuad mendengarnya.",
+        a: "Ajak mereka bicara",
+        b: "Lari tambahan untuk keduanya",
+      },
+      club: {
+        body: "{club} menelepon. Mereka ingin {a} mengurangi latihan.",
+        a: "Beri dia istirahat",
+        b: "Dia berlatih seperti yang lain",
+      },
+      youngster: {
+        body: "{a} membuat para senior kewalahan di latihan.",
+        a: "Gabungkan dengan tim inti",
+        b: "Selangkah demi selangkah",
+      },
+      curfew: {
+        body: "{a} kembali ke hotel jauh setelah jam malam.",
+        a: "Anggap lucu saja",
+        b: "Beri dia denda",
+      },
+      fans: {
+        body: "Suporter di gerbang ingin menonton latihan.",
+        a: "Buka gerbang",
+        b: "Latihan tertutup",
+      },
+    },
+    effect: {
+      morale: "Moral",
+      form: "Performa",
+      fans: "Suporter",
+      club: "Klub",
+      camp: "Efek latihan",
+    },
+  },
+  legacy: {
+    title: "Warisan pelatih",
+    careers: "Karier",
+    trophies: "Trofi",
+    nations: "Negara",
+    challenges: "Tantangan",
+    stars: "Bintang",
+    points: "{n} poin",
+    next: "Tingkat berikutnya: {level} pada {n} poin",
+    noTrophies: "Belum ada trofi. Lemarinya menunggu.",
+    nationsHint:
+      "Pimpin sebuah negara dalam satu laga dan benderanya menyala. Menangkan trofi bersamanya dan ia jadi emas.",
+    locked: "Terbuka pada {n} bintang",
+    record: "{p} laga, {w} menang",
+    unranked: "Mod atau diedit",
+    level: {
+      l0: "Pendatang baru",
+      l1: "Nama dikenal",
+      l2: "Disegani",
+      l3: "Master",
+      l4: "Mahaguru",
+      l5: "Legenda",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Menangkan bersama {nation}: {comp}.",
+      "reach-comp": "Bawa {nation} ke turnamen ini: {comp}.",
+      ranking: "Bawa {nation} ke peringkat {count} FIFA atau lebih baik dalam {years} tahun.",
+      unbeaten:
+        "Jalani {count} laga resmi beruntun tanpa kalah bersama {nation} dalam {years} tahun.",
+      "beat-top": "Kalahkan tim {count} besar di laga resmi bersama {nation} dalam {years} tahun.",
+      trophies: "Menangkan {count} trofi bersama {nation} dalam {years} tahun.",
+    },
+    homeSoil: {
+      title: "Di rumah sendiri",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Sepak bola total",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Macan tidur",
+    },
+    geyser: {
+      title: "Gunung api",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Melewati tembok",
+    },
+    fortress: {
+      title: "Benteng",
+    },
+    giantKiller: {
+      title: "Pembunuh raksasa",
+    },
+    comingHome: {
+      title: "Pulang ke rumah",
+    },
+    blueWave: {
+      title: "Gelombang biru",
+    },
+    dream: {
+      title: "Mimpi besar",
+    },
+    dynasty: {
+      title: "Dinasti",
+    },
+    invincible: {
+      title: "Tak terkalahkan",
+    },
     minnow: {
       title: "Si kecil",
       goal: "Menangkan laga resmi bersama {nation} dalam {years} tahun.",

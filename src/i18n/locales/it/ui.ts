@@ -338,6 +338,14 @@ const it: typeof en = {
       deskHint: "Cosa è cambiato dalla tua ultima versione. Dai un'occhiata.",
       title: "Novità",
       items: {
+        camp: {
+          title: "Ritiro",
+          body: "Dirama i convocati, poi scegli una sola cosa su cui lavorare prima della partita. Basta un tocco ed è sempre facoltativo.",
+        },
+        legacy: {
+          title: "Eredità del CT",
+          body: "Trofei, nazionali e stelle di tutte le tue carriere in un solo posto, con 15 nuove sfide da sbloccare.",
+        },
         subs: {
           title: "Sostituzioni in campo",
           body: "Tocca in campo un giocatore stanco o ammonito, poi una riserva o un compagno da scambiare. Metti in fila più cambi perché usino una sola interruzione, o segui i consigli del tuo staff.",
@@ -1900,7 +1908,159 @@ const it: typeof en = {
       tooOld: "È troppo anziano per tornare",
     },
   },
+  camp: {
+    title: "Ritiro",
+    optional: "Facoltativo. Se lo salti, il tuo vice ne guida uno più leggero.",
+    intro: "Scegli su cosa lavorare. Aiuta nelle prossime tre partite.",
+    recommended: "Consiglio dello staff",
+    start: "Inizia il ritiro",
+    left: "Partite rimaste: {n}",
+    star: "Stella del ritiro",
+    decision: "A te la scelta",
+    good: "Ha funzionato.",
+    bad: "Si è rivelato un errore.",
+    paidOff: "Il ritiro ha dato frutti: {focus}",
+    focus: {
+      attack: {
+        title: "Attacco",
+        hint: "Più pericolosi in avanti.",
+      },
+      defence: {
+        title: "Difesa",
+        hint: "Più difficili da superare.",
+      },
+      setPieces: {
+        title: "Palle inattive",
+        hint: "Calci d'angolo e punizioni migliori.",
+      },
+      fitness: {
+        title: "Condizione",
+        hint: "Gambe più fresche nel finale.",
+      },
+      spirit: {
+        title: "Spirito di squadra",
+        hint: "Sale il morale e i dissapori pesano meno.",
+      },
+      climate: {
+        title: "Acclimatamento",
+        hint: "Altitudine, caldo e viaggi vi stancano meno.",
+      },
+    },
+    story: {
+      feud: {
+        body: "{a} e {b} hanno litigato ad alta voce in allenamento. L'ha sentito tutta la rosa.",
+        a: "Farli sedere a parlare",
+        b: "Giri di campo extra per entrambi",
+      },
+      club: {
+        body: "{club} è al telefono. Vuole che {a} si alleni meno.",
+        a: "Farlo riposare",
+        b: "Si allena come gli altri",
+      },
+      youngster: {
+        body: "{a} sta facendo impazzire i veterani in allenamento.",
+        a: "Metterlo con i titolari",
+        b: "Un passo alla volta",
+      },
+      curfew: {
+        body: "{a} è tornato in albergo ben oltre il coprifuoco.",
+        a: "Riderci sopra",
+        b: "Multarlo",
+      },
+      fans: {
+        body: "Ci sono tifosi ai cancelli che vogliono vedere l'allenamento.",
+        a: "Aprire i cancelli",
+        b: "Allenarsi a porte chiuse",
+      },
+    },
+    effect: {
+      morale: "Morale",
+      form: "Forma",
+      fans: "Tifosi",
+      club: "Club",
+      camp: "Effetto del ritiro",
+    },
+  },
+  legacy: {
+    title: "Eredità del CT",
+    careers: "Carriere",
+    trophies: "Trofei",
+    nations: "Nazionali",
+    challenges: "Sfide",
+    stars: "Stelle",
+    points: "{n} punti",
+    next: "Prossimo livello: {level} a {n} punti",
+    noTrophies: "Ancora nessun trofeo. La bacheca ti aspetta.",
+    nationsHint:
+      "Guida una nazionale in una partita per accendere la sua bandiera. Vinci un trofeo con lei e diventa d'oro.",
+    locked: "Si apre a {n} stelle",
+    record: "{p} partite, {w} vinte",
+    unranked: "Mod o modificata",
+    level: {
+      l0: "Esordiente",
+      l1: "Nome noto",
+      l2: "Rispettato",
+      l3: "Maestro",
+      l4: "Gran maestro",
+      l5: "Leggenda",
+    },
+  },
   challenge: {
+    goals: {
+      "win-comp": "Vinci con {nation}: {comp}.",
+      "reach-comp": "Porta {nation} a questo torneo: {comp}.",
+      ranking: "Porta {nation} al posto {count} o meglio della classifica FIFA entro {years} anni.",
+      unbeaten:
+        "Resta imbattuto per {count} partite ufficiali di fila con {nation} entro {years} anni.",
+      "beat-top":
+        "Batti una squadra tra le prime {count} in una partita ufficiale con {nation} entro {years} anni.",
+      trophies: "Vinci {count} trofei con {nation} entro {years} anni.",
+    },
+    homeSoil: {
+      title: "In casa propria",
+    },
+    teranga: {
+      title: "Teranga",
+    },
+    oranje: {
+      title: "Calcio totale",
+    },
+    elTri: {
+      title: "El Tri",
+    },
+    tigers: {
+      title: "Tigri addormentate",
+    },
+    geyser: {
+      title: "Vulcano",
+    },
+    vinotinto: {
+      title: "Vinotinto",
+    },
+    wall: {
+      title: "Oltre la muraglia",
+    },
+    fortress: {
+      title: "La fortezza",
+    },
+    giantKiller: {
+      title: "Ammazzagrandi",
+    },
+    comingHome: {
+      title: "Si torna a casa",
+    },
+    blueWave: {
+      title: "Onda blu",
+    },
+    dream: {
+      title: "Il grande sogno",
+    },
+    dynasty: {
+      title: "La dinastia",
+    },
+    invincible: {
+      title: "Invincibile",
+    },
     minnow: {
       title: "La piccola",
       goal: "Vinci una partita ufficiale con {nation} entro {years} anni.",
