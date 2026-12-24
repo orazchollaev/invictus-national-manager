@@ -38,8 +38,8 @@ function measure() {
 
 let ro: ResizeObserver | undefined
 onMounted(() => {
-  measure()
   const el = root.value?.$el
+  // The observer reports once by itself after layout; measuring here would force one.
   if (typeof ResizeObserver !== "undefined" && el) {
     ro = new ResizeObserver(measure)
     ro.observe(el)
