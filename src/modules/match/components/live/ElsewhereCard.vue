@@ -1,12 +1,19 @@
 <script setup lang="ts">
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
+import { AppButton } from "@/components/ui"
 import { NationFlag } from "@/modules/nations/components/badge"
 
-defineProps<{
+const props = defineProps<{
   rows: { id: string; home: string; away: string; score: [number, number] }[]
 }>()
 
 const { t } = useI18n()
+
+/** A qualifying night has dozens of matches: the first few, until asked for all. */
+const SHOWN = 5
+const all = ref(false)
+const shown = computed(() => (all.value ? props.rows : props.rows.slice(0, SHOWN)))
 </script>
 
 <template>
@@ -16,7 +23,7 @@ const { t } = useI18n()
       <span class="note">{{ t("match.live.elsewhereNote") }}</span>
     </header>
     <ul class="list">
-      <li v-for="r in rows" :key="r.id" class="row">
+      <li v-for="r in shown" :key="r.id" class="row">
         <span class="team team--home">
           <span class="name">{{ $nation(r.home) }}</span>
           <NationFlag :id="r.home" :size="18" />
@@ -28,6 +35,9 @@ const { t } = useI18n()
         </span>
       </li>
     </ul>
+    <AppButton v-if="rows.length > shown.length" variant="text" size="sm" block @click="all = true">
+      {{ t("core.home.all") }} ({{ rows.length }})
+    </AppButton>
   </section>
 </template>
 

@@ -136,8 +136,6 @@ const who = { you: "match.scout.you", them: "match.scout.them" }
   margin: var(--sp-2) 0 0;
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

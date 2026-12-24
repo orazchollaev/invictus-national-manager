@@ -32,7 +32,6 @@ import {
   KeyEvents,
   LiveNarration,
   LiveTacticsSheet,
-  MatchTimeline,
   MomentumBar,
   PressureBar,
   Scoreboard,
@@ -694,21 +693,22 @@ const plans = computed(() => {
 
 /** Who is on top over the last ten minutes. */
 const swing = computed(() => (match.value ? momentum(match.value.events) : 0))
-/** The match's length on the timeline: 120 once extra time is reached. */
-const matchLength = computed(() =>
-  match.value?.events.some((e) => e.kind === "et-start") ? 120 : 90
-)
 /** The other matches, as they stood at this minute (all over once ours is). */
 const elsewhereRows = computed(() => {
   const m = match.value
   if (!m) return []
   const minute = m.phase === "done" ? 999 : m.minute
-  return elsewhere.value.map((g) => ({
-    id: g.id,
-    home: g.home,
-    away: g.away,
-    score: scoreAt(g.events, minute),
-  }))
+  // His own group first: those are the scores that move his table.
+  const label = JSON.stringify(fixture.value?.label)
+  const near = (g: Fixture) => (JSON.stringify(g.label) === label ? 0 : 1)
+  return [...elsewhere.value]
+    .sort((a, b) => near(a) - near(b))
+    .map((g) => ({
+      id: g.id,
+      home: g.home,
+      away: g.away,
+      score: scoreAt(g.events, minute),
+    }))
 })
 
 /** Every player who has appeared, rated as the match stands. */
@@ -947,7 +947,6 @@ const pitchSlots = computed(() => {
         :away-color="colors[1]"
       />
       <MomentumBar :value="swing" :home-color="colors[0]" :away-color="colors[1]" />
-      <MatchTimeline :events="liveEvents" :minute="match.minute" :length="matchLength" />
       <KeyEvents :events="liveEvents" :names="names" />
       <ElsewhereCard v-if="elsewhereRows.length" :rows="elsewhereRows" />
     </div>
@@ -1124,6 +1123,11 @@ const pitchSlots = computed(() => {
   background: var(--surface);
   font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+/* The app-wide .notice draws a dot; here the icon does that job. */
+.notice::before {
+  content: none;
 }
 
 .notice-icon {

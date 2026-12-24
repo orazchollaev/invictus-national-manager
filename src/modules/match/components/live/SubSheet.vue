@@ -391,6 +391,7 @@ const subtitle = computed(() => {
   padding: var(--sp-2) var(--sp-1);
   border: none;
   border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
   background: none;
   color: var(--text);
   text-align: start;

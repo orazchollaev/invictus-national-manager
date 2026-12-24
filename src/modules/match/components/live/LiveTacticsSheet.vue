@@ -131,7 +131,7 @@ const changed = computed(() => {
 
       <section class="group">
         <span class="group-title">{{ t("squad.tactics.transition") }}</span>
-        <AppField :label="t('match.tactics.counter')" layout="row">
+        <AppField :label="t('match.tactics.counter')" layout="split">
           <AppToggle v-model="counter" :aria-label="t('match.tactics.counter')" />
         </AppField>
       </section>

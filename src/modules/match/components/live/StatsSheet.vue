@@ -122,8 +122,6 @@ const top = computed(() => {
   margin: 0 0 var(--sp-1);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

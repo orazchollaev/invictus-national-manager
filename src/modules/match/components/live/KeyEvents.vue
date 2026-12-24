@@ -101,7 +101,6 @@ const rows = computed(() => {
       </span>
     </li>
   </ol>
-  <p v-else class="none">{{ t("match.events.none") }}</p>
 </template>
 
 <style scoped>
@@ -131,27 +130,14 @@ const rows = computed(() => {
 
 .who {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
-/* A substitution stays on one line, like every other row. */
+/* On and off under each other, so both names can be read in half the width. */
 .swap {
   display: flex;
-  gap: var(--sp-2);
+  flex-direction: column;
   font-size: var(--fs-sm);
-}
-
-.who--home .swap {
-  justify-content: flex-end;
-}
-
-.on,
-.off {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .on {
@@ -205,15 +191,5 @@ const rows = computed(() => {
 
 .card--red {
   background: var(--danger);
-}
-
-.none {
-  margin: 0;
-  padding: var(--sp-3);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  text-align: center;
 }
 </style>
