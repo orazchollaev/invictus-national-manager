@@ -57,7 +57,7 @@ const tiles = computed(() => {
         <span>{{ tile.label }}</span>
       </div>
     </div>
-    <div class="list">
+    <div class="group-list">
       <div v-if="record.bestRank" class="row">
         <span class="label">{{ t("nation.records.bestRank") }}</span>
         <strong>#{{ record.bestRank[0] }}</strong>
@@ -91,7 +91,7 @@ const tiles = computed(() => {
 
   <template v-for="l in lists" :key="l.stat">
     <AppSectionHeader :title="t(`nation.records.top.${l.stat}`)" />
-    <div class="list">
+    <div class="group-list">
       <component
         :is="h.active ? 'RouterLink' : 'div'"
         v-for="(h, i) in l.rows"
@@ -144,12 +144,6 @@ const tiles = computed(() => {
 .tile span {
   font-size: var(--fs-xs);
   color: var(--text-muted);
-}
-
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
 }
 
 .row {

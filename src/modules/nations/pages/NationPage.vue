@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRoute } from "vue-router"
@@ -54,10 +55,9 @@ const pointsText = computed(() => {
   const n = nation.value
   if (!n) return ""
   const gain = n.points - (n.pointsHistory.at(-1)?.[1] ?? n.points)
-  const sign = gain > 0 ? "+" : ""
   return Math.abs(gain) < 0.05
     ? n.points.toFixed(0)
-    : `${n.points.toFixed(0)} (${sign}${gain.toFixed(1)})`
+    : `${n.points.toFixed(0)} (${formatSigned(gain, 1, 1)})`
 })
 const tab = ref("overview")
 
@@ -190,13 +190,13 @@ const record = computed(() => {
       <RivalList :nation-id="def.id" />
       <template v-if="upcoming.length">
         <AppSectionHeader :title="t('nation.upcoming')" />
-        <div class="list">
+        <div class="group-list">
           <FixtureRow v-for="f in upcoming" :key="f.id" :fixture="f" show-date show-comp />
         </div>
       </template>
       <template v-if="played.length">
         <AppSectionHeader :title="t('nation.results')" />
-        <div class="list">
+        <div class="group-list">
           <FixtureRow v-for="f in played" :key="f.id" :fixture="f" show-date show-comp />
         </div>
       </template>
@@ -208,7 +208,7 @@ const record = computed(() => {
       <NationRecords :nation-id="def.id" />
       <template v-if="achievements.records.length">
         <AppSectionHeader :title="t('nation.honours.summary')" />
-        <div class="list">
+        <div class="group-list">
           <div v-for="r in achievements.records" :key="r.defId" class="honour">
             <div class="honour-main">
               <strong>{{ compName({ defId: r.defId, year: 0 }, "plain") }}</strong>
@@ -221,7 +221,7 @@ const record = computed(() => {
           </div>
         </div>
         <AppSectionHeader :title="t('nation.honours.editions')" />
-        <div class="list">
+        <div class="group-list">
           <div v-for="f in achievements.finishes" :key="f.compId" class="honour">
             <div class="honour-main">
               <strong>{{ compName(f) }}</strong>
@@ -234,7 +234,7 @@ const record = computed(() => {
       <AppEmptyState v-else-if="!nation.record?.played" :title="t('nation.honours.none')" />
     </template>
 
-    <div v-else class="list">
+    <div v-else class="group-list">
       <PlayerRow v-for="p in tab === 'squad' ? squad : pool" :key="p.id" :player="p" />
       <AppEmptyState v-if="tab === 'squad' && !squad.length" :title="t('nation.noSquad')" />
     </div>
@@ -335,11 +335,5 @@ const record = computed(() => {
 
 .finish.out {
   color: var(--text-muted);
-}
-
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
 }
 </style>

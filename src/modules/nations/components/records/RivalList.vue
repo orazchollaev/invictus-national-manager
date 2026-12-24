@@ -23,7 +23,7 @@ const rivals = world.derive((w) => {
 <template>
   <template v-if="rivals.length">
     <AppSectionHeader :title="t('nation.rivals.title')" />
-    <div class="list">
+    <div class="group-list">
       <div v-for="r in rivals" :key="r.id" class="row">
         <NationFlag :id="r.id" :size="20" name link />
         <span v-if="r.intensity === 2" class="fierce">{{ t("nation.rivals.fierce") }}</span>
@@ -46,12 +46,6 @@ const rivals = world.derive((w) => {
 </template>
 
 <style scoped>
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .row {
   display: flex;
   align-items: center;
