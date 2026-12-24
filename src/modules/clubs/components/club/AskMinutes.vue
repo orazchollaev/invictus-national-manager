@@ -56,7 +56,7 @@ async function ask() {
 </template>
 
 <style scoped>
-.ask {
+.ask :deep(.card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);

@@ -104,7 +104,8 @@ function setBid(level: HostLevel, on: boolean) {
     <section class="tiles">
       <div class="tile">
         <span class="tile-value stars" :aria-label="t('stadiums.level', { n: view.level })">
-          <Star v-for="i in 5" :key="i" :size="14" :class="{ on: i <= view.level }" />
+          <Star :size="14" class="on" />
+          {{ view.level }}/5
         </span>
         <span class="tile-label">{{ t("stadiums.stadiumLevel") }}</span>
       </div>
@@ -224,10 +225,8 @@ function setBid(level: HostLevel, on: boolean) {
 
 .stars {
   display: flex;
-  gap: 1px;
-  color: var(--border);
-  min-height: 20px;
   align-items: center;
+  gap: 3px;
 }
 
 .stars .on {
@@ -336,8 +335,6 @@ function setBid(level: HostLevel, on: boolean) {
   gap: var(--sp-1);
   font-size: var(--fs-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   color: var(--text-muted);
 }
 

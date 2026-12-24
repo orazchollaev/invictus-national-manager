@@ -112,7 +112,7 @@ const options = computed(() => [{ value: EVERY, label: t("clubs.allLeagues") }, 
       />
     </template>
 
-    <div v-if="shown.length" class="list">
+    <div v-if="shown.length" class="group-list">
       <AppListItem
         v-for="r in shown"
         :key="r.id"
@@ -123,26 +123,25 @@ const options = computed(() => [{ value: EVERY, label: t("clubs.allLeagues") }, 
         <template #lead><ClubCrest :colors="r.colors" :size="24" /></template>
         <template #trail>
           <span v-if="r.players" class="count">{{ t("clubs.players", r.players) }}</span>
-          <AppChip :variant="r.rel >= 62 ? 'success' : r.rel < 38 ? 'danger' : 'neutral'" size="sm">
+          <!-- Most clubs are neutral: only the ones that are not are worth a mark. -->
+          <AppChip
+            v-if="moodKey(r.rel) !== 'neutral'"
+            :variant="r.rel >= 62 ? 'success' : 'danger'"
+            size="sm"
+          >
             {{ t(`clubs.mood.${moodKey(r.rel)}`) }}
           </AppChip>
         </template>
       </AppListItem>
-      <p v-if="tab === 'all' && all.length > LIMIT" class="more">
-        {{ t("clubs.refine", { n: LIMIT }) }}
-      </p>
     </div>
     <AppEmptyState v-else :title="tab === 'mine' ? t('clubs.noPlayers') : t('clubs.noMatch')" />
+    <p v-if="tab === 'all' && all.length > LIMIT" class="more">
+      {{ t("clubs.refine", { n: LIMIT }) }}
+    </p>
   </PageShell>
 </template>
 
 <style scoped>
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-
 .count {
   font-size: var(--fs-xs);
   color: var(--text-muted);

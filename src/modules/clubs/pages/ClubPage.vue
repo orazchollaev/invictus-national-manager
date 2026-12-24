@@ -3,7 +3,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRoute } from "vue-router"
 import { AppCard, AppChip, AppEmptyState, AppSectionHeader } from "@/components/ui"
-import { PageShell, ProfileHero, StatTiles } from "@/modules/core/components"
+import { PageShell, ProfileHero } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { PlayerRow } from "@/modules/squad/components/list"
 import { ClubCrest, ClubRelation } from "@/modules/clubs/components/club"
@@ -45,20 +45,14 @@ const effect = computed(() => (view.value ? academyEffect(view.value.profile.aca
       </span>
     </ProfileHero>
 
-    <StatTiles
-      :items="[
-        { label: t('clubs.facts.reputation'), value: view.profile.reputation },
-        { label: t('clubs.facts.budget'), value: view.profile.budget },
-        { label: t('clubs.facts.academy'), value: `${view.profile.academy}/20` },
-      ]"
-    />
-
     <AppCard padding="md">
-      <dl class="facts">
+      <dl class="fact-list">
         <dt>{{ t("clubs.facts.reputation") }}</dt>
-        <dd>{{ t(`clubs.band.${bandKey(view.profile.reputation)}`) }}</dd>
+        <dd>
+          {{ t(`clubs.band.${bandKey(view.profile.reputation)}`) }} · {{ view.profile.reputation }}
+        </dd>
         <dt>{{ t("clubs.facts.budget") }}</dt>
-        <dd>{{ t(`clubs.band.${bandKey(view.profile.budget)}`) }}</dd>
+        <dd>{{ t(`clubs.band.${bandKey(view.profile.budget)}`) }} · {{ view.profile.budget }}</dd>
         <dt>{{ t("clubs.facts.academy") }}</dt>
         <dd>
           {{
@@ -82,13 +76,11 @@ const effect = computed(() => (view.value ? academyEffect(view.value.profile.aca
 
     <ClubRelation :club-id="view.club.id" />
 
-    <AppCard v-if="view.mine.length" padding="none">
-      <AppSectionHeader class="head" :title="t('clubs.yours')" />
+    <AppCard v-if="view.mine.length" padding="none" :title="t('clubs.yours')">
       <PlayerRow v-for="p in view.mine" :key="p.id" :player="p" compact />
     </AppCard>
 
-    <AppCard padding="none">
-      <AppSectionHeader class="head" :title="t('clubs.best')" />
+    <AppCard padding="none" :title="t('clubs.best')">
       <PlayerRow v-for="p in view.best" :key="p.id" :player="p">
         <template #extra>
           <NationFlag :id="p.nationId" :size="14" name="short" />
@@ -129,30 +121,9 @@ const effect = computed(() => (view.value ? academyEffect(view.value.profile.aca
   color: var(--text-muted);
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--sp-2) var(--sp-4);
-  margin: 0;
-}
-
-.facts dt {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
-.facts dd {
-  margin: 0;
-  font-weight: 600;
-}
-
 .link {
   color: var(--accent);
   text-decoration: none;
-}
-
-.head {
-  padding: var(--sp-3) var(--sp-3) var(--sp-1);
 }
 
 .level + .level {
@@ -163,8 +134,6 @@ const effect = computed(() => (view.value ? academyEffect(view.value.profile.aca
   margin: var(--sp-2) 0 var(--sp-1);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

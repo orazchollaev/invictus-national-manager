@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /** The manager's goodwill with one club, and the dealings behind it. */
-import { computed } from "vue"
+import { formatSigned } from "@/i18n/numbers"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppChip, AppSectionHeader } from "@/components/ui"
+import { AppButton, AppCard, AppSectionHeader } from "@/components/ui"
 import { NEUTRAL, type ClubEvent } from "@/engine/clubs/ties"
 import { formatDate } from "@/i18n/dates"
 import { useWorldStore } from "@/modules/world/store"
@@ -19,22 +20,18 @@ const log = world.derive(
   (w) => [...(w.state.clubTies?.log[props.clubId] ?? [])].reverse(),
   [] as ClubEvent[]
 )
+/** Years of dealings pile up: the latest few, until asked for all. */
+const all = ref(false)
+const shown = computed(() => (all.value ? log.value : log.value.slice(0, 5)))
 const tone = computed(() => relTone(rel.value))
-const signed = (n: number) => (n > 0 ? `+${n}` : String(n))
 </script>
 
 <template>
   <AppCard padding="md" class="relation">
-    <AppSectionHeader :title="t('clubs.relation.title')">
-      <template #actions>
-        <AppChip :variant="rel >= 62 ? 'success' : rel < 38 ? 'danger' : 'neutral'" size="sm">
-          {{ t(`clubs.mood.${moodKey(rel)}`) }}
-        </AppChip>
-      </template>
-    </AppSectionHeader>
+    <AppSectionHeader :title="t('clubs.relation.title')" />
 
     <ClubMeter
-      :label="t('clubs.relation.title')"
+      :label="t(`clubs.mood.${moodKey(rel)}`)"
       :value="rel"
       :word="String(Math.round(rel))"
       :tone="tone"
@@ -44,18 +41,23 @@ const signed = (n: number) => (n > 0 ? `+${n}` : String(n))
 
     <h3 class="log-title">{{ t("clubs.relation.log") }}</h3>
     <ul v-if="log.length" class="log">
-      <li v-for="(e, i) in log" :key="i" class="log-item">
-        <span class="log-delta" :class="e.delta < 0 ? 'bad' : 'good'">{{ signed(e.delta) }}</span>
+      <li v-for="(e, i) in shown" :key="i" class="log-item">
+        <span class="log-delta" :class="e.delta < 0 ? 'bad' : 'good'">
+          {{ formatSigned(e.delta) }}
+        </span>
         <span class="log-text">{{ $tx(e.text) }}</span>
         <span class="log-date">{{ formatDate(e.date) }}</span>
       </li>
     </ul>
     <p v-else class="hint">{{ t("clubs.relation.none") }}</p>
+    <AppButton v-if="log.length > shown.length" variant="text" block @click="all = true">
+      {{ t("core.home.all") }} ({{ log.length }})
+    </AppButton>
   </AppCard>
 </template>
 
 <style scoped>
-.relation {
+.relation :deep(.card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
@@ -71,8 +73,6 @@ const signed = (n: number) => (n > 0 ? `+${n}` : String(n))
   margin: var(--sp-2) 0 0;
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
