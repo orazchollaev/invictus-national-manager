@@ -132,8 +132,6 @@ const countdown = computed(() => {
 .eyebrow {
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text);
 }
 
@@ -188,9 +186,8 @@ const countdown = computed(() => {
 .team-name {
   max-width: 100%;
   font-weight: 700;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .team-rank {
@@ -247,8 +244,5 @@ const countdown = computed(() => {
 
 .ground {
   font-size: var(--fs-xs);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 </style>

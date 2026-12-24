@@ -162,8 +162,6 @@ function stadiums() {
   color: var(--gold-text);
   font-size: var(--fs-xs);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
 }
 
 .title {

@@ -258,15 +258,9 @@ const cta = computed(() => {
           </RouterLink>
         </template>
       </AppSectionHeader>
-      <RouterLink
-        v-for="n in news"
-        :key="n.id"
-        to="/inbox"
-        class="news"
-        :class="{ unread: !n.read }"
-      >
+      <RouterLink v-for="n in news" :key="n.id" to="/inbox" class="news">
         <div class="news-head">
-          <span class="news-title">{{ $tx(n.title) }}</span>
+          <span class="news-title" :class="{ 'unread-dot': !n.read }">{{ $tx(n.title) }}</span>
           <span class="news-date">{{ formatShort(n.date) }}</span>
         </div>
         <div class="news-body">{{ $tx(n.body) }}</div>
@@ -361,6 +355,7 @@ const cta = computed(() => {
   padding: var(--sp-3) 0;
   border: 0;
   border-top: 1px solid var(--border-light);
+  border-radius: 0;
   background: none;
   color: var(--text);
   font: inherit;
@@ -391,10 +386,6 @@ const cta = computed(() => {
   display: flex;
   justify-content: space-between;
   gap: var(--sp-2);
-}
-
-.news.unread .news-title {
-  color: var(--accent);
 }
 
 .news-title {

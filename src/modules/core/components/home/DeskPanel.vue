@@ -105,6 +105,7 @@ function paramsOf(item: DeskItem) {
   padding: var(--sp-3) 0;
   border: 0;
   border-top: 1px solid var(--border-light);
+  border-radius: 0;
   background: none;
   color: var(--text);
   font: inherit;

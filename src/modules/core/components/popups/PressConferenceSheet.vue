@@ -6,6 +6,7 @@
  * at once what it did to the federation, the fans and the player concerned. Leaving
  * early (or closing the sheet) costs a little goodwill for every question left.
  */
+import { formatSigned } from "@/i18n/numbers"
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Landmark, Mic, Smile, Users } from "@lucide/vue"
@@ -65,11 +66,6 @@ function say(tone: PressTone) {
 function next() {
   if (last.value) sheet.value?.close()
   else at.value++
-}
-
-function signed(v: number) {
-  const r = Math.round(v * 10) / 10
-  return r > 0 ? `+${r}` : String(r)
 }
 
 function tone(v: number) {
@@ -152,11 +148,11 @@ function onClose() {
         <div class="chips">
           <span class="chip" :style="{ '--chip': tone(row.answer.board) }">
             <Landmark :size="14" />
-            {{ t("core.press.federation") }} {{ signed(row.answer.board) }}
+            {{ t("core.press.federation") }} {{ formatSigned(row.answer.board) }}
           </span>
           <span class="chip" :style="{ '--chip': tone(row.answer.fans) }">
             <Users :size="14" />
-            {{ t("core.press.fans") }} {{ signed(row.answer.fans) }}
+            {{ t("core.press.fans") }} {{ formatSigned(row.answer.fans) }}
           </span>
           <span
             v-if="row.answer.morale"
@@ -164,7 +160,7 @@ function onClose() {
             :style="{ '--chip': tone(row.answer.morale) }"
           >
             <Smile :size="14" />
-            {{ t("core.press.morale", { name: row.player }) }} {{ signed(row.answer.morale) }}
+            {{ t("core.press.morale", { name: row.player }) }} {{ formatSigned(row.answer.morale) }}
           </span>
         </div>
       </div>
