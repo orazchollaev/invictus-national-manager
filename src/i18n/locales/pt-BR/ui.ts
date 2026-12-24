@@ -64,6 +64,7 @@ const ptBR: typeof en = {
     ultimatum:
       "Eleve a confiança a 40% em {n} partida oficial, ou você será substituído. | Eleve a confiança a 40% em {n} partidas oficiais, ou você será substituído.",
     jobOffers: "Ofertas de emprego",
+    noOffers: "Nenhuma oferta de emprego no momento",
     profile: "Meu perfil",
     numbers: {
       title: "Em números",
@@ -91,9 +92,9 @@ const ptBR: typeof en = {
     },
     key: "Chave",
     status: {
-      open: "aberto",
-      met: "cumprido",
-      failed: "falhou",
+      open: "Aberto",
+      met: "Cumprido",
+      failed: "Falhou",
     },
     trophyCabinet: "Sala de troféus",
     competitionReviews: "Avaliações de competições",
@@ -257,7 +258,7 @@ const ptBR: typeof en = {
     noJobHint: "Assuma um cargo para acompanhar a sub-21 de uma seleção.",
     senior: "Seleção principal",
     inSquad: "Elenco sub-21",
-    apps: "{caps} jogos · {goals} gols",
+    apps: "Jogos: {caps} · Gols: {goals}",
     callUp: "Convocar para a seleção principal",
     callUpHint:
       "Há uma convocação pendente: use o botão de adicionar para chamar um jogador da sub-21.",
@@ -903,10 +904,18 @@ const ptBR: typeof en = {
         expired: "Fim de contrato",
       },
       asPlayer: "Como jogador",
-      playerLine: "{pos} · {caps} jogos · {goals} gols",
+      playerLine: "{pos} · Jogos: {caps} · Gols: {goals}",
     },
   },
   nation: {
+    names: {
+      ENG: "Inglaterra",
+      SCO: "Escócia",
+      WAL: "País de Gales",
+      NIR: "Irlanda do Norte",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Categorias de base",
       since: "{change} desde o início",
@@ -1398,7 +1407,6 @@ const ptBR: typeof en = {
       wonderkid: "Fenômeno",
       stopWatching: "Deixar de acompanhar",
       watch: "Acompanhar",
-      boost: "{n} minutos pela seleção nesta temporada",
     },
     callup: {
       picked: "Convocados",
@@ -1543,6 +1551,13 @@ const ptBR: typeof en = {
       level: "(nível {n})",
       role: "Papel",
       form: "Forma",
+      roles: {
+        star: "Estrela",
+        starter: "Titular",
+        rotation: "Rodízio",
+        bench: "Banco",
+        reserve: "Reserva",
+      },
       sharpness: "Ritmo de jogo",
       morale: "Moral",
       fitness: "Condição física",
@@ -1680,7 +1695,6 @@ const ptBR: typeof en = {
       ratings: "Notas",
       top: "Melhores",
       momentum: "Momento",
-      timeline: "Linha do tempo",
       elsewhere: "Outros jogos",
       elsewhereNote: "Os outros jogos de hoje, como estão neste minuto.",
       injured: "{name} se machucou — faça uma substituição",
@@ -1697,7 +1711,6 @@ const ptBR: typeof en = {
       og: "{who} (contra)",
       penMissed: "{who} (pênalti perdido)",
       secondYellow: "{who} (2º amarelo)",
-      none: "Nenhum gol ou cartão ainda.",
       penTag: "(pên.)",
       ogTag: "(contra)",
     },

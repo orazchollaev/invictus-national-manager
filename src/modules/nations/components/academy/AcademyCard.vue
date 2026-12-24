@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { Sprout, TrendingDown, TrendingUp } from "@lucide/vue"
@@ -21,7 +22,7 @@ const view = world.derive((w) => {
 
 const changeText = computed(() => {
   const c = view.value?.change ?? 0
-  return t("nation.academy.since", { change: `${c > 0 ? "+" : ""}${c.toFixed(1)}` })
+  return t("nation.academy.since", { change: formatSigned(c, 1, 1) })
 })
 </script>
 

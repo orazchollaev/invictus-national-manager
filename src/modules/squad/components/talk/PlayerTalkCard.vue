@@ -4,6 +4,7 @@
  * whether it is open and, if not, why; the answer comes back as his reaction and
  * what it did to his morale.
  */
+import { formatSigned } from "@/i18n/numbers"
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { Hand, HeartHandshake, MessageCircleWarning, Sparkles, ThumbsUp } from "@lucide/vue"
@@ -46,10 +47,7 @@ const hint = computed(() =>
 async function say(kind: TalkKind) {
   const out = world.talk(props.player.id, kind)
   if (!out) return
-  const change =
-    out.morale === 0
-      ? ""
-      : ` (${t("talk.morale", { n: `${out.morale > 0 ? "+" : ""}${out.morale}` })})`
+  const change = out.morale === 0 ? "" : ` (${t("talk.morale", { n: formatSigned(out.morale) })})`
   await showAlert(`${resolveText(out.reaction)}${change}`)
 }
 </script>
@@ -81,7 +79,7 @@ async function say(kind: TalkKind) {
 </template>
 
 <style scoped>
-.talk {
+.talk :deep(.card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);

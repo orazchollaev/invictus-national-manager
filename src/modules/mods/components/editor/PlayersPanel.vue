@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
+import { formatNumber } from "@/i18n/numbers"
 import { Plus } from "@lucide/vue"
 import { AppButton, AppPagination, AppSearchInput, AppSelect } from "@/components/ui"
 import { POSITIONS } from "@/engine/types"
@@ -61,7 +62,7 @@ function add() {
     </div>
     <div class="toolbar">
       <span class="count grow">
-        {{ t("mods.player.count", { n: filtered.length.toLocaleString() }) }}
+        {{ t("mods.player.count", { n: formatNumber(filtered.length) }) }}
       </span>
       <AppButton size="sm" variant="filled" @click="add">
         <Plus :size="14" />

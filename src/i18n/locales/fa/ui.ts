@@ -64,6 +64,7 @@ const fa: typeof en = {
     ultimatum:
       "اعتماد را ظرف {n} بازی رسمی به ۴۰٪ برسانید، وگرنه جایگزین می‌شوید. | اعتماد را ظرف {n} بازی رسمی به ۴۰٪ برسانید، وگرنه جایگزین می‌شوید.",
     jobOffers: "پیشنهادهای کاری",
+    noOffers: "فعلاً پیشنهاد کاری نیست",
     profile: "پروفایل من",
     numbers: {
       title: "به زبان آمار",
@@ -906,6 +907,14 @@ const fa: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "انگلستان",
+      SCO: "اسکاتلند",
+      WAL: "ولز",
+      NIR: "ایرلند شمالی",
+      BOE: "بونیر",
+      ZAN: "زنگبار",
+    },
     academy: {
       title: "آکادمی‌ها",
       since: "{change} از آغاز بازی",
@@ -1400,7 +1409,6 @@ const fa: typeof en = {
       wonderkid: "نابغه جوان",
       stopWatching: "توقف دنبال کردن",
       watch: "دنبال کردن",
-      boost: "{n} دقیقه بازی ملی در این فصل",
     },
     callup: {
       picked: "دعوت‌شده‌ها",
@@ -1476,7 +1484,7 @@ const fa: typeof en = {
     player: {
       notFound: "بازیکن پیدا نشد",
       notFoundHint: "ممکن است بازنشسته شده باشد.",
-      subtitle: "{pos}{alt} · {age} ساله",
+      subtitle: "{pos}{alt}\u200f · {age} ساله",
       ability: "توانایی",
       potential: "پتانسیل",
       capsGoals: "بازی ملی / گل",
@@ -1544,6 +1552,13 @@ const fa: typeof en = {
       level: "(سطح {n})",
       role: "نقش",
       form: "فرم",
+      roles: {
+        star: "ستاره",
+        starter: "اصلی",
+        rotation: "چرخشی",
+        bench: "نیمکت",
+        reserve: "ذخیره",
+      },
       sharpness: "آمادگی بازی",
       morale: "روحیه",
       fitness: "آمادگی جسمانی",
@@ -1679,7 +1694,6 @@ const fa: typeof en = {
       ratings: "نمره‌ها",
       top: "بهترین",
       momentum: "جریان بازی",
-      timeline: "رویدادهای بازی",
       elsewhere: "سایر زمین‌ها",
       elsewhereNote: "دیگر بازی‌های امروز، با وضعیتشان در همین دقیقه.",
       injured: "{name} مصدوم شده — تعویض کنید",
@@ -1696,7 +1710,6 @@ const fa: typeof en = {
       og: "{who} (گل به خودی)",
       penMissed: "{who} (پنالتی از دست رفته)",
       secondYellow: "{who} (کارت زرد دوم)",
-      none: "هنوز گل یا کارتی نیست.",
       penTag: "(پ)",
       ogTag: "(گل‌به‌خودی)",
     },

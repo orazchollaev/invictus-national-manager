@@ -1,3 +1,4 @@
+import { formatSigned } from "@/i18n/numbers"
 import { i18n } from "@/i18n"
 import type { Player } from "@/engine/types"
 import { shortName } from "@/engine/players/ability"
@@ -76,9 +77,8 @@ export function chemistryWith(candidate: Player, eleven: Player[], replacing?: P
   )
 }
 
-/** "+0.8", "−1" — a chemistry figure for display, empty for none. */
+/** "+0.8", "-1" — a chemistry figure for display, empty for none. */
 export function signed(points: number): string {
   if (Math.abs(points) < 0.05) return ""
-  const v = Math.round(points * 10) / 10
-  return `${v > 0 ? "+" : "−"}${Math.abs(v)}`
+  return formatSigned(points)
 }

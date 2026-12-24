@@ -3,6 +3,7 @@ import { ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Download, Play } from "@lucide/vue"
 import { AppButton, AppCard, AppField } from "@/components/ui"
+import { formatNumber } from "@/i18n/numbers"
 import { useModsStore } from "@/modules/mods/store"
 
 const emit = defineEmits<{ export: []; start: [] }>()
@@ -16,10 +17,8 @@ const author = ref(store.mod?.author ?? "")
 const counts = store.derive(
   (m) => ({
     nations: m.nations.length,
-    clubs: m.clubs.length.toLocaleString(),
-    players: Object.values(m.players)
-      .reduce((a, r) => a + r.length, 0)
-      .toLocaleString(),
+    clubs: formatNumber(m.clubs.length),
+    players: formatNumber(Object.values(m.players).reduce((a, r) => a + r.length, 0)),
   }),
   { nations: 0, clubs: "0", players: "0" }
 )

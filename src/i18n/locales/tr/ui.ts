@@ -64,6 +64,7 @@ const tr: typeof en = {
     ultimatum:
       "Güveni {n} resmî maç içinde %40'a çıkarın, yoksa görevden alınacaksınız. | Güveni {n} resmî maç içinde %40'a çıkarın, yoksa görevden alınacaksınız.",
     jobOffers: "İş teklifleri",
+    noOffers: "Şu an iş teklifi yok",
     profile: "Profilim",
     numbers: {
       title: "Rakamlarla",
@@ -91,9 +92,9 @@ const tr: typeof en = {
     },
     key: "Kilit",
     status: {
-      open: "açık",
-      met: "ulaşıldı",
-      failed: "başarısız",
+      open: "Açık",
+      met: "Ulaşıldı",
+      failed: "Başarısız",
     },
     trophyCabinet: "Kupa dolabı",
     competitionReviews: "Turnuva değerlendirmeleri",
@@ -903,6 +904,14 @@ const tr: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "İngiltere",
+      SCO: "İskoçya",
+      WAL: "Galler",
+      NIR: "Kuzey İrlanda",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Akademiler",
       since: "Başlangıçtan beri {change}",
@@ -1402,7 +1411,6 @@ const tr: typeof en = {
       wonderkid: "Harika çocuk",
       stopWatching: "İzlemeyi bırak",
       watch: "İzle",
-      boost: "Bu sezon {n} milli dakika",
     },
     callup: {
       picked: "Seçilenler",
@@ -1546,6 +1554,13 @@ const tr: typeof en = {
       level: "(seviye {n})",
       role: "Rol",
       form: "Form",
+      roles: {
+        star: "Yıldız",
+        starter: "İlk 11",
+        rotation: "Rotasyon",
+        bench: "Yedek",
+        reserve: "Kadro dışı",
+      },
       sharpness: "Keskinlik",
       morale: "Moral",
       fitness: "Kondisyon",
@@ -1682,7 +1697,6 @@ const tr: typeof en = {
       ratings: "Puanlar",
       top: "En iyiler",
       momentum: "Üstünlük",
-      timeline: "Maç akışı",
       elsewhere: "Diğer maçlar",
       elsewhereNote: "Bugünkü diğer maçlar, bu dakika itibarıyla.",
       injured: "{name} sakatlandı — değişiklik yap",
@@ -1699,7 +1713,6 @@ const tr: typeof en = {
       og: "{who} (kk)",
       penMissed: "{who} (penaltı kaçtı)",
       secondYellow: "{who} (2. sarı)",
-      none: "Henüz gol ya da kart yok.",
       penTag: "(pen.)",
       ogTag: "(k.k.)",
     },

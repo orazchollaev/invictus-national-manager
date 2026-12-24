@@ -95,7 +95,7 @@ describe("chemistryWith", () => {
 describe("signed", () => {
   it("shows a sign, one decimal at most, and nothing for nothing", () => {
     expect(signed(0.8)).toBe("+0.8")
-    expect(signed(-1)).toBe("−1")
+    expect(signed(-1)).toBe("-1")
     expect(signed(1.25)).toBe("+1.3")
     expect(signed(0)).toBe("")
     expect(signed(0.01)).toBe("")

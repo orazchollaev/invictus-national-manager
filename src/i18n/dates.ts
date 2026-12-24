@@ -1,11 +1,16 @@
 import type { ISODate } from "@/engine/types"
-import { i18n } from "./index"
+import { intlTag } from "./index"
+
+/** Building a formatter costs far more than using one, so each language keeps its own. */
+const formatters = new Map<string, Intl.DateTimeFormat>()
 
 /** Dates are ISO strings; they are shown in the language being played, in UTC so no day shifts. */
-function format(date: Date, options: Intl.DateTimeFormatOptions): string {
-  return new Intl.DateTimeFormat(i18n.global.locale.value, { ...options, timeZone: "UTC" }).format(
-    date
-  )
+function format(date: Date, key: string, options: Intl.DateTimeFormatOptions): string {
+  const locale = intlTag()
+  const id = `${locale}|${key}`
+  let f = formatters.get(id)
+  if (!f) formatters.set(id, (f = new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" })))
+  return f.format(date)
 }
 
 const at = (d: ISODate) => {
@@ -15,15 +20,15 @@ const at = (d: ISODate) => {
 
 /** "1 Sep 2026" */
 export function formatDate(d: ISODate): string {
-  return format(at(d), { day: "numeric", month: "short", year: "numeric" })
+  return format(at(d), "date", { day: "numeric", month: "short", year: "numeric" })
 }
 
 /** "1 Sep" */
 export function formatShort(d: ISODate): string {
-  return format(at(d), { day: "numeric", month: "short" })
+  return format(at(d), "short", { day: "numeric", month: "short" })
 }
 
 /** "Sep", from a month number (1–12). */
 export function monthName(m: number): string {
-  return format(new Date(Date.UTC(2026, m - 1, 1)), { month: "short" })
+  return format(new Date(Date.UTC(2026, m - 1, 1)), "month", { month: "short" })
 }

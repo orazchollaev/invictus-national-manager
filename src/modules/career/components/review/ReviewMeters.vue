@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import type { CareerSnapshot } from "@/engine/world/types"
@@ -29,7 +30,6 @@ const rows = computed(() => [
 const round = (v: number) => Math.round(v * 10) / 10
 const tone = (d: number) =>
   d > 0 ? "var(--success)" : d < 0 ? "var(--danger)" : "var(--text-muted)"
-const signed = (d: number) => `${d > 0 ? "+" : ""}${round(d)}`
 </script>
 
 <template>
@@ -40,7 +40,7 @@ const signed = (d: number) => `${d > 0 ? "+" : ""}${round(d)}`
         <span>
           {{ round(r.from) }}{{ r.unit }} →
           <strong>{{ round(r.to) }}{{ r.unit }}</strong>
-          <em :style="{ color: tone(r.to - r.from) }">{{ signed(r.to - r.from) }}</em>
+          <em :style="{ color: tone(r.to - r.from) }">{{ formatSigned(r.to - r.from) }}</em>
         </span>
       </div>
       <div class="bar">

@@ -8,7 +8,9 @@ import type { NationDef } from "@/engine/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/engine/world/create"
 import { numText, type Msg, type Text } from "@/engine/text"
 import { i18n, loadLocale, LOCALES, setLocale } from "@/i18n"
-import { resolveText } from "@/i18n/text"
+import { formatDate } from "@/i18n/dates"
+import { formatNumber, formatSigned } from "@/i18n/numbers"
+import { nationName, resolveText } from "@/i18n/text"
 import enUi from "@/i18n/locales/en/ui"
 import enEngine from "@/i18n/locales/en/engine"
 
@@ -151,5 +153,40 @@ describe("numbers in engine text", () => {
     } finally {
       await setLocale("en")
     }
+  })
+})
+
+describe("Intl formatting", () => {
+  const within = async (code: string, check: () => void) => {
+    await setLocale(code)
+    try {
+      check()
+    } finally {
+      await setLocale("en")
+    }
+  }
+
+  it("writes dates in the language being played, always in the Gregorian year", async () => {
+    for (const { value: code } of LOCALES)
+      await within(code, () => expect(formatDate("2026-09-01"), code).toContain("2026"))
+    await within("in", () => expect(formatDate("2026-09-01")).toContain("सित"))
+    await within("tr", () => expect(formatDate("2026-09-01")).toBe("1 Eyl 2026"))
+  })
+
+  it("names nations in Hindi, not Indonesian, and the British nations everywhere", async () => {
+    await within("in", () => expect(nationName("GER")).toBe("जर्मनी"))
+    await within("tr", () => {
+      expect(nationName("ENG")).toBe("İngiltere")
+      expect(nationName("NIR")).toBe("Kuzey İrlanda")
+    })
+    expect(nationName("ENG")).toBe("England")
+  })
+
+  it("groups and signs numbers", async () => {
+    await within("tr", () => expect(formatNumber(78011)).toBe("78.011"))
+    // The mark keeps the sign in front of the digits in right-to-left text.
+    await within("ar", () => expect(formatSigned(25)).toBe("\u200e+25"))
+    expect([formatSigned(25), formatSigned(-3), formatSigned(0)]).toEqual(["+25", "-3", "0"])
+    expect(formatSigned(1.5, 2, 2)).toBe("+1.50")
   })
 })

@@ -64,6 +64,7 @@ const th: typeof en = {
     ultimatum:
       "ต้องดันความเชื่อมั่นให้ถึง 40% ภายใน {n} นัดชิงชัย ไม่เช่นนั้นคุณจะถูกปลด | ต้องดันความเชื่อมั่นให้ถึง 40% ภายใน {n} นัดชิงชัย ไม่เช่นนั้นคุณจะถูกปลด",
     jobOffers: "ข้อเสนองาน",
+    noOffers: "ตอนนี้ไม่มีข้อเสนองาน",
     profile: "โปรไฟล์ของฉัน",
     numbers: {
       title: "ตัวเลขสถิติ",
@@ -883,6 +884,14 @@ const th: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "อังกฤษ",
+      SCO: "สกอตแลนด์",
+      WAL: "เวลส์",
+      NIR: "ไอร์แลนด์เหนือ",
+      BOE: "โบแนเรอ",
+      ZAN: "แซนซิบาร์",
+    },
     academy: {
       title: "อะคาเดมี",
       since: "{change} ตั้งแต่เริ่มเกม",
@@ -1366,7 +1375,6 @@ const th: typeof en = {
       wonderkid: "เด็กอัจฉริยะ",
       stopWatching: "เลิกติดตาม",
       watch: "ติดตาม",
-      boost: "เวลาลงสนามทีมชาติ {n} นาทีในฤดูกาลนี้",
     },
     callup: {
       picked: "ติดทีม",
@@ -1510,6 +1518,13 @@ const th: typeof en = {
       level: "(ระดับ {n})",
       role: "บทบาท",
       form: "ฟอร์ม",
+      roles: {
+        star: "ดาวเด่น",
+        starter: "ตัวจริง",
+        rotation: "หมุนเวียน",
+        bench: "ตัวสำรอง",
+        reserve: "ทีมสำรอง",
+      },
       sharpness: "ความคม",
       morale: "ขวัญกำลังใจ",
       fitness: "สภาพร่างกาย",
@@ -1642,7 +1657,6 @@ const th: typeof en = {
       ratings: "เรตติ้ง",
       top: "ดีที่สุด",
       momentum: "โมเมนตัม",
-      timeline: "ไทม์ไลน์",
       elsewhere: "สนามอื่น",
       elsewhereNote: "แมตช์อื่นของวันนี้ ณ นาทีนี้",
       injured: "{name} บาดเจ็บ — เปลี่ยนตัวได้เลย",
@@ -1659,7 +1673,6 @@ const th: typeof en = {
       og: "{who} (ทำเข้าประตูตัวเอง)",
       penMissed: "{who} (จุดโทษพลาด)",
       secondYellow: "{who} (ใบเหลืองใบที่สอง)",
-      none: "ยังไม่มีประตูหรือใบเตือน",
       penTag: "(จุดโทษ)",
       ogTag: "(ทำเข้าประตูตัวเอง)",
     },

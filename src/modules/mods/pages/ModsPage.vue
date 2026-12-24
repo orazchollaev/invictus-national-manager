@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
+import { formatNumber } from "@/i18n/numbers"
 import { Copy, Download, Pencil, Plus, Trash2, Upload, Wrench } from "@lucide/vue"
 import { AppButton, AppCard, AppEmptyState, AppField, AppSheet } from "@/components/ui"
 import { PageShell } from "@/modules/core/components"
@@ -123,7 +124,7 @@ async function remove(m: ModMeta) {
         <span class="mod-name">{{ m.name }}</span>
         <span class="mod-sub">
           <template v-if="m.author">{{ m.author }} ·</template>
-          {{ t("mods.players", { n: m.players.toLocaleString() }) }} ·
+          {{ t("mods.players", { n: formatNumber(m.players) }) }} ·
           {{ t("mods.updated", { date: day(m.updatedAt) }) }}
         </span>
       </button>

@@ -64,6 +64,7 @@ const vi: typeof en = {
     ultimatum:
       "Hãy nâng mức tín nhiệm lên 40% trong {n} trận chính thức, nếu không bạn sẽ bị thay thế. | Hãy nâng mức tín nhiệm lên 40% trong {n} trận chính thức, nếu không bạn sẽ bị thay thế.",
     jobOffers: "Lời mời làm việc",
+    noOffers: "Hiện chưa có lời mời làm việc",
     profile: "Hồ sơ của tôi",
     numbers: {
       title: "Qua các con số",
@@ -91,9 +92,9 @@ const vi: typeof en = {
     },
     key: "Chính",
     status: {
-      open: "đang mở",
-      met: "đạt",
-      failed: "thất bại",
+      open: "Đang mở",
+      met: "Đạt",
+      failed: "Thất bại",
     },
     trophyCabinet: "Tủ cúp",
     competitionReviews: "Tổng kết giải đấu",
@@ -905,6 +906,14 @@ const vi: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "Anh",
+      SCO: "Scotland",
+      WAL: "Xứ Wales",
+      NIR: "Bắc Ireland",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Học viện",
       since: "{change} từ đầu game",
@@ -1404,7 +1413,6 @@ const vi: typeof en = {
       wonderkid: "Thần đồng",
       stopWatching: "Bỏ theo dõi",
       watch: "Theo dõi",
-      boost: "{n} phút thi đấu quốc tế mùa này",
     },
     callup: {
       picked: "Đã chọn",
@@ -1548,6 +1556,13 @@ const vi: typeof en = {
       level: "(cấp {n})",
       role: "Vai trò",
       form: "Phong độ",
+      roles: {
+        star: "Ngôi sao",
+        starter: "Đá chính",
+        rotation: "Xoay vòng",
+        bench: "Dự bị",
+        reserve: "Đội dự bị",
+      },
       sharpness: "Độ nhạy bén",
       morale: "Tinh thần",
       fitness: "Thể lực",
@@ -1683,7 +1698,6 @@ const vi: typeof en = {
       ratings: "Điểm số",
       top: "Xuất sắc nhất",
       momentum: "Thế trận",
-      timeline: "Diễn biến",
       elsewhere: "Sân khác",
       elsewhereNote: "Các trận khác hôm nay, tỉ số tại phút này.",
       injured: "{name} chấn thương — hãy thay người",
@@ -1700,7 +1714,6 @@ const vi: typeof en = {
       og: "{who} (phản lưới)",
       penMissed: "{who} (hỏng phạt đền)",
       secondYellow: "{who} (thẻ vàng thứ hai)",
-      none: "Chưa có bàn thắng hay thẻ phạt nào.",
       penTag: "(pen)",
       ogTag: "(phản lưới)",
     },

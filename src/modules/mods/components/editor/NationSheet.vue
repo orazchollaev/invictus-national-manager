@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed, reactive, ref, toRaw } from "vue"
 import { useI18n } from "vue-i18n"
 import { Minus, Plus, Trash2, X } from "@lucide/vue"
@@ -344,7 +345,7 @@ function save() {
           <AppButton size="sm" variant="tonal" icon-only aria-label="-1" @click="shift -= 1">
             <Minus :size="14" />
           </AppButton>
-          <span class="shift-value">{{ shift > 0 ? `+${shift}` : shift }}</span>
+          <span class="shift-value">{{ formatSigned(shift) }}</span>
           <AppButton size="sm" variant="tonal" icon-only aria-label="+1" @click="shift += 1">
             <Plus :size="14" />
           </AppButton>

@@ -64,6 +64,7 @@ const ko: typeof en = {
     ultimatum:
       "공식 경기 {n}경기 안에 신임도를 40%까지 끌어올리지 못하면 경질됩니다. | 공식 경기 {n}경기 안에 신임도를 40%까지 끌어올리지 못하면 경질됩니다.",
     jobOffers: "감독직 제안",
+    noOffers: "지금은 감독직 제안이 없습니다",
     profile: "내 프로필",
     numbers: {
       title: "숫자로 보기",
@@ -898,6 +899,14 @@ const ko: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "잉글랜드",
+      SCO: "스코틀랜드",
+      WAL: "웨일스",
+      NIR: "북아일랜드",
+      BOE: "보네르",
+      ZAN: "잔지바르",
+    },
     academy: {
       title: "아카데미",
       since: "시작 이후 {change}",
@@ -1389,7 +1398,6 @@ const ko: typeof en = {
       wonderkid: "원더키드",
       stopWatching: "관찰 해제",
       watch: "관찰",
-      boost: "이번 시즌 A매치 출전 {n}분",
     },
     callup: {
       picked: "선발됨",
@@ -1533,6 +1541,13 @@ const ko: typeof en = {
       level: "({n}부)",
       role: "역할",
       form: "폼",
+      roles: {
+        star: "스타",
+        starter: "주전",
+        rotation: "로테이션",
+        bench: "벤치",
+        reserve: "리저브",
+      },
       sharpness: "경기 감각",
       morale: "사기",
       fitness: "체력",
@@ -1666,7 +1681,6 @@ const ko: typeof en = {
       ratings: "평점",
       top: "최고",
       momentum: "흐름",
-      timeline: "타임라인",
       elsewhere: "다른 경기장",
       elsewhereNote: "오늘 열리는 다른 경기의 현재 시점 상황입니다.",
       injured: "{name} 부상 — 교체하세요",
@@ -1683,7 +1697,6 @@ const ko: typeof en = {
       og: "{who} (자책골)",
       penMissed: "{who} (PK 실축)",
       secondYellow: "{who} (경고 누적)",
-      none: "아직 골이나 카드가 없습니다.",
       penTag: "(PK)",
       ogTag: "(자책골)",
     },

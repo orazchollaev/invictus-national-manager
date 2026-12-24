@@ -64,6 +64,7 @@ const hi: typeof en = {
     ultimatum:
       "{n} प्रतिस्पर्धी मैच में भरोसा 40% तक बढ़ाएँ, वरना आपको हटा दिया जाएगा। | {n} प्रतिस्पर्धी मैचों में भरोसा 40% तक बढ़ाएँ, वरना आपको हटा दिया जाएगा।",
     jobOffers: "नौकरी के प्रस्ताव",
+    noOffers: "अभी नौकरी का कोई प्रस्ताव नहीं",
     profile: "मेरी प्रोफ़ाइल",
     numbers: {
       title: "आँकड़ों में",
@@ -892,6 +893,14 @@ const hi: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "इंग्लैंड",
+      SCO: "स्कॉटलैंड",
+      WAL: "वेल्स",
+      NIR: "उत्तरी आयरलैंड",
+      BOE: "बोनेयर",
+      ZAN: "ज़ंज़ीबार",
+    },
     academy: {
       title: "अकादमियाँ",
       since: "शुरुआत से {change}",
@@ -1381,7 +1390,6 @@ const hi: typeof en = {
       wonderkid: "वंडरकिड",
       stopWatching: "देखना बंद करें",
       watch: "देखें",
-      boost: "इस सीज़न {n} अंतरराष्ट्रीय मिनट",
     },
     callup: {
       picked: "चुने गए",
@@ -1525,6 +1533,13 @@ const hi: typeof en = {
       level: "(स्तर {n})",
       role: "भूमिका",
       form: "फ़ॉर्म",
+      roles: {
+        star: "स्टार",
+        starter: "मुख्य खिलाड़ी",
+        rotation: "रोटेशन",
+        bench: "बेंच",
+        reserve: "रिज़र्व",
+      },
       sharpness: "तेज़ी",
       morale: "मनोबल",
       fitness: "फ़िटनेस",
@@ -1657,7 +1672,6 @@ const hi: typeof en = {
       ratings: "रेटिंग्स",
       top: "सर्वश्रेष्ठ",
       momentum: "लय",
-      timeline: "मैच की घटनाएँ",
       elsewhere: "बाकी मैदान",
       elsewhereNote: "आज के बाकी मैच, इस मिनट तक की स्थिति में।",
       injured: "{name} चोटिल हैं — बदलाव करें",
@@ -1674,7 +1688,6 @@ const hi: typeof en = {
       og: "{who} (आत्मघाती गोल)",
       penMissed: "{who} (पेनल्टी चूकी)",
       secondYellow: "{who} (दूसरा येलो)",
-      none: "अभी तक कोई गोल या कार्ड नहीं।",
       penTag: "(पे.)",
       ogTag: "(आत्मघाती)",
     },

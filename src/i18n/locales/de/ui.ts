@@ -64,6 +64,7 @@ const de: typeof en = {
     ultimatum:
       "Steigere das Vertrauen innerhalb von {n} Pflichtspiel auf 40 %, sonst wirst du entlassen. | Steigere das Vertrauen innerhalb von {n} Pflichtspielen auf 40 %, sonst wirst du entlassen.",
     jobOffers: "Jobangebote",
+    noOffers: "Derzeit keine Jobangebote",
     profile: "Mein Profil",
     numbers: {
       title: "In Zahlen",
@@ -91,9 +92,9 @@ const de: typeof en = {
     },
     key: "Schlüssel",
     status: {
-      open: "offen",
-      met: "erreicht",
-      failed: "verfehlt",
+      open: "Offen",
+      met: "Erreicht",
+      failed: "Verfehlt",
     },
     trophyCabinet: "Trophäenschrank",
     competitionReviews: "Wettbewerbsrückblicke",
@@ -258,7 +259,7 @@ const de: typeof en = {
     noJobHint: "Übernimm einen Job, um die U21 einer Nation zu verfolgen.",
     senior: "A-Kader",
     inSquad: "U21-Kader",
-    apps: "{caps} Spiele · {goals} Tore",
+    apps: "Spiele: {caps} · Tore: {goals}",
     callUp: "In den A-Kader berufen",
     callUpHint:
       "Eine Nominierung steht an: Mit der Hinzufügen-Taste holst du einen U21-Spieler in den Kader.",
@@ -904,10 +905,18 @@ const de: typeof en = {
         expired: "Vertrag ausgelaufen",
       },
       asPlayer: "Als Spieler",
-      playerLine: "{pos} · {caps} Länderspiele · {goals} Tore",
+      playerLine: "{pos} · Länderspiele: {caps} · Tore: {goals}",
     },
   },
   nation: {
+    names: {
+      ENG: "England",
+      SCO: "Schottland",
+      WAL: "Wales",
+      NIR: "Nordirland",
+      BOE: "Bonaire",
+      ZAN: "Sansibar",
+    },
     academy: {
       title: "Nachwuchs",
       since: "{change} seit Spielbeginn",
@@ -1409,7 +1418,6 @@ const de: typeof en = {
       wonderkid: "Wunderkind",
       stopWatching: "Nicht mehr beobachten",
       watch: "Beobachten",
-      boost: "{n} Länderspielminuten in dieser Saison",
     },
     callup: {
       picked: "Nominiert",
@@ -1554,6 +1562,13 @@ const de: typeof en = {
       level: "(Stufe {n})",
       role: "Rolle",
       form: "Form",
+      roles: {
+        star: "Star",
+        starter: "Stammspieler",
+        rotation: "Rotation",
+        bench: "Bank",
+        reserve: "Reserve",
+      },
       sharpness: "Spielpraxis",
       morale: "Stimmung",
       fitness: "Fitness",
@@ -1691,7 +1706,6 @@ const de: typeof en = {
       ratings: "Noten",
       top: "Beste",
       momentum: "Momentum",
-      timeline: "Spielverlauf",
       elsewhere: "Andere Plätze",
       elsewhereNote: "Die anderen Spiele des Tages, Stand dieser Minute.",
       injured: "{name} ist verletzt – wechsle aus",
@@ -1708,7 +1722,6 @@ const de: typeof en = {
       og: "{who} (Eigentor)",
       penMissed: "{who} (Elfmeter verschossen)",
       secondYellow: "{who} (Gelb-Rot)",
-      none: "Noch keine Tore oder Karten.",
       penTag: "(Elfm.)",
       ogTag: "(ET)",
     },

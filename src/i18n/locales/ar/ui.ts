@@ -64,6 +64,7 @@ const ar: typeof en = {
     ultimatum:
       "ارفع الثقة إلى 40% خلال {n} مباراة رسمية، وإلا ستتم إقالتك. | ارفع الثقة إلى 40% خلال {n} مباريات رسمية، وإلا ستتم إقالتك.",
     jobOffers: "عروض العمل",
+    noOffers: "لا توجد عروض عمل حاليًا",
     profile: "ملفي الشخصي",
     numbers: {
       title: "بالأرقام",
@@ -253,7 +254,7 @@ const ar: typeof en = {
     noJobHint: "تولَّ منصبًا لتتابع منتخب تحت 21 لدولة ما.",
     senior: "المنتخب الأول",
     inSquad: "قائمة تحت 21",
-    apps: "{caps} مباراة · {goals} أهداف",
+    apps: "المباريات: {caps} · الأهداف: {goals}",
     callUp: "استدعاء إلى المنتخب الأول",
     callUpHint: "حان وقت الاستدعاء: استخدم زر الإضافة لضمّ لاعب من تحت 21.",
   },
@@ -885,10 +886,18 @@ const ar: typeof en = {
         expired: "انتهى العقد",
       },
       asPlayer: "كلاعب",
-      playerLine: "{pos} · {caps} مباراة دولية · {goals} هدف",
+      playerLine: "{pos} · المباريات الدولية: {caps} · الأهداف: {goals}",
     },
   },
   nation: {
+    names: {
+      ENG: "إنجلترا",
+      SCO: "اسكتلندا",
+      WAL: "ويلز",
+      NIR: "أيرلندا الشمالية",
+      BOE: "بونير",
+      ZAN: "زنجبار",
+    },
     academy: {
       title: "الأكاديميات",
       since: "{change} منذ البداية",
@@ -1377,7 +1386,6 @@ const ar: typeof en = {
       wonderkid: "موهبة فذة",
       stopWatching: "إيقاف المتابعة",
       watch: "متابعة",
-      boost: "{n} دقيقة دولية هذا الموسم",
     },
     callup: {
       picked: "المختارون",
@@ -1453,7 +1461,7 @@ const ar: typeof en = {
     player: {
       notFound: "اللاعب غير موجود",
       notFoundHint: "ربما اعتزل.",
-      subtitle: "{pos}{alt} · {age} سنة",
+      subtitle: "{pos}{alt}\u200f · {age} سنة",
       ability: "القدرة",
       potential: "الإمكانات",
       capsGoals: "المشاركات / الأهداف",
@@ -1521,6 +1529,13 @@ const ar: typeof en = {
       level: "(المستوى {n})",
       role: "الدور",
       form: "المستوى",
+      roles: {
+        star: "نجم",
+        starter: "أساسي",
+        rotation: "تدوير",
+        bench: "دكة البدلاء",
+        reserve: "احتياطي",
+      },
       sharpness: "الجاهزية",
       morale: "المعنويات",
       fitness: "اللياقة",
@@ -1654,7 +1669,6 @@ const ar: typeof en = {
       ratings: "التقييمات",
       top: "الأفضل",
       momentum: "الزخم",
-      timeline: "مجريات المباراة",
       elsewhere: "في الملاعب الأخرى",
       elsewhereNote: "مباريات اليوم الأخرى كما هي في هذه الدقيقة.",
       injured: "{name} مصاب — أجرِ تبديلًا",
@@ -1671,7 +1685,6 @@ const ar: typeof en = {
       og: "{who} (عكسي)",
       penMissed: "{who} (ضاعت ركلة الجزاء)",
       secondYellow: "{who} (الإنذار الثاني)",
-      none: "لا أهداف ولا بطاقات بعد.",
       penTag: "(ج)",
       ogTag: "(ع)",
     },

@@ -64,6 +64,7 @@ const uz: typeof en = {
     ultimatum:
       "Ishonchni {n} ta rasmiy o'yin ichida 40% ga ko'taring, aks holda o'rningizga boshqasi keladi. | Ishonchni {n} ta rasmiy o'yin ichida 40% ga ko'taring, aks holda o'rningizga boshqasi keladi.",
     jobOffers: "Ish takliflari",
+    noOffers: "Hozircha ish takliflari yo'q",
     profile: "Mening profilim",
     numbers: {
       title: "Raqamlarda",
@@ -91,9 +92,9 @@ const uz: typeof en = {
     },
     key: "Asosiy",
     status: {
-      open: "ochiq",
-      met: "bajarildi",
-      failed: "bajarilmadi",
+      open: "Ochiq",
+      met: "Bajarildi",
+      failed: "Bajarilmadi",
     },
     trophyCabinet: "Kuboklar javoni",
     competitionReviews: "Musobaqa sharhlari",
@@ -910,6 +911,14 @@ const uz: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "Angliya",
+      SCO: "Shotlandiya",
+      WAL: "Uels",
+      NIR: "Shimoliy Irlandiya",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Akademiyalar",
       since: "Boshidan beri {change}",
@@ -1406,7 +1415,6 @@ const uz: typeof en = {
       wonderkid: "Vunderkind",
       stopWatching: "Kuzatishni to'xtatish",
       watch: "Kuzatish",
-      boost: "Shu mavsumda terma jamoada {n} daqiqa",
     },
     callup: {
       picked: "Chaqirilganlar",
@@ -1551,6 +1559,13 @@ const uz: typeof en = {
       level: "({n}-daraja)",
       role: "Rol",
       form: "Shakl",
+      roles: {
+        star: "Yulduz",
+        starter: "Asosiy",
+        rotation: "Rotatsiya",
+        bench: "Zaxira o'rindig'i",
+        reserve: "Zaxira",
+      },
       sharpness: "O'yin shakli",
       morale: "Ruhiyat",
       fitness: "Jismoniy tayyorgarlik",
@@ -1688,7 +1703,6 @@ const uz: typeof en = {
       ratings: "Baholar",
       top: "Eng yaxshilar",
       momentum: "Tashabbus",
-      timeline: "Xronologiya",
       elsewhere: "Boshqa o'yinlar",
       elsewhereNote: "Bugungi boshqa o'yinlar — shu daqiqadagi holati.",
       injured: "{name} jarohat oldi — almashtiring",
@@ -1705,7 +1719,6 @@ const uz: typeof en = {
       og: "{who} (o'z darvozasiga)",
       penMissed: "{who} (penalti o'tkazib yuborildi)",
       secondYellow: "{who} (2-sariq)",
-      none: "Hozircha gol ham, kartochka ham yo'q.",
       penTag: "(pen.)",
       ogTag: "(o‘z darvozasiga)",
     },

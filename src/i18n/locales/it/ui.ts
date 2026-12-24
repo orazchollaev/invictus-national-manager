@@ -64,6 +64,7 @@ const it: typeof en = {
     ultimatum:
       "Porta la fiducia al 40% entro {n} partita ufficiale, o sarai sostituito. | Porta la fiducia al 40% entro {n} partite ufficiali, o sarai sostituito.",
     jobOffers: "Offerte di lavoro",
+    noOffers: "Nessuna offerta di lavoro al momento",
     profile: "Il mio profilo",
     numbers: {
       title: "In cifre",
@@ -91,9 +92,9 @@ const it: typeof en = {
     },
     key: "Chiave",
     status: {
-      open: "aperto",
-      met: "raggiunto",
-      failed: "fallito",
+      open: "Aperto",
+      met: "Raggiunto",
+      failed: "Fallito",
     },
     trophyCabinet: "Bacheca dei trofei",
     competitionReviews: "Bilanci delle competizioni",
@@ -261,7 +262,7 @@ const it: typeof en = {
     noJobHint: "Accetta un incarico per seguire l'Under 21 di una nazionale.",
     senior: "Nazionale maggiore",
     inSquad: "Rosa Under 21",
-    apps: "{caps} presenze · {goals} gol",
+    apps: "Presenze: {caps} · Gol: {goals}",
     callUp: "Convoca in nazionale maggiore",
     callUpHint:
       "C'è una convocazione in sospeso: usa il pulsante aggiungi per portarvi un giocatore dell'Under 21.",
@@ -902,10 +903,18 @@ const it: typeof en = {
         expired: "Contratto scaduto",
       },
       asPlayer: "Da giocatore",
-      playerLine: "{pos} · {caps} presenze · {goals} gol",
+      playerLine: "{pos} · Presenze: {caps} · Gol: {goals}",
     },
   },
   nation: {
+    names: {
+      ENG: "Inghilterra",
+      SCO: "Scozia",
+      WAL: "Galles",
+      NIR: "Irlanda del Nord",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Vivai",
       since: "{change} dall'inizio",
@@ -1400,7 +1409,6 @@ const it: typeof en = {
       wonderkid: "Predestinato",
       stopWatching: "Smetti di seguire",
       watch: "Segui",
-      boost: "{n} minuti in nazionale questa stagione",
     },
     callup: {
       picked: "Convocati",
@@ -1545,6 +1553,13 @@ const it: typeof en = {
       level: "(livello {n})",
       role: "Ruolo",
       form: "Forma",
+      roles: {
+        star: "Stella",
+        starter: "Titolare",
+        rotation: "Rotazione",
+        bench: "Panchina",
+        reserve: "Riserva",
+      },
       sharpness: "Brillantezza",
       morale: "Morale",
       fitness: "Condizione fisica",
@@ -1681,7 +1696,6 @@ const it: typeof en = {
       ratings: "Voti",
       top: "Migliore",
       momentum: "Inerzia",
-      timeline: "Cronaca",
       elsewhere: "Dagli altri campi",
       elsewhereNote: "Le altre partite di oggi, come stanno a questo minuto.",
       injured: "{name} è infortunato: fai un cambio",
@@ -1698,7 +1712,6 @@ const it: typeof en = {
       og: "{who} (autogol)",
       penMissed: "{who} (rigore sbagliato)",
       secondYellow: "{who} (2° giallo)",
-      none: "Ancora nessun gol o cartellino.",
       penTag: "(rig.)",
       ogTag: "(aut.)",
     },

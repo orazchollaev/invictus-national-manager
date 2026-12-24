@@ -54,6 +54,23 @@ export function detectLocale(): Locale {
   return DEFAULT_LOCALE
 }
 
+/**
+ * What `Intl` calls a language where that is not our folder's name. Hindi must be named
+ * (`in` is Indonesian to it), and every date is Gregorian with the digits the rest of the
+ * screen uses, so a date and the "2026–27" beside it speak of the same year.
+ */
+const INTL_TAGS: Record<Locale, string> = {
+  in: "hi",
+  fa: "fa-u-ca-gregory-nu-latn",
+  th: "th-u-ca-gregory",
+}
+
+/** The language being played, as `Intl` formatters want it. */
+export function intlTag(): string {
+  const locale = i18n.global.locale.value
+  return INTL_TAGS[locale] ?? locale
+}
+
 export const i18n = createI18n({
   legacy: false,
   locale: DEFAULT_LOCALE,
@@ -110,7 +127,7 @@ export async function setLocale(locale: Locale) {
   if (!modules[locale]) locale = DEFAULT_LOCALE
   i18n.global.locale.value = locale
   if (typeof document !== "undefined") {
-    document.documentElement.lang = locale
+    document.documentElement.lang = intlTag().split("-u-")[0]
     document.documentElement.dir = isRtl(locale) ? "rtl" : "ltr"
   }
 }

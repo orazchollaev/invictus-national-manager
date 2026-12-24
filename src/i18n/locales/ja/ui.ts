@@ -64,6 +64,7 @@ const ja: typeof en = {
     ultimatum:
       "公式戦{n}試合以内に信頼度を40%まで回復させなければ、解任されます。 | 公式戦{n}試合以内に信頼度を40%まで回復させなければ、解任されます。",
     jobOffers: "オファー",
+    noOffers: "現在オファーはありません",
     profile: "マイプロフィール",
     numbers: {
       title: "数字で見る",
@@ -894,6 +895,14 @@ const ja: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "イングランド",
+      SCO: "スコットランド",
+      WAL: "ウェールズ",
+      NIR: "北アイルランド",
+      BOE: "ボネール",
+      ZAN: "ザンジバル",
+    },
     academy: {
       title: "育成組織",
       since: "開始時から{change}",
@@ -1384,7 +1393,6 @@ const ja: typeof en = {
       wonderkid: "神童",
       stopWatching: "注目を外す",
       watch: "注目する",
-      boost: "今シーズンの代表出場{n}分",
     },
     callup: {
       picked: "招集済み",
@@ -1528,6 +1536,13 @@ const ja: typeof en = {
       level: "（レベル{n}）",
       role: "役割",
       form: "調子",
+      roles: {
+        star: "スター",
+        starter: "レギュラー",
+        rotation: "ローテーション",
+        bench: "ベンチ",
+        reserve: "リザーブ",
+      },
       sharpness: "試合勘",
       morale: "士気",
       fitness: "体力",
@@ -1662,7 +1677,6 @@ const ja: typeof en = {
       ratings: "評価",
       top: "ベスト",
       momentum: "流れ",
-      timeline: "タイムライン",
       elsewhere: "他会場",
       elsewhereNote: "今日の他の試合、この時点での状況です。",
       injured: "{name}が負傷 — 交代させてください",
@@ -1679,7 +1693,6 @@ const ja: typeof en = {
       og: "{who}（OG）",
       penMissed: "{who}（PK失敗）",
       secondYellow: "{who}（2枚目の警告）",
-      none: "まだゴールもカードもありません。",
       penTag: "(PK)",
       ogTag: "(OG)",
     },

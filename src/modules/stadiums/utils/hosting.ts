@@ -1,4 +1,5 @@
 import { i18n } from "@/i18n"
+import { formatNumber } from "@/i18n/numbers"
 import type { Confed } from "@/engine/types"
 import type { CompetitionInstance } from "@/engine/competition/types"
 import { hostLevelOf, type HostLevel } from "@/engine/world/stadiums"
@@ -11,7 +12,7 @@ export function levelName(level: HostLevel, confed: Confed): string {
   return t("stadiums.levelName.regional")
 }
 
-export const seats = (n: number) => n.toLocaleString("en")
+export const seats = (n: number) => formatNumber(n)
 
 /** "40,000" → "40k" for tight spots. */
 export const seatsShort = (n: number) =>

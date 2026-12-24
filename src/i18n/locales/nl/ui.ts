@@ -64,6 +64,7 @@ const nl: typeof en = {
     ultimatum:
       "Breng het vertrouwen binnen {n} officiële wedstrijd naar 40%, anders word je vervangen. | Breng het vertrouwen binnen {n} officiële wedstrijden naar 40%, anders word je vervangen.",
     jobOffers: "Aanbiedingen",
+    noOffers: "Op dit moment geen aanbiedingen",
     profile: "Mijn profiel",
     numbers: {
       title: "In cijfers",
@@ -91,9 +92,9 @@ const nl: typeof en = {
     },
     key: "Sleutel",
     status: {
-      open: "open",
-      met: "behaald",
-      failed: "mislukt",
+      open: "Open",
+      met: "Behaald",
+      failed: "Mislukt",
     },
     trophyCabinet: "Prijzenkast",
     competitionReviews: "Toernooiterugblikken",
@@ -258,7 +259,7 @@ const nl: typeof en = {
     noJobHint: "Neem een baan om het Jong-elftal van een land te volgen.",
     senior: "A-selectie",
     inSquad: "Selectie Jong",
-    apps: "{caps} duels · {goals} doelpunten",
+    apps: "Duels: {caps} · Doelpunten: {goals}",
     callUp: "Oproepen voor de A-selectie",
     callUpHint:
       "Er moet een selectie worden gekozen: haal met de knop toevoegen een speler van Jong erbij.",
@@ -907,10 +908,18 @@ const nl: typeof en = {
         expired: "Contract afgelopen",
       },
       asPlayer: "Als speler",
-      playerLine: "{pos} · {caps} interlands · {goals} doelpunten",
+      playerLine: "{pos} · Interlands: {caps} · Doelpunten: {goals}",
     },
   },
   nation: {
+    names: {
+      ENG: "Engeland",
+      SCO: "Schotland",
+      WAL: "Wales",
+      NIR: "Noord-Ierland",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Jeugdopleiding",
       since: "{change} sinds de start",
@@ -1405,7 +1414,6 @@ const nl: typeof en = {
       wonderkid: "Wonderkind",
       stopWatching: "Niet meer volgen",
       watch: "Volgen",
-      boost: "{n} interlandminuten dit seizoen",
     },
     callup: {
       picked: "Geselecteerd",
@@ -1550,6 +1558,13 @@ const nl: typeof en = {
       level: "(niveau {n})",
       role: "Rol",
       form: "Vorm",
+      roles: {
+        star: "Ster",
+        starter: "Basisspeler",
+        rotation: "Rotatie",
+        bench: "Bank",
+        reserve: "Reserve",
+      },
       sharpness: "Wedstrijdscherpte",
       morale: "Moraal",
       fitness: "Fitheid",
@@ -1686,7 +1701,6 @@ const nl: typeof en = {
       ratings: "Cijfers",
       top: "Beste",
       momentum: "Momentum",
-      timeline: "Tijdlijn",
       elsewhere: "Op andere velden",
       elsewhereNote: "De andere wedstrijden van vandaag, zoals ze er op deze minuut voor staan.",
       injured: "{name} is geblesseerd — voer een wissel door",
@@ -1703,7 +1717,6 @@ const nl: typeof en = {
       og: "{who} (e.d.)",
       penMissed: "{who} (strafschop gemist)",
       secondYellow: "{who} (2e geel)",
-      none: "Nog geen doelpunten of kaarten.",
       penTag: "(pen.)",
       ogTag: "(e.d.)",
     },

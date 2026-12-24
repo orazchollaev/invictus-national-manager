@@ -64,6 +64,7 @@ const ru: typeof en = {
     ultimatum:
       "Поднимите доверие до 40% за {n} официальный матч, иначе вас заменят. | Поднимите доверие до 40% за {n} офиц. матчей, иначе вас заменят.",
     jobOffers: "Предложения работы",
+    noOffers: "Сейчас нет предложений работы",
     profile: "Мой профиль",
     numbers: {
       title: "В цифрах",
@@ -91,9 +92,9 @@ const ru: typeof en = {
     },
     key: "Ключевая",
     status: {
-      open: "в процессе",
-      met: "выполнена",
-      failed: "провалена",
+      open: "В процессе",
+      met: "Выполнена",
+      failed: "Провалена",
     },
     trophyCabinet: "Зал трофеев",
     competitionReviews: "Итоги турниров",
@@ -904,6 +905,14 @@ const ru: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "Англия",
+      SCO: "Шотландия",
+      WAL: "Уэльс",
+      NIR: "Северная Ирландия",
+      BOE: "Бонэйр",
+      ZAN: "Занзибар",
+    },
     academy: {
       title: "Академии",
       since: "{change} с начала игры",
@@ -1401,7 +1410,6 @@ const ru: typeof en = {
       wonderkid: "Вундеркинд",
       stopWatching: "Не следить",
       watch: "Следить",
-      boost: "Минут за сборную в этом сезоне: {n}",
     },
     callup: {
       picked: "Вызваны",
@@ -1545,6 +1553,13 @@ const ru: typeof en = {
       level: "(уровень {n})",
       role: "Роль",
       form: "Форма",
+      roles: {
+        star: "Звезда",
+        starter: "Основа",
+        rotation: "Ротация",
+        bench: "Скамейка",
+        reserve: "Резерв",
+      },
       sharpness: "Игровая форма",
       morale: "Моральный дух",
       fitness: "Физическая готовность",
@@ -1681,7 +1696,6 @@ const ru: typeof en = {
       ratings: "Оценки",
       top: "Лучшие",
       momentum: "Инициатива",
-      timeline: "Хронология",
       elsewhere: "Другие матчи",
       elsewhereNote: "Другие матчи дня — счёт на эту минуту.",
       injured: "{name} травмирован — сделайте замену",
@@ -1698,7 +1712,6 @@ const ru: typeof en = {
       og: "{who} (автогол)",
       penMissed: "{who} (пенальти не реализован)",
       secondYellow: "{who} (вторая жёлтая)",
-      none: "Голов и карточек пока нет.",
       penTag: "(пен.)",
       ogTag: "(автогол)",
     },

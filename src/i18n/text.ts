@@ -3,7 +3,7 @@ import { placeholderText, isPlaceholder } from "@/engine/competition/placeholder
 import { compText, type Msg, type MsgParam, type Text } from "@/engine/text"
 import { formatDate } from "./dates"
 import { nationDef } from "@/modules/world/services/statics"
-import { i18n } from "./index"
+import { i18n, intlTag } from "./index"
 
 const slug = (s: string) =>
   s
@@ -40,7 +40,11 @@ export function nationName(id: string | null | undefined): string {
   if (!def) return id
   const base = BASE.get(id)
   if (def.name !== base?.name || def.flag !== base.flag) return def.name
-  const locale = i18n.global.locale.value
+  const { t, te } = i18n.global
+  // The British nations and a few territories have no region code of their own.
+  const key: string = `nation.names.${id}`
+  if (te(key)) return t(key)
+  const locale = intlTag()
   if (locale === "en" || !/^[a-z]{2}$/.test(def.flag)) return def.name
   let names = displayNames.get(locale)
   if (!names)
@@ -71,7 +75,7 @@ export function resolveText(text: Text | null | undefined): string {
   else if (m.k === "@nation") out = nationName(String(p.id))
   else if (m.k === "@num") {
     const digits = Number(p.digits ?? 0)
-    out = new Intl.NumberFormat(i18n.global.locale.value, {
+    out = new Intl.NumberFormat(intlTag(), {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
       signDisplay: p.signed ? "always" : "auto",

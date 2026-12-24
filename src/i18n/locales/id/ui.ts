@@ -64,6 +64,7 @@ const id: typeof en = {
     ultimatum:
       "Naikkan kepercayaan hingga 40% dalam {n} laga kompetitif, atau Anda akan digantikan.",
     jobOffers: "Tawaran kerja",
+    noOffers: "Belum ada tawaran kerja saat ini",
     profile: "Profil saya",
     numbers: {
       title: "Dalam angka",
@@ -91,9 +92,9 @@ const id: typeof en = {
     },
     key: "Kunci",
     status: {
-      open: "terbuka",
-      met: "tercapai",
-      failed: "gagal",
+      open: "Terbuka",
+      met: "Tercapai",
+      failed: "Gagal",
     },
     trophyCabinet: "Lemari trofi",
     competitionReviews: "Ulasan kompetisi",
@@ -904,6 +905,14 @@ const id: typeof en = {
     },
   },
   nation: {
+    names: {
+      ENG: "Inggris",
+      SCO: "Skotlandia",
+      WAL: "Wales",
+      NIR: "Irlandia Utara",
+      BOE: "Bonaire",
+      ZAN: "Zanzibar",
+    },
     academy: {
       title: "Akademi",
       since: "{change} sejak awal",
@@ -1404,7 +1413,6 @@ const id: typeof en = {
       wonderkid: "Wonderkid",
       stopWatching: "Berhenti memantau",
       watch: "Pantau",
-      boost: "{n} menit internasional musim ini",
     },
     callup: {
       picked: "Terpilih",
@@ -1548,6 +1556,13 @@ const id: typeof en = {
       level: "(level {n})",
       role: "Peran",
       form: "Performa",
+      roles: {
+        star: "Bintang",
+        starter: "Starter",
+        rotation: "Rotasi",
+        bench: "Cadangan",
+        reserve: "Tim cadangan",
+      },
       sharpness: "Ketajaman",
       morale: "Moral",
       fitness: "Kebugaran",
@@ -1683,7 +1698,6 @@ const id: typeof en = {
       ratings: "Rating pemain",
       top: "Terbaik",
       momentum: "Momentum",
-      timeline: "Linimasa",
       elsewhere: "Laga lain",
       elsewhereNote: "Laga lain hari ini, dengan skor pada menit ini.",
       injured: "{name} cedera — lakukan pergantian",
@@ -1700,7 +1714,6 @@ const id: typeof en = {
       og: "{who} (gol bunuh diri)",
       penMissed: "{who} (penalti gagal)",
       secondYellow: "{who} (kuning ke-2)",
-      none: "Belum ada gol atau kartu.",
       penTag: "(p)",
       ogTag: "(bd)",
     },

@@ -1,3 +1,4 @@
+import { formatNumber } from "@/i18n/numbers"
 import { band } from "@/engine/clubs/profile"
 import { mood } from "@/engine/clubs/ties"
 
@@ -30,5 +31,5 @@ export function academyEffect(academy: number): number {
 }
 
 export function seats(n: number): string {
-  return n.toLocaleString("en")
+  return formatNumber(n)
 }
