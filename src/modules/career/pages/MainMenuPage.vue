@@ -156,8 +156,6 @@ async function resume() {
   margin: var(--sp-1) 0 0;
   color: var(--text-muted);
   font-size: var(--fs-base);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 
 /* One grid: every button is the same height; the wide ones span both columns. */

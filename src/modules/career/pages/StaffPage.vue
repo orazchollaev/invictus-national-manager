@@ -79,7 +79,11 @@ async function release(role: StaffRole) {
     </AppCard>
 
     <section v-for="post in posts" :key="post.role" class="post">
-      <AppSectionHeader :title="t(`staff.role.${post.role}.name`)" />
+      <AppSectionHeader :title="t(`staff.role.${post.role}.name`)">
+        <template v-if="!post.member" #actions>
+          <span class="vacant">{{ t("staff.vacant") }}</span>
+        </template>
+      </AppSectionHeader>
       <AppCard padding="md" class="post-card">
         <p class="effect">{{ t(`staff.role.${post.role}.effect`) }}</p>
 
@@ -93,7 +97,6 @@ async function release(role: StaffRole) {
             {{ t("staff.release") }}
           </AppButton>
         </div>
-        <p v-else class="vacant">{{ t("staff.vacant") }}</p>
 
         <span class="candidates-title">{{ t("staff.candidates") }}</span>
         <div
@@ -125,7 +128,7 @@ async function release(role: StaffRole) {
 </template>
 
 <style scoped>
-.budget {
+.budget :deep(.card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -165,7 +168,7 @@ async function release(role: StaffRole) {
   color: var(--text-muted);
 }
 
-.post-card {
+.post-card :deep(.card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -209,8 +212,6 @@ async function release(role: StaffRole) {
   margin-top: var(--sp-2);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

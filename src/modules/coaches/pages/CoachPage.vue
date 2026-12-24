@@ -75,15 +75,22 @@ const subtitle = computed(() => {
       <template #face>
         <PersonFace :coach="coach.coach" :manager="coach.manager" :size="72" />
       </template>
-      <NationFlag :id="coach.nationality" :size="22" name link />
-      <NationFlag v-if="coach.nationId" :id="coach.nationId" :size="18" name link />
-      <span v-else-if="coach.retired" class="muted">
-        {{ t("coaches.profile.retiredOn", { date: formatDate(coach.retired) }) }}
-      </span>
-      <span v-else class="muted">{{ t("coaches.profile.outOfWork") }}</span>
-      <span v-if="coach.born" class="muted">
-        {{ t("coaches.profile.born") }} · {{ formatDate(coach.born) }}
-      </span>
+      <dl class="who">
+        <dt>{{ t("coaches.profile.job") }}</dt>
+        <dd>
+          <NationFlag v-if="coach.nationId" :id="coach.nationId" :size="18" name link />
+          <template v-else-if="coach.retired">
+            {{ t("coaches.profile.retiredOn", { date: formatDate(coach.retired) }) }}
+          </template>
+          <template v-else>{{ t("coaches.profile.outOfWork") }}</template>
+        </dd>
+        <dt>{{ t("coaches.profile.nationality") }}</dt>
+        <dd><NationFlag :id="coach.nationality" :size="18" name link /></dd>
+        <template v-if="coach.born">
+          <dt>{{ t("coaches.profile.born") }}</dt>
+          <dd>{{ formatDate(coach.born) }}</dd>
+        </template>
+      </dl>
     </ProfileHero>
 
     <StatTiles
@@ -142,6 +149,24 @@ const subtitle = computed(() => {
 </template>
 
 <style scoped>
+.who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+}
+
+.who dt {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.who dd {
+  margin: 0;
+  font-weight: 600;
+}
+
 .note {
   margin: 0;
   font-size: var(--fs-sm);

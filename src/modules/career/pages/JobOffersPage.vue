@@ -48,11 +48,7 @@ async function accept(nationId: string) {
         </AppButton>
       </div>
     </section>
-    <AppEmptyState
-      v-if="!career?.offers.length"
-      :icon="Briefcase"
-      :title="t('core.home.offers', { n: 0 })"
-    />
+    <AppEmptyState v-if="!career?.offers.length" :icon="Briefcase" :title="t('career.noOffers')" />
   </PageShell>
 </template>
 

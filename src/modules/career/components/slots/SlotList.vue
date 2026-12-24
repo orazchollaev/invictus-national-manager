@@ -123,7 +123,7 @@ async function importSave(n: number) {
           <span class="slot-text">
             <span class="slot-title">{{ meta.managerName }}</span>
             <span class="slot-sub">
-              {{ nationLabel(meta) }} ·{{ formatDate(meta.date) }}
+              {{ nationLabel(meta) }} · {{ formatDate(meta.date) }}
               <template v-if="meta.modName">· {{ meta.modName }}</template>
             </span>
           </span>

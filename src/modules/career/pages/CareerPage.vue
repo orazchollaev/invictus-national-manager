@@ -4,14 +4,13 @@ import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { Briefcase, ChevronRight, Landmark, Trophy, UserRound } from "@lucide/vue"
 import { AppButton, AppCard, AppSectionHeader } from "@/components/ui"
-import { PageShell, StatPill } from "@/modules/core/components"
+import { PageShell, StatPill, StatTiles } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { PersonFace } from "@/modules/core/components/face"
 import { nationName } from "@/i18n/text"
 import { useWorldStore } from "@/modules/world/store"
 import { formatDate } from "@/i18n/dates"
 import { showConfirm } from "@/composables/useDialog"
-import { ObjectiveList } from "@/modules/career/components/objectives"
 import { verdictKey, verdictTone } from "@/modules/career/utils/verdict"
 
 const { t } = useI18n()
@@ -20,7 +19,6 @@ const world = useWorldStore()
 // A fresh copy each tick: the raw career object keeps its identity, so without it the
 // page would not notice a declined offer.
 const career = world.derive((w) => ({ ...w.state.career }), null)
-const objectives = computed(() => [...(career.value?.objectives ?? [])].reverse())
 const history = computed(() => [...(career.value?.history ?? [])].reverse())
 const trophies = computed(() =>
   [...(career.value?.history ?? [])]
@@ -31,8 +29,8 @@ const milestones = computed(() => career.value?.milestones ?? [])
 const reviews = computed(() => [...(career.value?.reviews ?? [])].reverse())
 
 // Years of play pile these lists up, so each shows the latest few until asked for all.
-const LIMITS = { objectives: 4, trophies: 6, reviews: 3, record: 3 } as const
-const expanded = reactive({ objectives: false, trophies: false, reviews: false, record: false })
+const LIMITS = { trophies: 6, reviews: 3, record: 3 } as const
+const expanded = reactive({ trophies: false, reviews: false, record: false })
 function latest<T>(key: keyof typeof LIMITS, list: T[]): T[] {
   return expanded[key] ? list : list.slice(0, LIMITS[key])
 }
@@ -79,49 +77,25 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
       </div>
     </section>
 
-    <div v-if="career" class="stats">
-      <div class="stat">
-        <span class="stat-label">{{ t("career.confidence") }}</span>
-        <strong class="stat-value">{{ career.nationId ? `${career.confidence}%` : "—" }}</strong>
-      </div>
-      <div class="stat">
-        <span class="stat-label">{{ t("career.support") }}</span>
-        <strong class="stat-value">
-          {{ career.nationId ? `${Math.round(career.support ?? 55)}%` : "—" }}
-        </strong>
-      </div>
-      <div class="stat">
-        <span class="stat-label">{{ t("career.reputation") }}</span>
-        <strong class="stat-value">{{ Math.round(career.reputation) }}</strong>
-      </div>
-      <div class="stat">
-        <span class="stat-label">{{ t("career.contractUntil") }}</span>
-        <strong class="stat-value stat-value--date">
-          {{ career.nationId && career.contractUntil ? formatDate(career.contractUntil) : "—" }}
-        </strong>
-      </div>
+    <div v-if="career?.ultimatum" class="warning">
+      <strong>{{ t("career.finalWarning") }}</strong>
+      {{ t("career.ultimatum", { n: career.ultimatum.matches }, career.ultimatum.matches) }}
     </div>
 
-    <AppCard v-if="career" padding="md">
-      <AppSectionHeader :title="t('career.numbers.title')" />
-      <dl class="numbers">
-        <dt>{{ t("career.numbers.unbeaten") }}</dt>
-        <dd>
-          {{ t("career.numbers.matches", { n: career.unbeaten ?? 0 }, career.unbeaten ?? 0) }}
-        </dd>
-        <dt>{{ t("career.numbers.goals") }}</dt>
-        <dd>{{ career.tally?.gf ?? 0 }} – {{ career.tally?.ga ?? 0 }}</dd>
-        <dt>{{ t("career.numbers.clean") }}</dt>
-        <dd>{{ career.tally?.clean ?? 0 }}</dd>
-        <dt>{{ t("career.numbers.debuts") }}</dt>
-        <dd>
-          {{ career.debuts ?? 0 }}
-          <span class="muted">
-            {{ t("career.numbers.youth", { n: career.youthDebuts ?? 0 }) }}
-          </span>
-        </dd>
-      </dl>
-    </AppCard>
+    <StatTiles
+      v-if="career"
+      :items="[
+        {
+          label: t('career.confidence'),
+          value: career.nationId ? `${career.confidence}%` : '—',
+        },
+        {
+          label: t('career.support'),
+          value: career.nationId ? `${Math.round(career.support ?? 55)}%` : '—',
+        },
+        { label: t('career.reputation'), value: Math.round(career.reputation) },
+      ]"
+    />
 
     <AppCard v-if="career" padding="none" class="menu">
       <RouterLink to="/coach/me" class="item">
@@ -148,21 +122,30 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
       </RouterLink>
     </AppCard>
 
-    <div v-if="career?.ultimatum" class="warning">
-      <strong>{{ t("career.finalWarning") }}</strong>
-      {{ t("career.ultimatum", { n: career.ultimatum.matches }, career.ultimatum.matches) }}
-    </div>
-
-    <AppSectionHeader id="objectives" :title="t('career.objectives')" />
-    <ObjectiveList :objectives="latest('objectives', objectives)" />
-    <AppButton
-      v-if="more('objectives', objectives.length)"
-      variant="text"
-      block
-      @click="expanded.objectives = true"
-    >
-      {{ t("core.home.all") }} ({{ objectives.length }})
-    </AppButton>
+    <AppCard v-if="career" padding="md">
+      <AppSectionHeader :title="t('career.numbers.title')" />
+      <dl class="fact-list">
+        <template v-if="career.nationId && career.contractUntil">
+          <dt>{{ t("career.contractUntil") }}</dt>
+          <dd>{{ formatDate(career.contractUntil) }}</dd>
+        </template>
+        <dt>{{ t("career.numbers.unbeaten") }}</dt>
+        <dd>
+          {{ t("career.numbers.matches", { n: career.unbeaten ?? 0 }, career.unbeaten ?? 0) }}
+        </dd>
+        <dt>{{ t("career.numbers.goals") }}</dt>
+        <dd>{{ career.tally?.gf ?? 0 }} – {{ career.tally?.ga ?? 0 }}</dd>
+        <dt>{{ t("career.numbers.clean") }}</dt>
+        <dd>{{ career.tally?.clean ?? 0 }}</dd>
+        <dt>{{ t("career.numbers.debuts") }}</dt>
+        <dd>
+          {{ career.debuts ?? 0 }}
+          <span class="muted">
+            {{ t("career.numbers.youth", { n: career.youthDebuts ?? 0 }) }}
+          </span>
+        </dd>
+      </dl>
+    </AppCard>
 
     <template v-if="trophies.length">
       <AppSectionHeader :title="t('career.trophyCabinet')" />
@@ -262,59 +245,6 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
   line-height: 1.2;
 }
 
-.numbers {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--sp-2) var(--sp-4);
-  margin: 0;
-}
-
-.numbers dt {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.numbers dd {
-  margin: 0;
-  font-weight: 600;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-2);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
-.stat-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.stat-value {
-  font-size: var(--fs-xl);
-  font-weight: 800;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-value--date {
-  font-size: var(--fs-md);
-  line-height: 1.8;
-}
-
 .menu {
   overflow: hidden;
 }
@@ -409,6 +339,10 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
 .row :deep(.nation) {
   flex: 1;
   font-weight: 600;
+}
+
+.row.link :deep(.nation) {
+  flex: none;
 }
 
 .row-text {

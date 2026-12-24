@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppPagination, AppSectionHeader, AppSubTabBar } from "@/components/ui"
+import { AppButton, AppCard, AppPagination, AppSectionHeader, AppSubTabBar } from "@/components/ui"
 import { PageShell } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { CoachRow } from "@/modules/coaches/components/list"
@@ -9,11 +9,13 @@ import { useWorldStore } from "@/modules/world/store"
 import { formatDate } from "@/i18n/dates"
 
 const PAGE_SIZE = 30
+const SHOWN_VACANCIES = 4
 
 const { t } = useI18n()
 const world = useWorldStore()
 const tab = ref<"employed" | "free" | "retired">("employed")
 const page = ref(1)
+const allVacancies = ref(false)
 watch(tab, () => (page.value = 1))
 
 const coaches = world.derive((w) => Object.values(w.state.coaches ?? {}).map((c) => ({ ...c })), [])
@@ -59,7 +61,7 @@ const shown = computed(() => list.value.slice((page.value - 1) * PAGE_SIZE, page
     <AppCard v-if="tab === 'employed'" padding="md">
       <AppSectionHeader :title="t('coaches.vacancies')" />
       <ul v-if="vacancies.length" class="vacancies">
-        <li v-for="v in vacancies" :key="v.id">
+        <li v-for="v in allVacancies ? vacancies : vacancies.slice(0, SHOWN_VACANCIES)" :key="v.id">
           <NationFlag :id="v.id" :size="18" name link />
           <span v-if="v.since" class="muted">
             {{ t("coaches.vacantSince", { date: formatDate(v.since) }) }}
@@ -67,6 +69,14 @@ const shown = computed(() => list.value.slice((page.value - 1) * PAGE_SIZE, page
         </li>
       </ul>
       <p v-else class="muted">{{ t("coaches.noVacancies") }}</p>
+      <AppButton
+        v-if="!allVacancies && vacancies.length > SHOWN_VACANCIES"
+        variant="text"
+        block
+        @click="allVacancies = true"
+      >
+        {{ t("core.home.all") }} ({{ vacancies.length }})
+      </AppButton>
     </AppCard>
 
     <AppCard padding="none" class="list">
