@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.5.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.4.0...v0.5.0) (2026-12-24)
+
+### 🚀 New Features
+
+* **career:** add training camp and manager legacy ([65c1bcc](https://github.com/orazchollaev/invictus-national-manager/commit/65c1bccab7b15b8c2206cea9d349e9f5255eb7c6))
+* **career:** list suspended nations in a new game and let the player lift the suspension ([6aa6d3e](https://github.com/orazchollaev/invictus-national-manager/commit/6aa6d3e6101a7841beb1bcf0a52c93c3127760d2))
+
+### 🐛 Bug Fixes
+
+* **faces:** stop the hidden face stage pushing popups off screen in right-to-left languages ([10d8836](https://github.com/orazchollaev/invictus-national-manager/commit/10d8836cb096c8d12eed34e40d2989c2f6580517))
+* **i18n:** correct dates, numbers and nation names in every language ([031d02b](https://github.com/orazchollaev/invictus-national-manager/commit/031d02bde8b86360bc4f3567f9a6d6cc52f5f86f))
+* **nations:** keep flags from overlapping the text beside them ([a1e0b79](https://github.com/orazchollaev/invictus-national-manager/commit/a1e0b79d748fceaff2d6181336f3eb5b91a60680))
+
+### ♻️ Refactoring
+
+* **career:** simplify career, staff and coach pages ([245a304](https://github.com/orazchollaev/invictus-national-manager/commit/245a3049aa91722ccda4fe1a520b784f3f6906de))
+* **clubs:** simplify club and stadium pages ([2608112](https://github.com/orazchollaev/invictus-national-manager/commit/26081120fae4305ab68e5b5f9abede933d975090))
+* **competitions:** simplify tables, fixtures and rankings ([73cb2ac](https://github.com/orazchollaev/invictus-national-manager/commit/73cb2acf85cd72098edb715171e5ceebd95e7453))
+* **home:** simplify the home page and popups ([97e794d](https://github.com/orazchollaev/invictus-national-manager/commit/97e794d472a2efa89f60005840eb228eb1305a41))
+* **match:** simplify the live match and drop the timeline ([2063bdc](https://github.com/orazchollaev/invictus-national-manager/commit/2063bdc84fe217cea8e39d4a46bdaabcf38647cf))
+* **nations:** simplify nation pages ([a129478](https://github.com/orazchollaev/invictus-national-manager/commit/a129478a74e5e0f98f27f01939090b2bf4596e3c))
+* **settings:** simplify settings and inbox ([eb6d87a](https://github.com/orazchollaev/invictus-national-manager/commit/eb6d87a5222f6c3fb270b815036ea03853a1d9e4))
+* **squad:** simplify squad, call-up, tactics and player pages ([a272a70](https://github.com/orazchollaev/invictus-national-manager/commit/a272a70066fab962a71353eb63aca331a29c0514))
+* **ui:** simplify shared components and styles ([0eb8c02](https://github.com/orazchollaev/invictus-national-manager/commit/0eb8c0253700766a2c3baa2d9757e872296a12f6))
+
+### 🔧 Maintenance
+
+* bump gradle ([caf9c55](https://github.com/orazchollaev/invictus-national-manager/commit/caf9c55db4c0e67a19c094cb15a2f6ebda3e184b))
+* **deps:** update dependencies ([e29f5ca](https://github.com/orazchollaev/invictus-national-manager/commit/e29f5ca8d2a462e51aa9d1a4d6a85fb628f24a21))
+
 ## [0.4.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.3.2...v0.4.0) (2026-11-23)
 
 ### 🚀 New Features
