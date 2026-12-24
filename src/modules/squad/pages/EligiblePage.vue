@@ -100,6 +100,10 @@ async function makeCase(p: Player) {
   border-bottom: none;
 }
 
+.row :deep(.prow) {
+  border-bottom: none;
+}
+
 .from {
   display: inline-flex;
   align-items: center;

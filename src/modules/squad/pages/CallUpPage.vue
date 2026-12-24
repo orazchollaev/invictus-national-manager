@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed, reactive, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRoute, useRouter } from "vue-router"
@@ -246,7 +247,7 @@ function metric(p: Player): string | null {
     case "potential":
       return String(Math.round(p.pa))
     case "form":
-      return p.form > 0 ? `+${p.form}` : String(p.form)
+      return formatSigned(p.form)
     case "sharp":
       return String(Math.round(p.sharp))
     case "age":
@@ -258,9 +259,9 @@ function metric(p: Player): string | null {
   }
 }
 
+/** The lines themselves are picked on the depth cells above the list. */
 const groupOptions = computed(() => [
   { value: "ALL", label: t("common.all") },
-  ...GROUPS.map((g) => ({ value: g, label: t(`squad.pos.${g}`) })),
   { value: "PICKED", label: `${t("squad.callup.picked")} ${selected.value.size}` },
 ])
 
@@ -517,7 +518,7 @@ async function confirm() {
             v-for="k in FILTERS"
             :key="k"
             :label="t(`squad.callup.filter.${k}`)"
-            layout="row"
+            layout="split"
             class="filter-row"
           >
             <AppToggle v-model="filters[k]" :aria-label="t(`squad.callup.filter.${k}`)" />
@@ -526,15 +527,11 @@ async function confirm() {
       </AppSortFilterMenu>
     </div>
 
-    <!-- Six segments outgrow a 360px screen in some languages: the bar scrolls sideways. -->
-    <div class="groups">
-      <AppSubTabBar
-        :model-value="group"
-        :options="groupOptions"
-        size="xs"
-        @update:model-value="(v) => (group = v as Group)"
-      />
-    </div>
+    <AppSubTabBar
+      :model-value="group"
+      :options="groupOptions"
+      @update:model-value="(v) => (group = v as Group)"
+    />
 
     <p v-if="comparing" class="compare-hint">{{ t("squad.callup.compareHint") }}</p>
 
@@ -549,7 +546,7 @@ async function confirm() {
       </AppButton>
     </AppEmptyState>
 
-    <div v-else class="list">
+    <div v-else class="group-list">
       <button
         v-for="p in shown"
         :key="p.id"
@@ -580,9 +577,7 @@ async function confirm() {
               >
                 {{ t("squad.callup.badge.new") }}
               </AppChip>
-              <AppChip v-if="!p.caps" variant="neutral" size="xs">
-                {{ t("squad.callup.badge.debut") }}
-              </AppChip>
+              <span v-if="!p.caps" class="debut">{{ t("squad.callup.badge.debut") }}</span>
               <AppChip v-if="standouts.has(p.id)" variant="gold" size="xs">
                 {{ t("squad.callup.badge.standout") }}
               </AppChip>
@@ -833,15 +828,6 @@ async function confirm() {
   color: var(--text-muted);
 }
 
-.groups {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.groups::-webkit-scrollbar {
-  display: none;
-}
-
 .toolbar {
   display: flex;
   align-items: center;
@@ -871,12 +857,6 @@ async function confirm() {
   color: var(--accent);
 }
 
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .pick {
   display: block;
   width: 100%;
@@ -884,6 +864,7 @@ async function confirm() {
   border: none;
   background: none;
   color: inherit;
+  font-weight: 400;
   text-align: start;
 }
 
@@ -904,6 +885,11 @@ async function confirm() {
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 2px;
+}
+
+.debut {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
 .reason {

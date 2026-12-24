@@ -198,17 +198,17 @@ onBeforeUnmount(() => chart?.destroy())
 
     <AppCard padding="md">
       <AppSectionHeader :title="t('squad.player.clubCondition')" />
-      <dl class="facts">
+      <dl class="fact-list">
         <dt>{{ t("squad.player.club") }}</dt>
         <dd>
           <RouterLink v-if="club" :to="`/club/${club.id}`" class="club-link">
             {{ club.name }}
           </RouterLink>
           <template v-else>—</template>
-          <span class="muted">{{ t("squad.player.level", { n: club?.tier ?? "?" }) }}</span>
+          <span class="muted level">{{ t("squad.player.level", { n: club?.tier ?? "?" }) }}</span>
         </dd>
         <dt>{{ t("squad.player.role") }}</dt>
-        <dd class="cap">{{ p.role }}</dd>
+        <dd>{{ t(`squad.player.roles.${p.role}`) }}</dd>
         <dt>{{ t("squad.player.form") }}</dt>
         <dd>{{ formLabel(p.form) }}</dd>
         <dt>{{ t("squad.player.sharpness") }}</dt>
@@ -253,7 +253,7 @@ onBeforeUnmount(() => chart?.destroy())
 
     <AppCard padding="md">
       <AppSectionHeader :title="t('squad.player.character')" />
-      <dl class="facts">
+      <dl class="fact-list">
         <template v-for="[label, v] in traits" :key="label">
           <dt>{{ label }}</dt>
           <dd>{{ describeTrait(v) }}</dd>
@@ -340,27 +340,6 @@ onBeforeUnmount(() => chart?.destroy())
   color: var(--text-muted);
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--sp-2) var(--sp-4);
-  margin: 0;
-}
-
-.facts dt {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.facts dd {
-  margin: 0;
-  font-weight: 600;
-}
-
-.cap {
-  text-transform: capitalize;
-}
-
 .bad {
   color: var(--danger);
 }
@@ -368,6 +347,10 @@ onBeforeUnmount(() => chart?.destroy())
 .muted {
   color: var(--text-muted);
   font-weight: 400;
+}
+
+.level {
+  margin-inline-start: var(--sp-1);
 }
 
 .club-link {

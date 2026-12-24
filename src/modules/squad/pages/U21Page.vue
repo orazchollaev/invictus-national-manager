@@ -12,7 +12,7 @@ import { u21Eligible } from "@/engine/world/u21"
 import { surname } from "@/engine/players/ability"
 import type { U21Match } from "@/engine/world/types"
 import type { Player } from "@/engine/types"
-import { formatDate } from "@/i18n/dates"
+import { formatShort } from "@/i18n/dates"
 import { u21Ratings, u21Record } from "@/modules/squad/utils/u21"
 
 const { t } = useI18n()
@@ -143,7 +143,7 @@ function callUp(p: Player) {
           <AppSectionHeader :title="t('u21.upcoming')" />
           <ul class="matches">
             <li v-for="m in data.upcoming" :key="m.id" class="match">
-              <span class="date">{{ formatDate(m.date) }}</span>
+              <span class="date">{{ formatShort(m.date) }}</span>
               <NationFlag :id="m.opp" :size="20" />
               <span class="opp">{{ $nation(m.opp) }}</span>
               <span class="where">{{ m.home ? t("u21.home") : t("u21.away") }}</span>
@@ -161,7 +161,7 @@ function callUp(p: Player) {
                 :aria-expanded="open === m.id"
                 @click="open = open === m.id ? null : m.id"
               >
-                <span class="date">{{ formatDate(m.date) }}</span>
+                <span class="date">{{ formatShort(m.date) }}</span>
                 <NationFlag :id="m.opp" :size="20" />
                 <span class="opp">{{ $nation(m.opp) }}</span>
                 <span class="where">{{ m.home ? t("u21.home") : t("u21.away") }}</span>
@@ -198,7 +198,7 @@ function callUp(p: Player) {
 
       <template v-else>
         <AppEmptyState v-if="!data.players.length" :icon="Shirt" :title="t('u21.noPlayers')" />
-        <div v-else class="list">
+        <div v-else class="group-list">
           <div v-for="r in data.players" :key="r.player.id" class="item">
             <PlayerRow :player="r.player">
               <template #extra>
@@ -274,6 +274,7 @@ function callUp(p: Player) {
   padding: var(--sp-1) 0;
   border: none;
   border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
   background: none;
   color: var(--text);
   font: inherit;
@@ -285,7 +286,7 @@ function callUp(p: Player) {
 }
 
 .date {
-  width: 72px;
+  width: 48px;
   flex-shrink: 0;
   font-size: var(--fs-xs);
   color: var(--text-muted);
@@ -355,18 +356,14 @@ function callUp(p: Player) {
   color: var(--text-muted);
 }
 
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .item {
   display: flex;
   align-items: center;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .item :deep(.prow) {
+  border-bottom: none;
   flex: 1;
   min-width: 0;
 }
@@ -405,7 +402,7 @@ function callUp(p: Player) {
   height: 52px;
   flex-shrink: 0;
   border: none;
-  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;

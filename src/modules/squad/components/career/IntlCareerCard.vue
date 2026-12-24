@@ -24,7 +24,7 @@ const honours = world.derive((w) => honoursOf(props.player.id, w.state.competiti
 <template>
   <AppCard padding="md">
     <AppSectionHeader :title="t('squad.player.intl.title')" />
-    <dl class="facts">
+    <dl class="fact-list">
       <dt>{{ t("squad.player.intl.caps") }}</dt>
       <dd>{{ player.caps }}</dd>
       <dt>{{ t("squad.player.intl.goals") }}</dt>
@@ -61,23 +61,6 @@ const honours = world.derive((w) => honoursOf(props.player.id, w.state.competiti
 </template>
 
 <style scoped>
-.facts {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--sp-2) var(--sp-4);
-  margin: 0;
-}
-
-.facts dt {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.facts dd {
-  margin: 0;
-  font-weight: 600;
-}
-
 .sub {
   margin: var(--sp-4) 0 var(--sp-2);
   font-size: var(--fs-sm);

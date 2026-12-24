@@ -380,7 +380,7 @@ async function save() {
     <p v-if="settings.assistantPicks" class="assistant-note">
       {{ t("squad.tactics.assistantNote") }}
     </p>
-    <p v-else-if="setup" class="assistant-note">
+    <p v-else-if="!formationChosen" class="assistant-note">
       {{ t("squad.tactics.setupNote") }}
     </p>
     <template #actions>
@@ -408,8 +408,7 @@ async function save() {
         />
       </section>
 
-      <p v-if="!formationChosen" class="assistant-note">{{ t("squad.tactics.chooseFormation") }}</p>
-      <template v-else>
+      <template v-if="formationChosen">
         <PitchView
           :formation="team.tactics.formation"
           :slots="slots"
@@ -559,7 +558,7 @@ async function save() {
           <AppField
             :label="t('squad.tactics.counter')"
             :hint="t('squad.orders.counterHint')"
-            layout="row"
+            layout="split"
           >
             <AppToggle v-model="counter" :aria-label="t('squad.tactics.counter')" />
           </AppField>
@@ -654,7 +653,9 @@ async function save() {
     </template>
 
     <StickyCta above-nav>
-      <AppButton variant="filled" block @click="save">{{ t("squad.tactics.save") }}</AppButton>
+      <AppButton variant="filled" block :disabled="!formationChosen" @click="save">
+        {{ t("squad.tactics.save") }}
+      </AppButton>
     </StickyCta>
 
     <SlotPickSheet
@@ -894,10 +895,7 @@ async function save() {
 
 .assistant-note {
   margin: 0;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--radius);
-  background: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--text-muted);
   font-size: var(--fs-sm);
 }
 

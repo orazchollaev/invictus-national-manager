@@ -17,7 +17,6 @@ import { PageShell } from "@/modules/core/components"
 import { PlayerRow } from "@/modules/squad/components/list"
 import { useWorldStore } from "@/modules/world/store"
 import { ageOn } from "@/engine/players/ability"
-import { INTL_MINUTES_FULL } from "@/engine/players/lifecycle"
 import { isWonderkid, potentialStars, seasonGain } from "@/modules/squad/utils/stars"
 import type { Player } from "@/engine/types"
 import { youthStandouts, type Standout } from "@/modules/squad/utils/standouts"
@@ -74,9 +73,6 @@ const senior = world.derive(
 function callUp(p: Player) {
   router.push({ path: "/squad/callup", query: { add: p.id } })
 }
-
-/** How much of this season's international-minutes boost a player has banked. */
-const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
 </script>
 
 <template>
@@ -92,7 +88,7 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
     <template v-if="standouts.length">
       <AppSectionHeader :title="t('youth.standoutsTitle')" />
       <p class="intro">{{ t("youth.standoutsHint") }}</p>
-      <div class="list">
+      <div class="group-list">
         <div v-for="r in standouts" :key="r.player.id" class="item">
           <PlayerRow :player="r.player">
             <template #extra>
@@ -146,27 +142,21 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
       "
       :description="filter === 'watched' ? t('squad.prospectsPage.watchHint') : ''"
     />
-    <div v-else class="list">
+    <div v-else class="group-list">
       <div v-for="r in list" :key="r.player.id" class="item">
         <PlayerRow :player="r.player">
-          <template #trailing>
-            <div class="scout">
+          <template #extra>
+            <span class="meta meta--wrap">
               <AppStarRating :value="r.stars" :size="12" />
-              <span class="meta">
-                <strong v-if="r.wonder" class="wonder">
-                  {{ t("squad.prospectsPage.wonderkid") }}
-                </strong>
-                <span v-if="r.gain" :class="r.gain > 0 ? 'up' : 'down'">
-                  {{ r.gain > 0 ? "▲" : "▼" }}{{ Math.abs(r.gain) }}
-                </span>
-                {{ Math.round(r.player.ca) }}
+              <span v-if="r.gain" :class="r.gain > 0 ? 'up' : 'down'">
+                {{ r.gain > 0 ? "▲" : "▼" }}{{ Math.abs(r.gain) }}
               </span>
-            </div>
+              <span v-if="r.wonder" class="wonder">
+                {{ t("squad.prospectsPage.wonderkid") }}
+              </span>
+            </span>
           </template>
         </PlayerRow>
-        <div class="boost" :title="t('squad.prospectsPage.boost', { n: r.player.intlMin ?? 0 })">
-          <span :style="{ width: `${boost(r.player) * 100}%` }"></span>
-        </div>
         <button
           class="watch"
           :class="{ on: r.watched }"
@@ -190,35 +180,22 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
   color: var(--text-muted);
 }
 
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .item {
-  position: relative;
   display: flex;
   align-items: center;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .item :deep(.prow) {
+  border-bottom: none;
   flex: 1;
   min-width: 0;
-}
-
-.scout {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
 }
 
 .meta {
   display: inline-flex;
   gap: var(--sp-1);
   font-size: var(--fs-xs);
-  font-weight: 700;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -244,20 +221,6 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
   color: var(--danger);
 }
 
-.boost {
-  position: absolute;
-  inset-inline: var(--sp-3) 56px;
-  bottom: 0;
-  height: 2px;
-  background: transparent;
-}
-
-.boost span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-}
-
 .watch {
   display: flex;
   align-items: center;
@@ -266,7 +229,7 @@ const boost = (p: Player) => Math.min(1, (p.intlMin ?? 0) / INTL_MINUTES_FULL)
   height: 52px;
   flex-shrink: 0;
   border: none;
-  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;

@@ -43,8 +43,11 @@ const suspended = computed(
         <Ban v-if="suspended" :size="14" class="prow-icon prow-icon--ban" />
       </div>
       <div v-if="!compact" class="prow-sub">
-        {{ age(player, date) }} · {{ club?.name ?? t("squad.freeAgent") }}
-        <template v-if="player.caps">· {{ t("squad.capsLine", { n: player.caps }) }}</template>
+        {{ age(player, date) }} ·
+        <bdi>{{ club?.name ?? t("squad.freeAgent") }}</bdi>
+        <template v-if="player.caps">
+          {{ ` · ${t("squad.capsLine", { n: player.caps })}` }}
+        </template>
       </div>
       <slot name="extra" />
     </div>
@@ -66,6 +69,9 @@ const suspended = computed(
   color: var(--text);
   text-decoration: none;
   min-height: 52px;
+  /* Rows off the screen are not laid out or painted until scrolled near. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
 }
 
 .prow-pos {
@@ -81,9 +87,6 @@ const suspended = computed(
 }
 
 .prow-name {
-  display: flex;
-  align-items: center;
-  gap: 4px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -95,6 +98,11 @@ const suspended = computed(
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.prow-icon {
+  margin-inline-start: 2px;
+  vertical-align: -2px;
 }
 
 .prow-icon--injury {

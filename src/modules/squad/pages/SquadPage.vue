@@ -140,7 +140,7 @@ const list = computed(() => {
         :title="tab === 'squad' ? t('squad.noSquad') : t('squad.noPlayers')"
         :description="tab === 'squad' ? t('squad.noSquadHint') : ''"
       />
-      <div v-else class="list">
+      <div v-else class="group-list">
         <PlayerRow v-for="p in list" :key="p.id" :player="p" />
       </div>
     </template>
@@ -174,22 +174,5 @@ const list = computed(() => {
 .sort {
   width: auto;
   font-size: var(--fs-sm);
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-
-.list :deep(.prow) {
-  padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
-.list :deep(.prow:active) {
-  background: var(--bg-hover);
 }
 </style>
