@@ -16,9 +16,7 @@ const mine = computed(
 const comp = computed(() =>
   props.fixture.compId === "friendly"
     ? t("competitions.fixture.friendly")
-    : ((i) => (i ? compName(i, "short") : ""))(
-        world.world?.state.competitions[props.fixture.compId]
-      )
+    : ((i) => (i ? compName(i) : ""))(world.world?.state.competitions[props.fixture.compId])
 )
 </script>
 
@@ -28,7 +26,12 @@ const comp = computed(() =>
     class="fx"
     :class="{ 'fx--mine': mine }"
   >
-    <span v-if="showDate" class="fx-date">{{ formatShort(fixture.date) }}</span>
+    <!-- The competition gets its own line: beside the teams it cut their names short. -->
+    <span v-if="showComp" class="fx-comp">
+      <template v-if="showDate">{{ formatShort(fixture.date) }} ·</template>
+      {{ comp }}
+    </span>
+    <span v-else-if="showDate" class="fx-date">{{ formatShort(fixture.date) }}</span>
     <span class="fx-team fx-team--home">
       <NationFlag :id="fixture.home" :size="18" name="short" />
     </span>
@@ -40,15 +43,15 @@ const comp = computed(() =>
       <template v-else>{{ t("competitions.fixture.vs") }}</template>
     </span>
     <span class="fx-team"><NationFlag :id="fixture.away" :size="18" name="short" /></span>
-    <span v-if="showComp" class="fx-comp">{{ comp }}</span>
   </RouterLink>
 </template>
 
 <style scoped>
 .fx {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-2);
+  gap: var(--sp-1) var(--sp-2);
   padding: var(--sp-3);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
@@ -97,13 +100,9 @@ const comp = computed(() =>
 }
 
 .fx-comp {
-  width: 72px;
-  text-align: end;
-  color: var(--accent);
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--text-muted);
   font-size: var(--fs-xs);
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 </style>

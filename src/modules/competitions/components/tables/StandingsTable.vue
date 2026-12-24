@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import type { Standing } from "@/engine/competition/types"
-import { AppChip } from "@/components/ui"
+import { House } from "@lucide/vue"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { useWorldStore } from "@/modules/world/store"
 import { ZONE_INFO, type Zone } from "@/modules/competitions/utils/zones"
@@ -29,6 +30,8 @@ const legend = computed(() => {
   for (const z of props.zones ?? []) if (z) seen.add(z)
   return [...seen].map((z) => ({ zone: z, ...ZONE_INFO[z] }))
 })
+
+const hostHere = computed(() => props.rows.some((r) => props.hosts?.includes(r.team)))
 
 const tone = (i: number) => {
   const z = props.zones?.[i]
@@ -60,24 +63,31 @@ const tone = (i: number) => {
       <span class="pos">{{ i + 1 }}</span>
       <span class="team">
         <NationFlag :id="r.team" :size="18" name />
-        <AppChip v-if="hosts?.includes(r.team)" size="xs" variant="accent" class="host">
-          {{ t("competitions.table.host") }}
-        </AppChip>
-        <AppChip v-if="outlook?.[i] === 'qualified'" size="xs" variant="success" class="host">
+        <House
+          v-if="hosts?.includes(r.team)"
+          :size="12"
+          class="mark mark--host"
+          :aria-label="t('competitions.table.host')"
+        />
+        <span v-if="outlook?.[i] === 'qualified'" class="mark mark--in">
           {{ t("competitions.table.q") }}
-        </AppChip>
-        <AppChip v-else-if="outlook?.[i] === 'eliminated'" size="xs" variant="danger" class="host">
+        </span>
+        <span v-else-if="outlook?.[i] === 'eliminated'" class="mark mark--out">
           {{ t("competitions.table.e") }}
-        </AppChip>
+        </span>
       </span>
       <span>{{ r.p }}</span>
       <span>{{ r.w }}</span>
       <span>{{ r.d }}</span>
       <span>{{ r.l }}</span>
-      <span class="gd">{{ r.gd > 0 ? `+${r.gd}` : r.gd }}</span>
+      <span class="gd">{{ formatSigned(r.gd) }}</span>
       <span class="pts">{{ r.pts }}</span>
     </RouterLink>
-    <div v-if="legend.length || outlook?.some(Boolean)" class="legend">
+    <div v-if="legend.length || outlook?.some(Boolean) || hostHere" class="legend">
+      <span v-if="hostHere" class="legend-item">
+        <House :size="12" class="mark--host" />
+        {{ t("competitions.table.host") }}
+      </span>
       <span v-if="outlook?.includes('qualified')" class="legend-item">
         {{ t("competitions.table.through") }}
       </span>
@@ -103,19 +113,16 @@ const tone = (i: number) => {
 .table-title {
   padding: var(--sp-3) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
-  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) repeat(4, 22px) 32px 30px;
+  grid-template-columns: 18px minmax(0, 1fr) repeat(4, 20px) 30px 28px;
   align-items: center;
-  gap: 4px;
-  padding: var(--sp-3) var(--sp-3) var(--sp-3) calc(var(--sp-3) - 4px);
+  gap: 3px;
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) calc(var(--sp-3) - 4px);
   border-bottom: 1px solid var(--border-light);
   border-inline-start: 4px solid var(--zone, transparent);
   font-size: var(--fs-sm);
@@ -131,8 +138,6 @@ const tone = (i: number) => {
   color: var(--text-muted);
   font-size: var(--fs-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   border-inline-start-color: transparent;
 }
 
@@ -144,8 +149,22 @@ const tone = (i: number) => {
   gap: var(--sp-1);
 }
 
-.host {
+.mark {
   flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.mark--host {
+  color: var(--accent);
+}
+
+.mark--in {
+  color: var(--success);
+}
+
+.mark--out {
+  color: var(--danger);
 }
 
 .pos {

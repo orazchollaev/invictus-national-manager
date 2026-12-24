@@ -131,7 +131,7 @@ const stars = computed(() =>
         <template v-else>
           <template v-if="stars.length">
             <AppSectionHeader :title="t('youth.standouts')" />
-            <div class="list">
+            <div class="group-list">
               <PlayerRow v-for="s in stars" :key="s.id" :player="s.p">
                 <template #extra>
                   <span class="tags">
@@ -145,7 +145,7 @@ const stars = computed(() =>
           </template>
           <template v-if="scorers.length">
             <AppSectionHeader :title="t('youth.scorers')" />
-            <div class="list">
+            <div class="group-list">
               <template v-for="[id, apps, goals] in scorers" :key="id">
                 <PlayerRow v-if="playerOf(id)" :player="playerOf(id)!">
                   <template #extra>
@@ -162,7 +162,7 @@ const stars = computed(() =>
           <p v-if="!mine.length" class="muted">
             {{ tour.status === "upcoming" ? t("youth.squadLater") : t("youth.notIn") }}
           </p>
-          <div v-else class="list">
+          <div v-else class="group-list">
             <PlayerRow v-for="r in mine" :key="r.p.id" :player="r.p">
               <template #extra>
                 <span class="tags">
@@ -217,12 +217,6 @@ const stars = computed(() =>
 }
 
 .matches,
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;

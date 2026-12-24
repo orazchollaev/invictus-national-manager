@@ -474,8 +474,6 @@ function finish() {
 .pot-title {
   font-size: var(--fs-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   color: var(--text-muted);
   margin-bottom: var(--sp-1);
 }

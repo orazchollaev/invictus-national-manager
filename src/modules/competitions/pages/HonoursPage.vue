@@ -30,7 +30,7 @@ const sections = computed(() =>
     <AppEmptyState v-if="!sections.length" :title="t('competitions.honours.empty')" />
     <template v-for="s in sections" :key="s.id">
       <AppSectionHeader :title="s.name" />
-      <div class="list">
+      <div class="group-list">
         <RouterLink v-for="h in s.rows" :key="h.comp" :to="`/competitions/${h.comp}`" class="row">
           <span class="year">{{ h.year }}</span>
           <span class="main">
@@ -57,12 +57,6 @@ const sections = computed(() =>
 </template>
 
 <style scoped>
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .row {
   display: flex;
   align-items: center;

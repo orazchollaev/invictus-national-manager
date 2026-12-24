@@ -165,7 +165,7 @@ const sizeOptions = computed(() => [
 
       <template v-if="mine.length">
         <AppSectionHeader :title="t('invitational.yours')" />
-        <div class="list">
+        <div class="group-list">
           <RouterLink v-for="c in mine" :key="c.id" :to="`/competitions/${c.id}`" class="row">
             <NationFlag :id="c.hosts[0]" :size="20" />
             <span class="row-text">
@@ -208,7 +208,7 @@ const sizeOptions = computed(() => [
         <p v-else-if="candidates.length < needed" class="muted">
           {{ t("invitational.tooFew") }}
         </p>
-        <div class="list">
+        <div class="group-list">
           <button
             v-for="c in candidates"
             :key="c.id"
@@ -290,12 +290,6 @@ const sizeOptions = computed(() => [
   display: flex;
   justify-content: flex-end;
   gap: var(--sp-2);
-}
-
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
 }
 
 .row {

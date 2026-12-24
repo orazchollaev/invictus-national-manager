@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppChip, AppSectionHeader, AppSubTabBar } from "@/components/ui"
+import { AppChip, AppSectionHeader, AppSubTabBar } from "@/components/ui"
 import { PageShell } from "@/modules/core/components"
 import { NationFlag } from "@/modules/nations/components/badge"
 import { useWorldStore } from "@/modules/world/store"
@@ -83,21 +83,19 @@ function hostOf(c: CompetitionInstance): string | undefined {
   <PageShell :title="t('competitions.title')">
     <template v-if="mine.length">
       <AppSectionHeader :title="t('competitions.list.yours')" />
-      <RouterLink v-for="c in mine" :key="c.id" :to="`/competitions/${c.id}`" class="comp">
-        <AppCard padding="md" interactive>
-          <div class="comp-row">
-            <div class="comp-text">
-              <div class="comp-name">{{ $comp(c) }}</div>
-              <div class="muted">
-                {{ formatShort(c.start) }} – {{ formatShort(c.end) }} {{ c.end.slice(0, 4) }}
-              </div>
+      <div class="group-list">
+        <RouterLink v-for="c in mine" :key="c.id" :to="`/competitions/${c.id}`" class="row">
+          <div class="row-text">
+            <div class="row-name">{{ $comp(c) }}</div>
+            <div class="muted">
+              {{ formatShort(c.start) }} – {{ formatShort(c.end) }} {{ c.end.slice(0, 4) }}
             </div>
-            <AppChip :variant="c.status === 'active' ? 'live' : 'neutral'">
-              {{ c.status === "active" ? t("common.live") : t("competitions.list.soon") }}
-            </AppChip>
           </div>
-        </AppCard>
-      </RouterLink>
+          <AppChip :variant="c.status === 'active' ? 'live' : 'neutral'">
+            {{ c.status === "active" ? t("common.live") : t("competitions.list.soon") }}
+          </AppChip>
+        </RouterLink>
+      </div>
     </template>
 
     <AppSubTabBar
@@ -123,7 +121,7 @@ function hostOf(c: CompetitionInstance): string | undefined {
       <template v-for="[title, list] in youthLists" :key="title">
         <template v-if="list.length">
           <AppSectionHeader :title="title" />
-          <div class="list">
+          <div class="group-list">
             <RouterLink v-for="y in list" :key="y.id" :to="`/youth/${y.id}`" class="row">
               <div class="row-text">
                 <div class="row-name">{{ $comp(y) }}</div>
@@ -150,7 +148,7 @@ function hostOf(c: CompetitionInstance): string | undefined {
     >
       <template v-if="list.length">
         <AppSectionHeader :title="title" />
-        <div class="list">
+        <div class="group-list">
           <RouterLink v-for="c in list" :key="c.id" :to="`/competitions/${c.id}`" class="row">
             <div class="row-text">
               <div class="row-name">{{ $comp(c) }}</div>
@@ -169,42 +167,9 @@ function hostOf(c: CompetitionInstance): string | undefined {
 </template>
 
 <style scoped>
-.links {
-  display: flex;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
-}
-
-.comp {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.comp + .comp {
-  margin-top: var(--sp-2);
-}
-
-.comp-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
-}
-
-.comp-name {
-  font-weight: 700;
-}
-
 .muted {
   color: var(--text-muted);
   font-size: var(--fs-sm);
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
 }
 
 .row {
@@ -212,9 +177,7 @@ function hostOf(c: CompetitionInstance): string | undefined {
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;
 }

@@ -95,7 +95,7 @@ function toggle(kind: string) {
 
     <section v-for="chart in charts" :key="chart.kind" class="chart">
       <AppSectionHeader>{{ $tx(title(chart.kind)) }}</AppSectionHeader>
-      <div class="list">
+      <div class="group-list">
         <RouterLink
           v-for="(r, i) in rowsOf(chart)"
           :key="r.id"
@@ -124,7 +124,7 @@ function toggle(kind: string) {
 
     <section v-if="lines.length" class="chart">
       <AppSectionHeader>{{ $tx(title("xi")) }}</AppSectionHeader>
-      <div class="list">
+      <div class="group-list">
         <template v-for="l in lines" :key="l.group">
           <div class="group">{{ t(`squad.pos.${l.group}`) }}</div>
           <RouterLink
@@ -173,8 +173,6 @@ function toggle(kind: string) {
   color: var(--gold-text);
   font-size: var(--fs-xs);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
 }
 
 .hero-name {
@@ -185,12 +183,6 @@ function toggle(kind: string) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
-}
-
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
 }
 
 .row {
@@ -241,8 +233,6 @@ function toggle(kind: string) {
   color: var(--text-muted);
   font-size: var(--fs-xs);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
 }
 
 .more {

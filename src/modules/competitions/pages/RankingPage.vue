@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatSigned } from "@/i18n/numbers"
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSubTabBar } from "@/components/ui"
@@ -50,7 +51,7 @@ const shown = computed(() =>
       "
       @update:model-value="(v) => (confed = v)"
     />
-    <div class="list">
+    <div class="group-list">
       <RouterLink
         v-for="r in shown"
         :key="r.id"
@@ -64,7 +65,7 @@ const shown = computed(() =>
         </span>
         <span class="team"><NationFlag :id="r.id" :size="22" name /></span>
         <span class="gain" :class="{ up: r.gain >= 0.005, down: r.gain <= -0.005 }">
-          {{ Math.abs(r.gain) < 0.005 ? "" : `${r.gain > 0 ? "+" : ""}${r.gain.toFixed(2)}` }}
+          {{ Math.abs(r.gain) < 0.005 ? "" : formatSigned(r.gain, 2, 2) }}
         </span>
         <span class="pts">{{ r.points.toFixed(2) }}</span>
       </RouterLink>
@@ -73,12 +74,6 @@ const shown = computed(() =>
 </template>
 
 <style scoped>
-.list {
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
 .row {
   display: flex;
   align-items: center;
