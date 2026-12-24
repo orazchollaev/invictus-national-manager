@@ -38,6 +38,7 @@ const label = computed(() => {
     :is="link && def ? 'RouterLink' : 'span'"
     :to="link && def ? `/nation/${def.id}` : undefined"
     class="nation"
+    :class="{ 'nation--flag': !name }"
   >
     <img
       v-if="def"
@@ -67,6 +68,11 @@ const label = computed(() => {
   min-width: 0;
   color: inherit;
   text-decoration: none;
+}
+
+/* On its own a flag keeps its size; beside a name the name gives way instead. */
+.nation--flag {
+  flex-shrink: 0;
 }
 
 .nation-flag {
