@@ -62,6 +62,7 @@ withDefaults(
 }
 
 .field--split .field-control {
+  width: auto;
   margin-inline-start: auto;
   flex-shrink: 0;
 }

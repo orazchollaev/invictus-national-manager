@@ -143,6 +143,10 @@ function onKey(e: KeyboardEvent) {
   flex-shrink: 0;
 }
 
+.li-trail:last-child {
+  margin-inline-end: var(--sp-2);
+}
+
 .li-menu {
   display: flex;
   flex-shrink: 0;

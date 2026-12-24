@@ -92,8 +92,6 @@ const leads = computed<"home" | "away" | "level">(() => {
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

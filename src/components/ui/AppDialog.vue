@@ -132,6 +132,7 @@ watch(
 }
 .dialog-actions > button {
   flex: 1;
+  justify-content: center;
   padding: 11px var(--sp-2);
   border: none;
   border-radius: 0;

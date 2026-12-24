@@ -17,15 +17,19 @@ defineProps<{
 </template>
 
 <style scoped>
-/* The grouped-list header: small, muted, uppercase, on the card's own fill. */
-.section-header {
+/* No class weight, so a page or card can set its own padding with one class. */
+div:where(.section-header) {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3) var(--sp-2) 0 !important;
-  background: transparent;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 0 0 var(--sp-2);
+}
+
+/* Straight on a page the gap below is already there; the room goes above it. */
+:global(.page > .section-header) {
+  margin-top: var(--sp-2);
+  padding-bottom: 0;
 }
 
 .section-header-title {
@@ -35,11 +39,9 @@ defineProps<{
   min-width: 0;
   margin: 0;
   font-family: var(--font-ui);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-md);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .section-header-actions {
@@ -47,11 +49,5 @@ defineProps<{
   align-items: center;
   gap: var(--sp-2);
   flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-  .section-header {
-    padding: var(--sp-2) var(--sp-3);
-  }
 }
 </style>

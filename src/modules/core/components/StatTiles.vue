@@ -25,6 +25,7 @@ defineProps<{ items: { label: string; value: string | number; tone?: string }[] 
 .tile {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--sp-1);
   padding: var(--sp-3);
   border: 1px solid var(--border-light);
@@ -34,13 +35,8 @@ defineProps<{ items: { label: string; value: string | number; tone?: string }[] 
 
 .tile-label {
   font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .tile-value {

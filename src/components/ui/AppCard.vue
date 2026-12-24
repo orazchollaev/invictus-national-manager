@@ -90,8 +90,7 @@ withDefaults(
   background: var(--bg-hover);
 }
 .card-header {
-  margin-inline-start: -1px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--sp-3) var(--sp-3) 0;
 }
 
 .card-body--none {
@@ -126,7 +125,6 @@ withDefaults(
   .card-body--lg {
     padding: var(--sp-3);
   }
-  .card-header,
   .card-footer {
     padding: var(--sp-2) var(--sp-3);
   }

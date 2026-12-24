@@ -31,12 +31,13 @@ defineProps<{
   bottom: 0;
   z-index: var(--z-bottom-bar);
   padding: var(--sp-2) var(--sp-4) calc(var(--safe-bottom) + var(--sp-2));
-  background: linear-gradient(to top, var(--bg) 70%, transparent);
+  background: var(--bg);
+  border-top: 1px solid var(--border-light);
 }
 
+/* Runs on behind the floating bottom bar, so no content shows between the two. */
 .cta-bar--nav {
-  bottom: var(--mobile-nav-offset);
-  padding-bottom: var(--sp-2);
+  padding-bottom: calc(var(--mobile-nav-offset) + var(--sp-2));
 }
 
 .cta-top {

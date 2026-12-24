@@ -175,8 +175,6 @@ function onDirSelect(dir: unknown) {
   padding: 0 var(--sp-1);
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: var(--text-muted);
 }
 

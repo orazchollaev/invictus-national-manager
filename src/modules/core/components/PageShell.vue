@@ -84,9 +84,10 @@ useBackButton(() => {
   font-size: var(--fs-lg);
   font-weight: 700;
   line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .page-subtitle {
