@@ -3,3 +3,5 @@ allowBuilds:
   sharp: true
   vue-demi: true
   '@reown/appkit': false
+minimumReleaseAgeExclude:
+  - shipeasy@0.5.1
