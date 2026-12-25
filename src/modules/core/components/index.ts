@@ -1,8 +1,0 @@
-export { default as BusyOverlay } from "./BusyOverlay.vue"
-export { default as GuideSheet } from "./GuideSheet.vue"
-export { default as PageShell } from "./PageShell.vue"
-export { default as ProfileHero } from "./ProfileHero.vue"
-export { default as StatTiles } from "./StatTiles.vue"
-export { default as StatPill } from "./StatPill.vue"
-export { default as StickyCta } from "./StickyCta.vue"
-export { default as WhatsNewSheet } from "./WhatsNewSheet.vue"

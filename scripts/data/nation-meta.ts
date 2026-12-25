@@ -8,7 +8,7 @@
  *  - subFeds: comma list, or "-" for none
  *  - cultures: comma list of `culture:weight`
  *
- * Read by scripts/build-nations.ts only; the game reads the built src/data/nations.json.
+ * Read by scripts/build-nations.ts only; the game reads the built src/domain/static/nations.json.
  */
 export const NATION_META = `
 ESP es - spanish:92,west-african-franco:4,latam:4

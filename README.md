@@ -68,7 +68,7 @@ for Android; it also runs in the browser.
 | Build    | Vite, vue-tsc                                            |
 | Mobile   | Capacitor 8 (Android)                                    |
 | Quality  | Vitest, ESLint, Prettier, husky, lint-staged, commitlint |
-| Release  | release-it with conventional changelog                   |
+| Release  | shipeasy with a conventional changelog                   |
 
 ## Getting started
 
@@ -81,17 +81,17 @@ pnpm dev          # dev server on http://localhost:2010
 
 ### Scripts
 
-| Command           | What it does                                                    |
-| ----------------- | --------------------------------------------------------------- |
-| `pnpm dev`        | Start the Vite dev server                                       |
-| `pnpm build`      | Type check, run the tests, then build to `dist/`                |
-| `pnpm preview`    | Serve the production build                                      |
-| `pnpm test`       | Run the test suite once                                         |
-| `pnpm test:watch` | Run the tests in watch mode                                     |
-| `pnpm lint`       | Lint with ESLint (`lint:fix` to fix)                            |
-| `pnpm format`     | Format with Prettier (`format:check` to check)                  |
-| `pnpm gen:world`  | Regenerate `src/data` from `scripts/` (deterministic)           |
-| `pnpm release`    | Bump the version, update `CHANGELOG.md` and tag (`release:dry`) |
+| Command           | What it does                                                                            |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`        | Start the Vite dev server                                                               |
+| `pnpm build`      | Type check, then build to `dist/`                                                       |
+| `pnpm preview`    | Serve the production build                                                              |
+| `pnpm test`       | Run the test suite once                                                                 |
+| `pnpm test:watch` | Run the tests in watch mode                                                             |
+| `pnpm lint`       | Lint with ESLint and check the import rules (`lint:fix` to fix)                         |
+| `pnpm format`     | Format with Prettier (`format:check` to check)                                          |
+| `pnpm gen:world`  | Regenerate `src/domain/static` from `scripts/` (deterministic)                          |
+| `pnpm release`    | Check, bump the version, update `CHANGELOG.md`, tag and push (`release:dry` to preview) |
 
 The slow suites are skipped by default: the twenty-season soak test and the matrices
 that grow or add nations to one confederation at a time (the default run grows all six
@@ -113,10 +113,13 @@ Icons and the splash screen are generated from `assets/` with
 ```
 scripts/          World generator and its raw inputs
 src/
-  assets/style/   Global CSS: tokens, base, layout, utilities
-  components/     App shell (layout/) and design-system primitives (ui/)
-  data/           Static game data: nations, clubs, players, name pools, real draws
-  engine/         Pure, seeded game logic — no Vue, no stores, no DOM
+  app/            App shell: App.vue, router, layout
+  pages/          One folder per screen
+  features/       Parts that several screens share, one folder per subject
+  data/           Pinia stores, save slots, mods
+  shared/         Design-system primitives (ui/), composables, i18n, lib
+  domain/         Pure, seeded game logic — no Vue, no stores, no DOM
+    static/       Bundled dataset: nations, clubs, players, name pools, real draws
     match/        Match engine and commentary
     competition/  Competition runtime and every competition's definition
     calendar/     Dates and FIFA international windows
@@ -124,9 +127,8 @@ src/
     ai/           Squad and line-up selection for AI coaches
     career/       Objectives, confidence, sacking, job offers
     world/        World state and the day-by-day loop
-  modules/        Feature modules: career, competitions, core, match, nations,
-                  news, settings, squad, world
-  i18n/  lib/  router/
+  assets/style/   Global CSS: tokens, base, layout, utilities
+tests/            All tests, in folders that follow src/
 android/          Capacitor Android project
 ```
 

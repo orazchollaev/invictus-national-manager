@@ -16,12 +16,20 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { NATION_META } from "./data/nation-meta"
 import { NON_FIFA } from "./data/non-fifa"
-import { NAME_ALIASES, NAME_POOLS } from "../src/data/names"
+import { NAME_ALIASES, NAME_POOLS } from "../src/domain/static/names"
 import { CLUBS, GENERIC_PATTERNS, LEAGUES } from "./data/leagues"
 import { REAL_PLAYERS, type RealPlayer } from "./data/real-players"
-import { clamp, gauss, makeRng, pick, pickWeighted, randInt, type Rng } from "../src/engine/rng"
-import type { Club, Confed, NationDef, Position } from "../src/engine/types"
-import { nationTop, peakAt } from "../src/engine/players/quality"
+import {
+  clamp,
+  gauss,
+  makeRng,
+  pick,
+  pickWeighted,
+  randInt,
+  type Rng,
+} from "../src/domain/core/rng"
+import type { Club, Confed, NationDef, Position } from "../src/domain/core/types"
+import { nationTop, peakAt } from "../src/domain/players/quality"
 
 const WORLD_SEED = 20260901
 const POOL_SIZE = 80
@@ -653,7 +661,7 @@ for (const nation of nations) {
   const r = makeRng(WORLD_SEED ^ hash)
   // Clubs draw from a stream of their own, so editing the club lists never shifts the players.
   const rc = makeRng(WORLD_SEED ^ hash ^ 0x2c1b3c6d)
-  // Peak ability of the nation's best player (engine/players/quality.ts).
+  // Peak ability of the nation's best player (domain/players/quality.ts).
   const top = nationTop(nation.level)
   const real = REAL_PLAYERS[nation.id] ?? []
   // The real players take the best ranks and their positions out of the pool; the
@@ -734,7 +742,7 @@ for (const nation of nations) {
 
 // ── Output ──────────────────────────────────────────────────────────────────
 
-const out = join(root, "src/data")
+const out = join(root, "src/domain/static")
 mkdirSync(out, { recursive: true })
 
 const nationDefs: NationDef[] = nations.map(({ level: _l, ...def }) => def)

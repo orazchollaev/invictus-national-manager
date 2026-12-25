@@ -10,13 +10,13 @@
  *
  *   RW,ST L | Lamine | Yamel | 2007-07-13 | 92/96 | Barcelona
  *
- * `ca` is current ability on the game's scale (engine/players/quality.ts); `pa` defaults
+ * `ca` is current ability on the game's scale (domain/players/quality.ts); `pa` defaults
  * from age. The generator moves a nation's list up or down together so it keeps the
  * strength its Elo gives it: what counts is the order and the gaps. `club` is a club name
  * from leagues.ts, "XXX:name" when two nations share it, or "-" to let the generator place
  * him.
  */
-import type { Position } from "@/engine/types"
+import type { Position } from "@/domain/core/types"
 import { UEFA } from "./uefa"
 import { CONMEBOL } from "./conmebol"
 import { CONCACAF } from "./concacaf"

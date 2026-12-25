@@ -15,7 +15,7 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
       // The analytics plugin's web build needs the Firebase JS SDK; the app never runs it.
       "firebase/analytics": fileURLToPath(
-        new URL("./src/lib/firebaseAnalyticsStub.ts", import.meta.url)
+        new URL("./src/shared/lib/firebaseAnalyticsStub.ts", import.meta.url)
       ),
     },
   },

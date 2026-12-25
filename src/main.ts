@@ -2,15 +2,21 @@ import { createApp, watch } from "vue"
 import { createPinia } from "pinia"
 import { createPersistedStatePlugin } from "pinia-plugin-persistedstate-2"
 
-import router from "./router"
-import App from "./App.vue"
-import i18n, { setLocale } from "./i18n"
-import { initPush } from "./composables/usePush"
-import { initAppOpenAd } from "./composables/useAppOpenAd"
-import { initAdClock, setAdProvider } from "./lib/ads"
-import { idbStorage } from "./lib/idbStorage"
-import { initAnalytics, logError, logEvent, logScreen, setUserProperty } from "./lib/analytics"
-import { useSettingsStore } from "./modules/settings/store"
+import router from "./app/router"
+import App from "./app/App.vue"
+import i18n, { setLocale } from "./shared/i18n"
+import { initPush } from "./shared/composables/usePush"
+import { initAppOpenAd } from "./app/composables/useAppOpenAd"
+import { initAdClock, setAdProvider } from "./shared/lib/ads"
+import { idbStorage } from "./shared/lib/idbStorage"
+import {
+  initAnalytics,
+  logError,
+  logEvent,
+  logScreen,
+  setUserProperty,
+} from "./shared/lib/analytics"
+import { useSettingsStore } from "./data/settings/store"
 
 import "@fontsource-variable/ibm-plex-sans"
 import "./assets/style/index.css"
@@ -25,7 +31,7 @@ if (typeof Object.hasOwn !== "function") {
 
 const pinia = createPinia()
 // Only small preference stores use the plugin; the world is saved by hand
-// (modules/world/services/saves.ts) because it is far too large to stringify
+// (data/world/saves.ts) because it is far too large to stringify
 // on every mutation.
 pinia.use(createPersistedStatePlugin({ storage: idbStorage }))
 
@@ -71,7 +77,7 @@ async function bootstrap() {
 
   void initPush()
   // AdMob is registered, not loaded: the SDK starts on the first ad that is due.
-  setAdProvider(() => import("./lib/admobProvider").then((m) => m.createAdMobProvider()))
+  setAdProvider(() => import("./shared/lib/admobProvider").then((m) => m.createAdMobProvider()))
   initAdClock()
   initAppOpenAd()
 }

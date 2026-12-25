@@ -1,12 +1,203 @@
 # Architecture
 
-How the game is put together and why. The short version lives in [`CLAUDE.md`](CLAUDE.md).
+How this codebase is organised, the rules that keep it that way, and how the game is put
+together. The short version lives in [`CLAUDE.md`](CLAUDE.md). The first half is the same as
+Invictus: Tournament Maker's, so code is found in the same place in both.
+
+---
+
+## Top level
+
+Six folders, one on top of the other. A file may import from its own folder and from the
+ones below it, never from above:
+
+```
+src/
+  main.ts         Startup.
+  app/            App.vue, the route table, the layout (header, bottom nav, busy overlay,
+                  error boundary) and what only startup uses.
+  pages/          One folder per screen, with everything only that screen uses.
+  features/       Parts that more than one screen uses, one folder per subject.
+  data/           What is kept: Pinia stores, saves, mods.
+  shared/         Knows nothing about this app's screens or stores.
+    ui/           Design-system primitives. The ONLY place reka-ui may be imported.
+    composables/  App-wide composables (haptics, dialogs, toasts, back button).
+    i18n/  lib/
+  domain/         The game itself and its types. No Vue, no stores, no DOM.
+
+  assets/style/   Global CSS: design tokens, base/elements/layout/utilities. Nothing else.
+```
+
+The tests are in `tests/`, next to `src/`. See Testing.
+
+### Where does this go?
+
+Ask in this order and stop at the first yes:
+
+1. Is it a rule of the game, with no Vue and no IO? `domain/`
+2. Does it keep, save, load or fetch something? `data/<subject>/`
+3. Does only one screen use it? `pages/<screen>/`
+4. Do several screens use it? `features/<subject>/`
+5. Would it make sense in a completely different app? `shared/`
+
+Start in the page. When a second screen needs the same thing, move it to a feature then, not
+before.
+
+### Inside the domain
+
+```
+src/domain/
+  core/         What everything else stands on: rng, text, ranking, the shared types.
+  static/       The bundled dataset: nations, clubs, players, name pools, stadiums, real
+                draws in progress on the start date.
+  match/        Minute-by-minute match engine and commentary.
+  competition/  Competition runtime and every competition's definition (defs/).
+  calendar/     Dates and the FIFA international windows.
+  players/      Ability, development, retirement, youth intake, the club market.
+  clubs/        Club profiles and the manager's goodwill with clubs.
+  ai/           Squad and line-up selection for AI coaches.
+  career/       Objectives, confidence, sacking, job offers, training camp, legacy.
+  world/        The world state, the day-by-day loop, federations and stadiums.
+```
+
+There is no `domain/index.ts`: import the file you need (`@/domain/world/world`). The
+folders have many names in common (`types.ts`, `runtime.ts`), and a barrel would hide which
+one is meant.
+
+---
+
+## Inside a page, feature or data folder
+
+A `.vue` file and a `.ts` file never share a folder. Every feature and page is split by kind:
+
+```
+src/features/competitions/
+  components/     .vue files, and a .css that two or more of them share
+  composables/    use*.ts, may be reactive
+  utils/          every other .ts: pure helpers, constants.ts
+```
+
+A page's folder holds its `XPage.vue` at the top and the same three folders next to it. A
+folder that would be empty is left out. `data/` has no `.vue` files, so its folders are flat.
+
+A file outside `composables/` must not be reactive: it will be read as a plain function.
+
+When one part of a page grows its own set of components, give that part a subfolder named
+after what it does.
+
+### Pages
+
+| Folder                                                        | Screen                                        |
+| ------------------------------------------------------------- | --------------------------------------------- |
+| `main-menu`, `load-game`, `new-game`                          | Before a career is open                       |
+| `home`, `inbox`, `more`, `settings`, `not-found`              | The desk, the news and the rest of the app    |
+| `career`, `job-offers`, `achievements`, `legacy`, `farewell`  | The manager                                   |
+| `federation`, `staff`, `review`                               | The federation he works for                   |
+| `squad`, `call-up`, `tactics`, `eligible`, `prospects`, `u21` | His players                                   |
+| `match`, `report`                                             | A live match, and a finished one              |
+| `competitions`, `competition`, `youth`, `draw`, `fixtures`    | Competitions, one of them, its draws, matches |
+| `ranking`, `honours`, `invitational`                          | The FIFA ranking, winners, an own tournament  |
+| `nation`, `stadiums`, `player`, `clubs`, `club`               | The world, one page each                      |
+| `coaches`, `coach`                                            | The coaches of the AI world                   |
+| `mods`, `mod-editor`, `save-editor`                           | Mods, and the two editors                     |
+
+A page never imports another page.
+
+### Features
+
+| Folder                         | Subject                                                           |
+| ------------------------------ | ----------------------------------------------------------------- |
+| `players`                      | Faces, the player row, how ratings and form are shown             |
+| `nations`                      | Flags, the academy card, head to head                             |
+| `competitions`                 | Tables, fixture rows, qualification zones                         |
+| `squad`                        | The pitch, formations, chemistry, availability                    |
+| `match`                        | What the live match, the report and the tactics page share        |
+| `notices`                      | The popups that stop the calendar, or wait on the home screen     |
+| `camp`, `career`, `challenges` | The training camp, the board's verdict, challenge goals           |
+| `clubs`, `stadiums`, `mods`    | Club crests, hosting levels, the panels of the two editors        |
+| `saves`                        | The slot list, and leaving the game                               |
+| `ads`, `support`, `winter`     | Ad moments, supporting the game and the other game, winter season |
+| `guide`                        | How to play                                                       |
+
+A feature may use another one, but only one way: if `match` imports `players`, `players` never
+imports `match`. When that gets in the way, the file in question usually belongs in the other
+folder. There is no `common` feature: what several features need has an owner, or it is
+`shared/`, `data/` or `domain/`.
+
+### Data
+
+One folder per subject. `store.ts` is its Pinia store; saving, formats and helpers lie next
+to it: `world/` (the career on screen and its save slots), `settings/`, `legacy/`, `mods/`.
+
+The bundled dataset is read through `shared/lib/statics.ts`, not a store: it is never saved, and
+`shared/i18n` needs it to put a nation into words.
+
+---
+
+## Imports
+
+**Always use the `@/` alias.** `./sibling` and `../types` are fine and preferred for files
+next to each other. Two levels or more (`../../`) means you have left your neighbourhood.
+`no-restricted-imports` enforces this.
+
+### Direction
+
+```
+app  →  pages  →  features  →  data  →  shared  →  domain
+```
+
+An import may skip levels but never goes back up. Pages do not import each other, features do
+not form a cycle, and no two files import each other at runtime.
+
+dependency-cruiser checks this in `pnpm lint:deps`, which `pnpm lint` runs. The rules are in
+`.dependency-cruiser.mjs`, and there are no exceptions.
+
+A feature that needs the current route asks `useRouter()`; it never imports `app/router`.
+
+### No barrels
+
+Import the file you need (`@/features/players/components/PersonFace.vue`). A folder has no
+`index.ts` that re-exports its files. The exceptions are `shared/ui`, whose `index.ts` is its
+public surface, and `shared/i18n`, which also installs the template helpers. The name pools
+(`domain/static/names`), the competition definitions (`domain/competition/defs`) and each
+language's `index.ts` put data together, so they stay.
+
+---
+
+## UI components
+
+Nothing outside `src/shared/ui/` imports `reka-ui`. Compose the wrappers in `@/shared/ui`; if
+one does not cover a case, extend it with a variant or a slot rather than rebuilding the
+primitive. Everything in `shared/ui` is prefixed `App`. Its components are in
+`shared/ui/components/`.
+
+Styles live in one of three places, in order of preference: `<style scoped>` in the component,
+a sibling `.css` shared by two or more components in the folder, and `src/assets/style/` for
+tokens, resets and utilities. Use `var(--token)`, not literal colours.
+
+---
+
+## Testing
+
+All tests are in `tests/` at the root of the project, run by Vitest. Its folders follow `src/`,
+without the `components/`, `composables/` and `utils/` level:
+
+```
+src/domain/match/lanes.ts               tests/domain/match/lanes.test.ts
+src/features/squad/utils/chemistry.ts   tests/features/squad/chemistry.test.ts
+```
+
+A test imports the code through `@/` and a shared fixture through `@tests/`
+(`@tests/domain/helpers`, `@tests/domain/stretch`). Never put a test inside `src/`.
+
+`pnpm build` runs `vue-tsc -b && vite build`. It does not run the tests; `pnpm release` does,
+together with lint and the type check, before it touches the version.
 
 ---
 
 ## The loop
 
-The game is a calendar. `World.nextDay()` (engine/world/world.ts) moves the date on by
+The game is a calendar. `World.nextDay()` (domain/world/world.ts) moves the date on by
 one day and runs whatever that day holds:
 
 1. AI fixtures dated today are played by the match engine.
@@ -28,7 +219,7 @@ next match (Settings → Continue moves on) — painting each day.
 
 ## Static data
 
-`scripts/generate-world.ts` builds `src/data/{nations,clubs,players}.json` once, from:
+`scripts/generate-world.ts` builds `src/domain/static/{nations,clubs,players}.json` once, from:
 
 - the official FIFA men's ranking of 20 July 2026 (api.fifa.com), all 211 members;
 - `scripts/data/non-fifa.ts`: the 11 confederation and regional members outside FIFA,
@@ -36,7 +227,7 @@ next match (Settings → Continue moves on) — painting each day.
   Cup qualifying and their matches do not move the FIFA ranking (`NationDef.nonFifa`);
 - eloratings.net (the strength signal, blended 70/30 with FIFA points);
 - `scripts/data/nation-meta.ts`: flags, regional federations, naming cultures;
-- `src/data/names`: ~55 naming cultures (the runtime needs them for newgens too);
+- `src/domain/static/names`: ~55 naming cultures (the runtime needs them for newgens too);
 - `scripts/data/leagues.ts`: every nation's real clubs, names changed a little (R. Madrid,
   Manchester U), placed in tiers by real strength. Club moves draw from their own stream,
   so editing these lists never changes the players.
@@ -49,11 +240,11 @@ their order and gaps but are moved together to the strength its Elo gives it, so
 balance between nations stays as it was. The seed is fixed, so the output is
 byte-identical on every run. Real draws already made on the start date
 (Nations League 2026–27 leagues, AFCON 2027 qualifying groups, Asian Cup 2027 groups,
-awarded hosts) live in `src/data/start.ts`.
+awarded hosts) live in `src/domain/static/start.ts`.
 
 ## Match engine
 
-`engine/match/engine.ts` plays a match one minute at a time. The eleven on the pitch are
+`domain/match/engine.ts` plays a match one minute at a time. The eleven on the pitch are
 rolled up into defence, midfield and attack units by the role each fills (fit, fatigue,
 form, home advantage, mentality). Each minute:
 
@@ -63,7 +254,7 @@ form, home advantage, mentality). Each minute:
   (xG) depends on the edge; the shooter's finishing against the keeper decides it;
 - fouls (pressing, temperament) bring cards and set pieces; players tire and get hurt.
 
-Every player has a **style** (`engine/players/style.ts`) read from his attributes. Each
+Every player has a **style** (`domain/players/style.ts`) read from his attributes. Each
 factor is the gap between an attribute and what his position and overall predict, so it
 needs no saved state. It shades his share of the side's defence, midfield and attack, who
 shoots, assists, heads, tackles and fouls, and finishing or shot-stopping by a point or two.
@@ -71,7 +262,7 @@ Factors average out to 1 per position, so mixed squads keep the calibration belo
 lopsided ones feel different. Badges (Big-game player, Reliable, Erratic, Injury-prone,
 Tires early) are read from character and age.
 
-**Bonds** (`engine/players/bonds.ts`) say who gets on with whom: club mates, friends by chance,
+**Bonds** (`domain/players/bonds.ts`) say who gets on with whom: club mates, friends by chance,
 feuds rarer and likelier between two hot-headed players. They come from the players' ids and
 clubs, so they need no saved state and never change. On the pitch each bond moves both players
 by a point or so (capped at +2 and −2.5), recalculated whenever the eleven changes through a
@@ -79,20 +270,20 @@ substitution, red card or injury. The tactics page shows the eleven's spirit and
 it, and what each candidate would add; the call-up page and the player card show who a player
 is friends or at odds with.
 
-Every attack comes down a **lane** (`engine/match/lanes.ts`): left, centre or right of the
+Every attack comes down a **lane** (`domain/match/lanes.ts`): left, centre or right of the
 attacking team. The lane follows where the side's attacking players are, how wide it is asked
 to play, and the flank where the opponent is weakest; the players involved, and the defenders
 who meet them, are those in or near that lane. Attacks, shots, goals and offsides carry it, so
 the feed draws an arrow for each and the stats show where each side attacked from.
 
 Team instructions (defensive line, width, counter-attack, next to mentality, pressing and
-tempo) are read by `engine/match/matchup.ts`: each has a small cost and benefit of its own,
+tempo) are read by `domain/match/matchup.ts`: each has a small cost and benefit of its own,
 and meeting the opponent's way of playing adds matchups (balls in behind a high line,
 a patient side pressed, a lone striker against three centre-backs, width against a back
 five). Tests pin that no style is unbeatable and none is a free gain. AI coaches pick a
 habit from their strength and their nation, so opponents differ.
 
-Before a match the staff write a **scouting report** (`engine/match/scouting.ts`) on the
+Before a match the staff write a **scouting report** (`domain/match/scouting.ts`) on the
 opponent's expected sheet: how they play, four players to watch (best, goal threat, creator,
 weak link), and which matchups favour whom. The matchups are the same `RULES` table the
 engine multiplies by, so the report cannot promise what the match will not deliver. The
@@ -105,11 +296,11 @@ picks the team" on, the assistant plays the advice himself.
 The score is only what those events add up to. Knockout matches go to extra time and a
 kick-by-kick shootout. The AI touchline chases games late, sits on leads and makes
 planned changes; the user's side is left alone (injuries wait for him). Calibration is
-pinned in `__tests__/engine.test.ts` (≈2.6 goals, ≈12 shots a side, realistic upsets).
+pinned in `tests/domain/match/engine.test.ts` (≈2.6 goals, ≈12 shots a side, realistic upsets).
 
 ## Training camp
 
-`engine/career/camp.ts`. Naming a squad opens one camp for it, which counts for three
+`domain/career/camp.ts`. Naming a squad opens one camp for it, which counts for three
 matches. It is never an interrupt: Home shows a row, and on match morning the assistant runs
 a half-strength camp if nobody did. Each focus is worth a few hundredths of a point per match
 (`CAMP_TUNING`), so none is the obvious pick and skipping it is not punished. A camp may
@@ -117,15 +308,15 @@ bring one story with two answers, never the same kind twice running.
 
 ## Manager legacy
 
-`engine/career/legacy.ts` reduces a career to a short record (jobs, trophies, challenge),
-keyed by the world's seed. `modules/legacy/store.ts` keeps the records outside the save
+`domain/career/legacy.ts` reduces a career to a short record (jobs, trophies, challenge),
+keyed by the world's seed. `data/legacy/store.ts` keeps the records outside the save
 slots, so deleting a save loses nothing; a record is refreshed when its save is loaded or
 written, and merging never takes anything away. Edited or modded careers are listed but earn
 no points or stars. Stars open the harder challenges (`career/challenges.ts`).
 
 ## Competitions
 
-`engine/competition/runtime.ts` is format-agnostic: a competition is a list of stages
+`domain/competition/runtime.ts` is format-agnostic: a competition is a list of stages
 (group stages and knockout stages). Each **definition** in `defs/` says, per edition, what
 the stages are, when they are drawn, their dates and who enters (usually the outcome of
 another competition). The runtime draws, schedules around clashes (never into the past),
@@ -146,7 +337,7 @@ chosen in-game, so 2040 plays like 2028.
 A nation's `youthLevel` anchors its pool: newgens are drawn from the same distribution
 as the starting pool, development follows an age curve shaped by professionalism, club
 level and playing time, and decline and retirement mirror it. Success nudges a youth
-level by at most ±4. `__tests__/longrun.test.ts` (LONGRUN=1) plays twenty seasons and
+level by at most ±4. `tests/domain/world/longrun.test.ts` (LONGRUN=1) plays twenty seasons and
 checks pool sizes, ages and that national strength stays within a band.
 
 ## Persistence
@@ -157,15 +348,15 @@ Settings persist through `pinia-plugin-persistedstate-2`; the world store opts o
 
 ## Federations
 
-Every nation has a federation reputation (1–10), in `engine/world/federation.ts`.
+Every nation has a federation reputation (1–10), in `domain/world/federation.ts`.
 Reputation rises with trophies and qualifications and drifts back towards what the
 ranking points suggest. Once a year it moves the academies' level (at most ±6 from where
 the nation started).
 
 ## Stadiums and hosting
 
-`engine/world/stadiums.ts`, after True Football National Manager. Every nation has grounds
-city by city (`src/data/stadiums.ts`: real grounds and capacities, a national stadium in
+`domain/world/stadiums.ts`, after True Football National Manager. Every nation has grounds
+city by city (`src/domain/static/stadiums.ts`: real grounds and capacities, a national stadium in
 the capital for the rest, and the grounds being built on the start date). Their size sets
 a stadium level (1–5), which gives the home advantage.
 
