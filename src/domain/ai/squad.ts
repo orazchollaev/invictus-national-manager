@@ -100,8 +100,8 @@ export function bestFormation(
   return best
 }
 
-function slotValue(p: Player, slot: Position): number {
-  return matchAbility(p) * positionFit(p, slot) + p.form * 0.3
+function slotValue(p: Player, slot: Position, ability = matchAbility(p)): number {
+  return ability * positionFit(p, slot) + p.form * 0.3
 }
 
 /** Fill a formation's slots from the squad, hardest-to-fill slots first. */
@@ -123,12 +123,15 @@ export function pickXI(
       natural: pool.filter((p) => p.pos === pos || p.alt.includes(pos)).length,
     }))
     .sort((a, b) => (a.pos === "GK" ? -1 : b.pos === "GK" ? 1 : a.natural - b.natural))
+  // Every slot weighs every player: what does not depend on the slot is worked out once.
+  const abilities = pool.map(matchAbility)
   for (const { pos, i } of order) {
     let best: Player | null = null
     let bestV = -Infinity
-    for (const p of pool) {
+    for (let k = 0; k < pool.length; k++) {
+      const p = pool[k]
       if (used.has(p.id)) continue
-      const v = slotValue(p, pos)
+      const v = slotValue(p, pos, abilities[k])
       if (v > bestV) {
         best = p
         bestV = v
@@ -146,8 +149,11 @@ export function pickXI(
 export function pickBench(squad: Player[], xi: SheetSlot[], date: ISODate, size = 12): string[] {
   const inXI = new Set(xi.map((s) => s.playerId))
   const rest = squad.filter((p) => !inXI.has(p.id) && available(p, date))
-  const gk = rest.filter((p) => p.pos === "GK").sort((a, b) => matchAbility(b) - matchAbility(a))
-  const out = rest.filter((p) => p.pos !== "GK").sort((a, b) => matchAbility(b) - matchAbility(a))
+  // Worked out once per player, not on every comparison.
+  const abilities = new Map(rest.map((p) => [p, matchAbility(p)]))
+  rest.sort((a, b) => abilities.get(b)! - abilities.get(a)!)
+  const gk = rest.filter((p) => p.pos === "GK")
+  const out = rest.filter((p) => p.pos !== "GK")
   return [...gk.slice(0, 1), ...out].slice(0, size).map((p) => p.id)
 }
 

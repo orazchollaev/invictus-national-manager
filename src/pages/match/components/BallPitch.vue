@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue"
+import { computed, onBeforeUnmount, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Tag } from "@lucide/vue"
 import type { Lane, Side } from "@/domain/match/types"
@@ -65,6 +65,32 @@ const players = computed(() =>
   )
 )
 
+/**
+ * The pitch in px. Players and ball are moved with `transform`, which the GPU does by
+ * itself; moving them by `left` and `top` made the phone lay out and repaint the whole
+ * pitch on every frame of the match. Until it is measured they are not drawn, so none
+ * slides in from the corner.
+ */
+const field = ref<HTMLElement | null>(null)
+const size = ref({ w: 0, h: 0 })
+function measure() {
+  const el = field.value
+  if (el && (el.clientWidth !== size.value.w || el.clientHeight !== size.value.h))
+    size.value = { w: el.clientWidth, h: el.clientHeight }
+}
+let resize: ResizeObserver | null = null
+onMounted(() => {
+  measure()
+  if (typeof ResizeObserver === "undefined" || !field.value) return
+  resize = new ResizeObserver(measure)
+  resize.observe(field.value)
+})
+onBeforeUnmount(() => resize?.disconnect())
+
+/** Where a spot, in percent of the pitch, is on screen. */
+const at = (spot: Spot) =>
+  `translate3d(${((spot.x / 100) * size.value.w).toFixed(1)}px, ${((spot.y / 100) * size.value.h).toFixed(1)}px, 0)`
+
 /** Names on the pitch are the user's own players, and only when asked for. */
 const showNames = ref(false)
 </script>
@@ -72,7 +98,7 @@ const showNames = ref(false)
 <template>
   <!-- Home attacks from the left in every language, as on the timeline and momentum bar. -->
   <div class="pitch" dir="ltr">
-    <div class="field" :style="{ '--team': team }">
+    <div ref="field" class="field" :style="{ '--team': team }">
       <!-- Each half in its own side's colour: the left goal is the home side's, the right the away side's. -->
       <span class="half half--home" :style="{ background: homeColor }"></span>
       <span class="half half--away" :style="{ background: awayColor }"></span>
@@ -95,11 +121,11 @@ const showNames = ref(false)
       </svg>
 
       <span
-        v-for="p in players"
+        v-for="p in size.w ? players : []"
         :key="`${p.side}-${p.id}`"
         class="dot"
         :class="{ 'dot--mine': mine === p.side }"
-        :style="{ left: `${p.x}%`, top: `${p.y}%`, '--c': colorOf(p.side) }"
+        :style="{ transform: at(p), '--c': colorOf(p.side) }"
       >
         <span
           v-if="showNames && nameOf && mine === p.side"
@@ -126,7 +152,7 @@ const showNames = ref(false)
         <strong>{{ banner.title }}</strong>
         <span>{{ banner.text }}</span>
       </div>
-      <div class="ball" :style="{ left: `${x}%`, top: `${y}%` }">
+      <div v-if="size.w" class="ball" :style="{ transform: at({ x, y }) }">
         <span class="ball-shadow"></span>
         <!-- A football: white, with its black panels. -->
         <svg class="ball-dot" viewBox="-10 -10 20 20" aria-hidden="true">
@@ -216,23 +242,26 @@ const showNames = ref(false)
 /* A player is a disc in his nation's colour with a white rim; the user's own are larger. */
 .dot {
   position: absolute;
+  top: 0;
+  left: 0;
   z-index: 1;
   width: 13px;
   height: 13px;
+  /* Centred on its spot. */
+  margin: -6.5px 0 0 -6.5px;
   border-radius: 50%;
   background: var(--c);
   box-shadow:
     0 0 0 2px var(--pitch-ink),
     0 2px 4px color-mix(in srgb, var(--pitch-token-text) 55%, transparent);
-  transform: translate(-50%, -50%);
-  transition:
-    left 0.7s var(--ease),
-    top 0.7s var(--ease);
+  transition: transform 0.7s var(--ease);
+  will-change: transform;
 }
 
 .dot--mine {
   width: 15px;
   height: 15px;
+  margin: -7.5px 0 0 -7.5px;
 }
 
 .dot-name {
@@ -292,12 +321,13 @@ const showNames = ref(false)
 
 .ball {
   position: absolute;
+  top: 0;
+  left: 0;
   z-index: 2;
   width: 0;
   height: 0;
-  transition:
-    left 0.7s var(--ease),
-    top 0.7s var(--ease);
+  transition: transform 0.7s var(--ease);
+  will-change: transform;
 }
 
 /* The ball: a white football with its black panels, and a shadow on the grass. */

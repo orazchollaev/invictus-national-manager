@@ -11,7 +11,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
-const width = computed(() => `${Math.round(Math.abs(props.value) * 50)}%`)
+/** Share of its half the bar fills: scaled rather than resized, so no frame needs a layout. */
+const fill = computed(() => `scaleX(${Math.round(Math.abs(props.value) * 50) / 50})`)
 </script>
 
 <template>
@@ -21,7 +22,7 @@ const width = computed(() => `${Math.round(Math.abs(props.value) * 50)}%`)
       <span
         class="fill"
         :class="value >= 0 ? 'fill--home' : 'fill--away'"
-        :style="{ width, background: value >= 0 ? homeColor : awayColor }"
+        :style="{ transform: fill, background: value >= 0 ? homeColor : awayColor }"
       ></span>
       <span class="mid"></span>
     </div>
@@ -51,16 +52,19 @@ const width = computed(() => `${Math.round(Math.abs(props.value) * 50)}%`)
   position: absolute;
   top: 0;
   bottom: 0;
-  transition: width 0.6s var(--ease);
+  width: 50%;
+  transition: transform 0.6s var(--ease);
 }
 
 /* Home pushes left from the centre, away right, as the teams stand on the scoreboard. */
 .fill--home {
   right: 50%;
+  transform-origin: right;
 }
 
 .fill--away {
   left: 50%;
+  transform-origin: left;
 }
 
 .mid {

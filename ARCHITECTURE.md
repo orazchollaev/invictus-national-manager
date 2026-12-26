@@ -346,6 +346,20 @@ The world is one JSON string per save slot (three slots) in IndexedDB, with a sm
 record for the slot list. It is written after every user match, call-up and `proceed()`.
 Settings persist through `pinia-plugin-persistedstate-2`; the world store opts out.
 
+Writing it takes seconds on a slow phone, so it is done in slices that leave the screen free.
+An autosave the user overtakes by playing on is put off until he pauses again (two minutes at
+most); leaving the app saves at one go.
+
+## Keeping the screen free
+
+A day can hold a hundred matches, two hundred squads or a new season. `World.advanceSteps()`
+is `advance()` as a generator that stops every few milliseconds of work; the store's
+`playInSlices` runs it 12 ms at a time. Whatever changes the world in between calls
+`settleDay()` first, so the result is the same to the byte as a day played at once.
+
+On a screen that moves, animate only `transform` and `opacity`: `left`, `top` and `width` make
+the phone lay out and paint again on every frame. Long lists use `useProgressiveList`.
+
 ## Federations
 
 Every nation has a federation reputation (1–10), in `domain/world/federation.ts`.

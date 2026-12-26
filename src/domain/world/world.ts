@@ -95,6 +95,7 @@ import {
   matchInjury,
   newgen,
   retirementChance,
+  VETERAN_AGE,
 } from "../players/lifecycle"
 import { ensureAttrs } from "../players/attributes"
 import type {
@@ -184,6 +185,23 @@ function suspend(p: Player, compId: string) {
   p.banComp = compId
 }
 
+/**
+ * Work on the world in steps: it may be left between any two of them and taken up again
+ * later, as long as nothing else changes the world meanwhile.
+ */
+export type Steps<T = void> = Generator<void, T, void>
+
+/** Every step at once. */
+function finish<T>(steps: Steps<T>): T {
+  for (;;) {
+    const step = steps.next()
+    if (step.done) return step.value
+  }
+}
+
+/** Players whose club week makes up one step. */
+const WEEK_STEP = 400
+
 const SQUAD_KEY_TOURNAMENT = new Set(["world-cup", "continental", "regional", "super-cup"])
 
 /**
@@ -232,11 +250,13 @@ export class World {
    * is the same; dropped whenever a player is added or removed.
    */
   private playerCache: Player[] | null = null
-  /** nation|window → squad key, cleared whenever fixtures are added. */
-  private periodCache = new Map<string, string>()
+  /** Window → the tournament squad of each nation in it, cleared whenever fixtures are added. */
+  private periodCache = new Map<string, Map<string, string>>()
   /** nation|window key → whether its matches in that window are all friendlies. */
   private friendlyWindows = new Map<string, boolean>()
   private profiles = new Map<string, ClubProfile>()
+  /** The nations by ranking points, and the points that order was made from. */
+  private ranking: { nations: NationState[]; points: number[]; order: NationState[] } | null = null
 
   constructor(state: WorldState, statics: WorldStatics) {
     this.state = state
@@ -419,6 +439,23 @@ export class World {
     return confeds.length ? confeds : ["PLAYOFF" as Confed]
   }
 
+  /**
+   * Every nation, most ranking points first. Asked for many times a day and by most
+   * screens, but the points only move with a result: the last order stands until they do.
+   */
+  private byPoints(): NationState[] {
+    const nations = Object.values(this.state.nations)
+    const last = this.ranking
+    if (
+      last?.nations.length === nations.length &&
+      nations.every((n, i) => n === last.nations[i] && n.points === last.points[i])
+    )
+      return last.order
+    const order = [...nations].sort((a, b) => b.points - a.points)
+    this.ranking = { nations, points: nations.map((n) => n.points), order }
+    return order
+  }
+
   ctx(): CompContext {
     const s = this.state
     return {
@@ -432,9 +469,8 @@ export class World {
       centre: (t) => this.def(t)?.centre ?? CENTRES[t],
       points: (t) => s.nations[t]?.points ?? 0,
       ranked: (filter) =>
-        Object.values(s.nations)
+        this.byPoints()
           .filter((n) => !this.def(n.id).banned && (!filter || filter(n.id)))
-          .sort((a, b) => b.points - a.points)
           .map((n) => n.id),
       fifa: (t) => !this.def(t).nonFifa,
       confedMember: (t) => this.def(t).nonFifa !== "regional",
@@ -683,6 +719,15 @@ export class World {
    * and call-ups stop the loop; everything else plays itself.
    */
   advance(maxDays = 60, quiet = false): Interrupt {
+    return finish(this.advanceSteps(maxDays, quiet))
+  }
+
+  /**
+   * `advance` in steps of a few milliseconds, so the app can leave the screen free in
+   * between: a day with a hundred matches, squads or a new season to work through would
+   * otherwise freeze it. The world ends exactly as if it had been played at once.
+   */
+  *advanceSteps(maxDays = 60, quiet = false): Steps<Interrupt> {
     const waiting = this.pendingInterrupt(quiet)
     if (waiting) return waiting
     // Out of work, the clock stops for an offer that arrives, not for the ones already
@@ -691,7 +736,7 @@ export class World {
     for (let i = 0; i < maxDays; i++) {
       const due = this.userMatchDue()
       if (due) return { kind: "match", fixtureId: due.id }
-      this.nextDay()
+      yield* this.daySteps()
       const next = this.pendingInterrupt(quiet)
       if (next) return next
       const match = this.userMatchDue()
@@ -792,12 +837,21 @@ export class World {
 
   /** Play everything left today, move to tomorrow and run tomorrow's events. */
   nextDay() {
+    finish(this.daySteps())
+  }
+
+  private *daySteps(): Steps {
     const s = this.state
     this.catchUp()
-    this.playRestOfDay()
+    for (const f of this.fixturesOn(s.date)) {
+      this.playIfDue(f)
+      yield
+    }
     playU21(this)
+    yield
     advanceYouth(this)
     this.advanceCompetitions()
+    yield
 
     s.date = addDays(s.date, 1)
     const date = s.date
@@ -805,9 +859,11 @@ export class World {
 
     if (d === 1 && (m === 1 || m === 7)) {
       this.ensureCompetitions()
+      yield
       scheduleYouth(this)
     }
     this.advanceCompetitions()
+    yield
     if (d === 1) {
       this.monthEnd()
       this.openStadiums()
@@ -819,22 +875,26 @@ export class World {
       rankingObjective(this)
       checkChallenge(this)
       checkMilestones(this, true)
+      yield
     }
     expireOffers(this)
     expireInvite(this)
     checkContract(this)
     fillVacancies(this)
+    yield
     if (m === 1 && d === 1) {
-      this.yearTurn()
+      yield* this.yearTurn()
+      yield
       rivalsCourt(this)
       pruneOldFixtures(this)
       slimOldReports(this)
+      yield
     }
-    if (m === 7 && d === 1) this.seasonRollover()
-    if (new Date(date + "T00:00:00Z").getUTCDay() === 1) this.clubWeek()
-    this.planFriendlies()
+    if (m === 7 && d === 1) yield* this.seasonRollover()
+    if (new Date(date + "T00:00:00Z").getUTCDay() === 1) yield* this.clubWeek()
+    yield* this.planFriendlies()
     maybeInvite(this)
-    this.callUps()
+    yield* this.callUps()
     assistantCamp(this)
   }
 
@@ -889,13 +949,14 @@ export class World {
 
   // ── Friendlies ────────────────────────────────────────────────────────────
 
-  private planFriendlies() {
+  private *planFriendlies(): Steps {
     const date = this.state.date
     // Three and a half weeks before each window, fill everyone's free dates.
     for (const w of [...windowsForYear(yearOf(date)), ...windowsForYear(yearOf(date) + 1)]) {
       if (addDays(w.start, -24) !== date) continue
-      this.arrangeFriendlies(w)
+      yield* this.friendlySteps(w)
       planU21(this, w)
+      yield
     }
   }
 
@@ -917,6 +978,10 @@ export class World {
   }
 
   arrangeFriendlies(w: MatchWindow) {
+    finish(this.friendlySteps(w))
+  }
+
+  private *friendlySteps(w: MatchWindow): Steps {
     const ctx = this.ctx()
     const rng = streamFor(this.state.seed, "friendlies", w.id)
     const nations = ctx.ranked()
@@ -966,6 +1031,7 @@ export class World {
           rng() < 0.5 + (this.state.nations[a].points - this.state.nations[b].points) / 2000
         this.addFriendly(slot, home ? a : b, home ? b : a)
       }
+      yield
     }
   }
 
@@ -1029,26 +1095,31 @@ export class World {
     if (inst && SQUAD_KEY_TOURNAMENT.has(inst.kind)) return inst.id
     const w = windowNear(f.date)
     if (!w) return f.compId
-    const cacheKey = `${nationId}|${w.id}`
-    let key = this.periodCache.get(cacheKey)
-    if (key === undefined) {
-      key = w.id
-      for (let d = w.start; d <= addDays(w.end, 25) && key === w.id; d = addDays(d, 1)) {
-        for (const g of this.fixturesOn(d)) {
-          if (g.home !== nationId && g.away !== nationId) continue
-          const t = this.state.competitions[g.compId]
-          if (t && SQUAD_KEY_TOURNAMENT.has(t.kind)) {
-            key = t.id
-            break
-          }
-        }
-      }
-      this.periodCache.set(cacheKey, key)
-    }
-    return key
+    return this.tournamentSquads(w).get(nationId) ?? w.id
   }
 
-  private callUps() {
+  /**
+   * The first tournament each nation plays from this window on: found in one pass over
+   * its days, as two hundred nations ask for the same window on the day squads are named.
+   */
+  private tournamentSquads(w: MatchWindow): Map<string, string> {
+    let keys = this.periodCache.get(w.id)
+    if (keys) return keys
+    keys = new Map()
+    const last = addDays(w.end, 25)
+    for (let d = w.start; d <= last; d = addDays(d, 1)) {
+      for (const g of this.fixturesOn(d)) {
+        const t = this.state.competitions[g.compId]
+        if (!t || !SQUAD_KEY_TOURNAMENT.has(t.kind)) continue
+        if (!keys.has(g.home)) keys.set(g.home, t.id)
+        if (!keys.has(g.away)) keys.set(g.away, t.id)
+      }
+    }
+    this.periodCache.set(w.id, keys)
+    return keys
+  }
+
+  private *callUps(): Steps {
     const date = this.state.date
     const horizon = addDays(date, 10)
     const due = new Map<string, { key: string; label: Text; first: ISODate; comp?: string }>()
@@ -1082,6 +1153,7 @@ export class World {
         continue
       }
       this.aiCallUp(n, info.key, info.comp)
+      yield
     }
   }
 
@@ -1652,12 +1724,16 @@ export class World {
 
   // ── Calendar events ───────────────────────────────────────────────────────
 
-  private clubWeek() {
+  private *clubWeek(): Steps {
     const s = this.state
     const rng = streamFor(s.seed, "week", s.date)
     const me = this.userNation
+    // Born on or before this day is 31 or older: one comparison instead of an age each.
+    const veteran = `${yearOf(s.date) - VETERAN_AGE}${s.date.slice(4)}`
+    let done = 0
     for (const p of this.playerList()) {
-      const injury = clubWeek(p, s.date, ageOn(p.born, s.date), rng)
+      if (++done % WEEK_STEP === 0) yield
+      const injury = clubWeek(p, s.date, p.born <= veteran, rng)
       if (
         injury &&
         me &&
@@ -1704,7 +1780,7 @@ export class World {
   }
 
   /** 1 July: a season of development, and the summer transfer window. */
-  private seasonRollover() {
+  private *seasonRollover(): Steps {
     const s = this.state
     coachesSeason(this)
     this.rebalanceRanking()
@@ -1765,6 +1841,7 @@ export class World {
         delete p.intlRating
         delete p.u21Min
       }
+      yield
     }
     this.strengthCache.clear()
     if (progress.length)
@@ -1787,7 +1864,7 @@ export class World {
    * 1 January: veterans retire and the year's youngsters come through, so every
    * pool is refreshed once a year at a fixed, visible moment.
    */
-  private yearTurn() {
+  private *yearTurn(): Steps {
     const s = this.state
     const year = yearOf(s.date)
     const me = this.userNation
@@ -1913,6 +1990,7 @@ export class World {
           "/stadiums"
         )
       }
+      yield
     }
     this.reindex()
     this.strengthCache.clear()

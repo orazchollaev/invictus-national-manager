@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import { markRaw, ref, shallowRef, computed } from "vue"
-import { World } from "@/domain/world/world"
+import { World, type Steps } from "@/domain/world/world"
 import { applyEdits, type EditData } from "@/domain/world/edit"
 import { createWorld } from "@/domain/world/create"
 import { showAlert, showConfirm } from "@/shared/composables/useDialog"
@@ -67,10 +67,8 @@ async function holdDay(since: number) {
 
 const nextFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
-/** Main-thread time one slice of the rest of a match day may take. */
+/** Main-thread time one slice of a day may take. */
 const DAY_SLICE_MS = 12
-/** A day with more matches than this to play is played a slice at a time. */
-const BUSY_DAY = 8
 
 /**
  * Quiet notices never reach `proceed` as an interrupt, so what the user handed to
@@ -141,6 +139,7 @@ export const useWorldStore = defineStore(
 
     function adopt(w: World, n: number, from: SlotStatics | null) {
       cancelAutoSave()
+      overtakenSince = null
       dayLeft = null
       mod.value = from
       setActiveNations(from?.nations ?? null)
@@ -266,9 +265,12 @@ export const useWorldStore = defineStore(
      */
     let saveFailing = false
 
-    /** True when the world is on disk. Never throws: a failed save is reported, not lost. */
-    async function write(): Promise<boolean> {
-      settleDay()
+    /**
+     * True when the world is on disk. Never throws: a failed save is reported, not lost.
+     * A `patient` save (the autosave) that the player overtakes by playing on is put off
+     * until he pauses again, instead of being written at one go under his fingers.
+     */
+    async function write(patient: boolean): Promise<boolean> {
       const w = world.value
       const n = slot.value
       if (!w || n === null) return false
@@ -276,13 +278,17 @@ export const useWorldStore = defineStore(
       try {
         for (let attempt = 0; ; attempt++) {
           if (world.value !== w || slot.value !== n) return false
+          // A save holds one moment of the world: never a day half played.
+          settleDay()
           const def = nationDef(w.state.career.nationId)
           date = w.state.date
           const at = tick.value
           // In slices that leave the screen free, starting over if the world moves in a
           // pause; a world that keeps moving is written at one go on the third try.
           const stale =
-            attempt < 2 && !rushing ? () => tick.value !== at || world.value !== w : undefined
+            (patient || attempt < 2) && !rushing
+              ? () => tick.value !== at || world.value !== w || dayLeft !== null
+              : undefined
           const done = await saveSlot(
             n,
             w.state,
@@ -292,6 +298,16 @@ export const useWorldStore = defineStore(
             () => rushing
           )
           if (done) break
+          if (patient && !rushing && world.value === w) {
+            overtakenSince ??= performance.now()
+            if (performance.now() - overtakenSince < AUTOSAVE_LATEST_MS) {
+              autoSave()
+              return false
+            }
+            // Put off for long enough: the next try writes it whatever happens.
+            patient = false
+            attempt = 2
+          }
         }
       } catch (e) {
         console.error(e)
@@ -302,6 +318,7 @@ export const useWorldStore = defineStore(
         return false
       }
       saveFailing = false
+      overtakenSince = null
       savedOn = date
       remember()
       return true
@@ -320,10 +337,10 @@ export const useWorldStore = defineStore(
      * turns a sliced save already under way into one too, until no save is left waiting.
      */
     let rushing = false
-    function save(opts: { sliced?: boolean } = {}): Promise<boolean> {
+    function save(opts: { sliced?: boolean; patient?: boolean } = {}): Promise<boolean> {
       if (opts.sliced === false) rushing = true
       if (!inFlight) {
-        inFlight = write().finally(() => {
+        inFlight = write(opts.patient === true).finally(() => {
           inFlight = null
           if (!queued) rushing = false
         })
@@ -357,6 +374,14 @@ export const useWorldStore = defineStore(
      * run of quick taps paid for a save each.
      */
     const AUTOSAVE_DELAY_MS = 1500
+    /**
+     * An autosave the player keeps overtaking is written at one go after this long. That
+     * holds the screen for a second or more on a slow phone, so it is a last resort; until
+     * then the world is safe in memory, and leaving the app saves it (`saveOnLeave`).
+     */
+    const AUTOSAVE_LATEST_MS = 120_000
+    /** When the autosave now waiting was first overtaken; null once a save is on disk. */
+    let overtakenSince: number | null = null
     let autoSaveTimer: ReturnType<typeof setTimeout> | null = null
 
     function cancelAutoSave() {
@@ -379,7 +404,7 @@ export const useWorldStore = defineStore(
         autoSaveTimer = null
         // Mid-advance: wait for the days to stop turning.
         if (busy.value) autoSave()
-        else void save()
+        else void save({ patient: true })
       }, AUTOSAVE_DELAY_MS)
     }
 
@@ -399,11 +424,11 @@ export const useWorldStore = defineStore(
         const settings = useSettingsStore()
         for (let i = 0; i < days; i++) {
           const dayStart = performance.now()
-          await playDayInSlices(w, settings.quietNotices)
+          const played = await playInSlices(w, w.advanceSteps(1, settings.quietNotices))
           busy.value = days > 1
           // Closed or swapped for another career while the day was being played.
-          if (world.value !== w) return interrupt.value
-          result = w.advance(1, settings.quietNotices)
+          if (!played || world.value !== w) return interrupt.value
+          result = played
           if (settings.quietNotices) settleForAssistant(w, settings)
           // The assistant names the squad; unwatched draws just pass.
           if (result.kind === "callup" && settings.assistantPicks) {
@@ -544,33 +569,36 @@ export const useWorldStore = defineStore(
     }
 
     /**
-     * Play the day's matches a slice at a time, ahead of `advance`, when there are many:
-     * on a window day some hundred full matches ran in one task and froze the screen.
-     * Only when `advance` would go straight on to play the day (nothing waiting for the
-     * user, no match of his today, not the 1st, when stray fixtures join the day first),
-     * and in the order it would play them, so the world ends exactly the same. Anything
-     * that acts on the world meanwhile finishes the day first (`settleDay`).
+     * Take the world through a day a slice at a time: with a hundred matches, squads or
+     * club weeks to get through, one task froze the screen for up to a second. Anything
+     * that acts on the world meanwhile finishes the day first (`settleDay`), so it ends
+     * exactly as if it had been played at once. Null when the career was closed instead.
      */
-    async function playDayInSlices(w: World, quiet: boolean) {
-      if (w.state.date.endsWith("-01") || w.pendingInterrupt(quiet) || w.userMatchDue()) return
-      const queue = w.fixturesOn(w.state.date).filter((f) => !f.result)
-      if (queue.length <= BUSY_DAY) return
-      let next = 0
+    async function playInSlices<T>(w: World, steps: Steps<T>): Promise<T | null> {
+      let done: { value: T } | null = null
+      const step = () => {
+        const s = steps.next()
+        if (s.done) done = { value: s.value }
+      }
       const finish = () => {
         dayLeft = null
-        while (next < queue.length) w.playIfDue(queue[next++])
+        while (!done) step()
       }
       dayLeft = finish
-      // Held busy meanwhile: the overlay shows the day, and Continue cannot be tapped twice.
-      busy.value = true
-      busyLabel.value = w.state.date
-      while (dayLeft === finish && next < queue.length) {
-        const since = performance.now()
-        while (next < queue.length && performance.now() - since < DAY_SLICE_MS)
-          w.playIfDue(queue[next++])
-        if (next < queue.length) await nextFrame()
+      try {
+        while (!done && dayLeft === finish) {
+          const since = performance.now()
+          while (!done && performance.now() - since < DAY_SLICE_MS) step()
+          if (done) break
+          // Held busy meanwhile: the overlay shows the day, and Continue cannot be tapped twice.
+          busy.value = true
+          busyLabel.value = w.state.date
+          await nextFrame()
+        }
+      } finally {
+        if (dayLeft === finish) dayLeft = null
       }
-      if (dayLeft === finish) dayLeft = null
+      return (done as { value: T } | null)?.value ?? null
     }
 
     /** Record the user's finished match and move on. */

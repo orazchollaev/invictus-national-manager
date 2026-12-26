@@ -54,8 +54,8 @@ describe("the rest of the user's match day", () => {
   )
 })
 
-describe("a busy day played ahead in slices", () => {
-  it("leaves the world exactly as the day played at once", { timeout: 120000 }, () => {
+describe("days played a step at a time", () => {
+  it("leave the world exactly as days played at once", { timeout: 120000 }, () => {
     const make = () =>
       createWorld(
         { seed: 9, start: "2026-09-01", managerName: "Test", nationality: "MEX", nationId: null },
@@ -63,19 +63,26 @@ describe("a busy day played ahead in slices", () => {
         playerRows as unknown as Record<string, PlayerRow[]>
       )
     const once = make()
-    const ahead = make()
-    let sliced = 0
-    while (once.state.date < "2026-10-20") {
-      once.nextDay()
-      // As the world store does: today's matches one at a time, then the day itself.
-      if (!ahead.state.date.endsWith("-01")) {
-        const queue = ahead.fixturesOn(ahead.state.date).filter((f) => !f.result)
-        if (queue.length > 8) sliced++
-        for (const f of queue) ahead.playIfDue(f)
+    const stepped = make()
+    let most = 0
+    // Past New Year, when veterans retire and the youngsters come through.
+    while (once.state.date < "2027-01-05") {
+      const interrupt = once.advance(1)
+      const steps = stepped.advanceSteps(1)
+      let count = 1
+      let step = steps.next()
+      while (!step.done) {
+        // The screen may look at the world between two steps, as the app's does.
+        if (count % 50 === 0) stepped.fifaRank("MEX")
+        step = steps.next()
+        count++
       }
-      ahead.nextDay()
+      most = Math.max(most, count)
+      expect(step.value).toEqual(interrupt)
+      once.settle(interrupt)
+      stepped.settle(step.value)
     }
-    expect(sliced).toBeGreaterThan(0)
-    expect(JSON.stringify(ahead.state)).toBe(JSON.stringify(once.state))
+    expect(most).toBeGreaterThan(100)
+    expect(JSON.stringify(stepped.state)).toBe(JSON.stringify(once.state))
   })
 })

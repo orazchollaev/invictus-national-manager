@@ -44,17 +44,23 @@ function label(ev: MatchEvent): string {
   }
 }
 
-/** Newest first. A goal belongs to the side it counts for, and an own goal counts for the other. */
-const rows = computed(() => {
-  const out: {
-    key: number
-    clock: string
-    icon: Icon
-    side: "home" | "away"
-    text: string
-    /** On a substitution `text` is the player coming on and this the one going off. */
-    off?: string
-  }[] = []
+interface Row {
+  key: number
+  clock: string
+  icon: Icon
+  side: "home" | "away"
+  text: string
+  /** On a substitution `text` is the player coming on and this the one going off. */
+  off?: string
+}
+
+/**
+ * Newest first. A goal belongs to the side it counts for, and an own goal counts for the other.
+ * Events are only ever added, so the same number of rows is the same rows: a quiet minute
+ * leaves the list alone.
+ */
+const rows = computed<Row[]>((last) => {
+  const out: Row[] = []
   props.events.forEach((ev, i) => {
     const icon = ICON[ev.kind]
     if (!icon || !ev.side) return
@@ -67,7 +73,7 @@ const rows = computed(() => {
       off: ev.kind === "sub" ? props.names.player(ev.otherId) : undefined,
     })
   })
-  return out.reverse()
+  return last?.length === out.length ? last : out.reverse()
 })
 </script>
 

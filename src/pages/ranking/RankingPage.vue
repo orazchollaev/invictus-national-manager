@@ -5,6 +5,7 @@ import { useI18n } from "vue-i18n"
 import { AppSubTabBar, AppPageShell } from "@/shared/ui"
 import NationFlag from "@/features/nations/components/NationFlag.vue"
 import { useWorldStore } from "@/data/world/store"
+import { useProgressiveList } from "@/shared/composables/useProgressiveList"
 
 const { t } = useI18n()
 const world = useWorldStore()
@@ -29,9 +30,10 @@ const rows = world.derive((w) => {
   }))
 }, [])
 
-const shown = computed(() =>
+const inConfed = computed(() =>
   rows.value.filter((r) => confed.value === "all" || r.confed === confed.value)
 )
+const { shown, restart } = useProgressiveList(inConfed)
 </script>
 
 <template>
@@ -48,7 +50,7 @@ const shown = computed(() =>
           label: v === 'all' ? t('competitions.ranking.world') : v,
         }))
       "
-      @update:model-value="(v) => (confed = v)"
+      @update:model-value="(v) => ((confed = v), restart())"
     />
     <div class="group-list">
       <RouterLink

@@ -21,8 +21,14 @@ const { t } = useI18n()
   >
     <span class="label">{{ home }} {{ share[0] }}%</span>
     <div class="bar">
-      <span class="seg" :style="{ width: `${share[0]}%`, background: homeColor }"></span>
-      <span class="seg" :style="{ width: `${share[1]}%`, background: awayColor }"></span>
+      <span
+        class="seg"
+        :style="{ transform: `translateX(calc(${share[0] - 100}% - 1px))`, background: homeColor }"
+      ></span>
+      <span
+        class="seg"
+        :style="{ transform: `translateX(calc(${share[0]}% + 1px))`, background: awayColor }"
+      ></span>
     </div>
     <span class="label">{{ share[1] }}% {{ away }}</span>
   </div>
@@ -40,16 +46,17 @@ const { t } = useI18n()
 }
 
 .bar {
-  display: flex;
+  position: relative;
   height: 10px;
-  gap: 2px;
   border-radius: var(--radius-pill);
   overflow: hidden;
   background: var(--border-light);
 }
 
+/* Each side's strip is as long as the bar and slid out of it: no frame needs a layout. */
 .seg {
-  height: 100%;
-  transition: width 0.6s var(--ease);
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--ease);
 }
 </style>

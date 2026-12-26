@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue"
+import { computed, onBeforeUnmount, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Mail } from "@lucide/vue"
 import { AppChip, AppEmptyState, AppSubTabBar, AppPageShell } from "@/shared/ui"
 import { useWorldStore } from "@/data/world/store"
+import { useProgressiveList } from "@/shared/composables/useProgressiveList"
 import { formatDate } from "@/shared/i18n/dates"
 import type { NewsItem, NewsKind } from "@/domain/world/types"
 
@@ -22,6 +23,8 @@ const kinds = computed(() => {
 const shown = computed(() =>
   inTab.value.filter((n) => !kind.value || n.kind === kind.value).slice(0, 120)
 )
+const { shown: drawn, restart } = useProgressiveList(shown)
+watch([tab, kind], restart)
 
 // Reading the inbox marks it read.
 onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) => n.id)))
@@ -54,7 +57,7 @@ onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) 
     <div v-else class="group-list">
       <component
         :is="n.link ? 'RouterLink' : 'div'"
-        v-for="n in shown"
+        v-for="n in drawn"
         :key="n.id"
         :to="n.link"
         class="item"

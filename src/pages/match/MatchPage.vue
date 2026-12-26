@@ -694,22 +694,34 @@ const plans = computed(() => {
 
 /** Who is on top over the last ten minutes. */
 const swing = computed(() => (match.value ? momentum(match.value.events) : 0))
+/** The other matches, his own group first: those are the scores that move his table. */
+const elsewhereOrder = computed(() => {
+  const label = JSON.stringify(fixture.value?.label)
+  const [near, far] = [[] as Fixture[], [] as Fixture[]]
+  for (const g of elsewhere.value) (JSON.stringify(g.label) === label ? near : far).push(g)
+  return [...near, ...far]
+})
 /** The other matches, as they stood at this minute (all over once ours is). */
-const elsewhereRows = computed(() => {
+const elsewhereRows = computed<
+  { id: string; home: string; away: string; score: [number, number] }[]
+>((last) => {
   const m = match.value
   if (!m) return []
   const minute = m.phase === "done" ? 999 : m.minute
-  // His own group first: those are the scores that move his table.
-  const label = JSON.stringify(fixture.value?.label)
-  const near = (g: Fixture) => (JSON.stringify(g.label) === label ? 0 : 1)
-  return [...elsewhere.value]
-    .sort((a, b) => near(a) - near(b))
-    .map((g) => ({
-      id: g.id,
-      home: g.home,
-      away: g.away,
-      score: scoreAt(g.events, minute),
-    }))
+  const rows = elsewhereOrder.value.map((g) => ({
+    id: g.id,
+    home: g.home,
+    away: g.away,
+    score: scoreAt(g.events, minute),
+  }))
+  // No goal anywhere this minute: the same rows, so the card is not drawn again.
+  const same =
+    last?.length === rows.length &&
+    rows.every((r, i) => {
+      const l = last[i]
+      return r.id === l.id && r.score[0] === l.score[0] && r.score[1] === l.score[1]
+    })
+  return same ? last : rows
 })
 
 /** Every player who has appeared, rated as the match stands. */
@@ -717,9 +729,12 @@ const ratings = computed(() => (match.value ? liveRatings(match.value) : {}))
 
 /**
  * The engine pushes onto `match.events` in place, so a child handed that array sees the
- * same object every tick and never redraws; a copy per tick is a new prop.
+ * same object every tick and never redraws; a copy whenever there are more is a new prop.
  */
-const liveEvents = computed(() => (match.value ? match.value.events.slice() : []))
+const liveEvents = computed<MatchEvent[]>((last) => {
+  const events = match.value?.events ?? []
+  return last?.length === events.length ? last : events.slice()
+})
 
 const mySide = computed(() => (match.value && mine.value ? match.value[mine.value] : null))
 /** Stoppages left for changes while the ball is in play; null at a break, when changes are free. */

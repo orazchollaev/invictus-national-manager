@@ -4,14 +4,19 @@ import { useWorldStore } from "@/data/world/store"
 import { formatDate } from "@/shared/i18n/dates"
 
 const world = useWorldStore()
-const label = computed(() =>
-  /^\d{4}-\d{2}-\d{2}$/.test(world.busyLabel) ? formatDate(world.busyLabel) : world.busyLabel
-)
+const isDay = computed(() => /^\d{4}-\d{2}-\d{2}$/.test(world.busyLabel))
+const label = computed(() => (isDay.value ? formatDate(world.busyLabel) : world.busyLabel))
 </script>
 
 <template>
   <Transition name="fade">
-    <div v-if="world.busy" class="busy" role="status" aria-live="polite">
+    <div
+      v-if="world.busy"
+      class="busy"
+      :class="{ 'busy--day': isDay }"
+      role="status"
+      aria-live="polite"
+    >
       <div class="busy-card">
         <div class="busy-spinner"></div>
         <div class="busy-label">{{ label }}</div>
@@ -66,6 +71,11 @@ const label = computed(() =>
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity var(--dur) var(--ease);
+}
+
+/* A day that is over in a moment does not flash the overlay; taps are held off at once. */
+.busy--day.fade-enter-active {
+  transition-delay: 150ms;
 }
 
 .fade-enter-from,

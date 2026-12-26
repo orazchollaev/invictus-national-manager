@@ -47,7 +47,11 @@ const INJURIES: [string, number, number, number][] = [
 const injuryText = (name: string): Msg =>
   msg(`injury.${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`)
 
-export function clubWeek(p: Player, date: ISODate, age: number, rng: Rng): Msg | null {
+/** From this age on a player picks up injuries more easily. */
+export const VETERAN_AGE = 31
+
+/** `veteran`: he is `VETERAN_AGE` or older. */
+export function clubWeek(p: Player, date: ISODate, veteran: boolean, rng: Rng): Msg | null {
   // Form wanders and settles; a player's role pulls it a little.
   const roleBias = p.role === "star" ? 0.3 : p.role === "reserve" ? -0.3 : 0
   p.form = Math.round(clamp(p.form * 0.8 + gauss(rng, roleBias, 1), -5, 5) * 10) / 10
@@ -61,7 +65,7 @@ export function clubWeek(p: Player, date: ISODate, age: number, rng: Rng): Msg |
   const risk =
     0.011 *
     (1 + (p.pers.injuryProne - 8) * 0.1) *
-    (age >= 31 ? 1.3 : 1) *
+    (veteran ? 1.3 : 1) *
     (p.role === "star" || p.role === "starter" ? 1.1 : 0.8)
   if (rng() < risk) {
     const [name, min, max] = pickWeighted(rng, INJURIES, ([, , , w]) => w)
