@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.1](https://github.com/orazchollaev/invictus-national-manager/compare/v0.5.0...v0.5.1) (2026-12-26)
+
+### ⚡ Performance
+
+- stop freezes while saving and advancing days, smoother live match and lists ([406dc98](https://github.com/orazchollaev/invictus-national-manager/commit/406dc98d36b3aa962f19669875a37d41193d835d))
+
+### ♻️ Refactoring
+
+- split src into app, pages, features, data, shared and domain, move tests to the root ([facd1f5](https://github.com/orazchollaev/invictus-national-manager/commit/facd1f52cbcac6c8002c8249d41fae5429c9b17e))
+
+### 🔧 Maintenance
+
+- list performance changes in the changelog ([b01a895](https://github.com/orazchollaev/invictus-national-manager/commit/b01a895096e7c610fc4f9a8346a4ac8681cfaa6f))
+- **android:** pin the gradle daemon to java 25 ([6b88366](https://github.com/orazchollaev/invictus-national-manager/commit/6b88366a1bc84f0098956a279207d5bfc4cc68fd))
+- switch from release-it to shipeasy and check import direction with dependency-cruiser ([491f1de](https://github.com/orazchollaev/invictus-national-manager/commit/491f1de11f36bcc9cc784a0af4bb0f6c0bd8ef38))
+- **android:** move the native project to capacitor 9 ([125a9cc](https://github.com/orazchollaev/invictus-national-manager/commit/125a9cceabed84802a40e9d1e4000b5a4fa71f5d))
+
+
 ## [0.5.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.4.0...v0.5.0) (2026-12-24)
 
 ### 🚀 New Features
