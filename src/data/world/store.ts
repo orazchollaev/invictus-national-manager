@@ -2,7 +2,7 @@ import { defineStore } from "pinia"
 import { markRaw, ref, shallowRef, computed } from "vue"
 import { World, type Steps } from "@/domain/world/world"
 import { applyEdits, type EditData } from "@/domain/world/edit"
-import { createWorld } from "@/domain/world/create"
+import { createWorld, WORLD_VERSION } from "@/domain/world/create"
 import { showAlert, showConfirm } from "@/shared/composables/useDialog"
 import type { Interrupt, PressTone, UserTeam, WorldState } from "@/domain/world/types"
 import type { HostLevel } from "@/domain/world/stadiums"
@@ -25,7 +25,7 @@ import {
   type SetupProblem,
 } from "@/domain/world/invitational"
 import { randomSeed } from "@/domain/core/rng"
-import { logEvent } from "@/shared/lib/analytics"
+import { logError, logEvent } from "@/shared/lib/analytics"
 import { START_DATE } from "@/domain/static/start"
 import {
   loadSlot,
@@ -35,6 +35,11 @@ import {
   forgetActive,
   loadSlotStatics,
   setSlotStatics,
+  keepBackup,
+  backupMeta,
+  restoreBackup,
+  dropBackup,
+  NewerSaveError,
   type SlotStatics,
 } from "./saves"
 import { nationDef, setActiveNations, startingPlayers, statics } from "@/shared/lib/statics"
@@ -43,6 +48,7 @@ import { useSettingsStore } from "@/data/settings/store"
 import { useLegacyStore } from "@/data/legacy/store"
 import { daysBetween } from "@/domain/calendar/dates"
 import { i18n } from "@/shared/i18n"
+import { formatDate } from "@/shared/i18n/dates"
 
 /**
  * A multi-day advance shows every day for at least this long, so the calendar
@@ -191,6 +197,7 @@ export const useWorldStore = defineStore(
         )
         if (challenge) startChallenge(w, challenge)
         await setSlotStatics(n, from)
+        await dropBackup(n)
         adopt(w, n, from)
         await save()
         void logEvent("career_start", {
@@ -205,15 +212,21 @@ export const useWorldStore = defineStore(
       }
     }
 
-    async function load(n: number): Promise<boolean> {
+    /** Open slot n, or its `backup`, which then takes the slot's place. */
+    async function load(n: number, backup = false): Promise<boolean> {
       busy.value = true
       busyLabel.value = i18n.global.t("world.loading")
       await nextFrame()
       try {
-        const s = await loadSlot(n)
+        const s = await loadSlot(n, backup)
         if (!s) return false
-        const from = await loadSlotStatics(n)
-        adopt(new World(s, from ?? statics()), n, from)
+        const from = await loadSlotStatics(n, backup)
+        const w = new World(s, from ?? statics())
+        // Brought up to date by World: from now on it is a save of this version.
+        s.version = WORLD_VERSION
+        // It opened. No room for a second copy is no reason to keep the player out.
+        await (backup ? restoreBackup(n) : keepBackup(n)).catch((e) => logError("save-backup", e))
+        adopt(w, n, from)
         savedOn = s.date
         // A career from before the legacy existed joins it the first time it is opened.
         remember()
@@ -221,6 +234,7 @@ export const useWorldStore = defineStore(
           nation: s.career.nationId ?? undefined,
           year: Number(s.date.slice(0, 4)),
           mod: Boolean(from),
+          backup,
         })
         return true
       } catch (e) {
@@ -228,11 +242,23 @@ export const useWorldStore = defineStore(
           message: e instanceof Error ? e.message.slice(0, 100) : String(e).slice(0, 100),
         })
         // A damaged save, or one this version cannot read: say so rather than hang,
-        // stop resuming it on every screen, and offer to clear the slot. Keeping it is
-        // allowed: a newer version of the game may still read it.
-        console.error(e)
+        // stop resuming it on every screen, and offer its backup or, without one, to
+        // clear the slot. Keeping it is allowed: a newer version may still read it.
         busy.value = false
         await forgetActive(n)
+        if (e instanceof NewerSaveError) {
+          await showAlert(i18n.global.t("world.newerSave"))
+          return false
+        }
+        void logError("save-load", e)
+        const kept = backup ? null : await backupMeta(n)
+        if (kept) {
+          const offer = i18n.global.t("world.backupAsk", { date: formatDate(kept.date) })
+          const open = await showConfirm(`${i18n.global.t("world.loadFailed")} ${offer}`, {
+            confirmLabel: i18n.global.t("world.openBackup"),
+          })
+          return open ? await load(n, true) : false
+        }
         const ask = `${i18n.global.t("world.loadFailed")} ${i18n.global.t("world.deleteAsk")}`
         const remove = await showConfirm(ask, {
           confirmLabel: i18n.global.t("world.deleteSave"),
@@ -310,9 +336,9 @@ export const useWorldStore = defineStore(
           }
         }
       } catch (e) {
-        console.error(e)
         if (!saveFailing) {
           saveFailing = true
+          void logError("save-write", e)
           void showAlert(i18n.global.t("world.saveFailed"))
         }
         return false

@@ -301,6 +301,10 @@ const de: typeof en = {
       "Das Spiel konnte nicht gespeichert werden. Vielleicht ist der Speicher voll. Dein Fortschritt ist noch da – schaffe Platz und speichere erneut.",
     deleteAsk: "Löschen, um den Platz freizugeben?",
     deleteSave: "Spielstand löschen",
+    backupAsk: "Deine letzte funktionierende Kopie ist vom {date}. Stattdessen diese öffnen?",
+    openBackup: "Sicherung öffnen",
+    newerSave:
+      "Dieser Spielstand stammt aus einer neueren Version des Spiels. Aktualisiere das Spiel, um ihn zu öffnen.",
   },
   core: {
     desk: {

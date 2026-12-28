@@ -1,3 +1,5 @@
 # Prettier normalises to LF. Without this, autocrlf hands CRLF to the working
 # tree and `pnpm format:check` can never pass on Windows.
 * text=auto eol=lf
+
+*.br binary

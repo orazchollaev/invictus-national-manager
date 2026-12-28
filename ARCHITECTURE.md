@@ -346,6 +346,12 @@ The world is one JSON string per save slot (three slots) in IndexedDB, with a sm
 record for the slot list. It is written after every user match, call-up and `proceed()`.
 Settings persist through `pinia-plugin-persistedstate-2`; the world store opts out.
 
+Each time a slot opens, it is copied to its backup before anything is saved over it, so the
+backup is always a save that opened. A slot that cannot be opened offers it instead.
+`WORLD_VERSION` is the save format: raise it when an older version of the game could no longer
+read what this one writes, and that version will ask for an update rather than try.
+`tests/data/world/releases` holds careers written by released versions, which must keep opening.
+
 Writing it takes seconds on a slow phone, so it is done in slices that leave the screen free.
 An autosave the user overtakes by playing on is put off until he pauses again (two minutes at
 most); leaving the app saves at one go.

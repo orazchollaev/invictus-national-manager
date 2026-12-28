@@ -1,8 +1,10 @@
 /**
  * Three save slots in IndexedDB. The world is one gzipped JSON document per slot, with
- * a small meta record beside it so the slot list never has to parse a whole world.
+ * a small meta record beside it so the slot list never has to parse a whole world, and
+ * a backup: the slot as it was the last time it opened.
  */
 import { del, get, set } from "idb-keyval"
+import { WORLD_VERSION } from "@/domain/world/create"
 import type { WorldState } from "@/domain/world/types"
 import type { WorldStatics } from "@/domain/world/world"
 
@@ -201,7 +203,24 @@ export interface SlotMeta {
 const dataKey = (n: number) => `ntm:slot:${n}`
 const metaKey = (n: number) => `ntm:slot:${n}:meta`
 const staticsKey = (n: number) => `ntm:slot:${n}:statics`
+const backupKey = (n: number) => `ntm:slot:${n}:backup`
 const ACTIVE_KEY = "ntm:active"
+
+/** A slot's three records in one, so a backup is written whole or not at all. */
+interface Backup {
+  data: Stored
+  meta: SlotMeta
+  statics?: Stored
+}
+
+const readBackup = async (n: number) => (await get(backupKey(n))) as Backup | undefined
+
+/** The save was written by a newer version of the game, whose format this one cannot know. */
+export class NewerSaveError extends Error {
+  override name = "NewerSaveError"
+}
+
+const isNewer = (state: WorldState) => state.version > WORLD_VERSION
 
 export async function listSlots(): Promise<(SlotMeta | null)[]> {
   const out: (SlotMeta | null)[] = []
@@ -253,8 +272,8 @@ export async function saveSlot(
   return true
 }
 
-export async function loadSlot(n: number): Promise<WorldState | null> {
-  let raw = (await get(dataKey(n))) as Stored | undefined
+export async function loadSlot(n: number, backup = false): Promise<WorldState | null> {
+  let raw = backup ? (await readBackup(n))?.data : ((await get(dataKey(n))) as Stored | undefined)
   if (!raw) return null
   const text = await unpack(raw)
   // The compressed copy can go before the parse, which needs the most memory.
@@ -262,14 +281,49 @@ export async function loadSlot(n: number): Promise<WorldState | null> {
   // Parsed first, marked active after: a slot that cannot be read must not become
   // the one every screen tries to resume (the router guard resumes the active slot).
   const state = JSON.parse(text) as WorldState
+  if (isNewer(state)) throw new NewerSaveError()
   await set(ACTIVE_KEY, n)
   return state
+}
+
+/**
+ * Keep slot n as it is on disk as its backup. Called once the slot has opened, before
+ * anything is saved over it: copying on every autosave would soon leave two copies of
+ * the same damaged world.
+ */
+export async function keepBackup(n: number): Promise<void> {
+  const data = (await get(dataKey(n))) as Stored | undefined
+  const meta = (await get(metaKey(n))) as SlotMeta | undefined
+  if (!data || !meta) return
+  const statics = (await get(staticsKey(n))) as Stored | undefined
+  await set(backupKey(n), { data, meta, ...(statics && { statics }) } satisfies Backup)
+}
+
+/** What slot n's backup holds, or null without one. */
+export async function backupMeta(n: number): Promise<SlotMeta | null> {
+  return (await readBackup(n))?.meta ?? null
+}
+
+/** Put the backup in the slot's place. Called once the backup has opened. */
+export async function restoreBackup(n: number): Promise<void> {
+  const backup = await readBackup(n)
+  if (!backup) return
+  await set(dataKey(n), backup.data)
+  if (backup.statics) await set(staticsKey(n), backup.statics)
+  else await del(staticsKey(n))
+  await set(metaKey(n), backup.meta)
+}
+
+/** Forget the backup: the slot now holds another career. */
+export async function dropBackup(n: number): Promise<void> {
+  await del(backupKey(n))
 }
 
 export async function deleteSlot(n: number): Promise<void> {
   await del(dataKey(n))
   await del(metaKey(n))
   await del(staticsKey(n))
+  await dropBackup(n)
   if ((await get(ACTIVE_KEY)) === n) await del(ACTIVE_KEY)
 }
 
@@ -296,8 +350,10 @@ export async function setSlotStatics(n: number, statics: SlotStatics | null): Pr
   else await del(staticsKey(n))
 }
 
-export async function loadSlotStatics(n: number): Promise<SlotStatics | null> {
-  const raw = (await get(staticsKey(n))) as Stored | undefined
+export async function loadSlotStatics(n: number, backup = false): Promise<SlotStatics | null> {
+  const raw = backup
+    ? (await readBackup(n))?.statics
+    : ((await get(staticsKey(n))) as Stored | undefined)
   return raw ? (JSON.parse(await unpack(raw)) as SlotStatics) : null
 }
 
@@ -336,20 +392,21 @@ export async function exportSlot(n: number): Promise<{ name: string; parts: stri
 }
 
 /**
- * Write an exported save into slot n. False when the text is not one: checked for
+ * Write an exported save into slot n. "invalid" when the text is not one: checked for
  * the marker and the parts a world cannot do without, before anything is written.
+ * "newer" when it comes from a newer version of the game; nothing is written then either.
  * `beforeWrite` runs once the file has passed, before the slot is touched.
  */
 export async function importSlot(
   n: number,
   text: string,
   beforeWrite?: () => Promise<void>
-): Promise<boolean> {
+): Promise<"ok" | "invalid" | "newer"> {
   let file: ExportedSave
   try {
     file = JSON.parse(text) as ExportedSave
   } catch {
-    return false
+    return "invalid"
   }
   const st = file?.state
   if (
@@ -360,10 +417,12 @@ export async function importSlot(
     typeof st.nations !== "object" ||
     typeof st.players !== "object"
   )
-    return false
+    return "invalid"
+  if (isNewer(st)) return "newer"
   await beforeWrite?.()
   await set(dataKey(n), await pack(JSON.stringify(st)))
   await setSlotStatics(n, file.statics ?? null)
   await set(metaKey(n), { ...file.meta, slot: n, savedAt: Date.now() })
-  return true
+  await dropBackup(n)
+  return "ok"
 }

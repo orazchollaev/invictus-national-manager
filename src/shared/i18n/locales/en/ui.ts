@@ -296,6 +296,9 @@ export default {
       "The game could not be saved. The device may be out of space. Your progress is still here — free some space and save again.",
     deleteAsk: "Delete it to free the slot?",
     deleteSave: "Delete save",
+    backupAsk: "Your last working copy is from {date}. Open it instead?",
+    openBackup: "Open backup",
+    newerSave: "This save was made by a newer version of the game. Update the game to open it.",
   },
   core: {
     desk: {

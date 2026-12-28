@@ -300,6 +300,9 @@ const pt: typeof en = {
       "Não foi possível guardar o jogo. O dispositivo pode estar sem espaço. O seu progresso continua aqui: liberte espaço e guarde de novo.",
     deleteAsk: "Apagá-lo para libertar a ranhura?",
     deleteSave: "Apagar jogo guardado",
+    backupAsk: "A tua última cópia funcional é de {date}. Abrir essa?",
+    openBackup: "Abrir cópia",
+    newerSave: "Este jogo foi guardado com uma versão mais recente. Atualiza o jogo para o abrir.",
   },
   core: {
     desk: {

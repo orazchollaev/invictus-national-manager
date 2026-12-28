@@ -304,6 +304,10 @@ const it: typeof en = {
       "Impossibile salvare la partita. Il dispositivo potrebbe essere pieno. I tuoi progressi sono ancora qui: libera spazio e salva di nuovo.",
     deleteAsk: "Eliminarlo per liberare lo slot?",
     deleteSave: "Elimina salvataggio",
+    backupAsk: "La tua ultima copia funzionante è del {date}. Aprire quella?",
+    openBackup: "Apri la copia",
+    newerSave:
+      "Questo salvataggio viene da una versione più recente del gioco. Aggiorna il gioco per aprirlo.",
   },
   core: {
     desk: {

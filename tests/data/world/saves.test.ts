@@ -12,8 +12,19 @@ vi.mock("idb-keyval", () => ({
   }),
 }))
 
-const { activeSlot, exportSlot, importSlot, loadSlot, pack, saveSlot, serialize, unpack } =
-  await import("@/data/world/saves")
+const {
+  activeSlot,
+  backupMeta,
+  deleteSlot,
+  exportSlot,
+  importSlot,
+  keepBackup,
+  loadSlot,
+  pack,
+  saveSlot,
+  serialize,
+  unpack,
+} = await import("@/data/world/saves")
 
 const state = {
   version: 1,
@@ -50,7 +61,7 @@ describe("save slots", () => {
 
 describe("serialising in slices", () => {
   const big = {
-    version: 3,
+    version: 2,
     skip: undefined,
     players: Object.fromEntries(
       Array.from({ length: 5000 }, (_, i) => [
@@ -118,17 +129,36 @@ describe("export and import", () => {
     await saveSlot(1, state)
     const file = await exportSlot(1)
     expect(file?.name).toBe("invictus-Ana-Lima-2027-03-01.json")
-    expect(await importSlot(3, file!.parts.join(""))).toBe(true)
+    expect(await importSlot(3, file!.parts.join(""))).toBe("ok")
     expect(await loadSlot(3)).toEqual(state)
     expect((db.get("ntm:slot:3:meta") as { slot: number }).slot).toBe(3)
   })
 
   it("refuses a file that is not a save, and writes nothing", async () => {
-    expect(await importSlot(2, "{}")).toBe(false)
-    expect(await importSlot(2, "not json")).toBe(false)
+    expect(await importSlot(2, "{}")).toBe("invalid")
+    expect(await importSlot(2, "not json")).toBe("invalid")
     expect(await importSlot(2, JSON.stringify({ format: "invictus-national-manager-save" }))).toBe(
-      false
+      "invalid"
     )
     expect(db.has("ntm:slot:2")).toBe(false)
+  })
+
+  it("refuses a save from a newer version, and writes nothing", async () => {
+    await saveSlot(1, { ...state, version: 999 })
+    const file = await exportSlot(1)
+    expect(await importSlot(2, file!.parts.join(""))).toBe("newer")
+    expect(db.has("ntm:slot:2")).toBe(false)
+  })
+
+  it("forgets the backup of the career it replaces, as deleting does", async () => {
+    await saveSlot(1, state)
+    const file = await exportSlot(1)
+    for (const replace of [() => importSlot(1, file!.parts.join("")), () => deleteSlot(1)]) {
+      await saveSlot(1, state)
+      await keepBackup(1)
+      expect(await backupMeta(1)).not.toBeNull()
+      await replace()
+      expect(await backupMeta(1)).toBeNull()
+    }
   })
 })

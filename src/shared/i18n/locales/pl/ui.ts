@@ -300,6 +300,9 @@ const pl: typeof en = {
       "Nie udało się zapisać gry. Urządzeniu może brakować miejsca. Twój postęp nadal tu jest — zwolnij miejsce i zapisz ponownie.",
     deleteAsk: "Usunąć, aby zwolnić miejsce?",
     deleteSave: "Usuń zapis",
+    backupAsk: "Ostatnia działająca kopia jest z dnia {date}. Otworzyć ją zamiast tego?",
+    openBackup: "Otwórz kopię",
+    newerSave: "Ten zapis powstał w nowszej wersji gry. Zaktualizuj grę, aby go otworzyć.",
   },
   core: {
     desk: {

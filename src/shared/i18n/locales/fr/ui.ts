@@ -304,6 +304,10 @@ const fr: typeof en = {
       "La partie n’a pas pu être sauvegardée. L’appareil manque peut-être d’espace. Votre progression est toujours là : libérez de l’espace et sauvegardez à nouveau.",
     deleteAsk: "La supprimer pour libérer l’emplacement ?",
     deleteSave: "Supprimer la sauvegarde",
+    backupAsk: "Ta dernière copie valide date du {date}. L’ouvrir à la place ?",
+    openBackup: "Ouvrir la copie",
+    newerSave:
+      "Cette sauvegarde vient d’une version plus récente du jeu. Mets le jeu à jour pour l’ouvrir.",
   },
   core: {
     desk: {

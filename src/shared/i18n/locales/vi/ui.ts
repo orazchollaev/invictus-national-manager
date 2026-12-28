@@ -300,6 +300,10 @@ const vi: typeof en = {
       "Không thể lưu trò chơi. Thiết bị có thể đã hết dung lượng. Tiến trình của bạn vẫn còn — hãy giải phóng dung lượng rồi lưu lại.",
     deleteAsk: "Xóa để giải phóng ô lưu?",
     deleteSave: "Xóa bản lưu",
+    backupAsk: "Bản sao dùng được gần nhất là ngày {date}. Mở bản đó thay thế?",
+    openBackup: "Mở bản sao",
+    newerSave:
+      "Bản lưu này được tạo bằng phiên bản mới hơn của trò chơi. Hãy cập nhật trò chơi để mở.",
   },
   core: {
     desk: {

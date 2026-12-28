@@ -300,6 +300,9 @@ const ptBR: typeof en = {
       "Não foi possível salvar o jogo. O aparelho pode estar sem espaço. Seu progresso continua aqui: libere espaço e salve de novo.",
     deleteAsk: "Excluir para liberar o espaço?",
     deleteSave: "Excluir jogo salvo",
+    backupAsk: "Sua última cópia que funciona é de {date}. Abrir essa?",
+    openBackup: "Abrir cópia",
+    newerSave: "Este jogo foi salvo em uma versão mais recente. Atualize o jogo para abri-lo.",
   },
   core: {
     desk: {

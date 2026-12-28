@@ -301,6 +301,10 @@ const nl: typeof en = {
       "Het spel kon niet worden opgeslagen. Misschien is het apparaat vol. Je voortgang is er nog: maak ruimte vrij en sla opnieuw op.",
     deleteAsk: "Verwijderen om het slot vrij te maken?",
     deleteSave: "Opslag verwijderen",
+    backupAsk: "Je laatste werkende kopie is van {date}. Die openen?",
+    openBackup: "Kopie openen",
+    newerSave:
+      "Deze opslag is gemaakt met een nieuwere versie van het spel. Werk het spel bij om hem te openen.",
   },
   core: {
     desk: {

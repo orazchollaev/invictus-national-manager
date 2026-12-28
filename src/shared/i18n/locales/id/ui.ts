@@ -299,6 +299,10 @@ const id: typeof en = {
       "Permainan tidak dapat disimpan. Ruang perangkat mungkin penuh. Progresmu masih ada — kosongkan ruang lalu simpan lagi.",
     deleteAsk: "Hapus untuk mengosongkan slot?",
     deleteSave: "Hapus simpanan",
+    backupAsk: "Salinan terakhir yang berfungsi bertanggal {date}. Buka yang itu?",
+    openBackup: "Buka cadangan",
+    newerSave:
+      "Simpanan ini dibuat dengan versi game yang lebih baru. Perbarui game untuk membukanya.",
   },
   core: {
     desk: {

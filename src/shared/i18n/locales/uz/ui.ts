@@ -303,6 +303,10 @@ const uz: typeof en = {
       "O‘yinni saqlab bo‘lmadi. Qurilmada joy qolmagan bo‘lishi mumkin. Jarayoningiz joyida — joy bo‘shatib, qayta saqlang.",
     deleteAsk: "Joyni bo‘shatish uchun o‘chirilsinmi?",
     deleteSave: "Saqlanganini o‘chirish",
+    backupAsk: "Oxirgi ishlaydigan nusxa sanasi: {date}. O‘rniga shu ochilsinmi?",
+    openBackup: "Nusxani ochish",
+    newerSave:
+      "Bu saqlanma o‘yinning yangiroq versiyasida yaratilgan. Ochish uchun o‘yinni yangilang.",
   },
   core: {
     desk: {

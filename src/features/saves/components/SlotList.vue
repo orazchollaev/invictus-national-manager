@@ -13,6 +13,7 @@ import {
   type SlotMeta,
 } from "@/data/world/saves"
 import { exportTextFile, pickTextFile } from "@/shared/lib/files"
+import { logError } from "@/shared/lib/analytics"
 import { showToast } from "@/shared/composables/useToast"
 import { useWorldStore } from "@/data/world/store"
 import { flagUrl } from "@/shared/lib/flags"
@@ -77,7 +78,7 @@ async function exportSave(n: number) {
     const file = await exportSlot(n)
     if (file) await exportTextFile(file.name, file.parts)
   } catch (e) {
-    console.error(e)
+    void logError("save-export", e)
   } finally {
     working.value = false
   }
@@ -90,11 +91,11 @@ async function importSave(n: number) {
   working.value = true
   try {
     // The open game in that slot would write itself over the import on its next save.
-    const ok = await importSlot(n, text, async () => {
+    const result = await importSlot(n, text, async () => {
       if (world.slot === n) await world.closeAndSettle()
     })
-    if (!ok) {
-      await showAlert(t("career.slots.importFailed"))
+    if (result !== "ok") {
+      await showAlert(t(result === "newer" ? "world.newerSave" : "career.slots.importFailed"))
       return
     }
     showToast(t("career.slots.imported"))

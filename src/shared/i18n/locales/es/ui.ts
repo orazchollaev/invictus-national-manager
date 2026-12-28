@@ -302,6 +302,10 @@ const es: typeof en = {
       "No se pudo guardar la partida. Puede que el dispositivo no tenga espacio. Tu progreso sigue aquí: libera espacio y vuelve a guardar.",
     deleteAsk: "¿Borrarla para liberar la ranura?",
     deleteSave: "Borrar partida",
+    backupAsk: "Tu última copia que funciona es del {date}. ¿Abrirla en su lugar?",
+    openBackup: "Abrir copia",
+    newerSave:
+      "Esta partida se guardó con una versión más reciente del juego. Actualiza el juego para abrirla.",
   },
   core: {
     desk: {

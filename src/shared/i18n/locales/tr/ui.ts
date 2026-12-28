@@ -298,6 +298,9 @@ const tr: typeof en = {
       "Oyun kaydedilemedi. Cihazda yer kalmamış olabilir. İlerlemen hâlâ duruyor; biraz yer açıp tekrar kaydet.",
     deleteAsk: "Slotu boşaltmak için silinsin mi?",
     deleteSave: "Kaydı sil",
+    backupAsk: "Çalışan son kopyan {date} tarihli. Onun yerine bu açılsın mı?",
+    openBackup: "Yedeği aç",
+    newerSave: "Bu kayıt oyunun daha yeni bir sürümüyle yapılmış. Açmak için oyunu güncelle.",
   },
   core: {
     desk: {
