@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.5.1...v0.6.0) (2026-12-29)
+
+### 🚀 New Features
+
+- **competitions:** match real tournament formats and dates ([e236f18](https://github.com/orazchollaev/invictus-national-manager/commit/e236f189c3072fa929f85af1a8978a96bc7212b2))
+- **saves:** back up saves and refuse ones from newer versions ([28ffcc3](https://github.com/orazchollaev/invictus-national-manager/commit/28ffcc3a48778d717d774a3795324b8394efd784))
+
+### 🔧 Maintenance
+
+- **deps:** update shipeasy dependency ([be1c4dc](https://github.com/orazchollaev/invictus-national-manager/commit/be1c4dc3e74e033de216055331b994674b2c359a))
+
 ## [0.5.1](https://github.com/orazchollaev/invictus-national-manager/compare/v0.5.0...v0.5.1) (2026-12-26)
 
 ### ⚡ Performance
