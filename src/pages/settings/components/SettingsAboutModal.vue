@@ -27,11 +27,11 @@ const CREDITS = [
     <div class="about">
       <div class="about-logos">
         <img src="/logo.webp" alt="invictus dev" class="about-logo" />
-        <img src="/logo/shiftfn-logo.webp" alt="shiftfn dev" class="about-logo" />
+        <img src="/logo/oraz-chollaev-logo.webp" alt="Oraz Chollaev" class="about-logo" />
       </div>
 
       <h3 class="about-title">
-        {{ t("app.name") }} {{ t("app.subtitle") }} {{ t("settings.aboutBy") }} ShiftFn Dev
+        {{ t("app.name") }} {{ t("app.subtitle") }} {{ t("settings.aboutBy") }} Oraz Chollaev
       </h3>
       <span class="about-version">v{{ version }}</span>
 
