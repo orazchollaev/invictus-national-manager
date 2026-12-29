@@ -3,31 +3,37 @@
  * inter-confederation play-off.
  *
  * Places (48): UEFA 16, CAF 9, AFC 8, CONCACAF 6, CONMEBOL 6, OFC 1, play-off 2.
- * Hosts qualify automatically and count against their confederation's places.
+ * Hosts qualify automatically and count against their confederation's places. The play-off
+ * has eight teams from 2030: two each from CAF and CONMEBOL, one from every other
+ * confederation, UEFA included. Which European team goes is not published: here the best
+ * of League 1 to miss the play-offs, known in time for the March tournament.
  * Apart from CONCACAF's and UEFA's, qualifying formats for 2030 had not been
  * published at the start date; these follow the 2026 cycle's shape, scaled to the
  * places left after the hosts.
  *
  *  - UEFA: the European Qualifiers from 2028 (League 1 and League 2, announced May
  *    2026) in the autumn before, then March play-offs.
- *  - CAF: groups of six, winners qualify; the four best runners-up play a single-venue
- *    play-off for the inter-confederation place.
+ *  - CAF: groups of six, winners qualify; the four best runners-up play single matches at
+ *    one venue for the two inter-confederation places.
  *  - AFC: five rounds (see wcqAfc); the first two also decide the Asian Cup.
  *  - CONCACAF: its published 2030 format (see wcqConcacaf), kept clear of the
  *    Nations League's windows.
  *  - CONMEBOL: one league of ten.
  *  - OFC: a preliminary round, two groups of four at one venue, then semi-finals and
  *    a final: the winner qualifies, the runner-up goes to the play-off.
+ *
+ * Careers on the first calendar (calendar/revision.ts) keep the `FIRST_` definitions.
  */
-import type { Confed } from "@/domain/core/types"
+import type { Confed, ISODate } from "@/domain/core/types"
+import { deriveSeed, makeRng } from "@/domain/core/rng"
 import { addDays, iso } from "@/domain/calendar/dates"
 import { slots, window } from "@/domain/calendar/windows"
-import { AWARDED_HOSTS } from "@/domain/static/start"
-import type { CompContext, CompetitionDef } from "../runtime"
+import type { CompContext, CompetitionDef, KnockoutPlan } from "../runtime"
 import { finishers, knockoutResult, standingsOf } from "../runtime"
 import type { CompetitionInstance } from "../types"
-import { finalsDef, qualifierDef } from "./builders"
-import { europeanQualifiersDef } from "./uefaQualifiers"
+import { drawGroups } from "../draw"
+import { finalsDef, qualifierDef, type FinalsOptions, type QualifierOptions } from "./builders"
+import { europeanQualifiersDef, type EuropeanQualifiersOptions } from "./uefaQualifiers"
 import { makePlaceholder } from "../placeholders"
 import { everyNYears, fillFromRanking, pickHosts } from "./helpers"
 
@@ -44,7 +50,7 @@ const wcYears = everyNYears(2030, 4)
 
 /** Past hosts' confederations are not eligible for the next two editions. */
 export function worldCupHosts(year: number, ctx: CompContext): string[] {
-  const awarded = ctx.instance(`wc-${year}`)?.hosts ?? AWARDED_HOSTS[`wc-${year}`]
+  const awarded = ctx.instance(`wc-${year}`)?.hosts ?? ctx.awardedHosts[`wc-${year}`]
   if (awarded) return awarded
   const recent = new Set<Confed>()
   for (const y of [year - 4, year - 8])
@@ -92,7 +98,23 @@ function confedEntrants(confed: Confed) {
   }
 }
 
-export const worldCup: CompetitionDef = finalsDef({
+/**
+ * The inter-confederation path without an Oceanian team, as a placeholder. Its winner may
+ * come from four confederations, which leaves a group room for Oceania's own qualifier and
+ * two others only: the two must be drawn together.
+ */
+function pathWithoutOceania(year: number, ctx: CompContext): string | undefined {
+  const ic = ctx.instance(`wcq-ic-${year}`)
+  if (!ic || ic.status === "done") return undefined
+  return wcqInterconf.provisional!(ic, ctx).find(
+    (t) => ctx.confedsOf(t).length >= 4 && !ctx.confedsOf(t).includes("OFC")
+  )
+}
+
+/** The last place of the first three pots: beyond it, a team cannot join a placeholder's group. */
+const LAST_OF_POT_THREE = 35
+
+const worldCupOptions: FinalsOptions = {
   id: "wc",
   short: "World Cup",
   confed: "FIFA",
@@ -104,7 +126,8 @@ export const worldCup: CompetitionDef = finalsDef({
   perGroup: 2,
   bestThirds: 8,
   thirdPlace: true,
-  start: (y) => iso(y, 6, 11),
+  start: (y) => iso(y, 6, y === 2030 ? 8 : 11),
+  final: (y) => (y === 2030 ? "2030-07-21" : undefined),
   drawDate: (y) => iso(y - 1, 12, 5),
   gap: 4,
   hosts: worldCupHosts,
@@ -141,6 +164,26 @@ export const worldCup: CompetitionDef = finalsDef({
       (t) => ctx.fifa(t) && !open.has(ctx.confedOf(t))
     )
   },
+}
+export const worldCup: CompetitionDef = finalsDef({
+  ...worldCupOptions,
+  allows: (inst, ctx) => {
+    const path = pathWithoutOceania(inst.year, ctx)
+    const alone = (t: string) => ctx.confedOf(t) === "OFC" && !inst.hosts.includes(t)
+    return path ? (t, _g, held) => !alone(t) || held.includes(path) : undefined
+  },
+  entrants(inst, ctx) {
+    const list = worldCupOptions.entrants(inst, ctx)
+    const at = list.findIndex((t) => ctx.confedOf(t) === "OFC")
+    if (at > LAST_OF_POT_THREE && pathWithoutOceania(inst.year, ctx))
+      list.splice(LAST_OF_POT_THREE, 0, ...list.splice(at, 1))
+    return list
+  },
+})
+const firstWorldCup: CompetitionDef = finalsDef({
+  ...worldCupOptions,
+  start: (y) => iso(y, 6, 11),
+  final: undefined,
 })
 
 /**
@@ -148,7 +191,7 @@ export const worldCup: CompetitionDef = finalsDef({
  * autumn before the finals, with March play-offs. Hosts (Spain and Portugal in 2030)
  * play but their places pass down.
  */
-export const wcqUefa: CompetitionDef = europeanQualifiersDef({
+const wcqUefaOptions: EuropeanQualifiersOptions = {
   id: "wcq-uefa",
   short: "WCQ Europe",
   name: (y) => `World Cup ${y} Qualifying · UEFA`,
@@ -161,9 +204,12 @@ export const wcqUefa: CompetitionDef = europeanQualifiersDef({
   groupDates: (y) => slots(y - 1, ["sep", "nov"]),
   playoffDrawDate: (y) => iso(y - 1, 11, 25),
   playoffDates: (y) => slots(y, ["mar"]) as [string, string],
-})
+  interconf: true,
+}
+export const wcqUefa: CompetitionDef = europeanQualifiersDef(wcqUefaOptions)
+const firstWcqUefa: CompetitionDef = europeanQualifiersDef({ ...wcqUefaOptions, interconf: false })
 
-export const wcqCaf: CompetitionDef = qualifierDef({
+const wcqCafOptions: QualifierOptions & Required<Pick<QualifierOptions, "playoff">> = {
   id: "wcq-caf",
   short: "WCQ Africa",
   confed: "CAF",
@@ -178,6 +224,21 @@ export const wcqCaf: CompetitionDef = qualifierDef({
   groupDrawDate: (y) => iso(y - 2, 7, 20),
   groupDates: (y) => [...slots(y - 2, ["sep", "nov"]), ...slots(y - 1, ["mar", "jun"])],
   playoff: {
+    paths: () => 2,
+    teamsPerPath: 2,
+    rounds: (y) => [{ name: "Play-offs", dates: slots(y - 1, ["nov"]).slice(1) }],
+    drawDate: (y) => iso(y - 1, 10, 20),
+    // Played at one venue, as in Morocco in November 2025.
+    venue: "neutral",
+    toInterconf: true,
+  },
+}
+export const wcqCaf: CompetitionDef = qualifierDef(wcqCafOptions)
+/** One place: the four meet in semi-finals and a final. */
+const firstWcqCaf: CompetitionDef = qualifierDef({
+  ...wcqCafOptions,
+  playoff: {
+    ...wcqCafOptions.playoff,
     paths: () => 1,
     teamsPerPath: 4,
     rounds: (y) => {
@@ -187,10 +248,6 @@ export const wcqCaf: CompetitionDef = qualifierDef({
         { name: "Play-off final", dates: [final] },
       ]
     },
-    drawDate: (y) => iso(y - 1, 10, 20),
-    // Played at one venue, as in Morocco in November 2025.
-    venue: "neutral",
-    toInterconf: true,
   },
 })
 
@@ -230,21 +287,62 @@ export function afcSecondRound(inst: CompetitionInstance, ctx: CompContext) {
   return { top: [...pos(0), ...pos(1)], rest: [...pos(2), ...pos(3)] }
 }
 
+/** When a stage of Asia's qualifying is drawn and played, for a World Cup year. */
+interface AsianRound {
+  draw: ISODate
+  dates: ISODate[]
+}
+type AsianRounds = (y: number) => { r1: AsianRound; r2: AsianRound; r3: AsianRound }
+
+/** From March, three years before (AFC, 2026); the draw dates are not all published. */
+const asianRounds: AsianRounds = (y) => ({
+  r1: { draw: iso(y - 3, 2, 8), dates: slots(y - 3, ["mar"]) },
+  r2: {
+    draw: iso(y - 3, 7, 27),
+    dates: [
+      ...window(y - 3, "sep").slots.slice(2),
+      ...slots(y - 3, ["nov"]),
+      ...slots(y - 2, ["mar"]),
+    ],
+  },
+  r3: {
+    draw: iso(y - 2, 4, 20),
+    dates: [
+      ...slots(y - 2, ["jun"]),
+      ...window(y - 2, "sep").slots.slice(2),
+      ...slots(y - 2, ["nov"]),
+      ...slots(y - 1, ["mar", "jun"]),
+    ],
+  },
+})
+/** The first calendar kept the 2026 cycle's months. */
+const firstAsianRounds: AsianRounds = (y) => ({
+  r1: { draw: iso(y - 3, 7, 27), dates: window(y - 3, "sep").slots.slice(2) },
+  r2: {
+    draw: iso(y - 3, 10, 12),
+    dates: [...slots(y - 3, ["nov"]), ...slots(y - 2, ["mar", "jun"])],
+  },
+  r3: {
+    draw: iso(y - 2, 6, 27),
+    dates: [...slots(y - 2, ["sep", "nov"]), ...slots(y - 1, ["mar", "jun"])],
+  },
+})
+
 /**
  * Asia, in the 2026 cycle's five rounds. The first two double as Asian Cup
  * qualifying, so a World Cup host (Saudi Arabia, 2034) plays them too — for the
  * Asian Cup only — as Qatar did before 2022.
  *
- *  1. First round (October): the lowest ranked play two-legged ties down to 36.
- *  2. Second round (November – June): nine groups of four, home and away. The top
+ *  1. First round (March): the lowest ranked play two-legged ties down to 36.
+ *  2. Second round (September – March): nine groups of four, home and away. The top
  *     two reach the third round and the next Asian Cup.
- *  3. Third round (September – June): three groups of six; the top two qualify.
+ *  3. Third round (June to the next June): three groups of six; the top two qualify.
  *  4. Fourth round (October): third- and fourth-placed teams in two groups of three
  *     at a single venue; the winners qualify.
  *  5. Fifth round (November): the fourth round's runners-up, home and away, for the
  *     inter-confederation play-off.
  */
-export const wcqAfc: CompetitionDef = {
+const wcqAfcDef = (rounds: AsianRounds): CompetitionDef => ({
   id: "wcq-afc",
   short: "WCQ Asia",
   confed: "AFC",
@@ -256,20 +354,20 @@ export const wcqAfc: CompetitionDef = {
     const y = inst.year
     const all = (c: CompContext) => c.ranked((t) => c.fifa(t) && c.confedOf(t) === "AFC")
     const firstRoundTies = (c: CompContext) => Math.max(0, all(c).length - AFC_SECOND_ROUND)
-    const [, , oct1, oct2] = window(y - 3, "sep").slots
+    const { r1, r2, r3 } = rounds(y)
     const autumn = window(y - 1, "sep").slots
     return [
       {
         key: "r1",
         name: "First round",
-        drawDate: iso(y - 3, 7, 27),
+        drawDate: r1.draw,
         importance: "qualifier",
         entrants: (c) => {
           const list = all(c)
           return list.slice(list.length - 2 * firstRoundTies(c))
         },
         knockout: {
-          rounds: [{ name: "First round", dates: [oct1, oct2] }],
+          rounds: [{ name: "First round", dates: r1.dates }],
           pairing: "pots",
           venue: "home-away",
         },
@@ -277,7 +375,7 @@ export const wcqAfc: CompetitionDef = {
       {
         key: "r2",
         name: "Second round",
-        drawDate: iso(y - 3, 10, 12),
+        drawDate: r2.draw,
         importance: "qualifier",
         entrants: (c, i) => {
           const played = teamsIn(i, "r1")
@@ -288,7 +386,7 @@ export const wcqAfc: CompetitionDef = {
         groups: {
           count: AFC_SECOND_ROUND / 4,
           legs: 2,
-          dates: [...slots(y - 3, ["nov"]), ...slots(y - 2, ["mar", "jun"])],
+          dates: r2.dates,
           venue: "home-away",
           tiebreak: "gd",
         },
@@ -296,7 +394,7 @@ export const wcqAfc: CompetitionDef = {
       {
         key: "r3",
         name: "Third round",
-        drawDate: iso(y - 2, 6, 27),
+        drawDate: r3.draw,
         importance: "qualifier",
         entrants: (c, i) => {
           // A host's place goes to the best third-placed team.
@@ -310,7 +408,7 @@ export const wcqAfc: CompetitionDef = {
         groups: {
           count: 3,
           legs: 2,
-          dates: [...slots(y - 2, ["sep", "nov"]), ...slots(y - 1, ["mar", "jun"])],
+          dates: r3.dates,
           venue: "home-away",
           tiebreak: "gd",
         },
@@ -369,7 +467,9 @@ export const wcqAfc: CompetitionDef = {
             .map((r) => r.team)
     return { qualified: qualified.slice(0, places), interconf }
   },
-}
+})
+export const wcqAfc: CompetitionDef = wcqAfcDef(asianRounds)
+const firstWcqAfc: CompetitionDef = wcqAfcDef(firstAsianRounds)
 
 /**
  * The final round's top places, as many as CONCACAF has, and the next two for the
@@ -495,7 +595,7 @@ export const wcqConcacaf: CompetitionDef = {
   },
 }
 
-export const wcqConmebol: CompetitionDef = qualifierDef({
+const wcqConmebolOptions: QualifierOptions = {
   id: "wcq-conmebol",
   short: "WCQ South America",
   confed: "CONMEBOL",
@@ -516,8 +616,10 @@ export const wcqConmebol: CompetitionDef = qualifierDef({
     ...slots(y - 1, ["mar", "jun", "sep", "nov"]),
   ],
   direct: (inst, ctx) => directPlaces(inst.year, "CONMEBOL", ctx),
-  nextToInterconf: true,
-})
+  nextToInterconf: 2,
+}
+export const wcqConmebol: CompetitionDef = qualifierDef(wcqConmebolOptions)
+const firstWcqConmebol: CompetitionDef = qualifierDef({ ...wcqConmebolOptions, nextToInterconf: 1 })
 
 export const wcqOfc: CompetitionDef = qualifierDef({
   id: "wcq-ofc",
@@ -563,7 +665,23 @@ export const wcqOfc: CompetitionDef = qualifierDef({
   },
 })
 
-export const wcqInterconf: CompetitionDef = {
+/**
+ * Two paths of four, a semi-final and a final: the two best ranked in different paths
+ * and never two teams of one confederation in the same path.
+ */
+function interconfPaths(teams: string[], id: string, ctx: CompContext): string[] {
+  const paths = drawGroups(teams, 2, makeRng(deriveSeed(ctx.seed, "paths", id)), {
+    family: ctx.confedOf,
+  })
+  return paths.flatMap(([a, b, c, d]) => [a, d, b, c])
+}
+
+const wcqInterconfDef = (o: {
+  teams: number
+  knockout: Pick<KnockoutPlan, "pairing" | "draw">
+  /** The teams in tie order, from a list ranked best first. */
+  order?: typeof interconfPaths
+}): CompetitionDef => ({
   id: "wcq-ic",
   short: "Play-off",
   confed: "FIFA",
@@ -585,18 +703,19 @@ export const wcqInterconf: CompetitionDef = {
           const qualified = new Set<string>(worldCupHosts(inst.year, c))
           for (const id of ["caf", "afc", "concacaf", "conmebol", "ofc", "uefa"]) {
             const q = c.instance(`wcq-${id}-${inst.year}`)
-            list.push(...(q?.outcome.interconf ?? []))
-            q?.outcome.qualified?.forEach((t) => qualified.add(t))
+            if (!q) continue
+            // Europe's own play-offs are the same week: its team is known before they are over.
+            const early = o.order && id === "uefa" ? wcqUefa.interconf!(q, c) : []
+            list.push(...(q.outcome.interconf ?? early))
+            q.outcome.qualified?.forEach((t) => qualified.add(t))
           }
-          // Six teams: the two best ranked get byes to the finals. A place no
-          // confederation fills (CONCACAF sends one team from 2030) goes to the best
-          // ranked team still out.
+          // A place no confederation fills goes to the best ranked team still out.
           const ranked = [...new Set(list)].sort((a, b) => c.points(b) - c.points(a))
           const open = stillQualifying(inst.year, c)
-          return fillFromRanking(
+          const teams = fillFromRanking(
             c,
             ranked,
-            6,
+            o.teams,
             (t) =>
               c.fifa(t) &&
               c.confedOf(t) !== "UEFA" &&
@@ -604,13 +723,14 @@ export const wcqInterconf: CompetitionDef = {
               !inst.hosts.includes(t) &&
               !qualified.has(t)
           )
+          return o.order?.(teams, inst.id, c) ?? teams
         },
         knockout: {
           rounds: [
             { name: "Semi-finals", dates: [semi] },
             { name: "Finals", dates: [final] },
           ],
-          pairing: "seeded",
+          ...o.knockout,
           venue: "neutral",
         },
       },
@@ -627,7 +747,17 @@ export const wcqInterconf: CompetitionDef = {
   placeholderWinner(inst, slot) {
     return knockoutResult(inst, "knockout").finalWinners[slot]
   },
-}
+})
+export const wcqInterconf: CompetitionDef = wcqInterconfDef({
+  teams: 8,
+  knockout: { pairing: "ordered", draw: true },
+  order: interconfPaths,
+})
+/** Six teams, the two best ranked straight in the finals. */
+const firstWcqInterconf: CompetitionDef = wcqInterconfDef({
+  teams: 6,
+  knockout: { pairing: "seeded" },
+})
 
 export const FIFA_DEFS: CompetitionDef[] = [
   worldCup,
@@ -638,4 +768,13 @@ export const FIFA_DEFS: CompetitionDef[] = [
   wcqConmebol,
   wcqOfc,
   wcqInterconf,
+]
+
+export const FIRST_FIFA_DEFS: CompetitionDef[] = [
+  firstWorldCup,
+  firstWcqUefa,
+  firstWcqCaf,
+  firstWcqAfc,
+  firstWcqConmebol,
+  firstWcqInterconf,
 ]

@@ -1,6 +1,7 @@
 import type { Club, FaceEdit, NationDef, Player, Position } from "../core/types"
 import { deriveSeed, makeRng } from "../core/rng"
 import { addDays } from "../calendar/dates"
+import { CALENDAR } from "../calendar/revision"
 import { windowsForYear } from "../calendar/windows"
 import { roleAt } from "../players/clubs"
 import { attrsFromCsv, deriveAttrs } from "../players/attributes"
@@ -10,7 +11,7 @@ import { planU21 } from "./u21"
 import { makeOffers } from "../career/offers"
 import { openStartingJobs, refreshObjectives, setContract } from "../career/career"
 
-export const WORLD_VERSION = 2
+export const WORLD_VERSION = 3
 
 /** Compact rows as written by scripts/generate-world.ts. */
 export type PlayerRow = [
@@ -123,6 +124,7 @@ export function createWorld(
   const players = playersFromRows(playerRows, clubs, opts.seed)
   const state: WorldState = {
     version: WORLD_VERSION,
+    calendar: CALENDAR,
     seed: opts.seed,
     date: opts.start,
     nations: {},

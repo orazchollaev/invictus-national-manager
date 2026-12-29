@@ -1,7 +1,7 @@
 import type { CompetitionInstance } from "@/domain/competition/types"
 import type { CompContext } from "@/domain/competition/runtime"
 import { WC_PLACES, afcFourthRoundGroups, worldCupHosts } from "@/domain/competition/defs/fifa"
-import { AWARDED_HOSTS } from "@/domain/static/start"
+import { revised } from "@/domain/calendar/revision"
 import { isTransitionEdition } from "@/domain/competition/defs/nationsLeague"
 import { qualifierSplit } from "@/domain/competition/defs/uefaQualifiers"
 
@@ -72,11 +72,13 @@ function europeanQualifierZones(
   stageKey: string,
   z: (...list: (Zone | null)[]) => (Zone | null)[],
   hosts: string[] = [],
-  rows: string[] = []
+  rows: string[] = [],
+  /** Teams sent to the inter-confederation play-off, next after the play-off ones. */
+  interconf = 0
 ) {
   if (stageKey === "l2") return z("playoff")
   const { perGroup, ties } = qualifierSplit(places)
-  const playoffRows = Math.ceil(Math.max(0, ties * 2 - 3) / 3)
+  const playoffRows = Math.ceil((Math.max(0, ties * 2 - 3) + interconf) / 3)
   if (!rows.some((t) => hosts.includes(t)))
     return z(...Array<Zone>(perGroup).fill("through"), ...Array<Zone>(playoffRows).fill("playoff"))
   // A host has its place already and takes none of the group's: the places pass down.
@@ -100,7 +102,7 @@ function hostGroup(
   ctx: CompContext
 ) {
   const finals = ctx.instance(inst.id.replace("afconq", "afcon"))
-  const hosts = finals?.hosts ?? AWARDED_HOSTS[inst.id.replace("afconq", "afcon")] ?? []
+  const hosts = finals?.hosts ?? ctx.awardedHosts[inst.id.replace("afconq", "afcon")] ?? []
   const group = inst.stages
     .find((s) => s.key === stageKey)
     ?.groups?.find((g) => g.name === groupName)
@@ -146,13 +148,22 @@ export function zonesFor(
             return z(...Array<Zone>(size).fill("up"))
         }
       // From 2028–29: three leagues of 18, groups of six.
+      // On the revised calendar two teams each way play off at every boundary.
+      const wide = revised(ctx)
       switch (letterOf(groupName)) {
         case "A":
-          return last("down", "qf", "qf", "qf-third", null, "playoff-down")
+          return last("down", "qf", "qf", "qf-third", wide ? "playoff-down" : null, "playoff-down")
         case "B":
-          return last("down", "up", "playoff-up", null, null, "playoff-down")
+          return last(
+            "down",
+            "up",
+            "playoff-up",
+            wide ? "playoff-up" : null,
+            wide ? "playoff-down" : null,
+            "playoff-down"
+          )
         default:
-          return z("up", "playoff-up")
+          return z("up", "playoff-up", wide ? "playoff-up" : null)
       }
     case "cnl":
       switch (letterOf(groupName)) {
@@ -167,7 +178,14 @@ export function zonesFor(
     // World Cup qualifying (see defs/fifa.ts).
     case "wcq-uefa": {
       const hosts = worldCupHosts(inst.year, ctx).filter((h) => ctx.confedOf(h) === "UEFA")
-      return europeanQualifierZones(WC_PLACES.UEFA - hosts.length, stageKey, z, hosts, rows)
+      return europeanQualifierZones(
+        WC_PLACES.UEFA - hosts.length,
+        stageKey,
+        z,
+        hosts,
+        rows,
+        revised(ctx) ? 1 : 0
+      )
     }
     case "wcq-caf":
       return z("through", "playoff")
@@ -198,7 +216,7 @@ export function zonesFor(
     case "wcq-conmebol": {
       const hosts = worldCupHosts(inst.year, ctx).filter((h) => ctx.confedOf(h) === "CONMEBOL")
       const direct = WC_PLACES.CONMEBOL - hosts.length
-      return z(...Array<Zone>(direct).fill("through"), "ic")
+      return z(...Array<Zone>(direct).fill("through"), "ic", revised(ctx) ? "ic" : null)
     }
 
     // Continental qualifying.
@@ -206,7 +224,7 @@ export function zonesFor(
       // Euro 2028: winners, the eight best runners-up, then play-offs.
       if (inst.year <= 2028) return z("through", "maybe")
       const all =
-        ctx.instance(`euro-${inst.year}`)?.hosts ?? AWARDED_HOSTS[`euro-${inst.year}`] ?? []
+        ctx.instance(`euro-${inst.year}`)?.hosts ?? ctx.awardedHosts[`euro-${inst.year}`] ?? []
       // The two best ranked hosts qualify without playing for it.
       const hosts = [...all].sort((a, b) => ctx.points(b) - ctx.points(a)).slice(0, 2)
       return europeanQualifierZones(24 - hosts.length, stageKey, z, hosts, rows)
@@ -224,6 +242,9 @@ export function zonesFor(
     case "afcon":
     case "asian-cup":
       return z("advance", "advance", "third")
+    case "gold-cup":
+      // Two groups of eight, or — on the first calendar — four of four.
+      return size > 4 ? z("advance", "advance", "advance", "advance") : z("advance", "advance")
     case "cosafa":
     case "pacific-games":
       return z("advance", "maybe")

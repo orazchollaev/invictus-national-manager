@@ -19,10 +19,12 @@
  * details for three groups, so they are modelled as:
  *  - Quarter-finals: League A's three winners, three runners-up and two best thirds,
  *    ranked on their results, 1 v 8 … 4 v 5 (the better ranked at home second).
- *  - Group winners go up and sixth-placed teams go down; runners-up of the lower
- *    league meet fifth-placed teams of the upper one in the play-offs.
+ *  - Group winners go up and sixth-placed teams go down; the lower league's second- and
+ *    third-placed meet the upper one's fourth- and fifth-placed, six ties a boundary
+ *    (careers on the first calendar: second against fifth only).
  */
 import type { Confed, ISODate } from "@/domain/core/types"
+import { revised } from "@/domain/calendar/revision"
 import { deriveSeed, makeRng } from "@/domain/core/rng"
 import { drawGroups, fitRounds, seedBracket, sixMatchRounds } from "../draw"
 import type { CompContext, CompetitionDef, StagePlan } from "../runtime"
@@ -231,7 +233,13 @@ export function movements(inst: CompetitionInstance, ctx: CompContext, letters: 
     if (!lower) return
     const size = Math.max(0, ...(t[l] ?? []).map((g) => g.length))
     down.push(...teams(at(t[l], size - 1)))
-    pair(teams(at(t[l], size - 2)), teams(at(t[lower], 1)))
+    // Groups of six send two teams each way; smaller ones have only one to spare.
+    const wide = (letter: string) =>
+      revised(ctx) && (t[letter] ?? []).length > 0 && t[letter].every((g) => g.length >= 6)
+    const falling = [...(wide(l) ? teams(at(t[l], size - 3)) : []), ...teams(at(t[l], size - 2))]
+    const rising = [...teams(at(t[lower], 1)), ...(wide(lower) ? teams(at(t[lower], 2)) : [])]
+    // The worst placed of the upper league play first when the lower has fewer teams.
+    pair(revised(ctx) ? falling.slice(-rising.length) : falling, rising)
   })
   return { up, down, pairs }
 }
@@ -351,6 +359,12 @@ export function nationsLeagueDef(o: NationsLeagueOptions): CompetitionDef {
         },
       })
       return plans
+    },
+    /** The quarter-finals' winners (slots 0–3) and losers (4–7), drawn before they are played. */
+    placeholderWinner(inst, slot) {
+      const ties = inst.stages.find((s) => s.key === "quarter-finals")?.rounds?.[0]?.ties ?? []
+      const tie = ties[slot % ties.length]
+      return slot < ties.length ? tie?.winner : tie?.loser
     },
     // The four of the Finals play the semi-final, then the third-place match or the
     // final: no friendly is arranged for them in the gap between.

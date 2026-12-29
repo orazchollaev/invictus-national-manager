@@ -9,6 +9,7 @@
  *  - 2027 AFC Asian Cup (group draw)
  *  - 2030 FIFA World Cup (six host nations qualify automatically)
  */
+import { revised, type OnCalendar } from "../calendar/revision"
 
 export const START_DATE = "2026-09-01"
 
@@ -112,12 +113,22 @@ export const ASEAN_CUP_2026: { cup: string[][]; challenge: string[][] } = {
   ],
 }
 
+/** Draws and groups a career on the revised calendar starts with. */
+export const GULF_CUP_2026: string[][] = [
+  ["KSA", "OMA", "IRQ", "KUW"],
+  ["UAE", "QAT", "BHR", "YEM"],
+]
+export const SAFF_2026: string[][] = [
+  ["BAN", "BHU", "SRI"],
+  ["IND", "PAK", "MDV"],
+]
+
 /**
  * Hosts of tournaments already awarded. Later editions are awarded in-game. The
  * order matters: hosts head groups A, B, C… and the first plays the opening match
  * (2030: the centenary opener in Montevideo).
  */
-export const AWARDED_HOSTS: Record<string, string[]> = {
+const AWARDED: Record<string, string[]> = {
   "wc-2030": ["URU", "ARG", "PAR", "ESP", "POR", "MAR"],
   "wc-2034": ["KSA"],
   "euro-2028": ["ENG", "SCO", "WAL", "IRL"],
@@ -130,3 +141,19 @@ export const AWARDED_HOSTS: Record<string, string[]> = {
   "arab-cup-2029": ["QAT"],
   "arab-cup-2033": ["QAT"],
 }
+
+const AWARDED_REVISED: Record<string, string[]> = {
+  ...AWARDED,
+  "gold-cup-2027": ["USA", "CAN"],
+  "cafa-2027": ["TKM", "UZB"],
+  "pacific-games-2027": ["TAH"],
+  "pacific-games-2031": ["TGA"],
+  "copa-2028": ["USA"],
+  "gulf-cup-2028": ["IRQ"],
+  "saff-2026": ["BAN"],
+  "e1-2028": ["CHN"],
+  "e1-2030": ["JPN"],
+}
+
+/** The hosts awarded on a career's calendar, by edition id ("euro-2028"). */
+export const awardedHosts = (of: OnCalendar) => (revised(of) ? AWARDED_REVISED : AWARDED)

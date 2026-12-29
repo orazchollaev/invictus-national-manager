@@ -6,6 +6,7 @@
 import type { Confed, ISODate } from "../core/types"
 import type { HostLevel } from "../world/stadiums"
 import { addDays } from "../calendar/dates"
+import type { OnCalendar } from "../calendar/revision"
 import { makeRng, deriveSeed, shuffle } from "../core/rng"
 import { drawGroups, fitRounds, seedBracket, bracketOrder } from "./draw"
 import { isPlaceholder } from "./placeholders"
@@ -22,7 +23,7 @@ import type {
   Tie,
 } from "./types"
 
-export interface CompContext {
+export interface CompContext extends OnCalendar {
   date: ISODate
   seed: number
   confedOf(team: string): Confed
@@ -51,6 +52,8 @@ export interface CompContext {
   bid(team: string, level: HostLevel): boolean
   /** Final tournaments the nation hosts or has hosted, awarded ones included. */
   hosted(team: string): { defId: string; year: number }[]
+  /** Hosts awarded before the career began, by edition id ("euro-2028"). */
+  awardedHosts: Record<string, string[]>
   /** A team has any fixture between these dates. */
   busyBetween(team: string, from: ISODate, to: ISODate): boolean
 }
@@ -78,6 +81,10 @@ export interface GroupPlan {
   spreadConfeds?: boolean
   /** Teams to keep in different groups (hosts playing qualifying). */
   separate?: string[]
+  /** A rule of the draw of its own: whether a team may join group `g`, given who is in it. */
+  allows?(team: string, g: number, held: string[]): boolean
+  /** Placeholders are drawn from their place in the ranking, not from the last pot. */
+  placeholdersByRank?: boolean
   venue: "home-away" | "neutral"
   tiebreak: Tiebreak
   /** Group names; defaults to A, B, C… */
@@ -85,8 +92,12 @@ export interface GroupPlan {
   /**
    * A group's own rounds and dates, when groups play differently (the CONCACAF
    * Nations League's Swiss groups); otherwise a round robin over `legs` on `dates`.
+   * `hosts` names the nation staging each round's matches, when one does.
    */
-  schedule?(teams: string[], name: string): { rounds: [string, string][][]; dates: ISODate[] }
+  schedule?(
+    teams: string[],
+    name: string
+  ): { rounds: [string, string][][]; dates: ISODate[]; hosts?: string[] }
 }
 
 export interface KnockoutPlan {
@@ -120,6 +131,11 @@ export interface StagePlan {
    */
   after?: string | string[] | null
   importance: Importance
+  /**
+   * Played after the competition is settled: its title, places and movements are decided
+   * without waiting for this stage (the CONCACAF Nations League's League C Finals).
+   */
+  afterwards?: boolean
   entrants(ctx: CompContext, inst: CompetitionInstance): string[]
   groups?: GroupPlan
   knockout?: KnockoutPlan
@@ -130,7 +146,7 @@ export interface CompetitionDef {
   short: string
   confed: Confed | "FIFA"
   kind: CompetitionKind
-  offWindow?: boolean
+  offWindow?: boolean | ((year: number) => boolean)
   name(year: number): string
   /** Edition years this definition runs, within [from, to]. */
   editions(from: number, to: number): number[]
@@ -145,6 +161,11 @@ export interface CompetitionDef {
   provisional?(inst: CompetitionInstance, ctx: CompContext): string[]
   /** The team a placeholder slot of this competition turned into, once decided. */
   placeholderWinner?(inst: CompetitionInstance, slot: number): string | undefined
+  /**
+   * Teams bound for the inter-confederation play-off while the rest of a qualifying
+   * competition is still being played; otherwise they are in its outcome.
+   */
+  interconf?(inst: CompetitionInstance, ctx: CompContext): string[]
   /** The finals a qualifying competition leads to, as an instance id ("wc-2030"). */
   finals?(year: number): string
   /**
@@ -155,6 +176,9 @@ export interface CompetitionDef {
 }
 
 // ── Creation ────────────────────────────────────────────────────────────────
+
+export const isOffWindow = (def: CompetitionDef, year: number) =>
+  typeof def.offWindow === "function" ? def.offWindow(year) : !!def.offWindow
 
 export function createInstance(
   def: CompetitionDef,
@@ -172,7 +196,7 @@ export function createInstance(
     confed: def.confed,
     kind: def.kind,
     hosts: def.hosts?.(year, ctx) ?? [],
-    offWindow: !!def.offWindow,
+    offWindow: isOffWindow(def, year),
     status: "upcoming",
     start: "",
     end: "",
@@ -271,6 +295,12 @@ function venueFor(
   return { home, away, atHome: false, venue: slot < 0 ? hosts[0] : hosts[slot % hosts.length] }
 }
 
+/** The same for a match a third nation may stage: at home only for the staging one. */
+function stagedBy(host: string, home: string, away: string): ReturnType<typeof venueFor> {
+  if (host === away) return { home: away, away: home, atHome: true }
+  return host === home ? { home, away, atHome: true } : { home, away, atHome: false, venue: host }
+}
+
 function drawGroupStage(
   inst: CompetitionInstance,
   stage: StageState,
@@ -284,7 +314,8 @@ function drawGroupStage(
     gp.fixed ??
     drawGroups(entrants, gp.count, rng, {
       fixed: gp.seeded?.filter((t) => entrants.includes(t)),
-      open: isPlaceholder,
+      open: gp.placeholdersByRank ? undefined : isPlaceholder,
+      allows: gp.allows,
       families: gp.spreadConfeds
         ? ctx.confedsOf
         : gp.separate?.length
@@ -301,8 +332,9 @@ function drawGroupStage(
     const dates = own?.dates ?? gp.dates
     ;(own?.rounds ?? fitRounds(list, gp.legs, dates.length)).forEach((pairs, r) => {
       for (const [h, a] of pairs) {
-        const v = venueFor(inst, h, a, gp.venue, gi)
-        const day = addDays(roundDate(dates, r), offset(gi, teams.length, own ? 1 : gp.spread))
+        const host = own?.hosts?.[r]
+        const v = host ? stagedBy(host, h, a) : venueFor(inst, h, a, gp.venue, gi)
+        const day = addDays(roundDate(dates, r), offset(gi, teams.length, gp.spread))
         // The opening match is the only one on its day.
         const alone = !opener || r > 0 || h === opener || a === opener
         const date = freeDate(ctx, inst, v.home, v.away, alone ? day : addDays(day, 1))
@@ -561,13 +593,17 @@ function idle(inst: CompetitionInstance, ctx: CompContext): boolean {
   return inst.status === "upcoming" && !!hit?.idleUntil && ctx.date < hit.idleUntil
 }
 
+/** Settled, and nothing left to play afterwards. */
+export const isOver = (inst: CompetitionInstance) =>
+  inst.status === "done" && inst.stages.every((s) => s.status === "done")
+
 /** Advance every competition to `ctx.date`: draws due, rounds completed, outcomes. */
 export function advanceCompetition(
   inst: CompetitionInstance,
   def: CompetitionDef,
   ctx: CompContext
 ): boolean {
-  if (inst.status === "done" || idle(inst, ctx)) return false
+  if (isOver(inst) || idle(inst, ctx)) return false
   let changed = false
   const plans = plansFor(inst, def, ctx)
   // Saves from before a format change: add stages the definition now has.
@@ -606,7 +642,7 @@ export function advanceCompetition(
       if (stage.kind === "groups" && plan.groups) drawGroupStage(inst, stage, plan, ctx)
       else if (plan.knockout) drawKnockoutStage(inst, stage, plan, ctx)
       else stage.status = "done"
-      inst.status = "active"
+      if (inst.status === "upcoming") inst.status = "active"
       changed = true
     }
     const before = stage.status
@@ -614,7 +650,10 @@ export function advanceCompetition(
     else progressKnockout(inst, stage, plan, ctx)
     if ((stage.status as string) !== before) changed = true
   }
-  if (inst.stages.every((s) => s.status === "done") && inst.stages.length) {
+  const settled = inst.stages.every(
+    (s) => s.status === "done" || plans.find((p) => p.key === s.key)?.afterwards
+  )
+  if (inst.status !== "done" && settled && inst.stages.length) {
     inst.outcome = def.finalize(inst, ctx)
     inst.status = "done"
     changed = true

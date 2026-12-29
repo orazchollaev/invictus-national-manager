@@ -11,7 +11,7 @@ export function stagesAfter(
   stage: StageState,
   ctx: CompContext
 ): StageState[] {
-  const plans = competitionDef(inst.defId).plan(inst, ctx)
+  const plans = competitionDef(inst.defId, ctx).plan(inst, ctx)
   const at = inst.stages.indexOf(stage)
   return inst.stages.filter((s, i) => {
     const after = plans.find((p) => p.key === s.key)?.after

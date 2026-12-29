@@ -108,11 +108,45 @@ describe("CONCACAF Nations League and Gold Cup", { timeout: 600000 }, () => {
     expect(w.def(guests[0]).confed).toBe("AFC")
   })
 
-  it("finishes the Nations League with its three Finals and 16-16-9 leagues next time", () => {
+  it("plays Leagues B and C in one country at a time", () => {
+    for (const key of ["league-b", "league-c"])
+      for (const g of stage(key).groups!) {
+        const games = g.fixtures.map((id) => w.state.fixtures[id])
+        const staging = new Set(games.map((f) => (f.atHome ? f.home : f.venue)))
+        const expected = key === "league-c" ? [g.teams[0]] : g.teams.slice(0, 3)
+        expect([...staging].sort(), g.name).toEqual([...expected].sort())
+      }
+  })
+
+  it("plays the Gold Cup in two groups of eight, a match against each pot", () => {
+    const cup = w.state.competitions["gold-cup-2027"]
+    expect(cup.hosts).toEqual(["USA", "CAN"])
+    const groups = cup.stages[0].groups!
+    expect(groups.map((g) => g.teams.length)).toEqual([8, 8])
+    expect(groups.flatMap((g) => g.teams)).toContain("KSA")
+    for (const g of groups)
+      for (const t of g.teams) {
+        const rivals = g.fixtures
+          .map((id) => w.state.fixtures[id])
+          .filter((f) => f.home === t || f.away === t)
+          .map((f) => (f.home === t ? f.away : f.home))
+        const pots = rivals.map((r) => Math.floor(g.teams.indexOf(r) / 2))
+        expect(pots.sort(), t).toEqual([0, 1, 2, 3])
+      }
+  })
+
+  it("crowns the champion in March, League C's Finals still to come in June", () => {
     until("2027-04-15")
     expect(nl().status).toBe("done")
-    for (const key of ["a-finals", "b-finals", "c-finals"]) expect(stage(key).status).toBe("done")
     expect(nl().outcome.winner).toBeTruthy()
+    expect(w.state.honours.cnl).toHaveLength(1)
+    expect(stage("c-finals").status).toBe("active")
+    until("2027-06-20")
+    for (const key of ["a-finals", "b-finals", "c-finals"]) expect(stage(key).status).toBe("done")
+    expect(w.state.honours.cnl).toHaveLength(1)
+  })
+
+  it("splits the members 16-16-9 next time", () => {
     until("2028-07-24")
     const next = w.state.competitions["cnl-2028"]
     const size = (key: string) =>

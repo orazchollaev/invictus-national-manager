@@ -4,25 +4,29 @@
  * booked for something else in the same weeks are left out.
  *
  *  - FIFA Arab Cup: December 2029 and 2033 in Qatar, then every four years.
- *  - Arabian Gulf Cup: every two years, December (2026: Saudi Arabia).
+ *  - Arabian Gulf Cup: every two years, December; 2026 in Jeddah in the September–October
+ *    window (23 September – 6 October), so clubs must release players.
  *  - ASEAN Championship: every two years from 2028, July–August.
  *  - FIFA ASEAN Cup and Challenge Cup: every four years from 2026, 24 September to
  *    5 October, in the FIFA window (clubs release players). Not the AFF's.
- *  - EAFF E-1: every two years from 2027, July.
+ *  - EAFF E-1: every two years from 2028 (China, then Japan), July (dates not known).
  *  - CAFA Nations Cup: every two years from 2027, in the September window (as in
  *    2025), so clubs must release players.
- *  - WAFF Championship: West Asia's; irregular since 2019 — here every four years
- *    from 2027, in the summer, out of the Arab Cup's way.
- *  - SAFF Championship, COSAFA Cup, CECAFA Cup, WAFU Cup, Baltic Cup.
+ *  - WAFF Championship: West Asia's; postponed with no date, so not played.
+ *  - SAFF Championship: November 2026 in Dhaka (real groups), then every two years from 2027.
+ *  - COSAFA Cup, CECAFA Cup, WAFU Cup, Baltic Cup.
+ *  - Pacific Games: every four years from 2027 (Tahiti, then Tonga), July–August.
  *
  * Not modelled: the African Nations Championship (home-based players only) and the
  * dormant UNAF and UNIFFAC tournaments.
+ *
+ * Careers on the first calendar (calendar/revision.ts) keep the `FIRST_` definitions.
  */
 import type { ISODate } from "@/domain/core/types"
 import { addDays, iso } from "@/domain/calendar/dates"
 import { window } from "@/domain/calendar/windows"
 import type { CompContext, CompetitionDef } from "../runtime"
-import { ASEAN_CUP_2026, AWARDED_HOSTS } from "@/domain/static/start"
+import { ASEAN_CUP_2026, GULF_CUP_2026, SAFF_2026 } from "@/domain/static/start"
 import { finishers, knockoutResult, standingsOf } from "../runtime"
 import { finalsDef, type FinalsOptions } from "./builders"
 import { everyNYears, isAfconYear, pickHosts, yearly } from "./helpers"
@@ -51,7 +55,7 @@ function regional(o: RegionalOptions): CompetitionDef {
       o.hosted === false
         ? undefined
         : (y, ctx) =>
-            AWARDED_HOSTS[`${o.id}-${y}`] ??
+            ctx.awardedHosts[`${o.id}-${y}`] ??
             pickHosts(
               ctx,
               `${o.id}-${y}`,
@@ -92,7 +96,7 @@ export const arabCup = regional({
   members: member("UAFA"),
 })
 
-export const gulfCup = regional({
+const gulfCupOptions: RegionalOptions = {
   id: "gulf-cup",
   short: "Gulf Cup",
   confed: "AFC",
@@ -103,11 +107,21 @@ export const gulfCup = regional({
   perGroup: 2,
   bestThirds: 0,
   thirdPlace: false,
-  start: (y) => iso(y, 12, 12),
-  drawDate: (y) => iso(y, 10, 20),
+  start: (y) => (y === 2026 ? "2026-09-23" : iso(y, 12, 9)),
+  drawDate: (y) => (y === 2026 ? "2026-07-15" : iso(y, 10, 20)),
+  offWindow: (y) => y !== 2026,
+  fixedGroups: (y) => (y === 2026 ? GULF_CUP_2026 : undefined),
   span: 18,
   gap: 3,
   members: member("GULF"),
+}
+export const gulfCup = regional(gulfCupOptions)
+const firstGulfCup = regional({
+  ...gulfCupOptions,
+  start: (y) => iso(y, 12, 12),
+  drawDate: (y) => iso(y, 10, 20),
+  offWindow: undefined,
+  fixedGroups: undefined,
 })
 
 export const aseanChampionship = regional({
@@ -216,24 +230,27 @@ export const aseanChallengeCup = regional({
   members: aseanMember,
 })
 
-export const eafE1 = regional({
+const eafE1Options: RegionalOptions = {
   id: "e1",
   short: "E-1",
   confed: "AFC",
   name: (y) => `EAFF E-1 Championship ${y}`,
-  editions: everyNYears(2027, 2),
+  editions: everyNYears(2028, 2),
   teams: 4,
   groups: 1,
   perGroup: 1,
   bestThirds: 0,
   thirdPlace: false,
   noKnockout: true,
-  start: (y) => iso(y, 7, 12),
+  // In a World Cup year, once that is over.
+  start: (y) => iso(y, 7, y % 4 === 2 ? 24 : 12),
   drawDate: (y) => iso(y, 4, 1),
   span: 10,
   gap: 3,
   members: member("EAFF"),
-})
+}
+export const eafE1 = regional(eafE1Options)
+const firstEafE1 = regional({ ...eafE1Options, editions: everyNYears(2027, 2) })
 
 /**
  * Central Asia: two groups of three, the winners meet in the final. Played in the
@@ -258,12 +275,12 @@ export const cafaNationsCup = regional({
   members: member("CAFA"),
 })
 
-export const waffChampionship = regional({
+const waffOptions: RegionalOptions = {
   id: "waff",
   short: "WAFF Championship",
   confed: "AFC",
   name: (y) => `WAFF Championship ${y}`,
-  editions: everyNYears(2027, 4),
+  editions: () => [],
   teams: 8,
   groups: 2,
   perGroup: 2,
@@ -274,25 +291,32 @@ export const waffChampionship = regional({
   span: 16,
   gap: 3,
   members: member("WAFF"),
-})
+}
+export const waffChampionship = regional(waffOptions)
+const firstWaffChampionship = regional({ ...waffOptions, editions: everyNYears(2027, 4) })
 
-export const saffChampionship = regional({
+const saffYears = everyNYears(2027, 2)
+const saffOptions: RegionalOptions = {
   id: "saff",
   short: "SAFF Championship",
   confed: "AFC",
   name: (y) => `SAFF Championship ${y}`,
-  editions: everyNYears(2027, 2),
+  editions: (from, to) => [...(from <= 2026 && to >= 2026 ? [2026] : []), ...saffYears(from, to)],
   teams: 7,
   groups: 2,
   perGroup: 2,
   bestThirds: 0,
   thirdPlace: false,
-  start: (y) => iso(y, 6, 21),
-  drawDate: (y) => iso(y, 4, 20),
+  start: (y) => (y === 2026 ? "2026-11-05" : iso(y, 6, 21)),
+  final: (y) => (y === 2026 ? "2026-11-17" : undefined),
+  drawDate: (y) => (y === 2026 ? "2026-08-01" : iso(y, 4, 20)),
+  fixedGroups: (y) => (y === 2026 ? SAFF_2026 : undefined),
   span: 16,
   gap: 3,
   members: member("SAFF"),
-})
+}
+export const saffChampionship = regional(saffOptions)
+const firstSaffChampionship = regional({ ...saffOptions, editions: saffYears })
 
 export const cosafaCup = regional({
   id: "cosafa",
@@ -374,7 +398,7 @@ export const balticCup = regional({
  * islands without New Zealand — the only competition Kiribati and Tuvalu, outside
  * FIFA and the OFC's own, ever enter.
  */
-export const pacificGames = regional({
+const pacificGamesOptions: RegionalOptions = {
   id: "pacific-games",
   short: "Pacific Games",
   confed: "OFC",
@@ -385,11 +409,17 @@ export const pacificGames = regional({
   perGroup: 1,
   bestThirds: 1,
   thirdPlace: true,
-  start: (y) => iso(y, 11, 24),
-  drawDate: (y) => iso(y, 9, 1),
+  start: (y) => iso(y, 7, 24),
+  drawDate: (y) => iso(y, 5, 1),
   span: 16,
   gap: 3,
   members: (t, ctx) => ctx.confedOf(t) === "OFC" && t !== "NZL",
+}
+export const pacificGames = regional(pacificGamesOptions)
+const firstPacificGames = regional({
+  ...pacificGamesOptions,
+  start: (y) => iso(y, 11, 24),
+  drawDate: (y) => iso(y, 9, 1),
 })
 
 export const REGIONAL_DEFS: CompetitionDef[] = [
@@ -407,4 +437,12 @@ export const REGIONAL_DEFS: CompetitionDef[] = [
   wafuCup,
   balticCup,
   pacificGames,
+]
+
+export const FIRST_REGIONAL_DEFS: CompetitionDef[] = [
+  firstGulfCup,
+  firstEafE1,
+  firstWaffChampionship,
+  firstSaffChampionship,
+  firstPacificGames,
 ]

@@ -8,6 +8,7 @@ import { addDays } from "../calendar/dates"
 import { windowNear } from "../calendar/windows"
 import type { World } from "../world/world"
 import { isPlaceholder } from "./placeholders"
+import { isOver } from "./runtime"
 import type { CompetitionInstance, StageState } from "./types"
 
 /** Days a match may be moved from its day by the fixture congestion shuffle. */
@@ -79,7 +80,7 @@ export function formatProblems(world: World): string[] {
       const windowed = inst.kind === "qualifier" || inst.kind === "nations-league"
       if (windowed && !inst.offWindow && !windowNear(f.date))
         problems.push(`${inst.id}: ${f.id} on ${f.date} is in no FIFA window`)
-      if (inst.status === "done" && !f.result) problems.push(`${inst.id}: ${f.id} never played`)
+      if (isOver(inst) && !f.result) problems.push(`${inst.id}: ${f.id} never played`)
     }
   }
 

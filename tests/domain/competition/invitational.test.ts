@@ -294,7 +294,7 @@ describe("free windows", () => {
     )
     for (const inst of Object.values(w.state.competitions)) {
       if (inst.status === "done" || inst.invitational) continue
-      const plans = competitionDef(inst.defId).plan(inst, ctx)
+      const plans = competitionDef(inst.defId, w.state).plan(inst, ctx)
       plans.forEach((p, i) => {
         if (inst.stages.find((s) => s.key === p.key)?.status !== "waiting") return
         const deps =

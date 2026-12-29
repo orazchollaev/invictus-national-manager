@@ -30,7 +30,7 @@ describe("tournament integrity", { timeout: 600000 }, () => {
   const standings = (inst: CompetitionInstance, stage: StageState) => {
     const ctx = w.ctx()
     const rule =
-      competitionDef(inst.defId)
+      competitionDef(inst.defId, w.state)
         .plan(inst, ctx)
         .find((p) => p.key === stage.key)?.groups?.tiebreak ?? "gd"
     return stage.groups!.map((g) => groupStandings(g, ctx.fixture, rule, ctx.points))
@@ -188,7 +188,7 @@ describe("tournament integrity", { timeout: 600000 }, () => {
     for (const inst of comps)
       for (const s of inst.stages) {
         // A tournament on neutral ground has no home or away to balance.
-        const plan = competitionDef(inst.defId)
+        const plan = competitionDef(inst.defId, w.state)
           .plan(inst, w.ctx())
           .find((p) => p.key === s.key)
         if (plan?.groups?.venue === "neutral") continue

@@ -11,7 +11,8 @@ import type { CompetitionInstance, Fixture } from "@/domain/competition/types"
 import type { MatchReport, PlayerLine } from "@/domain/match/types"
 import { playMatch } from "@/domain/match/engine"
 import { COMPETITION_DEFS } from "@/domain/competition/defs"
-import { AWARDED_HOSTS } from "@/domain/static/start"
+import { CALENDAR } from "@/domain/calendar/revision"
+import { awardedHosts } from "@/domain/static/start"
 import { ageOn } from "@/domain/players/ability"
 import { addDays } from "@/domain/calendar/dates"
 import {
@@ -888,7 +889,7 @@ describe("a host nation", () => {
     for (const d of COMPETITION_DEFS)
       for (let y = 2025; y <= 2034; y++) {
         const finals = d.finals?.(y)
-        const host = finals ? AWARDED_HOSTS[finals]?.[0] : undefined
+        const host = finals ? awardedHosts({ calendar: CALENDAR })[finals]?.[0] : undefined
         if (finals && host && !out.some((o) => o.finals === finals))
           out.push({ quals: `${d.id}-${y}`, finals, host })
       }

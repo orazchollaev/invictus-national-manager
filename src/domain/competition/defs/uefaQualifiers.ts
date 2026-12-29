@@ -50,6 +50,8 @@ export interface EuropeanQualifiersOptions {
   groupDates(year: number): ISODate[]
   playoffDrawDate(year: number): ISODate
   playoffDates(year: number): [ISODate, ISODate]
+  /** League 1's best team to miss the play-offs goes to the inter-confederation play-off. */
+  interconf?: boolean
 }
 
 /** Fewest play-off ties: one per League 2 winner and one more between League 1 teams. */
@@ -133,10 +135,9 @@ export function europeanQualifiersDef(o: EuropeanQualifiersOptions): Competition
     return leagueOne(inst, ctx).flatMap((t) => t.slice(0, perGroup).map((r) => r.team))
   }
 
-  /** Play-off ties in order, the better ranked at home second: [low, high, …]. */
-  const playoffEntrants = (inst: CompetitionInstance, ctx: CompContext) => {
+  /** The play-off teams, best first, and League 1's next best, who just misses them. */
+  const playoffSeeds = (inst: CompetitionInstance, ctx: CompContext) => {
     const { perGroup, ties } = split(inst, ctx)
-    if (!ties) return []
     const hosts = o.hosts(inst.year, ctx)
     const rest = leagueOne(inst, ctx).map((t) => t.slice(perGroup))
     const depth = Math.max(0, ...rest.map((t) => t.length))
@@ -155,10 +156,23 @@ export function europeanQualifiersDef(o: EuropeanQualifiersOptions): Competition
       .sort(byRecord)
       .map((r) => r.team)
     const want = ties * 2
-    const seeds = [...one.slice(0, Math.max(0, want - two.length)), ...two].slice(0, want)
+    const fromOne = Math.max(0, want - two.length)
+    return { seeds: [...one.slice(0, fromOne), ...two].slice(0, want), next: one[fromOne] }
+  }
+
+  /** Play-off ties in order, the better ranked at home second: [low, high, …]. */
+  const playoffEntrants = (inst: CompetitionInstance, ctx: CompContext) => {
+    const { seeds } = playoffSeeds(inst, ctx)
     const out: string[] = []
     for (let i = 0; i < seeds.length / 2; i++) out.push(seeds[seeds.length - 1 - i], seeds[i])
     return out
+  }
+
+  const leaguesDone = (inst: CompetitionInstance) =>
+    ["l1", "l2"].every((k) => inst.stages.find((s) => s.key === k)?.status === "done")
+  const interconf = (inst: CompetitionInstance, ctx: CompContext) => {
+    const next = o.interconf && leaguesDone(inst) && playoffSeeds(inst, ctx).next
+    return next ? [next] : []
   }
 
   return {
@@ -209,13 +223,13 @@ export function europeanQualifiersDef(o: EuropeanQualifiersOptions): Competition
     finalize(inst, ctx) {
       return {
         qualified: [...direct(inst, ctx), ...knockoutResult(inst, "playoff").finalWinners],
-        interconf: [],
+        interconf: interconf(inst, ctx),
       }
     },
+    interconf,
     provisional(inst, ctx) {
       if (inst.status === "done") return inst.outcome.qualified ?? []
-      const done = (k: string) => inst.stages.find((s) => s.key === k)?.status === "done"
-      if (!done("l1") || !done("l2")) return []
+      if (!leaguesDone(inst)) return []
       const { ties } = split(inst, ctx)
       return [
         ...direct(inst, ctx),

@@ -24,7 +24,7 @@ export function groupView(
   group: GroupTable,
   ctx: CompContext
 ): GroupView {
-  const plan = competitionDef(inst.defId)
+  const plan = competitionDef(inst.defId, ctx)
     .plan(inst, ctx)
     .find((p) => p.key === stage.key)
   const rows = groupStandings(group, ctx.fixture, plan?.groups?.tiebreak ?? "gd", ctx.points)
@@ -74,7 +74,7 @@ export function bestPlaced(
 ): BestPlaced | null {
   const groups = stage.groups ?? []
   if (groups.length < 2) return null
-  const plans = competitionDef(inst.defId).plan(inst, ctx)
+  const plans = competitionDef(inst.defId, ctx).plan(inst, ctx)
   const plan = plans.find((p) => p.key === stage.key)
   const zones = zonesFor(inst, groups[0].name, groups[0].teams.length, ctx, stage.key)
   const pos = zones.findIndex(

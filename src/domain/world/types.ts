@@ -1,3 +1,4 @@
+import type { OnCalendar } from "../calendar/revision"
 import type { YouthState } from "../competition/youth/types"
 import type { ISODate, Player } from "../core/types"
 import type { CompetitionInstance, Fixture, InvitationalFormat } from "../competition/types"
@@ -220,6 +221,8 @@ export interface BoardObjective {
   stage?: string
   /** For "qualify": qualification for another event than the usual one. */
   target?: "asian-cup" | "gold-cup"
+  /** The target's edition; missing in older saves, where it is the year after. */
+  targetYear?: number
   /** For "qualify": the manager promised to get there without losing. */
   unbeaten?: boolean
   /**
@@ -459,7 +462,7 @@ export type Interrupt =
   | { kind: "news"; count: number }
   | { kind: "none" }
 
-export interface WorldState {
+export interface WorldState extends OnCalendar {
   version: number
   seed: number
   date: ISODate

@@ -10,10 +10,11 @@
 import type { ISODate } from "../core/types"
 import { addDays, daysBetween, yearOf } from "../calendar/dates"
 import { windowsForYear, type MatchWindow } from "../calendar/windows"
-import { COMPETITION_DEFS, competitionDef } from "../competition/defs"
+import { competitionDef, competitionDefs } from "../competition/defs"
 import { fits, formatsFor, invitationalDefId, windowById } from "../competition/defs/invitational"
 import {
   createInstance,
+  isOffWindow,
   type CompContext,
   type CompetitionDef,
   type StagePlan,
@@ -86,7 +87,7 @@ function skeleton(def: CompetitionDef, year: number): CompetitionInstance {
     confed: def.confed,
     kind: def.kind,
     hosts: [],
-    offWindow: !!def.offWindow,
+    offWindow: isOffWindow(def, year),
     status: "upcoming",
     start: "",
     end: "",
@@ -147,10 +148,11 @@ function planned(world: World, w: MatchWindow): Planned {
     })
   }
   for (const inst of Object.values(world.state.competitions))
-    if (inst.status !== "done" && !inst.invitational) consider(inst, competitionDef(inst.defId))
+    if (inst.status !== "done" && !inst.invitational)
+      consider(inst, competitionDef(inst.defId, ctx))
   // Editions the calendar has not created yet still have their dates.
   const y = yearOf(w.start)
-  for (const def of COMPETITION_DEFS) {
+  for (const def of competitionDefs(ctx)) {
     if (def.kind === "invitational") continue
     // Qualifying is named for its finals, played up to three years later.
     for (const year of def.editions(y - 2, y + 4))
@@ -310,7 +312,7 @@ export function createInvitational(
   if (problem) return { problem }
   const w = windowById(windowId)!
   clearFriendlies(world, w, teams)
-  const def = competitionDef(invitationalDefId(w))
+  const def = competitionDef(invitationalDefId(w), world.state)
   const year = yearOf(w.start)
   const ctx: CompContext = world.ctx()
   const inst = createInstance(def, year, ctx, {

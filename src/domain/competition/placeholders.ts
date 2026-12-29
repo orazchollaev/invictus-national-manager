@@ -5,6 +5,7 @@
  *
  *   ?wcq-uefa-2030:0   winner of the first play-off path of UEFA's qualifying
  *   ?wcq-ic-2030:1     second winner of the inter-confederation play-off tournament
+ *   ?unl-2026:4        loser of the first Nations League quarter-final (0–3: the winners)
  */
 import type { Confed } from "../core/types"
 import { msg, type Msg } from "../core/text"
@@ -35,6 +36,13 @@ export function parsePlaceholder(id: string): {
   }
 }
 
+/** A Nations League quarter-final and the side of it a slot stands for. */
+const NL_QUARTERS = 4
+const quarterOf = (slot: number) => ({
+  n: (slot % NL_QUARTERS) + 1,
+  won: slot < NL_QUARTERS,
+})
+
 const PATH = "ABCDEFGH"
 /** Beyond the eight letters (europeanQualifiersDef's League format can draw up
  * to ten single-leg ties, not the four-team "paths" the letters were named for). */
@@ -50,6 +58,10 @@ export function placeholderLabel(id: string): string {
       return `Play-off Path ${pathName(slot)} winner`
     case "wcq-ic":
       return `Play-off Tournament winner ${slot + 1}`
+    case "unl": {
+      const { n, won } = quarterOf(slot)
+      return `Nations League quarter-final ${n} ${won ? "winner" : "loser"}`
+    }
     default:
       return `Qualifier ${slot + 1}`
   }
@@ -65,6 +77,8 @@ export function placeholderBase(id: string): Msg {
       return msg("placeholder.path", { path: pathName(slot) })
     case "wcq-ic":
       return msg("placeholder.tournament")
+    case "unl":
+      return msg("placeholder.nlQuarter", { n: quarterOf(slot).n })
     default:
       return msg("placeholder.qualifier", { n: slot + 1 })
   }
@@ -73,6 +87,11 @@ export function placeholderBase(id: string): Msg {
 /** The same label as `placeholderLabel`, in the language being played. */
 export function placeholderText(id: string, short = false): Msg {
   const { defId, slot } = parsePlaceholder(id)
+  if (defId === "unl") {
+    const { n, won } = quarterOf(slot)
+    if (short) return msg(won ? "placeholder.shortQfWon" : "placeholder.shortQfLost", { n })
+    return msg(won ? "placeholder.winner" : "placeholder.loser", { base: placeholderBase(id) })
+  }
   if (short)
     return defId === "wcq-ic"
       ? msg("placeholder.shortIc", { n: slot + 1 })
@@ -87,6 +106,7 @@ export function placeholderText(id: string, short = false): Msg {
 export function placeholderShort(id: string): string {
   const { defId, slot } = parsePlaceholder(id)
   if (defId === "wcq-ic") return `IC ${slot + 1}`
+  if (defId === "unl") return `QF${quarterOf(slot).n} ${quarterOf(slot).won ? "W" : "L"}`
   return `PO ${pathName(slot)}`
 }
 
@@ -96,7 +116,7 @@ export function placeholderShort(id: string): string {
  */
 export function placeholderConfed(id: string): Confed | "PLAYOFF" {
   const { defId } = parsePlaceholder(id)
-  if (defId === "wcq-uefa" || defId === "euroq") return "UEFA"
+  if (["wcq-uefa", "euroq", "unl"].includes(defId)) return "UEFA"
   if (defId.startsWith("wcq-")) return defId.slice(4).toUpperCase() as Confed
   return "PLAYOFF"
 }

@@ -199,13 +199,14 @@ describe("career", () => {
   })
 
   it("gives Asian nations separate World Cup and Asian Cup objectives", () => {
-    const w = newWorld("KOR")
+    // Not Korea: they host the 2032 Asian Cup in this world, so have nothing to qualify for.
+    const w = newWorld("JPN")
     while (w.state.date < "2027-09-01") {
       const i = w.advance(60)
       if (w.settle(i)) continue
       if (i.kind === "callup") w.aiCallUp(i.nationId, i.squadFor)
       else if (i.kind === "match") {
-        w.state.career.nationId = "KOR"
+        w.state.career.nationId = "JPN"
         w.state.career.confidence = 100
         const f = w.state.fixtures[i.fixtureId]
         // Pretend it was a draw; objectives are what this test is about.
@@ -214,7 +215,7 @@ describe("career", () => {
     }
     const texts = w.state.career.objectives.map((o) => say(o.text))
     expect(texts).toContain("Qualify for the World Cup 2030")
-    expect(texts).toContain("Qualify for the AFC Asian Cup 2031")
+    expect(texts).toContain("Qualify for the AFC Asian Cup 2032")
   })
 
   it("moves confidence with results against expectation", () => {

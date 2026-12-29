@@ -22,7 +22,7 @@ import { formatDate } from "@/shared/i18n/dates"
 import type { Fixture, StageState, Tie } from "@/domain/competition/types"
 import { bestPlaced, groupView } from "@/features/competitions/utils/groupView"
 import { formatNote } from "@/pages/competition/utils/formatNote"
-import { AWARDED_HOSTS } from "@/domain/static/start"
+import { awardedHosts } from "@/domain/static/start"
 
 const { t } = useI18n()
 const route = useRoute()
@@ -39,17 +39,22 @@ function editionName(id: string) {
 /** The finals a qualifying competition leads to, with its hosts. */
 const finals = world.derive((w) => {
   const c = w.state.competitions[String(route.params.id)]
-  const id = c && competitionDef(c.defId).finals?.(c.year)
+  const id = c && competitionDef(c.defId, w.state).finals?.(c.year)
   if (!id) return null
   const f = w.state.competitions[id]
-  return { id, name: editionName(id), hosts: f?.hosts ?? AWARDED_HOSTS[id] ?? [], exists: !!f }
+  return {
+    id,
+    name: editionName(id),
+    hosts: f?.hosts ?? awardedHosts(w.state)[id] ?? [],
+    exists: !!f,
+  }
 }, null)
 
 /** The qualifying competitions that lead to these finals. */
 const qualifying = world.derive(
   (w) =>
     Object.values(w.state.competitions)
-      .filter((c) => competitionDef(c.defId).finals?.(c.year) === String(route.params.id))
+      .filter((c) => competitionDef(c.defId, w.state).finals?.(c.year) === String(route.params.id))
       .map((c) => ({ id: c.id, short: compName(c, "short") })),
   [] as { id: string; short: string }[]
 )
@@ -88,7 +93,7 @@ const plan = computed(() => {
   const w = world.world
   const c = inst.value
   if (!w || !c) return undefined
-  return competitionDef(c.defId)
+  return competitionDef(c.defId, w.state)
     .plan(c, w.ctx())
     .find((p) => p.key === stageKey.value)
 })

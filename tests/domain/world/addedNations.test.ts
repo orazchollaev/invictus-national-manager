@@ -133,7 +133,7 @@ function checkCompetitions(w: World, added: string[]) {
         }
       if (stage.status !== "done") continue
       const rule =
-        competitionDef(inst.defId)
+        competitionDef(inst.defId, w.state)
           .plan(inst, ctx)
           .find((p) => p.key === stage.key)?.groups?.tiebreak ?? "gd"
       for (const g of stage.groups) {

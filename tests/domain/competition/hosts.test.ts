@@ -4,7 +4,7 @@ import clubRows from "@/domain/static/clubs.json"
 import playerRows from "@/domain/static/players.json"
 import type { NationDef } from "@/domain/core/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/domain/world/create"
-import { roundRobin } from "@/domain/competition/draw"
+import { restingFirst, roundRobin } from "@/domain/competition/draw"
 import type { World } from "@/domain/world/world"
 
 function newWorld(seed = 5) {
@@ -36,6 +36,20 @@ describe("hosts", () => {
     for (const n of [3, 5, 7]) {
       const teams = Array.from({ length: n }, (_, i) => `T${i}`)
       expect(roundRobin(teams, 1)[0].flat()).toContain("T0")
+    }
+  })
+
+  it("rests a busy team for two rounds without losing a match", () => {
+    const teams = ["A", "B", "C", "D", "E"]
+    for (const resting of teams) {
+      const rounds = restingFirst(teams, resting)
+      expect(rounds).toHaveLength(10)
+      expect(rounds.slice(0, 2).flat(2)).not.toContain(resting)
+      // Everyone at home to everyone once, and nobody twice a round.
+      expect(new Set(rounds.flat().map(([h, a]) => `${h}-${a}`)).size).toBe(20)
+      for (const r of rounds) expect(new Set(r.flat()).size).toBe(4)
+      const pair = (r: string[][]) => r.map((m) => [...m].sort().join())
+      expect(pair(rounds[0]).some((m) => pair(rounds[1]).includes(m))).toBe(false)
     }
   })
 

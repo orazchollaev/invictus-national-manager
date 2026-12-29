@@ -69,7 +69,8 @@ export const CHALLENGES: readonly ChallengeDef[] = [
   {
     id: "homeSoil",
     nation: "KSA",
-    years: 1,
+    // The final is on 21 January 2028.
+    years: 2,
     goal: "win-comp",
     comp: { defId: "asian-cup", year: 2027 },
     stars: 3,

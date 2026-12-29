@@ -16,7 +16,7 @@ describe("progress news", { timeout: 300000 }, () => {
   )
   // The user's own matches are left to him: play them for him.
   const play = (w as unknown as { playAi(f: Fixture): void }).playAi.bind(w)
-  while (w.state.date < "2027-02-20") {
+  while (w.state.date < "2028-02-10") {
     for (const f of Object.values(w.state.fixtures))
       if (f.date === w.state.date && !f.result && (f.home === "KSA" || f.away === "KSA")) play(f)
     w.nextDay()

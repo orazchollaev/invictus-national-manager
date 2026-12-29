@@ -19,12 +19,13 @@ import {
 } from "../core/text"
 import { CENTRES } from "@/domain/static/geo"
 import { CAPITALS } from "@/domain/static/stadiums"
+import { awardedHosts } from "@/domain/static/start"
 import { venueConditions, type Conditions } from "./conditions"
 import type { Club, Confed, ISODate, NationDef, Player, PlayerSeason } from "../core/types"
 import type { CompContext } from "../competition/runtime"
-import { advanceCompetition, createInstance, tournamentTeams } from "../competition/runtime"
+import { advanceCompetition, createInstance, isOver, tournamentTeams } from "../competition/runtime"
 import { advancedFrom, stagesAfter } from "../competition/advance"
-import { COMPETITION_DEFS, competitionDef } from "../competition/defs"
+import { competitionDef, competitionDefs } from "../competition/defs"
 import type {
   CompactResult,
   CompetitionInstance,
@@ -425,7 +426,7 @@ export class World {
 
   /**
    * The confederations a place still to be decided can turn out to be. An
-   * inter-confederation play-off winner is one of the three teams on its side of
+   * inter-confederation play-off winner is one of the teams on its side of
    * the bracket, so a draw keeps only those confederations out of its group.
    */
   private placeholderConfeds(id: string): Confed[] {
@@ -461,6 +462,8 @@ export class World {
     return {
       date: s.date,
       seed: s.seed,
+      calendar: s.calendar,
+      awardedHosts: awardedHosts(s),
       confedOf: (t) =>
         isPlaceholder(t) ? (placeholderConfed(t) as Confed) : (this.def(t)?.confed ?? "UEFA"),
       confedsOf: (t) =>
@@ -521,7 +524,7 @@ export class World {
    */
   private dropRetiredEditions() {
     const s = this.state
-    const defs = new Map(COMPETITION_DEFS.map((d) => [d.id, d]))
+    const defs = new Map(competitionDefs(s).map((d) => [d.id, d]))
     const played = new Set<string>()
     for (const f of Object.values(s.fixtures)) if (f.result) played.add(f.compId)
     for (const inst of Object.values(s.competitions)) {
@@ -542,7 +545,7 @@ export class World {
   ensureCompetitions() {
     const ctx = this.ctx()
     const year = yearOf(this.state.date)
-    for (const def of COMPETITION_DEFS) {
+    for (const def of competitionDefs(this.state)) {
       for (const y of def.editions(year - 4, year + 7)) {
         const id = `${def.id}-${y}`
         if (this.state.competitions[id]) continue
@@ -570,9 +573,10 @@ export class World {
   private advanceCompetitions(onlyId?: string) {
     const ctx = this.ctx()
     for (const inst of Object.values(this.state.competitions)) {
-      if (inst.status === "done") continue
+      if (isOver(inst)) continue
       if (onlyId && inst.id !== onlyId) continue
-      const def = competitionDef(inst.defId)
+      const def = competitionDef(inst.defId, ctx)
+      const wasDone = inst.status === "done"
       const wasDrawn = inst.stages.map((s) => s.status)
       const progress = this.progressMark(inst)
       advanceCompetition(inst, def, ctx)
@@ -580,7 +584,10 @@ export class World {
       inst.stages.forEach((s, i) => {
         if (wasDrawn[i] === "waiting" && s.status !== "waiting") this.onDraw(inst.id, s.key)
       })
-      if ((inst.status as string) === "done") this.onCompetitionDone(inst.id)
+      if (!wasDone && inst.status === "done") this.onCompetitionDone(inst.id)
+      // Places drawn before a stage was played (the Nations League quarter-finals).
+      else if (inst.stages.some((s) => s.status === "done" && !progress.stages.has(s.key)))
+        this.resolvePlaceholders(inst.id)
     }
   }
 
@@ -681,7 +688,8 @@ export class World {
           s.rounds?.[0]?.ties.some((t) => t.home === me || t.away === me)
       )
       if (!took) return
-      const finals = competitionDef(inst.defId).finals?.(inst.year)
+      const def = competitionDef(inst.defId, ctx)
+      const finals = def.finals?.(inst.year)
       const finalsName: Msg = finals
         ? compText(finals.slice(0, finals.lastIndexOf("-")), inst.year)
         : msg("news.finalsGeneric")
@@ -693,7 +701,9 @@ export class World {
           true,
           link
         )
-      else if (inst.outcome.interconf?.includes(me))
+      else if (inst.outcome.interconf?.includes(me)) {
+        // Known, drawn and played by now when the play-off did not wait for the rest.
+        if (def.interconf) return
         this.news(
           "tournament",
           msg("news.playoff.title"),
@@ -701,7 +711,7 @@ export class World {
           true,
           link
         )
-      else
+      } else
         this.news(
           "tournament",
           msg("news.missedOut.title"),
@@ -993,7 +1003,7 @@ export class World {
     for (const slot of w.slots) {
       const reserved = new Set(
         live.flatMap((c) => [
-          ...(competitionDef(c.defId).reserved?.(c, ctx, slot) ?? []),
+          ...(competitionDef(c.defId, ctx).reserved?.(c, ctx, slot) ?? []),
           ...tournamentTeams(c, slot),
         ])
       )
@@ -1649,7 +1659,8 @@ export class World {
     // Banned in this match: the ban starts with the next one.
     const fresh = new Set(report.lines.filter((l) => l.red).map((l) => l.playerId))
     if (tournament) {
-      recordStats(tournament, report)
+      // Matches after a competition is settled are not in its charts, which are cut by then.
+      if (tournament.status !== "done") recordStats(tournament, report)
       this.countBookings(tournament, f, report, fresh)
     }
     for (const line of report.lines) {
@@ -2181,7 +2192,7 @@ export class World {
    */
   private resolvePlaceholders(compId: string) {
     const inst = this.state.competitions[compId]
-    const def = inst ? competitionDef(inst.defId) : undefined
+    const def = inst ? competitionDef(inst.defId, this.state) : undefined
     if (!inst || !def?.placeholderWinner) return
     // The slots actually drawn for this competition — not a fixed range, since a
     // play-off here can have as many ties as there are places to fill (euroq-2032's

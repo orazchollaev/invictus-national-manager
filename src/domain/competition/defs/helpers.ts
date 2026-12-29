@@ -7,7 +7,6 @@ import type { CompetitionInstance, Standing } from "../types"
 import type { Tiebreak } from "../tables"
 import type { HostLevel } from "@/domain/world/stadiums"
 import { NEIGHBOURS } from "@/domain/static/geo"
-import { AWARDED_HOSTS } from "@/domain/static/start"
 
 export function everyNYears(first: number, n: number) {
   return (from: number, to: number) => {
@@ -185,7 +184,7 @@ const EDITION = /^(.+)-(\d{4})$/
 /** Final tournaments a nation hosts or has hosted, the ones awarded before the start included. */
 function hostings(ctx: CompContext, team: string): { defId: string; year: number }[] {
   const out = [...ctx.hosted(team)]
-  for (const [key, hosts] of Object.entries(AWARDED_HOSTS)) {
+  for (const [key, hosts] of Object.entries(ctx.awardedHosts)) {
     const m = EDITION.exec(key)
     if (!m || !hosts.includes(team)) continue
     const year = Number(m[2])

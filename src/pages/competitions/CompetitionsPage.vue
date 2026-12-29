@@ -8,7 +8,7 @@ import { formatShort } from "@/shared/i18n/dates"
 import type { CompetitionInstance } from "@/domain/competition/types"
 import type { YouthTournament } from "@/domain/competition/youth/types"
 import { competitionDef } from "@/domain/competition/defs"
-import { AWARDED_HOSTS } from "@/domain/static/start"
+import { awardedHosts } from "@/domain/static/start"
 
 const { t } = useI18n()
 const world = useWorldStore()
@@ -72,9 +72,10 @@ const youthLists = computed(() => {
 /** The host's flag, or for a qualifier the finals' host. */
 function hostOf(c: CompetitionInstance): string | undefined {
   if (c.hosts[0]) return c.hosts[0]
-  const id = competitionDef(c.defId).finals?.(c.year)
+  const state = world.world?.state
+  const id = state && competitionDef(c.defId, state).finals?.(c.year)
   if (!id) return undefined
-  return world.world?.state.competitions[id]?.hosts[0] ?? AWARDED_HOSTS[id]?.[0]
+  return state.competitions[id]?.hosts[0] ?? awardedHosts(state)[id]?.[0]
 }
 </script>
 

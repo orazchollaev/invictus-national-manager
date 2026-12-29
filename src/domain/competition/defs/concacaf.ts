@@ -9,33 +9,41 @@
  *    matches each, two at home. The top two join the quarter-finals (November, two
  *    legs), third and fourth go to the Gold Cup Prelims, fifth and sixth go down and
  *    into the Play-In. The quarter-final winners play the League A Finals in March.
- *    League B: groups of four, home and away, September to November. Winners go up,
- *    qualify for the Gold Cup and play the League B Finals; the two best runners-up
- *    go to the Prelims; fourth-placed teams go down.
- *    League C: groups of three, home and away, in the September–October window. The
- *    winners and the best runner-up go up and play the League C Finals and the Play-In.
+ *    League B: groups of four, everyone twice, September to November, two rounds at a
+ *    time in one country: the third-ranked team's, the second's, then the top one's.
+ *    Winners go up, qualify for the Gold Cup and play the League B Finals (March); the
+ *    two best runners-up go to the Prelims; fourth-placed teams go down.
+ *    League C: groups of three, everyone twice, at the top-ranked team's in the
+ *    September–October window. The winners and the best runner-up go up and play the
+ *    Play-In and, in June, the League C Finals.
  *    Play-In (November, two legs): League A's fifth and sixth against League C's
  *    promoted teams, the League A team at home second; winners go to the Prelims.
  *  - Gold Cup Prelims (March): fourteen teams, 1 v 14 … 7 v 8 by ranking, two legs,
  *    the better ranked at home second. The seven winners qualify.
  *  - Gold Cup (odd years, June–July): the eight direct qualifiers, the seven Prelims
- *    winners and an invited guest (Saudi Arabia in 2025, Qatar before).
+ *    winners and an invited guest (Saudi Arabia in 2025 and 2027, Qatar before). From
+ *    2027, two groups of eight drawn from four pots; everyone plays one team of each
+ *    pot, and the top four of each group reach the quarter-finals. 2027: United States
+ *    and Canada, 17 June – 11 July.
  *
  * All 41 members play, the six outside FIFA (Martinique, Guadeloupe, French Guiana,
  * Bonaire, Sint Maarten, Saint Martin) included: 16 in League A, 16 in League B and
  * the rest in C. After promotion and relegation, the leagues are topped up or cut
  * back to those sizes in league order (should membership change).
+ *
+ * Careers on the first calendar (calendar/revision.ts) keep the `FIRST_` definitions.
  */
 import type { ISODate } from "@/domain/core/types"
 import { addDays, iso } from "@/domain/calendar/dates"
-import { slots, window } from "@/domain/calendar/windows"
+import { slots, window, type WindowKey } from "@/domain/calendar/windows"
 import { deriveSeed, makeRng, pick } from "@/domain/core/rng"
-import { AWARDED_HOSTS, CONCACAF_NATIONS_LEAGUE_2026 } from "@/domain/static/start"
+import { CONCACAF_NATIONS_LEAGUE_2026 } from "@/domain/static/start"
+import { revised, type OnCalendar } from "@/domain/calendar/revision"
 import { drawGroups, fitRounds, roundRobin } from "../draw"
 import type { CompContext, CompetitionDef, KnockoutPlan, StagePlan } from "../runtime"
 import { finishers, knockoutResult, standingsOf } from "../runtime"
 import type { CompetitionInstance, Standing } from "../types"
-import { finalsDef } from "./builders"
+import { finalsDef, type FinalsOptions } from "./builders"
 import { everyNYears, spaced } from "./helpers"
 
 /** An empty place in an ordered knockout: the other team has a bye. */
@@ -139,7 +147,16 @@ function leagueDates(year: number, letter: Letter): ISODate[] {
   return spaced(addDays(sep.start, 3), 6, 2)
 }
 
-function schedule(year: number) {
+/** Who stages each of a League B or C group's rounds, its teams listed by pot. */
+function stagedRounds(letter: Letter, teams: string[], rounds: number): string[] {
+  return Array.from({ length: rounds }, (_, r) =>
+    letter === "C"
+      ? teams[0]
+      : teams[Math.max(0, Math.min(2, teams.length - 1) - Math.floor(r / 2))]
+  )
+}
+
+function schedule(year: number, of: OnCalendar) {
   return (teams: string[], name: string) => {
     const letter = letterOf(name) as Letter
     if (letter === "A" && teams.length === 6)
@@ -153,7 +170,9 @@ function schedule(year: number) {
       return { rounds, dates: spaced(addDays(window(year, "sep").start, 3), rounds.length, 3) }
     }
     const dates = leagueDates(year, letter)
-    return { rounds: fitRounds(teams, 2, dates.length), dates }
+    const rounds = fitRounds(teams, 2, dates.length)
+    const hosts = revised(of) ? stagedRounds(letter, teams, rounds.length) : undefined
+    return { rounds, dates, hosts }
   }
 }
 
@@ -243,9 +262,9 @@ function semiOrder(ranked: string[]): string[] {
   return ranked
 }
 
-/** A league's Finals in the March window: semi-finals, third place and final. */
-function finalsKnockout(year: number, teams: number): KnockoutPlan {
-  const [semi, final] = slots(year + 1, ["mar"])
+/** A league's Finals in a window of the next year: semi-finals, third place and final. */
+function finalsKnockout(year: number, teams: number, key: WindowKey = "mar"): KnockoutPlan {
+  const [semi, final] = slots(year + 1, [key])
   if (teams <= 2)
     return { rounds: [{ name: "Final", dates: [final] }], pairing: "ordered", venue: "neutral" }
   return {
@@ -316,8 +335,8 @@ export const concacafNationsLeague: CompetitionDef = {
         get names() {
           return drawOf(inst, ctx).groups[letter].map((_, i) => `${letter}${i + 1}`)
         },
-        schedule: schedule(y),
-        venue: "home-away",
+        schedule: schedule(y, ctx),
+        venue: letter === "A" || !revised(ctx) ? "home-away" : "neutral",
         tiebreak: "gd",
       },
     })
@@ -376,10 +395,16 @@ export const concacafNationsLeague: CompetitionDef = {
         key: "c-finals",
         name: "League C Finals",
         after: stageKey("C"),
+        // June, long after the title: the league's end does not wait for it.
+        afterwards: revised(ctx),
         drawDate: iso(y + 1, 2, 1),
         importance: "nations-league-finals",
         entrants: (c, i) => semiOrder(leagueCFinalists(i, c)),
-        knockout: finalsKnockout(y, leagueCFinalists(inst, ctx).length),
+        knockout: finalsKnockout(
+          y,
+          leagueCFinalists(inst, ctx).length,
+          revised(ctx) ? "jun" : "mar"
+        ),
       },
     ]
   },
@@ -461,7 +486,38 @@ function goldCupGuest(inst: CompetitionInstance, ctx: CompContext): string | und
   return pool.length ? pick(makeRng(deriveSeed(ctx.seed, "guest", inst.id)), pool) : undefined
 }
 
-export const goldCup: CompetitionDef = finalsDef({
+/**
+ * A group of eight listed by pot (two teams each): four rounds, one opponent from every
+ * pot, the other team of its own last.
+ */
+const GOLD_CUP_ROUNDS: [number, number][][] = [
+  [
+    [0, 6],
+    [1, 7],
+    [2, 4],
+    [3, 5],
+  ],
+  [
+    [4, 0],
+    [5, 1],
+    [6, 2],
+    [7, 3],
+  ],
+  [
+    [0, 2],
+    [1, 3],
+    [4, 6],
+    [5, 7],
+  ],
+  [
+    [0, 1],
+    [2, 3],
+    [4, 5],
+    [6, 7],
+  ],
+]
+
+const goldCupOptions: FinalsOptions = {
   id: "gold-cup",
   short: "Gold Cup",
   confed: "CONCACAF",
@@ -469,13 +525,21 @@ export const goldCup: CompetitionDef = finalsDef({
   name: (y) => `CONCACAF Gold Cup ${y}`,
   editions: goldCupYears,
   teams: 16,
-  groups: 4,
-  perGroup: 2,
+  groups: 2,
+  perGroup: 4,
   bestThirds: 0,
   thirdPlace: false,
   start: (y) => iso(y, 6, 17),
-  drawDate: (y) => iso(y, 4, 10),
-  hosts: (y, ctx) => AWARDED_HOSTS[`gold-cup-${y}`] ?? (ctx.points("USA") ? ["USA"] : []),
+  final: (y) => iso(y, 7, 11),
+  // A place left empty (a smaller confederation) leaves its opponents a match short.
+  rounds: (teams) =>
+    GOLD_CUP_ROUNDS.map((round) =>
+      round
+        .filter(([h, a]) => teams[h] && teams[a])
+        .map(([h, a]): [string, string] => [teams[h], teams[a]])
+    ),
+  drawDate: (y) => iso(y, 4, 8),
+  hosts: (y, ctx) => ctx.awardedHosts[`gold-cup-${y}`] ?? (ctx.points("USA") ? ["USA"] : []),
   importance: ["continental", "continental-ko"],
   eligible: (t, ctx) => member(t, ctx),
   // Hosts have no place of their own: they qualify like everyone else.
@@ -483,11 +547,23 @@ export const goldCup: CompetitionDef = finalsDef({
     const nl = ctx.instance(`cnl-${inst.year - 1}`)
     const prelims = ctx.instance(`gcq-${inst.year}`)?.outcome.qualified ?? []
     const earned = [...new Set([...(nl ? goldCupRoutes(nl, ctx).direct : []), ...prelims])]
-    const guest = earned.length < 16 ? goldCupGuest(inst, ctx) : undefined
+    const invited = revised(ctx) && inst.year === 2027 ? "KSA" : undefined
+    const guest = earned.length < 16 ? (invited ?? goldCupGuest(inst, ctx)) : undefined
     const list = byPoints([...earned, ...(guest ? [guest] : [])], ctx)
     const hosts = inst.hosts.filter((h) => list.includes(h))
     return [...hosts, ...list.filter((t) => !hosts.includes(t))]
   },
+}
+export const goldCup: CompetitionDef = finalsDef(goldCupOptions)
+const firstGoldCup: CompetitionDef = finalsDef({
+  ...goldCupOptions,
+  groups: 4,
+  perGroup: 2,
+  final: undefined,
+  rounds: undefined,
+  drawDate: (y) => iso(y, 4, 10),
 })
 
 export const CONCACAF_DEFS: CompetitionDef[] = [concacafNationsLeague, goldCupPrelims, goldCup]
+
+export const FIRST_CONCACAF_DEFS: CompetitionDef[] = [firstGoldCup]

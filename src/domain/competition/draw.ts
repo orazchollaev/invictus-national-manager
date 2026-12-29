@@ -62,6 +62,33 @@ export function roundRobin(teams: string[], legs: 1 | 2): [string, string][][] {
   return [...rounds, ...best]
 }
 
+/**
+ * A double round robin for an odd group in which `resting` sits out the first two rounds
+ * and the others play two different opponents in them.
+ */
+export function restingFirst(teams: string[], resting: string): [string, string][][] {
+  const [a, b, c, d, ...more] = teams.filter((t) => t !== resting)
+  const first = roundRobin([resting, a, b, c, d, ...more], 1)
+  const played = new Set(first.flat().map(([h, w]) => `${h}|${w}`))
+  const second = roundRobin([resting, a, b, d, c, ...more], 1).map((round) =>
+    round.map(([h, w]): [string, string] => (played.has(`${h}|${w}`) ? [w, h] : [h, w]))
+  )
+  const rests = (round: [string, string][]) => !round.flat().includes(resting)
+  const opening = [...first, ...second].filter(rests)
+  const [one, two] = [first, second].map((leg) => leg.filter((r) => !rests(r)))
+  // Any order of what follows is valid: take the one with the fewest long runs.
+  let best: [string, string][][] = []
+  let bestScore = Infinity
+  for (let i = 0; i < one.length; i++)
+    for (let j = 0; j < two.length; j++) {
+      const turn = (leg: typeof one, by: number) => [...leg.slice(by), ...leg.slice(0, by)]
+      const rounds = [...opening, ...turn(one, i), ...turn(two, j)]
+      const score = runScore(rounds, teams)
+      if (score < bestScore) [best, bestScore] = [rounds, score]
+    }
+  return best
+}
+
 /** How badly a schedule strings home or away matches together: runs of 3+ cost most. */
 export function runScore(rounds: [string, string][][], teams: string[]): number {
   let score = 0
@@ -146,6 +173,8 @@ export function drawGroups(
     families?: (team: string) => string[]
     /** Places not yet known, drawn into the last pot whatever their ranking. */
     open?: (team: string) => boolean
+    /** Any other rule: whether `team` may join group `g`, which already holds `held`. */
+    allows?: (team: string, g: number, held: string[]) => boolean
     maxPerFamily?: (family: string) => number
     fixed?: string[]
   } = {}
@@ -166,8 +195,9 @@ export function drawGroups(
     // What each group holds or has set aside, for the family rule.
     const held: string[][] = groups.map(() => [])
     const fits = (g: number, t: string) =>
-      !family ||
-      family(t).every((f) => held[g].filter((x) => family(x).includes(f)).length < max(f))
+      (opts.allows?.(t, g, held[g]) ?? true) &&
+      (!family ||
+        family(t).every((f) => held[g].filter((x) => family(x).includes(f)).length < max(f)))
     fixed.forEach((t, i) => {
       groups[i].push(t)
       held[i].push(t)
@@ -216,7 +246,9 @@ export function drawGroups(
     return groups
   }
 
-  for (let tries = 0; tries < 300; tries++) {
+  // A draw with rules of its own is harder to complete.
+  const most = opts.allows ? 3000 : 300
+  for (let tries = 0; tries < most; tries++) {
     const groups = attempt(true)
     if (groups) return groups
   }

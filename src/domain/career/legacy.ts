@@ -8,7 +8,7 @@
  * back. A career on a mod, or one changed in the save editor, is kept in the cabinet but
  * earns no points and no stars.
  */
-import { competitionDef } from "../competition/defs"
+import { COMPETITION_DEFS } from "../competition/defs"
 import type { Text } from "../core/text"
 import type { World } from "../world/world"
 import { challengeDef, type ChallengeState } from "./challenges"
@@ -128,7 +128,7 @@ export interface LegacySummary {
 
 function trophyKind(t: Text): LegacyTrophy["kind"] {
   const id = typeof t === "object" && t.k === "@comp" ? String(t.p?.def ?? "") : ""
-  const kind = id ? competitionDef(id)?.kind : undefined
+  const kind = COMPETITION_DEFS.find((d) => d.id === id)?.kind
   return kind === "world-cup" || kind === "continental" ? kind : "trophy"
 }
 

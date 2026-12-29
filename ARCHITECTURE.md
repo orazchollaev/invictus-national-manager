@@ -332,6 +332,17 @@ Calendar: FIFA windows 2026–2030 are the published ones; later years follow th
 shape. Every edition after the known ones is generated from the same rules, with hosts
 chosen in-game, so 2040 plays like 2028.
 
+**Calendar revisions.** Federations keep changing dates, hosts and formats. A career keeps the
+tournament calendar it began with: `WorldState.calendar` (missing in older saves: the first)
+is set when it is created and never raised. `domain/calendar/revision.ts` names the latest.
+`competitionDef(id, state or ctx)` and `competitionDefs(…)` return the definitions of that
+calendar, and `ctx.awardedHosts` its hosts; `COMPETITION_DEFS` alone is only good for names and
+kinds. A changed competition keeps its old definition beside the new one, built from the same
+options (the `FIRST_` lists at the end of each file in `defs/`); a small difference inside a
+plan asks `revised(ctx)`. To change the calendar again, raise `CALENDAR` and do the same:
+never edit what a saved career is playing. `tests/domain/competition/calendar.test.ts` checks
+both sides.
+
 ## Long-run consistency
 
 A nation's `youthLevel` anchors its pool: newgens are drawn from the same distribution
@@ -399,7 +410,8 @@ The 2026–27 Nations League is the last with four leagues: its promotion and re
 fill three leagues of 18 (League D all goes up, nobody leaves C). From 2028–29 each league
 is three groups of six, six matches each (`sixMatchRounds` in competition/draw.ts). Euro
 2028 qualifying is twelve groups of four or five with the hosts playing and two places
-reserved for them. From 2028 the European Qualifiers (`defs/uefaQualifiers.ts`) split UEFA
+reserved for them; it is drawn before the Nations League quarter-finals of the same March, so
+their winners and losers are placeholders in the draw. From 2028 the European Qualifiers (`defs/uefaQualifiers.ts`) split UEFA
 into League 1 (three Swiss groups of 12) and League 2 — World Cup 2030 qualifying and
 Euro 2032 qualifying onwards. Where UEFA had not published a detail yet (the split
 between direct places and play-offs, the Nations League quarter-finals with three

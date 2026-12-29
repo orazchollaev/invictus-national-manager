@@ -16,7 +16,8 @@ import { addDays } from "../calendar/dates"
 import { expectedResult, IMPORTANCE_WEIGHT } from "../core/ranking"
 import { clamp, deriveSeed, makeRng } from "../core/rng"
 import type { BoardObjective, CareerSnapshot } from "../world/types"
-import { COMPETITION_DEFS, competitionDef } from "../competition/defs"
+import { COMPETITION_DEFS, competitionDef, competitionDefs } from "../competition/defs"
+import { asianCupLag } from "../competition/defs/continents"
 import { standingsOf } from "../competition/runtime"
 import { goldCupRoutes } from "../competition/defs/concacaf"
 import { ageOn, fullName } from "../players/ability"
@@ -66,7 +67,7 @@ export function objectiveText(o: BoardObjective): Msg {
     case "qualify": {
       const finals =
         o.target === "asian-cup" || o.target === "gold-cup"
-          ? compText(o.target, year + 1)
+          ? compText(o.target, o.targetYear ?? year + 1)
           : (() => {
               const id = COMPETITION_DEFS.find((d) => d.id === defId)?.finals?.(year)
               return id ? compOf(id) : comp
@@ -145,14 +146,14 @@ function hostsFinals(world: World, finalsId: string, nationId: string): boolean 
   const inst = world.state.competitions[finalsId]
   if (inst) return inst.hosts.includes(nationId)
   const { defId, year } = splitId(finalsId)
-  const def = COMPETITION_DEFS.find((d) => d.id === defId)
+  const def = competitionDefs(world.state).find((d) => d.id === defId)
   return !!def?.hosts?.(year, world.ctx()).includes(nationId)
 }
 
 /** The finals a "qualify" objective is about: its own, or the other event it names. */
 function qualifyFinals(o: BoardObjective): string | undefined {
   const { defId, year } = splitId(o.compInstance)
-  if (o.target) return `${o.target}-${year + 1}`
+  if (o.target) return `${o.target}-${o.targetYear ?? year + 1}`
   return COMPETITION_DEFS.find((d) => d.id === defId)?.finals?.(year)
 }
 
@@ -181,11 +182,12 @@ export function refreshObjectives(world: World) {
     if (inst.status === "done" || have.has(inst.id)) continue
     if (!involved(inst, me, world)) continue
     // Already asked of us through World Cup qualifying's second round.
-    if (inst.defId === "asian-cupq" && have.has(`wcq-afc-${inst.year - 1}`)) continue
+    if (inst.defId === "asian-cupq" && have.has(`wcq-afc-${inst.year - asianCupLag(world.state)}`))
+      continue
     // Asked of us through the Nations League, once its leagues are drawn.
     if (inst.defId === "gcq") continue
     if (inst.defId === "cnl" && inst.stages.every((s) => s.status === "waiting")) continue
-    const target = competitionDef(inst.defId).finals?.(inst.year)
+    const target = competitionDef(inst.defId, world.state).finals?.(inst.year)
     let obj: BoardObjective | null = null
     if (target && hostsFinals(world, target, me)) {
       // The hosts qualify by right; the finals bring their own objective once drawn.
@@ -276,10 +278,11 @@ export function refreshObjectives(world: World) {
       ;(career.snapshots ??= {})[inst.id] ??= snapshotOf(world, me)
     }
     // Asia's World Cup qualifying second round also decides the next Asian Cup.
+    const asianCupYear = inst.year + asianCupLag(world.state)
     if (
       inst.defId === "wcq-afc" &&
       rank <= 26 &&
-      !hostsFinals(world, `asian-cup-${inst.year + 1}`, me)
+      !hostsFinals(world, `asian-cup-${asianCupYear}`, me)
     ) {
       career.objectives.push(
         withText({
@@ -288,6 +291,7 @@ export function refreshObjectives(world: World) {
           compInstance: inst.id,
           kind: "qualify",
           target: "asian-cup",
+          targetYear: asianCupYear,
           text: "",
           status: "open",
           critical: rank <= 16,
@@ -534,7 +538,7 @@ function evaluate(
     case "qualify": {
       if (obj.target === "asian-cup") {
         // The second round's top two go through; everyone else through Asian Cup qualifying.
-        const year = inst.year + 1
+        const year = obj.targetYear ?? inst.year + 1
         if (world.state.competitions[`asian-cup-${year}`]?.hosts.includes(me)) return "met"
         if (inst.stages.find((s) => s.key === "r2")?.status !== "done") return "open"
         const table = standingsOf(inst, "r2", world.ctx()).find((t) => t.some((r) => r.team === me))

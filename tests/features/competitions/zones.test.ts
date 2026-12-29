@@ -5,7 +5,8 @@ import playerRows from "@/domain/static/players.json"
 import type { NationDef } from "@/domain/core/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/domain/world/create"
 import { competitionDef } from "@/domain/competition/defs"
-import { AWARDED_HOSTS } from "@/domain/static/start"
+import { asianCupLag } from "@/domain/competition/defs/continents"
+import { awardedHosts } from "@/domain/static/start"
 import { groupView } from "@/features/competitions/utils/groupView"
 
 /**
@@ -41,11 +42,11 @@ describe("table zones match what actually happens", () => {
         ...(inst.outcome.interconf ?? []),
       ])
       // Hosts playing their own finals' qualifying (AFCON, the Asian Cup's).
-      const finalsId = competitionDef(inst.defId).finals?.(inst.year)
+      const finalsId = competitionDef(inst.defId, w.state).finals?.(inst.year)
       const hosts = new Set([
         ...inst.hosts,
         ...(finalsId
-          ? (w.state.competitions[finalsId]?.hosts ?? AWARDED_HOSTS[finalsId] ?? [])
+          ? (w.state.competitions[finalsId]?.hosts ?? awardedHosts(w.state)[finalsId] ?? [])
           : []),
       ])
       // Teams can also reach play-offs through the Nations League (UEFA), from any position.
@@ -67,7 +68,7 @@ describe("table zones match what actually happens", () => {
               ...(s.rounds?.[0]?.ties ?? []).flatMap((t) => [t.home, t.away]),
             ])
         )
-      const asianCupQ = w.state.competitions[`asian-cupq-${inst.year + 1}`]
+      const asianCupQ = w.state.competitions[`asian-cupq-${inst.year + asianCupLag(w.state)}`]
       const inAsianCupQ = new Set(
         asianCupQ?.stages.flatMap((s) => [
           ...(s.groups ?? []).flatMap((g) => g.teams),
@@ -109,7 +110,16 @@ describe("table zones match what actually happens", () => {
                 problems.push(`${where}: marked through but did not`)
               if ((zone === "wc-ac" || zone === "next") && !next.has(r.team))
                 problems.push(`${where}: did not go on`)
-              if (zone === "acq" && asianCupQ && !inAsianCupQ.has(r.team))
+              // The next Asian Cup's hosts have their place already.
+              const asianHosts = asianCupQ
+                ? w.state.competitions[`asian-cup-${asianCupQ.year}`].hosts
+                : []
+              if (
+                zone === "acq" &&
+                asianCupQ &&
+                !inAsianCupQ.has(r.team) &&
+                !asianHosts.includes(r.team)
+              )
                 problems.push(`${where}: not in Asian Cup qualifying`)
               if (!final) return
               if (zone === "through" && !qualified.has(r.team))
@@ -117,7 +127,8 @@ describe("table zones match what actually happens", () => {
               if (zone === null && qualified.has(r.team) && !playoffRoute.has(r.team))
                 problems.push(`${where}: qualified without a marker`)
               // A direct place read as a play-off one (a host above shifts the places down).
-              if (zone === "playoff" && qualified.has(r.team) && !playoffRoute.has(r.team))
+              const direct = inst.outcome.qualified?.includes(r.team)
+              if (zone === "playoff" && direct && !playoffRoute.has(r.team))
                 problems.push(`${where}: qualified directly but marked for the play-offs`)
             } else if (knockout.size) {
               if (zone === "advance" && !knockout.has(r.team))

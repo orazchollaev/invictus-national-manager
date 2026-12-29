@@ -6,7 +6,7 @@
 import type { Confed, ISODate } from "@/domain/core/types"
 import { addDays, daysBetween } from "@/domain/calendar/dates"
 import { windowBack } from "@/domain/calendar/windows"
-import type { CompContext, CompetitionDef, StagePlan } from "../runtime"
+import type { CompContext, CompetitionDef, GroupPlan, StagePlan } from "../runtime"
 import { finishers, knockoutResult, standingsOf } from "../runtime"
 import type { CompetitionInstance, CompetitionKind, CompetitionOutcome, Importance } from "../types"
 import type { Tiebreak } from "../tables"
@@ -25,7 +25,7 @@ export interface FinalsOptions {
   short: string
   confed: Confed | "FIFA"
   kind: CompetitionKind
-  offWindow?: boolean
+  offWindow?: CompetitionDef["offWindow"]
   name(year: number): string
   editions(from: number, to: number): number[]
   teams: number
@@ -35,17 +35,25 @@ export interface FinalsOptions {
   bestThirds: number
   thirdPlace: boolean
   start(year: number): ISODate
+  /** The final's day, when it is known; otherwise the spacing of the rounds sets it. */
+  final?(year: number): ISODate | undefined
   drawDate(year: number): ISODate
   gap?: number
   legs?: 1 | 2
   /** Groups only (round-robin tournaments like the E-1). */
   noKnockout?: boolean
   hosts?(year: number, ctx: CompContext): string[]
+  /** Hosts in the order they head the groups, when the main host does not open. */
+  openers?(year: number): string[] | undefined
+  /** The rounds of a group (listed by pot) in which not everyone meets. */
+  rounds?(teams: string[]): [string, string][][]
   entrants(inst: CompetitionInstance, ctx: CompContext): string[]
   /** Who can be added from the ranking if entrants fall short. */
   eligible(team: string, ctx: CompContext): boolean
   fixedGroups?(year: number): string[][] | undefined
   spreadConfeds?: boolean
+  /** The draw's own rule (GroupPlan). */
+  allows?(inst: CompetitionInstance, ctx: CompContext): GroupPlan["allows"]
   importance: [Importance, Importance]
   tiebreak?: Tiebreak
   /** Group venues: neutral (a hosted tournament) or home and away. */
@@ -66,7 +74,9 @@ export function finalsDef(o: FinalsOptions): CompetitionDef {
     hosts: o.hosts,
     plan(inst, ctx) {
       const perGroupSize = Math.ceil(o.teams / o.groups)
-      const rounds = (perGroupSize - (perGroupSize % 2 ? 0 : 1)) * (o.legs ?? 1)
+      const rounds = o.rounds
+        ? o.rounds(Array.from({ length: perGroupSize }, (_, i) => String(i))).length
+        : (perGroupSize - (perGroupSize % 2 ? 0 : 1)) * (o.legs ?? 1)
       const koTeams = o.groups * o.perGroup + o.bestThirds
       const names = o.noKnockout ? [] : roundNames(koTeams)
       const koLegs = o.koLegs ?? 1
@@ -86,6 +96,12 @@ export function finalsDef(o: FinalsOptions): CompetitionDef {
             final: spread.thirdPlace,
           }
         : finalsSchedule(start, rounds, names.length * koLegs, gap)
+      const final = o.final?.(inst.year)
+      if (final) {
+        sched.ko[sched.ko.length - 1] = final
+        sched.final = addDays(final, -1)
+      }
+      const openers = o.openers?.(inst.year) ?? inst.hosts
       const tiebreak = o.tiebreak ?? "gd"
       const plans: StagePlan[] = [
         {
@@ -101,10 +117,12 @@ export function finalsDef(o: FinalsOptions): CompetitionDef {
             dates: sched.groups,
             fixed: o.fixedGroups?.(inst.year),
             // Hosts head groups A, B, C… and the first of them opens the tournament.
-            seeded: inst.hosts,
-            opening: venue === "neutral" ? inst.hosts : undefined,
+            seeded: openers,
+            opening: venue === "neutral" ? openers : undefined,
             spread: spread?.groupSpread,
             spreadConfeds: o.spreadConfeds,
+            allows: o.allows?.(inst, ctx),
+            schedule: o.rounds && ((list) => ({ rounds: o.rounds!(list), dates: sched.groups })),
             venue,
             tiebreak,
           },
@@ -129,7 +147,6 @@ export function finalsDef(o: FinalsOptions): CompetitionDef {
           },
         })
       }
-      void ctx
       return plans
     },
     finalize(inst, ctx) {
@@ -171,7 +188,7 @@ export interface QualifierOptions {
   playoff?: {
     paths(inst: CompetitionInstance, ctx: CompContext): number
     /** Round dates: [semi, final] single matches, or a single two-legged tie. */
-    rounds: (year: number) => { name: string; dates: ISODate[] }[]
+    rounds: (year: number, paths: number) => { name: string; dates: ISODate[] }[]
     teamsPerPath: 2 | 4
     drawDate(year: number): ISODate
     /** Single-venue play-offs (CAF, OFC); home and away otherwise. */
@@ -190,8 +207,8 @@ export interface QualifierOptions {
   runnersUpToInterconf?: number
   /** Also qualify the best runners-up directly (Euro qualifying). */
   runnersUpQualify?: boolean
-  /** The next finisher after the direct places goes to the inter-confederation play-off (CONMEBOL). */
-  nextToInterconf?: boolean
+  /** How many finishers after the direct places go to the inter-confederation play-off (CONMEBOL). */
+  nextToInterconf?: number
   /** Direct places from the table when there is a single group. */
   direct?(inst: CompetitionInstance, ctx: CompContext): number
   tiebreak?: Tiebreak
@@ -199,6 +216,11 @@ export interface QualifierOptions {
   fixedGroups?(year: number): string[][] | undefined
   /** Teams drawn into different groups (hosts playing qualifying). */
   separate?(year: number, ctx: CompContext): string[]
+  /** The groups' own draw rule and rounds, instead of a free draw and a round robin. */
+  groupRules?(
+    inst: CompetitionInstance,
+    ctx: CompContext
+  ): Pick<GroupPlan, "allows" | "placeholdersByRank" | "schedule">
   /** Custom qualification rule over the final tables. */
   qualify?(inst: CompetitionInstance, ctx: CompContext): CompetitionOutcome
 }
@@ -305,6 +327,7 @@ export function qualifierDef(o: QualifierOptions): CompetitionDef {
           dates: o.groupDates(inst.year),
           fixed,
           separate: o.separate?.(inst.year, ctx),
+          ...o.groupRules?.(inst, ctx),
           venue: o.groupVenue ?? "home-away",
           tiebreak,
         },
@@ -328,7 +351,7 @@ export function qualifierDef(o: QualifierOptions): CompetitionDef {
             return pool.slice(0, want)
           },
           knockout: {
-            rounds: p.rounds(inst.year),
+            rounds: p.rounds(inst.year, p.paths(inst, ctx)),
             pairing: p.entrants ? "ordered" : "seeded",
             venue: p.venue ?? "home-away",
           },
@@ -368,7 +391,8 @@ export function qualifierDef(o: QualifierOptions): CompetitionDef {
       const table = tables[0]
       const direct = o.direct?.(inst, ctx) ?? 1
       out.qualified = table.slice(0, direct).map((r) => r.team)
-      if (o.nextToInterconf && table[direct]) out.interconf = [table[direct].team]
+      if (o.nextToInterconf)
+        out.interconf = table.slice(direct, direct + o.nextToInterconf).map((r) => r.team)
       out.placings = table.map((r) => r.team)
     } else {
       out.qualified = finishers(tables, 0).map((r) => r.team)

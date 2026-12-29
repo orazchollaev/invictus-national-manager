@@ -97,7 +97,7 @@ function keepTables(world: World, inst: CompetitionInstance) {
   for (const stage of inst.stages) {
     if (!stage.groups?.some((g) => !g.final)) continue
     const rule =
-      competitionDef(inst.defId)
+      competitionDef(inst.defId, ctx)
         .plan(inst, ctx)
         .find((p) => p.key === stage.key)?.groups?.tiebreak ?? "gd"
     for (const g of stage.groups)
