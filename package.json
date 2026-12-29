@@ -71,7 +71,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "shipeasy": "^0.5.1",
+    "shipeasy": "^0.7.0",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",

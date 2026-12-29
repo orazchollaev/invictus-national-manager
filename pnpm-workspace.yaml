@@ -4,4 +4,4 @@ allowBuilds:
   vue-demi: true
   '@reown/appkit': false
 minimumReleaseAgeExclude:
-  - shipeasy@0.5.1
+  - shipeasy@0.5.1 || 0.7.0

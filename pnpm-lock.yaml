@@ -145,8 +145,8 @@ importers:
         specifier: ^3.10.3
         version: 3.10.3
       shipeasy:
-        specifier: ^0.5.1
-        version: 0.5.1
+        specifier: ^0.7.0
+        version: 0.7.0
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
@@ -3789,8 +3789,8 @@ packages:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
 
-  shipeasy@0.5.1:
-    resolution: {integrity: sha512-hh2xQgRTvEMr8AJmPHLp1itqtgaKM6pMJ+5fEr5iyG0yyBJsdZBi5WlmIxsoqoLvEPoZp9VpVncrBAwZPd3oZQ==}
+  shipeasy@0.7.0:
+    resolution: {integrity: sha512-+4l+Q4+v/1pCTWxywLNonBhoQWZpkZ9zePVLCQuiwRufiOXkZPuKzLDYCrN6bwvhx5yjVkmOb7Rqy1c4PCIwwQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -9007,7 +9007,7 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
-  shipeasy@0.5.1: {}
+  shipeasy@0.7.0: {}
 
   shvl@3.0.0: {}
 
