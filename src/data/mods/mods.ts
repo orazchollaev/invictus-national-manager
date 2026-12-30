@@ -60,10 +60,10 @@ function baseNations(): NationDef[] {
   }))
 }
 
-/** A new mod: a copy of the bundled dataset under a name of its own. */
-export async function createMod(name: string, author = ""): Promise<ModData> {
+/** The bundled dataset as a mod nobody has edited yet. */
+export async function originalMod(name = "", author = ""): Promise<ModData> {
   const now = Date.now()
-  const mod: ModData = {
+  return {
     format: MOD_FORMAT,
     version: MOD_VERSION,
     id: newModId(),
@@ -75,6 +75,11 @@ export async function createMod(name: string, author = ""): Promise<ModData> {
     clubs: structuredClone(BASE_CLUB_ROWS),
     players: structuredClone(await startingPlayers()),
   }
+}
+
+/** A new mod: a copy of the bundled dataset under a name of its own. */
+export async function createMod(name: string, author = ""): Promise<ModData> {
+  const mod = await originalMod(name, author)
   await saveMod(mod)
   return mod
 }
@@ -94,13 +99,10 @@ export async function exportMod(mod: ModData): Promise<void> {
 }
 
 /**
- * Read a mod from a file the user picks and store it. An import never replaces a
- * mod already there: it always gets an id of its own. Null when nothing was picked;
- * throws ModError when the file is not a mod.
+ * Check a mod from outside and store it. It never replaces a mod already there: it
+ * always gets an id of its own. Throws ModError when it is not a mod.
  */
-export async function importMod(): Promise<ModData | null> {
-  const text = await pickTextFile()
-  if (text === null) return null
+export async function storeMod(text: string): Promise<ModData> {
   let raw: unknown
   try {
     raw = JSON.parse(text)
@@ -112,4 +114,10 @@ export async function importMod(): Promise<ModData | null> {
   mod.updatedAt = Date.now()
   await saveMod(mod)
   return mod
+}
+
+/** Read a mod from a file the user picks and store it. Null when nothing was picked. */
+export async function importMod(): Promise<ModData | null> {
+  const text = await pickTextFile()
+  return text === null ? null : storeMod(text)
 }

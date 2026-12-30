@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// Mod market. Paste into Firebase console → Firestore → Rules → Publish.
+// Keep the limits in sync with src/data/market/types.ts.
+//
+// Taking a mod down by hand: delete BOTH mods/{id} and files/{id}. A file left behind
+// keeps its author from using that slot again.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function text(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    function count(v) {
+      return v is int && v >= 0 && v <= 200000;
+    }
+
+    function mod(id) {
+      return /databases/$(database)/documents/mods/$(id);
+    }
+
+    function file(id) {
+      return /databases/$(database)/documents/files/$(id);
+    }
+
+    // Downloads and reports: one per user for each publish of a mod.
+    function record(id, m) {
+      return id + '_' + m.key + '_' + request.auth.uid;
+    }
+
+    // What the list shows. The id is the author's uid and a slot, 0 to 4: that is
+    // what limits everyone to five mods.
+    match /mods/{id} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && id.matches(request.auth.uid + '_[0-4]')
+        && request.resource.data.keys().hasAll([
+          'key', 'name', 'description', 'authorUid', 'authorName',
+          'edited', 'added', 'removed', 'downloads', 'createdAt'
+        ])
+        && request.resource.data.keys().size() == 10
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.key is string
+        && request.resource.data.key.matches('[0-9a-f-]{36}')
+        && text(request.resource.data.name, 40)
+        && request.resource.data.name.size() > 0
+        && text(request.resource.data.description, 200)
+        && text(request.resource.data.authorName, 40)
+        && request.resource.data.authorName.size() > 0
+        && count(request.resource.data.edited)
+        && count(request.resource.data.added)
+        && count(request.resource.data.removed)
+        && request.resource.data.downloads == 0
+        && request.resource.data.createdAt == request.time
+        && existsAfter(file(id));
+
+      // The one change anyone may make: +1, together with their first download record.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads'])
+        && request.resource.data.downloads == resource.data.downloads + 1
+        && !exists(/databases/$(database)/documents/downloads/$(record(id, resource.data)))
+        && existsAfter(/databases/$(database)/documents/downloads/$(record(id, resource.data)));
+
+      allow delete: if signedIn()
+        && resource.data.authorUid == request.auth.uid
+        && !existsAfter(file(id));
+    }
+
+    // The gzipped mod itself, read only when someone downloads it.
+    match /files/{id} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['authorUid', 'data'])
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.data is bytes
+        && request.resource.data.data.size() > 0
+        && request.resource.data.data.size() <= 900000
+        && !exists(mod(id))
+        && getAfter(mod(id)).data.authorUid == request.auth.uid;
+
+      allow delete: if signedIn()
+        && resource.data.authorUid == request.auth.uid
+        && !existsAfter(mod(id));
+    }
+
+    // One per download, never changed, so a download counts once. Not the author's own.
+    match /downloads/{id} {
+      allow read: if false;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['modId', 'uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && get(mod(request.resource.data.modId)).data.authorUid != request.auth.uid
+        && id == record(request.resource.data.modId, get(mod(request.resource.data.modId)).data)
+        && getAfter(mod(request.resource.data.modId)).data.downloads
+           == get(mod(request.resource.data.modId)).data.downloads + 1;
+    }
+
+    // Read them in the console.
+    match /reports/{id} {
+      allow read: if false;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['modId', 'modName', 'uid', 'reason', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && text(request.resource.data.modName, 40)
+        && request.resource.data.reason in ['spam', 'copyright', 'offensive', 'other']
+        && request.resource.data.createdAt == request.time
+        && id == record(request.resource.data.modId, get(mod(request.resource.data.modId)).data);
+    }
+  }
+}

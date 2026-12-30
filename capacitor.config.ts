@@ -8,6 +8,12 @@ const config: CapacitorConfig = {
   android: {
     backgroundColor: "#16181f",
   },
+  plugins: {
+    // Without the provider listed here signInWithGoogle fails as "not enabled".
+    FirebaseAuthentication: {
+      providers: ["google.com"],
+    },
+  },
 }
 
 export default config

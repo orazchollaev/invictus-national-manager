@@ -165,6 +165,11 @@ const isStr = (v: unknown): v is string => typeof v === "string"
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v)
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
+/** Mods also come from strangers through the market: ids and names stay short and plain. */
+const ID = /^[A-Za-z0-9][\w-]{0,59}$/
+const isId = (v: unknown): v is string => isStr(v) && ID.test(v)
+const MAX_NAME = 60
+
 export class ModError extends Error {}
 
 /** Players a nation a mod adds needs to field a squad. */
@@ -192,6 +197,27 @@ const validCentre = (c: unknown): c is [number, number] =>
   isNum(c[1]) &&
   Math.abs(c[0]) <= 90 &&
   Math.abs(c[1]) <= 180
+
+const validCultures = (c: unknown): c is NationDef["cultures"] =>
+  Array.isArray(c) &&
+  c.length > 0 &&
+  c.every(
+    (x) => Array.isArray(x) && isStr(x[0]) && CULTURES.includes(x[0]) && isNum(x[1]) && x[1] > 0
+  )
+
+/** Grounds and towns as a file gives them, with what makes no sense left out. */
+const tidyGrounds = (grounds: unknown): NationDef["grounds"] =>
+  Array.isArray(grounds)
+    ? grounds
+        .filter((g) => g && isStr(g.city) && isStr(g.name) && isNum(g.capacity))
+        .map((g) => ({
+          city: g.city.slice(0, MAX_NAME),
+          name: g.name.slice(0, MAX_NAME),
+          capacity: clamp(g.capacity, 500, 200000),
+        }))
+    : undefined
+const tidyCities = (cities: unknown): string[] | undefined =>
+  Array.isArray(cities) ? cities.filter(isStr).map((c) => c.slice(0, MAX_NAME)) : undefined
 
 export type NationProblem =
   | "id"
@@ -225,14 +251,7 @@ export function nationProblem(
   if (!isNum(n.points) || n.points < 0 || n.points > 3000) return "points"
   if (!isNum(n.youthLevel) || n.youthLevel < 1 || n.youthLevel > 100) return "youth"
   if (!validCentre(n.centre)) return "centre"
-  if (
-    !Array.isArray(n.cultures) ||
-    !n.cultures.length ||
-    !n.cultures.every(
-      (c) => Array.isArray(c) && isStr(c[0]) && CULTURES.includes(c[0]) && isNum(c[1]) && c[1] > 0
-    )
-  )
-    return "cultures"
+  if (!validCultures(n.cultures)) return "cultures"
   return null
 }
 
@@ -250,12 +269,8 @@ function tidyAdded(n: NationDef): NationDef {
     banned: n.banned ? true : undefined,
     nonFifa: n.nonFifa === "confederation" || n.nonFifa === "regional" ? n.nonFifa : undefined,
     cultures: n.cultures.map(([c, w]) => [c, w] as [string, number]),
-    grounds: Array.isArray(n.grounds)
-      ? n.grounds
-          .filter((g) => g && isStr(g.city) && isStr(g.name) && isNum(g.capacity))
-          .map((g) => ({ city: g.city, name: g.name, capacity: clamp(g.capacity, 500, 200000) }))
-      : undefined,
-    cities: Array.isArray(n.cities) ? n.cities.filter(isStr) : undefined,
+    grounds: tidyGrounds(n.grounds),
+    cities: tidyCities(n.cities),
     centre: [n.centre![0], n.centre![1]],
   }
 }
@@ -279,8 +294,8 @@ export function normalizeMod(raw: unknown, base: NationDef[]): ModData {
     if (!n) return structuredClone(b)
     return {
       ...b,
-      name: isStr(n.name) && n.name.trim() ? n.name.trim() : b.name,
-      flag: isStr(n.flag) ? n.flag : b.flag,
+      name: isStr(n.name) && n.name.trim() ? n.name.trim().slice(0, MAX_NAME) : b.name,
+      flag: isStr(n.flag) && flagUrl(n.flag) ? n.flag : b.flag,
       confed: CONFEDS.includes(n.confed as Confed) ? n.confed : b.confed,
       subFeds: Array.isArray(n.subFeds) ? n.subFeds.filter(isStr) : b.subFeds,
       color: isStr(n.color) && /^#[0-9a-fA-F]{6}$/.test(n.color) ? n.color : b.color,
@@ -288,13 +303,9 @@ export function normalizeMod(raw: unknown, base: NationDef[]): ModData {
       points: isNum(n.points) ? clamp(n.points, 0, 3000) : b.points,
       banned: n.banned ? true : undefined,
       nonFifa: n.nonFifa === "confederation" || n.nonFifa === "regional" ? n.nonFifa : undefined,
-      cultures: Array.isArray(n.cultures) && n.cultures.length ? n.cultures : b.cultures,
-      grounds: Array.isArray(n.grounds)
-        ? n.grounds
-            .filter((g) => g && isStr(g.city) && isStr(g.name) && isNum(g.capacity))
-            .map((g) => ({ city: g.city, name: g.name, capacity: clamp(g.capacity, 500, 200000) }))
-        : undefined,
-      cities: Array.isArray(n.cities) ? n.cities.filter(isStr) : undefined,
+      cultures: validCultures(n.cultures) ? n.cultures : b.cultures,
+      grounds: tidyGrounds(n.grounds),
+      cities: tidyCities(n.cities),
       centre: validCentre(n.centre) ? [n.centre[0], n.centre[1]] : b.centre,
     }
   })
@@ -313,9 +324,9 @@ export function normalizeMod(raw: unknown, base: NationDef[]): ModData {
   for (const c of m.clubs as unknown[]) {
     if (!Array.isArray(c)) continue
     const [id, name, nationId, tier] = c
-    if (!isStr(id) || !isStr(name) || !known.has(nationId) || clubIds.has(id)) continue
+    if (!isId(id) || !isStr(name) || !known.has(nationId) || clubIds.has(id)) continue
     clubIds.add(id)
-    clubs.push([id, name, nationId, clamp(Math.round(Number(tier)), 1, 5)])
+    clubs.push([id, name.slice(0, MAX_NAME), nationId, clamp(Math.round(Number(tier)), 1, 5)])
   }
   if (!clubs.length) throw new ModError("clubs")
   const clubOf = (nationId: string) =>
@@ -329,15 +340,15 @@ export function normalizeMod(raw: unknown, base: NationDef[]): ModData {
     for (const r of rows) {
       if (!Array.isArray(r) || r.length < 11) continue
       const [id, first, last, born, pos, alt, foot, ca, pa, pers, clubId] = r
-      if (!isStr(id) || ids.has(id) || !isStr(first) || !isStr(last)) continue
+      if (!isId(id) || ids.has(id) || !isStr(first) || !isStr(last)) continue
       if (!isStr(born) || !DATE.test(born) || !POSITIONS.includes(pos)) continue
       ids.add(id)
       out.push(
         rowFromEdit({
           id,
           nationId,
-          first,
-          last,
+          first: first.slice(0, MAX_NAME),
+          last: last.slice(0, MAX_NAME),
           born,
           pos,
           alt: isStr(alt)
@@ -383,6 +394,36 @@ export function normalizeMod(raw: unknown, base: NationDef[]): ModData {
     clubs,
     players,
   }
+}
+
+export interface ModChanges {
+  edited: number
+  added: number
+  removed: number
+}
+
+/**
+ * How many nations, clubs and players a mod changes. Both sides must have been through
+ * `normalizeMod`, which writes the same thing the same way.
+ */
+export function modChanges(mod: ModData, original: ModData): ModChanges {
+  const entries = (m: ModData) =>
+    new Map([
+      ...m.nations.map((n) => [`n:${n.id}`, JSON.stringify(n)] as const),
+      ...m.clubs.map((c) => [`c:${c[0]}`, JSON.stringify(c)] as const),
+      ...Object.entries(m.players).flatMap(([nationId, rows]) =>
+        rows.map((r) => [`p:${r[0]}`, nationId + JSON.stringify(r)] as const)
+      ),
+    ])
+  const before = entries(original)
+  const out: ModChanges = { edited: 0, added: 0, removed: 0 }
+  for (const [key, value] of entries(mod)) {
+    if (!before.has(key)) out.added++
+    else if (before.get(key) !== value) out.edited++
+    before.delete(key)
+  }
+  out.removed = before.size
+  return out
 }
 
 /** File name for an exported mod. */

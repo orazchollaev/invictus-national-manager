@@ -1173,6 +1173,46 @@ const ja: typeof en = {
     startCareer: "このMODでキャリアを開始",
     counts: "{nations}か国 · {clubs}クラブ · {players}人の選手",
     search: "検索",
+    market: {
+      title: "MODマーケット",
+      subtitle: "MODのダウンロードと共有",
+      mine: "自分のMOD",
+      empty: "まだMODがありません。最初に共有しましょう。",
+      mineEmpty:
+        "まだMODを共有していません。MOD画面に戻り、自分のMODの公開ボタンをタップしてください。",
+      changes: "変更 {edited} · 追加 {added} · 削除 {removed}",
+      downloaded:
+        "「{name}」を自分のMODに追加しました。新しいキャリアを始めるときに選んでください。",
+      notice:
+        "このMODは上の作者名とともに誰でも閲覧・ダウンロードできます。他者の権利を侵害する内容は共有しないでください。",
+      unchanged: "このMODは元のデータと同じです。先に何か変更してください。",
+      limit:
+        "共有できるMODは{n}個までです。別のMODを共有するにはマーケットから1つ削除してください。",
+      tooLarge: "このMODは大きすぎて共有できません。",
+      signInHint: "ログインすると、MODの共有と管理ができます。",
+      deleteAccountConfirm:
+        "アカウントと共有したすべてのMODを削除しますか？元に戻せません。この端末のMODには影響しません。",
+      new: "新着",
+      popular: "人気",
+      loadMore: "さらに読み込む",
+      by: "作成: {name}",
+      download: "ダウンロード",
+      description: "説明",
+      networkError: "問題が発生しました。接続を確認して再試行してください。",
+      publish: "公開",
+      signIn: "Googleでサインイン",
+      signedInAs: "{name}としてサインイン中",
+      signOut: "サインアウト",
+      signInFailed: "サインインに失敗しました: {detail}",
+      deleteConfirm: "「{name}」をマーケットから削除しますか？",
+      report: "報告",
+      reportReason: "報告する理由は？",
+      reason: { spam: "スパム", copyright: "著作権", offensive: "不快な内容", other: "その他" },
+      reported: "ありがとうございます。報告を送信しました。",
+      deleteAccount: "アカウントを削除",
+      reauthNeeded:
+        "セキュリティのため、サインアウトして再度サインインしてからやり直してください。",
+    },
     tabs: {
       overview: "概要",
       nations: "国",

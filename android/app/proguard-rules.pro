@@ -20,5 +20,9 @@
 # hide the original source file name.
 -renamesourcefileattribute SourceFile
 
+# @capacitor-firebase/authentication ships a Facebook sign-in handler; its SDK is not
+# linked and the handler never runs, so R8 may ignore the missing classes.
+-dontwarn com.facebook.**
+
 # Capacitor's keep rules (plugins, @PluginMethod, Cordova) ship with
 # capacitor-android as consumer rules, so nothing extra is needed for them.

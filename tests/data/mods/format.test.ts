@@ -173,3 +173,21 @@ describe("rankings", () => {
     for (const n of list.filter((x) => x.nonFifa)) expect(ranks.has(n.id)).toBe(false)
   })
 })
+
+describe("a mod made by a stranger", () => {
+  it("cannot bring odd ids, endless names, unknown flags or broken cultures", () => {
+    const m = mod()
+    const spain = m.nations.find((n) => n.id === "ESP")!
+    Object.assign(spain, { name: "x".repeat(5000), flag: "../evil", cultures: [["nope", 1]] })
+    m.clubs.push(["__proto__", "Bad", "ESP", 1], ["esp-9", "y".repeat(5000), "ESP", 1])
+    m.players.ESP.push(["constructor()", ...row.slice(1)] as PlayerRow)
+    const out = normalizeMod(JSON.parse(JSON.stringify(m)), BASE)
+    const base = BASE.find((n) => n.id === "ESP")!
+    const got = out.nations.find((n) => n.id === "ESP")!
+    expect(got.name).toHaveLength(60)
+    expect([got.flag, got.cultures]).toEqual([base.flag, base.cultures])
+    expect(out.clubs.map((c) => c[0])).toEqual(["esp-1-1", "esp-5-0", "esp-9"])
+    expect(out.clubs[2][1]).toHaveLength(60)
+    expect(out.players.ESP).toHaveLength(1)
+  })
+})

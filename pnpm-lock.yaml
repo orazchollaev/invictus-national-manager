@@ -17,7 +17,13 @@ importers:
       '@capacitor-firebase/analytics':
         specifier: ^9.0.0
         version: 9.0.0(@capacitor/core@9.2.0)
+      '@capacitor-firebase/authentication':
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.2.0)
       '@capacitor-firebase/crashlytics':
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.2.0)
+      '@capacitor-firebase/firestore':
         specifier: ^9.0.0
         version: 9.0.0(@capacitor/core@9.2.0)
       '@capacitor/android':
@@ -241,8 +247,26 @@ packages:
       firebase:
         optional: true
 
+  '@capacitor-firebase/authentication@9.0.0':
+    resolution: {integrity: sha512-ZRyoT5jZoLk3Ks24aTxf3+LYdZQRywZWTN9tVCXyUuog4BxkwwJRRlO+BZYhLSa1o687VhYmzUFEBfQ66NCxIg==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+      firebase: ^13.4.0
+    peerDependenciesMeta:
+      firebase:
+        optional: true
+
   '@capacitor-firebase/crashlytics@9.0.0':
     resolution: {integrity: sha512-DTrG2QaUhKv+36ejlEtB+Sss3p62F69juJXY5bAqi/y4z+yPk8lOqHWIFDxie0LBHWQxbgMZ3MuVGkzv9bnv7w==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+      firebase: ^13.4.0
+    peerDependenciesMeta:
+      firebase:
+        optional: true
+
+  '@capacitor-firebase/firestore@9.0.0':
+    resolution: {integrity: sha512-APyd0bD7QWL0LkgCYXESGDSj2RH1tyhOibV55eTEWf2Dy+g+CRuXCoywTV3oDooQCACaz/Q/8qlSxI25YlxQkQ==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
       firebase: ^13.4.0
@@ -4576,7 +4600,15 @@ snapshots:
     dependencies:
       '@capacitor/core': 9.2.0
 
+  '@capacitor-firebase/authentication@9.0.0(@capacitor/core@9.2.0)':
+    dependencies:
+      '@capacitor/core': 9.2.0
+
   '@capacitor-firebase/crashlytics@9.0.0(@capacitor/core@9.2.0)':
+    dependencies:
+      '@capacitor/core': 9.2.0
+
+  '@capacitor-firebase/firestore@9.0.0(@capacitor/core@9.2.0)':
     dependencies:
       '@capacitor/core': 9.2.0
 

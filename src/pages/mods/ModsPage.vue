@@ -3,8 +3,16 @@ import { onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { formatNumber } from "@/shared/i18n/numbers"
-import { Copy, Download, Pencil, Plus, Trash2, Upload, Wrench } from "@lucide/vue"
-import { AppButton, AppCard, AppEmptyState, AppField, AppSheet, AppPageShell } from "@/shared/ui"
+import { Copy, Download, Pencil, Plus, Send, Store, Trash2, Upload, Wrench } from "@lucide/vue"
+import {
+  AppButton,
+  AppCard,
+  AppEmptyState,
+  AppField,
+  AppListItem,
+  AppPageShell,
+  AppSheet,
+} from "@/shared/ui"
 import { showAlert, showConfirm } from "@/shared/composables/useDialog"
 import { formatDate } from "@/shared/i18n/dates"
 import {
@@ -18,6 +26,10 @@ import {
 } from "@/data/mods/mods"
 import { ModError, type ModMeta } from "@/data/mods/format"
 import { useModsStore } from "@/data/mods/store"
+import { marketAvailable } from "@/data/market/market"
+import type { MarketUser } from "@/data/market/types"
+import { useMarketAccount } from "@/features/mods/composables/useMarketAccount"
+import PublishSheet from "./components/PublishSheet.vue"
 
 const { t } = useI18n()
 const router = useRouter()
@@ -27,6 +39,8 @@ const mods = ref<ModMeta[]>([])
 const busy = ref(false)
 const creating = ref(false)
 const newName = ref("")
+const { ensureSignedIn } = useMarketAccount()
+const publishing = ref<{ id: string; author: string; user: MarketUser } | null>(null)
 
 async function refresh() {
   mods.value = await listMods()
@@ -78,6 +92,13 @@ function doExport(m: ModMeta) {
   })
 }
 
+function publish(m: ModMeta) {
+  void work(async () => {
+    const user = await ensureSignedIn()
+    if (user) publishing.value = { id: m.id, author: m.author || user.name, user }
+  })
+}
+
 function duplicate(m: ModMeta) {
   void work(async () => {
     await duplicateMod(m.id, t("mods.copyOf", { name: m.name }).slice(0, 40))
@@ -111,6 +132,14 @@ async function remove(m: ModMeta) {
       <span v-if="busy" class="working">{{ t("mods.working") }}</span>
     </div>
 
+    <AppListItem
+      v-if="marketAvailable"
+      :title="t('mods.market.title')"
+      :subtitle="t('mods.market.subtitle')"
+      :lead-icon="Store"
+      @open="router.push('/mods/market')"
+    />
+
     <AppEmptyState
       v-if="!mods.length"
       :icon="Wrench"
@@ -131,6 +160,16 @@ async function remove(m: ModMeta) {
         <AppButton size="xs" variant="tonal" :disabled="busy" @click="router.push(`/mods/${m.id}`)">
           <Pencil :size="14" />
           {{ t("mods.edit") }}
+        </AppButton>
+        <AppButton
+          v-if="marketAvailable"
+          size="xs"
+          variant="text"
+          :disabled="busy"
+          @click="publish(m)"
+        >
+          <Send :size="14" />
+          {{ t("mods.market.publish") }}
         </AppButton>
         <AppButton size="xs" variant="text" :disabled="busy" @click="doExport(m)">
           <Download :size="14" />
@@ -153,6 +192,14 @@ async function remove(m: ModMeta) {
         </AppButton>
       </div>
     </AppCard>
+
+    <PublishSheet
+      v-if="publishing"
+      :mod-id="publishing.id"
+      :author="publishing.author"
+      :user="publishing.user"
+      @close="publishing = null"
+    />
 
     <AppSheet v-if="creating" :title="t('mods.new')" @close="creating = false">
       <div class="sheet-body">

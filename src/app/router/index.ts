@@ -29,6 +29,7 @@ const router = createRouter({
     { path: "/new", component: () => import("@/pages/new-game/NewGamePage.vue") },
     { path: "/mods", component: () => import("@/pages/mods/ModsPage.vue") },
     { path: "/editor", component: () => import("@/pages/save-editor/SaveEditorPage.vue") },
+    { path: "/mods/market", component: () => import("@/pages/mod-market/ModMarketPage.vue") },
     { path: "/mods/:id", component: () => import("@/pages/mod-editor/ModEditorPage.vue") },
     { path: "/home", component: () => import("@/pages/home/HomePage.vue") },
     { path: "/career", component: () => import("@/pages/career/CareerPage.vue") },

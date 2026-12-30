@@ -99,7 +99,7 @@ after what it does.
 | `ranking`, `honours`, `invitational`                          | The FIFA ranking, winners, an own tournament  |
 | `nation`, `stadiums`, `player`, `clubs`, `club`               | The world, one page each                      |
 | `coaches`, `coach`                                            | The coaches of the AI world                   |
-| `mods`, `mod-editor`, `save-editor`                           | Mods, and the two editors                     |
+| `mods`, `mod-editor`, `save-editor`, `mod-market`             | Mods, the two editors, the online mod market  |
 
 A page never imports another page.
 
@@ -127,7 +127,9 @@ folder. There is no `common` feature: what several features need has an owner, o
 ### Data
 
 One folder per subject. `store.ts` is its Pinia store; saving, formats and helpers lie next
-to it: `world/` (the career on screen and its save slots), `settings/`, `legacy/`, `mods/`.
+to it: `world/` (the career on screen and its save slots), `settings/`, `legacy/`, `mods/`,
+`market/` (the online mod market: Firestore on Android, a stand-in under `pnpm dev`; its
+server side is `firestore.rules`).
 
 The bundled dataset is read through `shared/lib/statics.ts`, not a store: it is never saved, and
 `shared/i18n` needs it to put a nation into words.

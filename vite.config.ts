@@ -30,6 +30,9 @@ export default defineConfig({
     // chunk. As files only the ones on screen are read.
     assetsInlineLimit: (file) => (file.endsWith(".svg") ? false : undefined),
     rolldownOptions: {
+      // The mod market's plugins import the Firebase JS SDK in their web builds, which
+      // the app never loads: on Android they are native, under `pnpm dev` a stand-in runs.
+      external: ["firebase/app", "firebase/auth", "firebase/firestore"],
       output: {
         codeSplitting: {
           // facesjs (~300 kB) in a chunk of its own, loaded with the first face drawn

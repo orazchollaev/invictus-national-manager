@@ -28,7 +28,7 @@ src/
   pages/<screen>/     A screen and everything only it uses.
   features/<subject>/ What more than one screen uses (players, nations, competitions, squad,
                       match, notices, saves, support …).
-  data/<subject>/     Pinia store, saving, loading (world, settings, legacy, mods).
+  data/<subject>/     Pinia store, saving, loading (world, settings, legacy, mods, market).
   shared/         ui, composables, i18n, lib. Knows no store and no screen.
     i18n/         vue-i18n setup. One folder per language in locales/<code>/ (index.ts,
                   meta.ts, ui.ts, engine.ts, commentary.ts): a new folder is picked up by itself.
