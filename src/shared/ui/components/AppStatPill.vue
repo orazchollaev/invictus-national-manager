@@ -10,7 +10,7 @@ defineProps<{
 <template>
   <span
     class="pill"
-    :class="{ 'pill--wide': wide }"
+    :class="{ 'pill--wide': wide, 'pill--word': /\p{L}{3}/u.test(String(value)) }"
     :style="{ '--pill': tone ?? 'var(--text-muted)' }"
   >
     {{ value }}
@@ -22,18 +22,22 @@ defineProps<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 30px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--pill) 16%, transparent);
+  min-width: 28px;
   color: var(--pill);
-  font-size: var(--fs-sm);
+  font-family: var(--font-num);
+  font-size: 24px;
   font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .pill--wide {
   min-width: 42px;
+}
+
+/* The big numerals are for numbers and single letters; a word reads as text. */
+.pill--word {
+  font-family: inherit;
+  font-size: var(--fs-sm);
 }
 </style>

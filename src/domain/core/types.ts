@@ -2,6 +2,7 @@
  * Domain types shared by the engine and the app. The engine owns them because it is
  * the only layer every other one depends on; modules re-export what they need.
  */
+import type { NationKit } from "@/domain/core/kit"
 import type { Text } from "./text"
 import type { Attrs } from "../players/attributes"
 
@@ -153,6 +154,8 @@ export interface NationDef {
   confed: Confed
   subFeds: string[]
   color: string
+  /** A shirt designed in the editor; without it the game has its own. */
+  kit?: NationKit
   /** Long-run quality anchor for the player pool, 1–100. */
   youthLevel: number
   /** FIFA ranking points at the start date (from Elo for teams outside FIFA). */

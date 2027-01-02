@@ -50,9 +50,12 @@ importers:
       '@capacitor/status-bar':
         specifier: ^9.0.4
         version: 9.0.4(@capacitor/core@9.2.1)
-      '@fontsource-variable/ibm-plex-sans':
-        specifier: ^6.0.2
-        version: 6.0.2
+      '@fontsource-variable/sofia-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/sofia-sans-extra-condensed':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@lucide/vue':
         specifier: ^1.98.0
         version: 1.98.0(vue@3.5.49(typescript@6.0.3))
@@ -620,8 +623,11 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@fontsource-variable/ibm-plex-sans@6.0.2':
-    resolution: {integrity: sha512-wfWqqQ5O27vEkAUZedy5Nt50RHG07lzC+kM9fKwfjx+CUNEYEfiVmg1/2yFMyRod/EHsZnRn2RFqhFV7qvFgdw==}
+  '@fontsource-variable/sofia-sans-extra-condensed@6.0.1':
+    resolution: {integrity: sha512-4sQb9Gm29RkZVqX0E/YVWZ+NmULwFI5TSO0XpV9WRxNXpr1PA8y8JxXJwgCdIC238+YKJteagzPbdRaaXDloqg==}
+
+  '@fontsource-variable/sofia-sans@6.0.1':
+    resolution: {integrity: sha512-xA7JYVroQJikAhjrqNvJAUA2Rma0dlX3hyTpS33JNsMfZAO7VY+fY1vbvF4BU15Pi6KGKw0ya3LrfwjJMPpz6g==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4962,7 +4968,9 @@ snapshots:
       '@floating-ui/utils': 0.2.13
       vue: 3.5.49(typescript@6.0.3)
 
-  '@fontsource-variable/ibm-plex-sans@6.0.2': {}
+  '@fontsource-variable/sofia-sans-extra-condensed@6.0.1': {}
+
+  '@fontsource-variable/sofia-sans@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

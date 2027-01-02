@@ -9,6 +9,7 @@
  *   fixtures were built from them);
  * - every value is clamped to the range the engine assumes.
  */
+import { tidyKit } from "@/domain/core/kit"
 import type { Club, FaceEdit, NationDef, Player, Position } from "../core/types"
 import { POSITIONS } from "../core/types"
 import { deriveSeed, makeRng } from "../core/rng"
@@ -160,11 +161,13 @@ export function applyEdits(world: World, data: EditData): EditResult {
         .slice(0, 40) || def.name
     const flag = typeof n.flag === "string" && n.flag ? n.flag : def.flag
     const color = COLOR.test(n.color) ? n.color : def.color
+    const kit = tidyKit(n.kit) ?? def.kit
     const youth = Math.round(clamp(Number(n.youthLevel), 1, 100) * 10) / 10
     if (
       name !== def.name ||
       flag !== def.flag ||
       color !== def.color ||
+      JSON.stringify(kit) !== JSON.stringify(def.kit) ||
       (st && youth !== st.youthLevel)
     ) {
       world.defs.set(def.id, {
@@ -172,6 +175,7 @@ export function applyEdits(world: World, data: EditData): EditResult {
         name,
         flag,
         color,
+        kit,
         youthLevel: st && youth !== st.youthLevel ? youth : def.youthLevel,
       })
       statics = true

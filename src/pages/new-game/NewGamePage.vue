@@ -17,6 +17,8 @@ import {
 } from "@/shared/ui"
 import PersonFace from "@/features/players/components/PersonFace.vue"
 import NationFlag from "@/features/nations/components/NationFlag.vue"
+import KitPeg from "@/features/kits/components/KitPeg.vue"
+import { kitOf } from "@/features/kits/utils/kits"
 import SlotList from "@/features/saves/components/SlotList.vue"
 import { NATION_DEFS, setActiveNations } from "@/shared/lib/statics"
 import { listMods, loadMod } from "@/data/mods/mods"
@@ -277,7 +279,6 @@ async function start() {
         <AppField :label="t('career.newGame.yourName')" layout="stack">
           <input
             v-model="name"
-            class="input"
             maxlength="32"
             :placeholder="t('career.newGame.managerName')"
             autocomplete="off"
@@ -368,24 +369,26 @@ async function start() {
           v-if="!query"
           :model-value="confed"
           :options="CONFEDS.map((c) => ({ value: c, label: c }))"
-          size="sm"
           @update:model-value="(v) => (confed = v as Confed)"
         />
-        <div class="nations">
-          <button
+        <div class="rack">
+          <KitPeg
             v-for="n in list"
             :key="n.id"
-            class="nation-row"
-            :class="{ 'nation-row--on': chosen === n.id }"
+            :kit="kitOf(n.id)"
+            :title="nationName(n.id)"
+            class="pick"
+            :class="{ 'pick--on': chosen === n.id }"
+            :aria-pressed="chosen === n.id"
             @click="pickNation(n)"
           >
-            <span class="nation-rank">{{ rankOf.get(n.id) ?? "—" }}</span>
-            <NationFlag :id="n.id" :size="28" name />
-            <AppChip v-if="n.banned && chosen !== n.id" variant="danger" size="sm">
+            <span class="pick-rank">{{ rankOf.has(n.id) ? `#${rankOf.get(n.id)}` : "—" }}</span>
+            <span class="pick-stars">{{ "★".repeat(stars(n.id)) }}</span>
+            <AppChip v-if="n.banned && chosen !== n.id" variant="danger">
               {{ t("career.newGame.suspended") }}
             </AppChip>
-            <span class="nation-stars">{{ "★".repeat(stars(n.id)) }}</span>
-          </button>
+          </KitPeg>
+          <KitPeg v-for="i in (3 - (list.length % 3)) % 3" :key="i" />
         </div>
       </template>
       <AppStickyCta>
@@ -402,10 +405,6 @@ async function start() {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-}
-
-.input {
-  width: 100%;
 }
 
 .hint {
@@ -453,52 +452,37 @@ async function start() {
   min-width: 0;
 }
 
-.nations {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius);
-  background: var(--surface);
+.rack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 6px;
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 18px 10px;
+  background: var(--wall);
   overflow: hidden;
 }
 
-.nation-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  border: none;
-  border-bottom: 1px solid var(--border-light);
-  background: none;
-  color: var(--text);
-  text-align: start;
-  font-size: var(--fs-base);
+.pick--on {
+  background: var(--surface);
 }
 
-.nation-row :deep(.nation) {
-  flex: 1;
+.pick-rank,
+.pick-stars {
+  display: block;
+}
+
+.pick-rank {
+  color: var(--text-muted);
+}
+
+.pick-stars {
+  color: var(--warning);
 }
 
 .challenges {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
-}
-
-.nation-row--on {
-  background: var(--accent-subtle);
-}
-
-.nation-rank {
-  width: 28px;
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.nation-stars {
-  color: var(--gold);
-  font-size: var(--fs-sm);
-  letter-spacing: 1px;
 }
 
 .dim {

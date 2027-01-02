@@ -3,19 +3,22 @@ import { useI18n } from "vue-i18n"
 import { AppStatBar } from "@/shared/ui"
 import type { TeamStats } from "@/domain/match/types"
 import type { LaneShares } from "@/domain/match/lanes"
+import type { Kit } from "@/features/kits/utils/kits"
 
 defineProps<{
   home: TeamStats
   away: TeamStats
   /** Attacks by lane for each side, when the events are at hand. */
   lanes?: LaneShares
+  /** What the two sides wear: the bars are in their colours. */
+  kits: [Kit, Kit]
 }>()
 
 const { t } = useI18n()
 </script>
 
 <template>
-  <div class="stats">
+  <div class="stats" :style="{ '--stat-home': kits[0].base, '--stat-away': kits[1].base }">
     <AppStatBar
       :label="t('match.stats.possession')"
       :home="home.possession"
@@ -64,6 +67,6 @@ const { t } = useI18n()
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
 }
 </style>

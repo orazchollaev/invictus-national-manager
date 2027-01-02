@@ -409,7 +409,6 @@ const pt: typeof en = {
       drawReady: "O sorteio está pronto",
       drawReadyHint: "{label} · assista para ver quem enfrentaremos",
       inbox: "Caixa de entrada",
-      waiting: "À sua espera",
       unread: "{n} não lidas",
       all: "Todas",
     },
@@ -1226,7 +1225,10 @@ const pt: typeof en = {
     nation: {
       name: "Nome",
       flag: "Bandeira",
-      color: "Cor",
+      kit: "Camisola",
+      kitBase: "Principal",
+      kitTrim: "Detalhes",
+      kitPattern: "Padrão",
       confed: "Confederação",
       confedHint: "Mudar a confederação muda as competições que a seleção disputa.",
       points: "Pontos FIFA",
@@ -1349,6 +1351,8 @@ const pt: typeof en = {
     },
   },
   squad: {
+    room: "Balneário",
+    listView: "Lista",
     orders: {
       emptyPlan: "O {plan} está vazio. Comece-o a partir de outro plano e mude o que precisar.",
       copyFrom: "Copiar {plan}",

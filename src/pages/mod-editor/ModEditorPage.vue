@@ -96,7 +96,6 @@ onBeforeRouteLeave(async () => {
           { value: 'players', label: t('mods.tabs.players') },
           { value: 'clubs', label: t('mods.tabs.clubs') },
         ]"
-        size="sm"
         @update:model-value="(v) => (tab = v as Tab)"
       />
       <!-- Kept alive: a panel built once (and its list, search and page) comes back at once. -->

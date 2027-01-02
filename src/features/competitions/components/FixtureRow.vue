@@ -33,7 +33,7 @@ const comp = computed(() =>
     </span>
     <span v-else-if="showDate" class="fx-date">{{ formatShort(fixture.date) }}</span>
     <span class="fx-team fx-team--home">
-      <NationFlag :id="fixture.home" :size="18" name="short" />
+      <NationFlag :id="fixture.home" :size="18" name />
     </span>
     <span class="fx-score">
       <template v-if="fixture.result">
@@ -42,7 +42,7 @@ const comp = computed(() =>
       </template>
       <template v-else>{{ t("competitions.fixture.vs") }}</template>
     </span>
-    <span class="fx-team"><NationFlag :id="fixture.away" :size="18" name="short" /></span>
+    <span class="fx-team"><NationFlag :id="fixture.away" :size="18" name /></span>
   </RouterLink>
 </template>
 
@@ -52,7 +52,7 @@ const comp = computed(() =>
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-1) var(--sp-2);
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;
@@ -91,12 +91,12 @@ const comp = computed(() =>
 
 .fx-score {
   min-width: 52px;
-  padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
   text-align: center;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  font-family: var(--font-num);
+  font-size: var(--fs-lg);
+  line-height: 1;
 }
 
 .fx-comp {

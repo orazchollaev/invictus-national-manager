@@ -132,7 +132,9 @@ describe("normalizeMod", () => {
 
   it("keeps a valid mod as it is", () => {
     const m = mod()
+    m.nations[0] = { ...m.nations[0], kit: { pat: "sash", trim: "#111111", extra: "#222222" } }
     const out = normalizeMod(structuredClone(m), BASE)
+    expect(out.nations[0].kit).toEqual(m.nations[0].kit)
     expect(out.players).toEqual(m.players)
     expect(out.clubs).toEqual(m.clubs)
     expect(out.nations.map((n) => n.id)).toEqual(BASE.map((n) => n.id))

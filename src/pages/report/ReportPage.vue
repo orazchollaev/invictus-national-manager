@@ -3,6 +3,7 @@ import PersonFace from "@/features/players/components/PersonFace.vue"
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRoute, useRouter } from "vue-router"
+import { Cross, Goal } from "@lucide/vue"
 import {
   AppButton,
   AppCard,
@@ -13,11 +14,12 @@ import {
   AppStatPill,
   AppStickyCta,
 } from "@/shared/ui"
-import NationFlag from "@/features/nations/components/NationFlag.vue"
 import CommentaryFeed from "@/pages/report/components/CommentaryFeed.vue"
 import StatsPanel from "@/features/match/components/StatsPanel.vue"
 import { laneCounts } from "@/domain/match/lanes"
 import { compName as compNameOf, nationName } from "@/shared/i18n/text"
+import KitScore from "@/features/kits/components/KitScore.vue"
+import { duelKits } from "@/features/kits/utils/kits"
 import { useWorldStore } from "@/data/world/store"
 import { formatDate } from "@/shared/i18n/dates"
 import { matchRatingTone } from "@/features/players/utils/format"
@@ -40,6 +42,7 @@ function goHome() {
 const id = computed(() => String(route.params.id))
 const fixture = world.derive((w) => w.state.fixtures[id.value] ?? null, null)
 const report = world.derive((w) => w.state.reports[id.value] ?? null, null)
+const kits = computed(() => duelKits(fixture.value?.home ?? "", fixture.value?.away ?? ""))
 const compName = computed(() =>
   fixture.value?.compId === "friendly"
     ? t("match.friendly")
@@ -72,18 +75,14 @@ const moments = computed(() => {
     if (e.k === "y") continue
     const side = e.s === 0 ? "home" : "away"
     const label =
-      e.k === "g"
-        ? "⚽"
-        : e.k === "pg"
-          ? `⚽ ${t("match.events.penTag")}`
-          : e.k === "og"
-            ? `⚽ ${t("match.events.ogTag")}`
-            : e.k === "r"
-              ? "🟥"
-              : "✚"
+      e.k === "pg"
+        ? ` ${t("match.events.penTag")}`
+        : e.k === "og"
+          ? ` ${t("match.events.ogTag")}`
+          : ""
     const assist =
       e.k === "g" && e.a ? ` ${t("match.page.assistBy", { name: playerName(e.a) })}` : ""
-    out[side].push({ m: e.m, text: `${playerName(e.p)} ${label}${assist}`, kind: e.k })
+    out[side].push({ m: e.m, text: `${playerName(e.p)}${label}${assist}`, kind: e.k })
   }
   return out
 })
@@ -111,17 +110,25 @@ const paidOff = computed(() => {
     :title="compName"
     :subtitle="t('match.subtitle', { label: $tx(fixture.label), date: formatDate(fixture.date) })"
   >
-    <AppCard padding="md">
-      <div class="score">
-        <NationFlag :id="fixture.home" :size="44" name link />
-        <div class="score-num">
-          <template v-if="fixture.result">{{ fixture.result.h }}–{{ fixture.result.a }}</template>
-          <template v-else>{{ t("competitions.fixture.vs") }}</template>
-        </div>
-        <NationFlag :id="fixture.away" :size="44" name link />
-      </div>
-      <div v-if="fixture.result" class="muted center">
-        {{ t("match.report.ht", { a: fixture.result.ht?.[0], b: fixture.result.ht?.[1] }) }}
+    <KitScore
+      class="score"
+      :names="[nationName(fixture.home), nationName(fixture.away)]"
+      :kits="kits"
+      :score="fixture.result && [fixture.result.h, fixture.result.a]"
+    >
+      {{
+        fixture.result
+          ? t("match.report.ht", { a: fixture.result.ht?.[0], b: fixture.result.ht?.[1] })
+          : t("competitions.fixture.vs")
+      }}
+    </KitScore>
+    <AppCard
+      v-if="
+        fixture.result?.ft || fixture.result?.pens || moments.home.length || moments.away.length
+      "
+      padding="md"
+    >
+      <div v-if="fixture.result?.ft || fixture.result?.pens" class="muted center">
         <template v-if="fixture.result.ft">{{ t("match.report.afterET") }}</template>
         <template v-if="fixture.result.pens">
           {{ t("match.report.onPens", { a: fixture.result.pens[0], b: fixture.result.pens[1] }) }}
@@ -129,10 +136,20 @@ const paidOff = computed(() => {
       </div>
       <div class="moments">
         <ul>
-          <li v-for="(m, i) in moments.home" :key="i">{{ m.m }}' {{ m.text }}</li>
+          <li v-for="(m, i) in moments.home" :key="i">
+            <span class="minute">{{ m.m }}'</span>
+            <span v-if="m.kind === 'r'" class="red-card" />
+            <component :is="m.kind === 'i' ? Cross : Goal" v-else :size="14" class="mark" />
+            <span>{{ m.text }}</span>
+          </li>
         </ul>
         <ul class="right">
-          <li v-for="(m, i) in moments.away" :key="i">{{ m.text }} {{ m.m }}'</li>
+          <li v-for="(m, i) in moments.away" :key="i">
+            <span class="minute">{{ m.m }}'</span>
+            <span v-if="m.kind === 'r'" class="red-card" />
+            <component :is="m.kind === 'i' ? Cross : Goal" v-else :size="14" class="mark" />
+            <span>{{ m.text }}</span>
+          </li>
         </ul>
       </div>
     </AppCard>
@@ -157,7 +174,6 @@ const paidOff = computed(() => {
           { value: 'away', label: fixture.away },
           { value: 'feed', label: t('match.report.commentary') },
         ]"
-        size="sm"
         @update:model-value="(v) => (tab = v)"
       />
       <div class="panel">
@@ -166,6 +182,7 @@ const paidOff = computed(() => {
           :home="report.stats[0]"
           :away="report.stats[1]"
           :lanes="report.lanes ?? laneCounts(report.events)"
+          :kits="kits"
         />
         <CommentaryFeed
           v-else-if="tab === 'feed'"
@@ -224,22 +241,11 @@ const paidOff = computed(() => {
 }
 
 .score {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--bleed));
 }
 
-.score :deep(.nation) {
-  flex-direction: column;
-  text-align: center;
-  font-weight: 700;
-}
-
-.score-num {
-  font-size: var(--fs-2xl);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+.score :deep(.tab) {
+  font: 600 var(--fs-sm) / 1.2 var(--font-ui);
 }
 
 .center {
@@ -265,8 +271,38 @@ const paidOff = computed(() => {
   list-style: none;
 }
 
-.moments .right {
+.moments li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  padding: 2px 0;
+}
+
+.moments .right li {
+  flex-direction: row-reverse;
   text-align: end;
+}
+
+.minute {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mark {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 3px;
+  color: var(--text-muted);
+}
+
+.red-card {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 4px;
+  width: 9px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--card-red);
 }
 
 .motm :deep(.card-body) {
@@ -280,7 +316,7 @@ const paidOff = computed(() => {
 }
 
 .panel {
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -289,7 +325,7 @@ const paidOff = computed(() => {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;

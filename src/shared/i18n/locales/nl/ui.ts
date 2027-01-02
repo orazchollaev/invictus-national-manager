@@ -414,7 +414,6 @@ const nl: typeof en = {
       drawReady: "De loting is klaar",
       drawReadyHint: "{label} · bekijk hem om te zien tegen wie we spelen",
       inbox: "Inbox",
-      waiting: "Wacht op jou",
       unread: "{n} ongelezen",
       all: "Alle",
     },
@@ -1237,7 +1236,10 @@ const nl: typeof en = {
     nation: {
       name: "Naam",
       flag: "Vlag",
-      color: "Kleur",
+      kit: "Shirt",
+      kitBase: "Hoofdkleur",
+      kitTrim: "Accent",
+      kitPattern: "Patroon",
       confed: "Continentale bond",
       confedHint: "Als je een land verplaatst, verandert het aan welke competities het meedoet.",
       points: "FIFA-punten",
@@ -1360,6 +1362,8 @@ const nl: typeof en = {
     },
   },
   squad: {
+    room: "Kleedkamer",
+    listView: "Lijst",
     orders: {
       emptyPlan: "{plan} is leeg. Begin vanuit een ander plan en pas aan wat nodig is.",
       copyFrom: "{plan} kopiëren",

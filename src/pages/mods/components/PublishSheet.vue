@@ -45,10 +45,10 @@ async function submit() {
   <AppSheet :title="t('mods.market.publish')" @close="emit('close')">
     <div class="publish">
       <AppField :label="t('mods.author')" layout="stack">
-        <input v-model="author" class="input" :maxlength="MAX_AUTHOR" autocomplete="off" />
+        <input v-model="author" :maxlength="MAX_AUTHOR" autocomplete="off" />
       </AppField>
       <AppField :label="t('mods.market.description')" layout="stack">
-        <textarea v-model="description" class="input" rows="3" :maxlength="MAX_DESCRIPTION" />
+        <textarea v-model="description" rows="3" :maxlength="MAX_DESCRIPTION" />
       </AppField>
       <p class="notice">{{ t("mods.market.notice") }}</p>
       <AppButton variant="filled" block :disabled="busy || !author.trim()" @click="submit">
@@ -64,19 +64,5 @@ async function submit() {
   flex-direction: column;
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--safe-bottom));
-}
-
-.input {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-textarea.input {
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  color: var(--text);
-  font: inherit;
-  resize: vertical;
 }
 </style>

@@ -133,7 +133,7 @@ function onNativePick(e: Event) {
 }
 
 .swatch {
-  width: 26px;
+  width: 34px;
   aspect-ratio: 1;
   border-radius: var(--radius);
   border: 2px solid transparent;
@@ -166,12 +166,11 @@ function onNativePick(e: Event) {
   position: relative;
 }
 .preview {
-  width: 28px;
-  height: 28px;
+  width: var(--control-h);
+  height: var(--control-h);
   border-radius: var(--radius);
   border: 1px solid var(--border);
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1) inset;
   cursor: pointer;
   transition: transform 0.1s;
 }
@@ -187,9 +186,6 @@ function onNativePick(e: Event) {
 }
 .hex-input {
   flex: 1;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 

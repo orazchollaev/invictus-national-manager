@@ -37,7 +37,7 @@ const age = computed(() => ageOn(props.coach.born, props.date))
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   color: var(--text);
   text-decoration: none;
   border-bottom: 1px solid var(--border-light);

@@ -100,16 +100,16 @@ watch(
   z-index: var(--z-toast);
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   border: none;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 19px 16px 0;
-  width: 270px;
-  max-width: 270px;
+  width: 290px;
+  max-width: 290px;
   text-align: center;
   box-shadow: var(--elev-3);
 }
 
 .dialog-msg {
-  font-size: 13px;
+  font-size: var(--fs-base);
   color: var(--text);
   line-height: 1.4;
   margin-bottom: 18px;
@@ -118,7 +118,7 @@ watch(
   margin-bottom: var(--sp-2);
 }
 .dialog-note {
-  font-size: 11px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   line-height: 1.4;
   margin-bottom: 16px;

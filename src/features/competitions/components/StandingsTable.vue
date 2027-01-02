@@ -104,8 +104,7 @@ const tone = (i: number) => {
 
 <style scoped>
 .table {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -122,7 +121,7 @@ const tone = (i: number) => {
   grid-template-columns: 18px minmax(0, 1fr) repeat(4, 20px) 30px 28px;
   align-items: center;
   gap: 3px;
-  padding: var(--sp-3) var(--sp-2) var(--sp-3) calc(var(--sp-3) - 4px);
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) calc(var(--sp-4) - 4px);
   border-bottom: 1px solid var(--border-light);
   border-inline-start: 4px solid var(--zone, transparent);
   font-size: var(--fs-sm);
@@ -177,8 +176,8 @@ const tone = (i: number) => {
 }
 
 .mine .pos {
-  color: var(--accent);
   font-weight: 800;
+  color: inherit;
 }
 
 .cut {
@@ -188,19 +187,19 @@ const tone = (i: number) => {
 .pts {
   justify-self: center;
   min-width: 28px;
-  padding: 1px var(--sp-1);
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
   font-weight: 800;
+  font-family: var(--font-num);
+  font-size: var(--fs-lg);
+  line-height: 1;
 }
 
 .row.head .pts {
-  background: none;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 .mine .pts {
-  background: var(--accent);
-  color: var(--surface);
+  color: inherit;
 }
 
 .legend {
@@ -221,6 +220,6 @@ const tone = (i: number) => {
 .legend-dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 2px;
 }
 </style>

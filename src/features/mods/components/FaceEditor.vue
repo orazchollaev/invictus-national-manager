@@ -139,8 +139,8 @@ const preview = computed(() => ({ ...props.player, face: model.value ?? {} }))
         </button>
       </div>
 
-      <AppField :label="t('mods.face.fatness')">
-        <AppNumberInput v-model="fatness" :min="0" :max="100" :step="5" size="sm" />
+      <AppField :label="t('mods.face.fatness')" layout="split">
+        <AppNumberInput v-model="fatness" :min="0" :max="100" :step="5" />
       </AppField>
     </div>
   </div>
@@ -181,11 +181,11 @@ const preview = computed(() => ({ ...props.player, face: model.value ?? {} }))
 }
 
 .swatch {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 2px solid var(--border);
-  border-radius: 50%;
+  border-radius: var(--radius);
 }
 
 .swatch--on {
@@ -210,8 +210,8 @@ const preview = computed(() => ({ ...props.player, face: model.value ?? {} }))
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--control-h);
+  height: var(--control-h);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);

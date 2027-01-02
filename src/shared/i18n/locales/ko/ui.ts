@@ -405,7 +405,6 @@ const ko: typeof en = {
       drawReady: "추첨 준비 완료",
       drawReadyHint: "{label} · 추첨을 보고 상대를 확인하세요",
       inbox: "받은 편지함",
-      waiting: "대기 중",
       unread: "읽지 않음 {n}",
       all: "전체",
     },
@@ -1223,7 +1222,10 @@ const ko: typeof en = {
     nation: {
       name: "이름",
       flag: "국기",
-      color: "색상",
+      kit: "유니폼",
+      kitBase: "기본색",
+      kitTrim: "포인트",
+      kitPattern: "무늬",
       confed: "대륙연맹",
       confedHint: "국가를 옮기면 참가하는 대회가 바뀝니다.",
       points: "FIFA 포인트",
@@ -1345,6 +1347,8 @@ const ko: typeof en = {
     },
   },
   squad: {
+    room: "라커룸",
+    listView: "목록",
     orders: {
       emptyPlan: "{plan}이 비어 있습니다. 다른 플랜에서 시작해 필요한 부분만 바꾸세요.",
       copyFrom: "{plan} 복사",

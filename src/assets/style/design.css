@@ -1,51 +1,50 @@
 /* ── Design tokens ───────────────────────────────────────────────
-   The app's one look — soft, glassy, flat, after iOS. variables.css is
-   the shared baseline this re-points; the look is not complete without it.
+   The neutral half of the look: everything that is not the shirt. Flat white
+   sections, edge to edge, split by strips of the ground they lie on; small radii,
+   no shadows but under what floats, large condensed figures.
 
-   Only *neutral* tokens move — shape, elevation, type scale, motion and
-   the greys. --accent* is user-picked and the status colours (danger /
-   success / warning / live / gold / medals / pos-*) carry meaning, so
-   both are deliberately left alone.
+   The shirt colours (--kit*, --act*, --accent) and the status colours carry meaning
+   and live in variables.css.
 
    This file must stay last in index.css: its :root block has the same
    specificity as variables.css's [data-theme="dark"], so source order is
    what makes it win, and the [data-theme="dark"] block below then puts
    the dark neutrals back on top. */
 
-/* ══ iOS ═════════════════════════════════════════════════════════
-   Flat white cards on a grey field: depth comes from the background,
-   not from shadows. Hairline separators, softer radii, larger text. */
 :root {
-  --bg: #f2f2f7;
+  color-scheme: light;
+  --bg: #e9edf0;
   --surface: #ffffff;
-  --border: #c6c6c8;
-  --border-light: #e5e5ea;
-  --text: #1c1c1e;
-  --text-muted: #8e8e93;
+  --border: #bfcad1;
+  --border-light: #d6dde2;
+  --text: #15212c;
+  --text-muted: #55636f;
+  /* The chosen segment of a control. */
+  --picked: var(--surface);
 
   --bg-hover: color-mix(in srgb, var(--text) 5%, transparent);
   --focus-ring: 0 0 0 4px var(--accent-subtle);
 
-  /* The one fill every borderless iOS control sits on: search fields,
+  /* The one fill every borderless control sits on: search fields,
      segmented tracks, steppers, the number keys, plain inputs. Derived
      from --text so it works in both themes without a second value. */
-  --fill-1: color-mix(in srgb, var(--text) 7%, transparent);
+  --fill-1: color-mix(in srgb, var(--text) 6%, transparent);
   --fill-2: color-mix(in srgb, var(--text) 12%, transparent);
   --fill-3: color-mix(in srgb, var(--text) 18%, transparent);
-  /* iOS has no tonal container tone: a raised surface is just white. */
   --surface-2: var(--surface);
 
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-base: 15px;
-  --fs-md: 16px;
-  --fs-lg: 20px;
-  --fs-xl: 24px;
-  --fs-2xl: 30px;
+  /* Sofia Sans runs small: 13px is the floor. */
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 17px;
+  --fs-lg: 21px;
+  --fs-xl: 26px;
+  --fs-2xl: 34px;
 
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 5px;
+  --radius: 8px;
+  --radius-lg: 12px;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -60,14 +59,15 @@
 }
 
 [data-theme="dark"] {
-  /* Not pure black: the cards have to read as lifted off the ground,
-     and at #000 the whole app looked switched off. */
-  --bg: #0e0e10;
-  --surface: #1c1c1e;
-  --border: #38383a;
-  --border-light: #2c2c2e;
-  --text: #ffffff;
-  --text-muted: #98989d;
+  /* Date pickers and scrollbars the browser draws itself. */
+  color-scheme: dark;
+  --bg: #0f1820;
+  --surface: #18242f;
+  --border: #41535f;
+  --border-light: #2d3d4a;
+  --text: #eef3f6;
+  --text-muted: #a3b1bc;
+  --picked: #3a4f5f;
 
   --bg-hover: color-mix(in srgb, var(--text) 9%, transparent);
 

@@ -129,7 +129,6 @@ function callUp(p: Player) {
         { value: 'watched', label: t('squad.prospectsPage.watchlist') },
         { value: 'uncapped', label: t('squad.prospectsPage.uncapped') },
       ]"
-      size="sm"
       @update:model-value="(v) => (filter = v as typeof filter)"
     />
     <AppEmptyState

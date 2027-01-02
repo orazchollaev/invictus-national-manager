@@ -41,7 +41,7 @@ function open(c: (typeof list.value)[number]) {
         <AppSelect v-model="nation" :options="store.nationOptions" searchable />
       </div>
       <span v-else class="count grow">{{ matches.length }}</span>
-      <AppButton size="sm" variant="filled" @click="editing = store.newClub(nation)">
+      <AppButton variant="filled" @click="editing = store.newClub(nation)">
         <Plus :size="14" />
         {{ t("mods.club.add") }}
       </AppButton>

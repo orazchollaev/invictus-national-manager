@@ -11,6 +11,8 @@ import {
   AppPageShell,
   AppStatPill,
 } from "@/shared/ui"
+import KitBack from "@/features/kits/components/KitBack.vue"
+import { awayKit, kitOf } from "@/features/kits/utils/kits"
 import NationFlag from "@/features/nations/components/NationFlag.vue"
 import AcademyCard from "@/features/nations/components/AcademyCard.vue"
 import PersonFace from "@/features/players/components/PersonFace.vue"
@@ -21,7 +23,7 @@ import PointsChart from "@/pages/nation/components/PointsChart.vue"
 import RivalList from "@/pages/nation/components/RivalList.vue"
 import PlayerRow from "@/features/players/components/PlayerRow.vue"
 import FixtureRow from "@/features/competitions/components/FixtureRow.vue"
-import { compName, resolveText } from "@/shared/i18n/text"
+import { compName, nationName, resolveText } from "@/shared/i18n/text"
 import { useWorldStore } from "@/data/world/store"
 import { COMPETITION_DEFS } from "@/domain/competition/defs"
 import { stageText } from "@/domain/core/text"
@@ -29,7 +31,7 @@ import { achievementsOf, type Finish } from "@/pages/nation/utils/achievements"
 import type { Fixture } from "@/domain/competition/types"
 import type { Player } from "@/domain/core/types"
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const world = useWorldStore()
 const id = computed(() => String(route.params.id))
@@ -124,19 +126,26 @@ const record = computed(() => {
 </script>
 
 <template>
-  <AppPageShell
-    v-if="def && nation"
-    back
-    :title="$nation(def.id)"
-    :subtitle="
-      t('nation.subtitle', {
-        confed: def.confed,
-        detail: rank ? t('nation.ranked', { rank, points: pointsText }) : t('nation.notFifa'),
-      })
-    "
-  >
+  <AppPageShell v-if="def && nation">
+    <template #hero>
+      <KitBack
+        :kit="awayKit(kitOf(def.id))"
+        :name="nationName(def.id).toLocaleUpperCase(String(locale))"
+        :big="rank || def.id"
+      >
+        <span>
+          {{
+            t("nation.subtitle", {
+              confed: def.confed,
+              detail: rank ? t("nation.ranked", { rank, points: pointsText }) : t("nation.notFifa"),
+            })
+          }}
+        </span>
+        <template #face><NationFlag :id="def.id" :size="72" class="crest" /></template>
+      </KitBack>
+    </template>
+
     <AppCard padding="md" class="head">
-      <NationFlag :id="def.id" :size="56" />
       <div class="facts">
         <div>
           <span class="muted">{{ t("nation.federation") }}</span>
@@ -190,7 +199,6 @@ const record = computed(() => {
         { value: 'squad', label: t('nation.squad') },
         { value: 'pool', label: t('nation.players') },
       ]"
-      size="sm"
       @update:model-value="(v) => (tab = v)"
     />
 
@@ -284,6 +292,10 @@ const record = computed(() => {
   align-items: center;
 }
 
+.crest {
+  margin-bottom: 18px;
+}
+
 .facts {
   display: flex;
   flex-direction: column;
@@ -307,7 +319,7 @@ const record = computed(() => {
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   font-size: var(--fs-sm);
   border-bottom: 1px solid var(--border-light);
 }

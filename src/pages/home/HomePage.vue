@@ -2,18 +2,7 @@
 import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import {
-  Briefcase,
-  ChevronRight,
-  Landmark,
-  Mic,
-  Play,
-  Shuffle,
-  Sprout,
-  Target,
-  Trophy,
-  Users,
-} from "@lucide/vue"
+import { Briefcase, ChevronRight, Landmark, Play, Shuffle, Users } from "@lucide/vue"
 import {
   AppButton,
   AppButtonGroup,
@@ -27,9 +16,9 @@ import CampCard from "@/pages/home/components/CampCard.vue"
 import ChallengeCard from "@/pages/home/components/ChallengeCard.vue"
 import DeskPanel from "@/pages/home/components/DeskPanel.vue"
 import GroupSnapshot from "@/pages/home/components/GroupSnapshot.vue"
+import KitChest from "@/pages/home/components/KitChest.vue"
 import MatchStrip from "@/pages/home/components/MatchStrip.vue"
 import NextMatchCard from "@/pages/home/components/NextMatchCard.vue"
-import { useNotices } from "@/features/notices/composables/useNotices"
 import { useWorldStore } from "@/data/world/store"
 import { useSettingsStore, type AdvanceStep } from "@/data/settings/store"
 import { formatDate, formatShort } from "@/shared/i18n/dates"
@@ -72,23 +61,6 @@ const popup = world.derive(
     ),
   false
 )
-/** News and choices that can wait, opened one by one (see useNotices). */
-const notices = useNotices()
-/** What waits on Home: everything with quiet notices on, and the post-match press always. */
-const afterPress = world.derive((w) => !!w.state.pendingPress?.after, false)
-const waiting = computed(() =>
-  settings.quietNotices
-    ? notices.items.value
-    : notices.items.value.filter((n) => n.kind === "press" && afterPress.value)
-)
-const NOTICE_ICONS = {
-  offer: Briefcase,
-  hosting: Landmark,
-  press: Mic,
-  board: Target,
-  intake: Sprout,
-  invite: Trophy,
-} as const
 /** A review or a lost job waiting on its own page. */
 const careerPage = world.derive(
   (w) =>
@@ -163,6 +135,14 @@ const stepOptions = computed(() => [
   { value: "match", label: t("settings.nextMatch") },
 ])
 
+/** Today on the belt's buckle: the day large, the month small, in the language's order. */
+const beltDay = computed(() =>
+  world.date
+    ? formatShort(world.date)
+        .split(" ")
+        .map((text) => ({ text, day: /\p{Nd}/u.test(text) }))
+    : []
+)
 const cta = computed(() => {
   if (careerPage.value?.startsWith("/career/review"))
     return { label: t("core.home.verdict"), icon: Landmark }
@@ -183,7 +163,9 @@ const cta = computed(() => {
 </script>
 
 <template>
-  <AppPageShell>
+  <AppPageShell :title="me ? undefined : t('nav.home')">
+    <template v-if="me" #hero><KitChest :nation="me" /></template>
+
     <section v-if="!me" class="panel jobless">
       <Briefcase :size="28" class="jobless-icon" />
       <div>
@@ -231,27 +213,12 @@ const cta = computed(() => {
     <ChallengeCard />
 
     <NextMatchCard v-if="me" />
+    <DeskPanel />
     <template v-if="me">
       <CampCard />
       <MatchStrip />
       <GroupSnapshot />
-      <DeskPanel />
     </template>
-
-    <section v-if="waiting.length" class="panel waiting">
-      <AppSectionHeader :title="t('core.home.waiting')" />
-      <button
-        v-for="n in waiting"
-        :key="n.key"
-        type="button"
-        class="waiting-row"
-        @click="notices.open(n)"
-      >
-        <component :is="NOTICE_ICONS[n.kind]" :size="18" class="waiting-icon" />
-        <span class="waiting-title">{{ t(n.title) }}</span>
-        <ChevronRight :size="18" class="muted" />
-      </button>
-    </section>
 
     <section v-if="news.length" class="panel">
       <AppSectionHeader>
@@ -273,12 +240,11 @@ const cta = computed(() => {
 
     <GuideSheet v-if="guideOpen && !popup && me" @close="closeGuide" />
 
-    <AppStickyCta above-nav>
+    <AppStickyCta above-nav flush>
       <template v-if="canPickStep" #top>
         <AppButtonGroup
           :model-value="String(settings.advanceStep)"
           :options="stepOptions"
-          size="sm"
           block
           :aria-label="t('settings.advance')"
           @update:model-value="
@@ -286,10 +252,15 @@ const cta = computed(() => {
           "
         />
       </template>
-      <AppButton variant="filled" block :disabled="world.busy" @click="proceed">
-        <component :is="cta.icon" :size="18" />
-        {{ cta.label }}
-      </AppButton>
+      <button type="button" class="belt" :disabled="world.busy" @click="proceed">
+        <span class="belt-day" aria-hidden="true">
+          <span v-for="(part, i) in beltDay" :key="i" :class="{ num: part.day }">
+            {{ part.text }}
+          </span>
+        </span>
+        <span class="belt-label">{{ cta.label }}</span>
+        <component :is="cta.icon" :size="22" class="belt-icon" />
+      </button>
     </AppStickyCta>
   </AppPageShell>
 </template>
@@ -297,8 +268,7 @@ const cta = computed(() => {
 <style scoped>
 .panel {
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -351,33 +321,6 @@ const cta = computed(() => {
   min-width: 0;
 }
 
-.waiting-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-3) 0;
-  border: 0;
-  border-top: 1px solid var(--border-light);
-  border-radius: 0;
-  background: none;
-  color: var(--text);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-
-.waiting-icon {
-  flex-shrink: 0;
-  color: var(--accent);
-}
-
-.waiting-title {
-  flex: 1;
-  min-width: 0;
-  font-weight: 600;
-}
-
 .news {
   display: block;
   padding: var(--sp-2) 0;
@@ -412,7 +355,55 @@ const cta = computed(() => {
 }
 
 .link {
-  font-size: var(--fs-sm);
   color: var(--accent);
+  font-weight: 600;
+}
+
+/* The belt: the day on its buckle, then the one thing to do next. */
+.belt {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  min-height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--act);
+  color: var(--act-ink);
+  text-align: start;
+}
+
+.belt-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  flex-shrink: 0;
+  background: color-mix(in srgb, black 16%, transparent);
+  font-size: var(--fs-xs);
+  line-height: 1.1;
+}
+
+.belt-day .num {
+  font-size: 27px;
+  line-height: 0.95;
+}
+
+.belt-label {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.belt-icon {
+  align-self: center;
+  flex-shrink: 0;
+  margin-inline-end: var(--sp-4);
 }
 </style>

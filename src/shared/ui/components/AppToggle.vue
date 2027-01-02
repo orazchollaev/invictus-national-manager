@@ -46,7 +46,7 @@ function onUpdate(value: boolean) {
     border-color var(--dur-fast) var(--ease);
 }
 .toggle-switch[data-state="checked"] {
-  background: var(--accent);
+  background: var(--success);
 }
 .toggle-switch:disabled {
   opacity: 0.5;

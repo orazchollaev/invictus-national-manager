@@ -40,16 +40,15 @@ const current = computed(() => {
   min-height: calc(var(--fs-md) * 1.4 * 2.2 + var(--sp-1));
   display: flex;
   align-items: center;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
+  padding: var(--sp-2) var(--sp-4);
   background: var(--surface);
 }
 
 .text {
   margin: 0;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: var(--fs-base);
+  line-height: 1.35;
   animation: fade-up var(--dur) var(--ease);
 }
 
@@ -59,8 +58,9 @@ const current = computed(() => {
 
 .clock {
   margin-inline-end: var(--sp-1);
-  color: var(--live);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-num);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
 }
 </style>

@@ -412,7 +412,6 @@ const vi: typeof en = {
       drawReady: "Lễ bốc thăm đã sẵn sàng",
       drawReadyHint: "{label} · xem để biết chúng ta gặp đối thủ nào",
       inbox: "Hộp thư",
-      waiting: "Đang chờ bạn",
       unread: "{n} chưa đọc",
       all: "Tất cả",
     },
@@ -1229,7 +1228,10 @@ const vi: typeof en = {
     nation: {
       name: "Tên",
       flag: "Cờ",
-      color: "Màu sắc",
+      kit: "Áo đấu",
+      kitBase: "Màu chính",
+      kitTrim: "Viền",
+      kitPattern: "Họa tiết",
       confed: "Liên đoàn châu lục",
       confedHint: "Chuyển một quốc gia sẽ thay đổi các giải đấu mà quốc gia đó tham dự.",
       points: "Điểm FIFA",
@@ -1353,6 +1355,8 @@ const vi: typeof en = {
     },
   },
   squad: {
+    room: "Phòng thay đồ",
+    listView: "Danh sách",
     orders: {
       emptyPlan: "{plan} đang trống. Hãy bắt đầu từ một kế hoạch khác rồi chỉnh những gì cần.",
       copyFrom: "Sao chép {plan}",

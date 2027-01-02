@@ -132,13 +132,14 @@ async function remove(m: ModMeta) {
       <span v-if="busy" class="working">{{ t("mods.working") }}</span>
     </div>
 
-    <AppListItem
-      v-if="marketAvailable"
-      :title="t('mods.market.title')"
-      :subtitle="t('mods.market.subtitle')"
-      :lead-icon="Store"
-      @open="router.push('/mods/market')"
-    />
+    <div v-if="marketAvailable" class="group-list">
+      <AppListItem
+        :title="t('mods.market.title')"
+        :subtitle="t('mods.market.subtitle')"
+        :lead-icon="Store"
+        @open="router.push('/mods/market')"
+      />
+    </div>
 
     <AppEmptyState
       v-if="!mods.length"
@@ -206,7 +207,6 @@ async function remove(m: ModMeta) {
         <AppField :label="t('mods.name')" layout="stack">
           <input
             v-model="newName"
-            class="input"
             maxlength="40"
             :placeholder="t('mods.namePlaceholder')"
             autocomplete="off"
@@ -286,9 +286,5 @@ async function remove(m: ModMeta) {
   flex-direction: column;
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--safe-bottom));
-}
-
-.input {
-  width: 100%;
 }
 </style>

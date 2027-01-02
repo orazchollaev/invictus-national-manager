@@ -30,6 +30,10 @@ import {
   AppStatPill,
   AppStickyCta,
 } from "@/shared/ui"
+import KitShirt from "@/features/kits/components/KitShirt.vue"
+import { kitOf } from "@/features/kits/utils/kits"
+import { squadNumbers } from "@/features/kits/utils/numbers"
+import SquadWire from "@/pages/call-up/components/SquadWire.vue"
 import PlayerRow from "@/features/players/components/PlayerRow.vue"
 import { useWorldStore } from "@/data/world/store"
 import { pickSquad, available } from "@/domain/ai/squad"
@@ -271,6 +275,17 @@ const groupOptions = computed(() => [
 const named = computed(() =>
   [...selected.value].map((id) => byId.value.get(id)).filter((x): x is Player => !!x)
 )
+/** The named players on their pegs, keepers first, each with the number he would wear. */
+const kit = computed(() => kitOf(world.me))
+const numbers = computed(() => squadNumbers(named.value))
+const wired = computed(() =>
+  [...named.value]
+    .sort(
+      (a, b) =>
+        GROUPS.indexOf(positionGroup(a.pos)) - GROUPS.indexOf(positionGroup(b.pos)) || b.ca - a.ca
+    )
+    .map((p) => ({ id: p.id, no: numbers.value.get(p.id) }))
+)
 function ties(p: Player) {
   return relationsOf(p, named.value).filter((r) => r.kind !== "clubmates")
 }
@@ -445,22 +460,23 @@ async function confirm() {
       </AppMenu>
     </template>
 
-    <!-- How many of each line are named, against what a squad needs. -->
-    <div class="depth">
-      <button
-        v-for="g in GROUPS"
-        :key="g"
-        class="depth-cell"
-        :class="[`depth-cell--${depthStatus(g, counts[g])}`, { 'depth-cell--on': group === g }]"
-        @click="group = group === g ? 'ALL' : g"
-      >
-        <span class="depth-name">{{ t(`squad.pos.${g}`) }}</span>
-        <span class="depth-count">{{ counts[g] }}/{{ depthTarget(g) }}</span>
-        <span class="depth-bar">
-          <span :style="{ width: `${Math.min(100, (counts[g] / depthTarget(g)) * 100)}%` }"></span>
-        </span>
-      </button>
+    <div class="wall">
+      <SquadWire :kit="kit" :players="wired" :size="SQUAD_MAX" />
+      <!-- How many of each line are named, against what a squad needs. -->
+      <div class="depth">
+        <button
+          v-for="g in GROUPS"
+          :key="g"
+          class="depth-cell"
+          :class="[`depth-cell--${depthStatus(g, counts[g])}`, { 'depth-cell--on': group === g }]"
+          @click="group = group === g ? 'ALL' : g"
+        >
+          <span class="depth-count">{{ counts[g] }}/{{ depthTarget(g) }}</span>
+          <span class="depth-name">{{ t(`squad.pos.${g}`) }}</span>
+        </button>
+      </div>
     </div>
+
     <div class="summary">
       <AppChip :variant="selected.size >= minSquad ? 'success' : 'warning'" size="sm">
         {{ selected.size }}/{{ SQUAD_MAX }}
@@ -492,7 +508,6 @@ async function confirm() {
     <div class="toolbar">
       <AppSearchInput
         v-model="search"
-        size="sm"
         :placeholder="t('squad.callup.search')"
         class="toolbar-search"
       />
@@ -561,6 +576,14 @@ async function confirm() {
         @click="toggle(p)"
       >
         <PlayerRow :player="p" static>
+          <template #lead>
+            <KitShirt
+              :kit="kit"
+              :no="numbers.get(p.id) ?? ''"
+              class="row-shirt"
+              :class="{ 'row-shirt--off': !selected.has(p.id) }"
+            />
+          </template>
           <template #extra>
             <div
               v-if="
@@ -721,23 +744,33 @@ async function confirm() {
 </template>
 
 <style scoped>
+.wall {
+  position: sticky;
+  top: var(--sticky-top);
+  z-index: var(--z-sticky);
+  margin-inline: calc(-1 * var(--bleed));
+  padding: var(--sp-3) var(--sp-3) 10px;
+  background: var(--wall);
+}
+
 .depth {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--sp-2);
+  gap: 6px;
+  margin-top: var(--sp-2);
 }
 
 .depth-cell {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
-  padding: var(--sp-1) var(--sp-2);
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 5px var(--sp-1);
   border: 2px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: var(--surface);
   color: var(--text);
-  text-align: start;
 }
 
 .depth-cell--on {
@@ -745,40 +778,38 @@ async function confirm() {
 }
 
 .depth-name {
+  overflow: hidden;
+  max-width: 100%;
   font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .depth-count {
-  font-size: var(--fs-md);
-  font-weight: 800;
-}
-
-.depth-bar {
-  display: block;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--border-light);
-  overflow: hidden;
-}
-
-.depth-bar span {
-  display: block;
-  height: 100%;
-  background: var(--success);
-}
-
-.depth-cell--low .depth-bar span {
-  background: var(--danger);
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .depth-cell--low .depth-count {
   color: var(--danger);
 }
 
-.depth-cell--high .depth-bar span {
-  background: var(--warning);
+.depth-cell--high .depth-count {
+  color: var(--warning);
+}
+
+.row-shirt {
+  flex-shrink: 0;
+  width: 42px;
+}
+
+.row-shirt--off {
+  opacity: 0.3;
+  filter: grayscale(1);
 }
 
 .summary {
@@ -803,8 +834,8 @@ async function confirm() {
   gap: var(--sp-1);
   margin-inline-start: auto;
   padding: 2px var(--sp-2);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: var(--fs-xs);

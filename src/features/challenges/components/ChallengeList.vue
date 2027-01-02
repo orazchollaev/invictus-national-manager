@@ -58,25 +58,26 @@ const isOpen = (def: ChallengeDef) => challengeOpen(def, legacy.summary.stars)
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--bleed));
+  background: var(--surface);
 }
 
 .row {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
   color: var(--text);
   font: inherit;
   text-align: start;
   cursor: pointer;
+  padding: var(--sp-3) var(--sp-4);
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
+  background: none;
 }
 
 .row--on {
-  border-color: var(--accent);
   background: var(--accent-subtle);
 }
 

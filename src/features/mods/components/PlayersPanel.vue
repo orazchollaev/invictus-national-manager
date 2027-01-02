@@ -64,7 +64,7 @@ function add() {
       <span class="count grow">
         {{ t("mods.player.count", { n: formatNumber(filtered.length) }) }}
       </span>
-      <AppButton size="sm" variant="filled" @click="add">
+      <AppButton variant="filled" @click="add">
         <Plus :size="14" />
         {{ t("mods.player.add") }}
       </AppButton>
@@ -95,7 +95,8 @@ function add() {
 
 <style scoped>
 .pos-filter {
-  width: 130px;
+  flex: 1;
+  min-width: 140px;
 }
 
 .panel {

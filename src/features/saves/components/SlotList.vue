@@ -3,6 +3,7 @@ import { onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Download, Plus, Trash2, Upload } from "@lucide/vue"
 import { AppButton } from "@/shared/ui"
+import FlagImage from "@/features/nations/components/FlagImage.vue"
 import NationFlag from "@/features/nations/components/NationFlag.vue"
 import {
   deleteSlot,
@@ -16,7 +17,6 @@ import { exportTextFile, pickTextFile } from "@/shared/lib/files"
 import { logError } from "@/shared/lib/analytics"
 import { showToast } from "@/shared/composables/useToast"
 import { useWorldStore } from "@/data/world/store"
-import { flagUrl } from "@/shared/lib/flags"
 import { nationName } from "@/shared/i18n/text"
 import { formatDate } from "@/shared/i18n/dates"
 import { showAlert, showConfirm } from "@/shared/composables/useDialog"
@@ -112,14 +112,7 @@ async function importSave(n: number) {
       <button class="slot-main" :disabled="mode === 'load' && !meta" @click="choose(i + 1)">
         <span class="slot-num">{{ i + 1 }}</span>
         <template v-if="meta">
-          <img
-            v-if="meta.nation && flagUrl(meta.nation.flag)"
-            :src="flagUrl(meta.nation.flag)"
-            :width="36"
-            :height="36"
-            alt=""
-            class="slot-flag"
-          />
+          <FlagImage v-if="meta.nation" :code="meta.nation.flag" :size="36" />
           <NationFlag v-else :id="meta.nationId" :size="36" />
           <span class="slot-text">
             <span class="slot-title">{{ meta.managerName }}</span>
@@ -177,11 +170,6 @@ async function importSave(n: number) {
 </template>
 
 <style scoped>
-.slot-flag {
-  flex-shrink: 0;
-  border-radius: 50%;
-}
-
 .slots {
   display: flex;
   flex-direction: column;
@@ -192,15 +180,13 @@ async function importSave(n: number) {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  padding: var(--sp-3) var(--sp-4);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
 .slot--empty {
-  border-style: dashed;
-  background: transparent;
+  color: var(--text-muted);
 }
 
 .slot-main {
@@ -218,8 +204,7 @@ async function importSave(n: number) {
 
 .slot-num {
   width: 20px;
-  font-size: var(--fs-sm);
-  font-weight: 700;
+  font: 700 24px/1 var(--font-num);
   color: var(--text-muted);
 }
 
@@ -229,9 +214,8 @@ async function importSave(n: number) {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: var(--accent-subtle);
-  color: var(--accent);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
 }
 
 .slot-text {

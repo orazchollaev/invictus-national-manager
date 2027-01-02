@@ -28,13 +28,7 @@ const open = ref(false)
 </script>
 
 <template>
-  <button
-    v-if="camp && shown"
-    type="button"
-    class="camp"
-    :class="{ 'camp--new': !camp.focus }"
-    @click="open = true"
-  >
+  <button v-if="camp && shown" type="button" class="camp" @click="open = true">
     <span class="icon">
       <component :is="camp.focus ? CAMP_ICONS[camp.focus] : Tent" :size="20" />
     </span>
@@ -57,10 +51,11 @@ const open = ref(false)
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  width: 100%;
+  width: calc(100% + 2 * var(--bleed));
   padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  border: 0;
+  border-radius: 0;
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -68,18 +63,9 @@ const open = ref(false)
   cursor: pointer;
 }
 
-.camp--new {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-light));
-}
-
 .icon {
-  display: grid;
+  display: flex;
   flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--accent-subtle);
   color: var(--accent);
 }
 

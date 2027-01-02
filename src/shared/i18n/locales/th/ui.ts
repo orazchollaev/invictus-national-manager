@@ -396,7 +396,6 @@ const th: typeof en = {
       drawReady: "การจับสลากพร้อมแล้ว",
       drawReadyHint: "{label} · ชมเพื่อดูว่าเราจะเจอใคร",
       inbox: "กล่องข้อความ",
-      waiting: "รอคุณอยู่",
       unread: "ยังไม่ได้อ่าน {n}",
       all: "ทั้งหมด",
     },
@@ -1202,7 +1201,10 @@ const th: typeof en = {
     nation: {
       name: "ชื่อ",
       flag: "ธง",
-      color: "สี",
+      kit: "เสื้อ",
+      kitBase: "สีหลัก",
+      kitTrim: "สีขอบ",
+      kitPattern: "ลาย",
       confed: "สมาพันธ์",
       confedHint: "การย้ายชาติจะเปลี่ยนการแข่งขันที่ชาตินั้นเข้าร่วม",
       points: "คะแนนฟีฟ่า",
@@ -1324,6 +1326,8 @@ const th: typeof en = {
     },
   },
   squad: {
+    room: "ห้องแต่งตัว",
+    listView: "รายการ",
     orders: {
       emptyPlan: "{plan} ยังว่างอยู่ เริ่มจากแผนอื่นแล้วปรับตามต้องการ",
       copyFrom: "คัดลอก{plan}",

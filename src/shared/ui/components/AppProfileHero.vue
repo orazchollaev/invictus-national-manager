@@ -15,8 +15,7 @@
   align-items: center;
   gap: var(--sp-4);
   padding: var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 

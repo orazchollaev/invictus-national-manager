@@ -29,7 +29,7 @@ export function slotPositions(formation: Formation): [number, number][] {
     const n = count(role)
     switch (role) {
       case "GK":
-        return [50, 91]
+        return [50, 89]
       case "CB":
         return [spread(n, i, n === 3 ? 26 : 36, n === 3 ? 74 : 64), 75]
       case "LB":

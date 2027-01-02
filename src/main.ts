@@ -18,7 +18,6 @@ import {
 } from "./shared/lib/analytics"
 import { useSettingsStore } from "./data/settings/store"
 
-import "@fontsource-variable/ibm-plex-sans"
 import "./assets/style/index.css"
 
 // Android WebViews older than Chromium 93 don't have Object.hasOwn — Pinia's

@@ -397,7 +397,6 @@ async function save() {
     <AppSubTabBar
       :model-value="tab"
       :options="TABS"
-      size="sm"
       @update:model-value="(v) => (tab = v as Tab)"
     />
 
@@ -406,6 +405,7 @@ async function save() {
       <section class="block">
         <span class="block-label">{{ t("match.tactics.formation") }}</span>
         <FormationPicker
+          class="edge-strip"
           :model-value="formationChosen ? team.tactics.formation : ''"
           :marked="planFormations"
           @update:model-value="setFormation"
@@ -414,6 +414,7 @@ async function save() {
 
       <template v-if="formationChosen">
         <PitchView
+          class="edge-pitch"
           :formation="team.tactics.formation"
           :slots="slots"
           :player="player"
@@ -748,6 +749,21 @@ async function save() {
   color: var(--text-muted);
 }
 
+/* Edge to edge, like the rest of the page. */
+.edge-strip.strip {
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+}
+
+.edge-pitch.pitch {
+  width: auto;
+  margin-inline: calc(-1 * var(--bleed));
+}
+
+.hint svg {
+  flex-shrink: 0;
+}
+
 .hint {
   display: flex;
   align-items: center;
@@ -815,19 +831,19 @@ async function save() {
   height: 10px;
   margin-inline-end: -4px;
   border-radius: 50%;
-  border: 2px solid;
+  border: 1px solid var(--text-muted);
 }
 
 .fit-dot--good {
-  border-color: var(--fit-good);
+  background: var(--fit-good);
 }
 
 .fit-dot--near {
-  border-color: var(--fit-near);
+  background: var(--fit-near);
 }
 
 .fit-dot--off {
-  border-color: var(--fit-off);
+  background: var(--fit-off);
 }
 
 .fold-title {

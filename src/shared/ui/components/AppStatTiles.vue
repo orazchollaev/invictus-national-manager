@@ -19,30 +19,36 @@ defineProps<{ items: { label: string; value: string | number; tone?: string }[] 
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--bleed));
+  padding: var(--sp-3) 0;
+  background: var(--surface);
 }
 
 .tile {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--sp-1);
-  padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  align-items: center;
+  min-width: 0;
+  padding: 0 var(--sp-1);
+  text-align: center;
+}
+
+.tile + .tile {
+  border-inline-start: 1px solid var(--border-light);
 }
 
 .tile-label {
-  font-size: var(--fs-xs);
-  font-weight: 600;
+  order: 1;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
   color: var(--text-muted);
 }
 
 .tile-value {
-  font-size: var(--fs-xl);
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: var(--font-num);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 </style>

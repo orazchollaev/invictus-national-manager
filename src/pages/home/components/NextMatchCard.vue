@@ -4,10 +4,10 @@ import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { ClipboardList } from "@lucide/vue"
 import { AppButton, AppChip } from "@/shared/ui"
-import NationFlag from "@/features/nations/components/NationFlag.vue"
+import KitDuel from "@/features/kits/components/KitDuel.vue"
 import { useWorldStore } from "@/data/world/store"
 import { daysBetween } from "@/domain/calendar/dates"
-import { formatDate } from "@/shared/i18n/dates"
+import { formatShort } from "@/shared/i18n/dates"
 import type { Fixture } from "@/domain/competition/types"
 
 import { rivalry } from "@/domain/world/rivals"
@@ -62,7 +62,7 @@ const countdown = computed(() => {
 <template>
   <section v-if="!next || !meta" class="next">
     <div class="next-head">
-      <span class="eyebrow">{{ t("core.nextMatch.eyebrow") }}</span>
+      <h2 class="title">{{ t("core.nextMatch.eyebrow") }}</h2>
     </div>
     <p class="none">{{ t("core.nextMatch.none") }}</p>
     <div v-if="world.me" class="foot foot--end">
@@ -74,10 +74,9 @@ const countdown = computed(() => {
   </section>
   <section v-else class="next">
     <div class="next-head">
-      <span class="eyebrow">{{ t("core.nextMatch.eyebrow") }}</span>
+      <h2 class="title">{{ t("core.nextMatch.eyebrow") }}</h2>
       <span class="head-right">
         <AppChip v-if="meta.derby" variant="danger">{{ t("core.nextMatch.derby") }}</AppChip>
-        <span class="countdown">{{ countdown }}</span>
       </span>
     </div>
     <div class="comp">
@@ -86,20 +85,15 @@ const countdown = computed(() => {
     <div class="label">{{ $tx(next.label) }}</div>
 
     <RouterLink :to="`/match/${next.id}`" class="teams">
-      <div class="team">
-        <NationFlag :id="next.home" :size="52" />
-        <span class="team-name">{{ $nation(next.home) }}</span>
-        <span v-if="meta.homeRank" class="team-rank">#{{ meta.homeRank }}</span>
-      </div>
-      <div class="vs">
-        <span>{{ t("core.nextMatch.vs") }}</span>
-        <small>{{ formatDate(next.date) }}</small>
-      </div>
-      <div class="team">
-        <NationFlag :id="next.away" :size="52" />
-        <span class="team-name">{{ $nation(next.away) }}</span>
-        <span v-if="meta.awayRank" class="team-rank">#{{ meta.awayRank }}</span>
-      </div>
+      <KitDuel
+        :home="next.home"
+        :away="next.away"
+        :home-rank="meta.homeRank"
+        :away-rank="meta.awayRank"
+      >
+        <span class="num day">{{ formatShort(next.date) }}</span>
+        <span class="countdown">{{ countdown }}</span>
+      </KitDuel>
     </RouterLink>
 
     <div class="foot">
@@ -117,9 +111,8 @@ const countdown = computed(() => {
 
 <style scoped>
 .next {
+  margin-inline: calc(-1 * var(--bleed));
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
   background: var(--surface);
 }
 
@@ -129,92 +122,35 @@ const countdown = computed(() => {
   align-items: center;
 }
 
-.eyebrow {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text);
+.title {
+  font-size: 18px;
+  line-height: 1.25;
 }
 
-.head-right {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-}
-
-.countdown {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--accent-subtle);
-  color: var(--accent);
-}
-
-.comp {
-  margin-top: var(--sp-2);
-  font-size: var(--fs-md);
-  font-weight: 700;
-}
-
+.comp,
 .label {
-  font-size: var(--fs-sm);
   color: var(--text-muted);
+  font-size: var(--fs-sm);
 }
 
 .teams {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--sp-2);
+  display: block;
   margin: var(--sp-3) 0;
-  padding: var(--sp-4) var(--sp-2);
-  border-radius: var(--radius-lg);
-  background: var(--fill-1);
-  color: var(--text);
+}
+
+.teams:hover {
   text-decoration: none;
 }
 
-.team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-1);
-  min-width: 0;
-  text-align: center;
+.day {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
 }
 
-.team-name {
-  max-width: 100%;
-  font-weight: 700;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.team-rank {
-  padding: 1px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-size: var(--fs-xs);
-  font-weight: 700;
+.countdown {
   color: var(--text-muted);
-}
-
-.vs {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  font-weight: 800;
-  color: var(--text-muted);
-}
-
-.vs small {
-  padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  white-space: nowrap;
+  font-size: var(--fs-sm);
 }
 
 .foot {
@@ -238,11 +174,8 @@ const countdown = computed(() => {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  font-size: var(--fs-sm);
   color: var(--text-muted);
-}
-
-.ground {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
 }
 </style>

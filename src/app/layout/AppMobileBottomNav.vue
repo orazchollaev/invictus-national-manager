@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, type Component } from "vue"
 import { House, Users, Trophy, CalendarDays, Menu } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { useNavActive } from "@/app/composables/useNavActive"
@@ -7,16 +7,29 @@ import { useNavActive } from "@/app/composables/useNavActive"
 const { t } = useI18n()
 const { isNavActive } = useNavActive()
 
-const items = [
+/** `also`: pages that belong to a tab under another address. */
+const items: { to: string; also?: string[]; icon: Component; label: () => string }[] = [
   { to: "/home", icon: House, label: () => t("nav.home") },
-  { to: "/squad", icon: Users, label: () => t("nav.squad") },
-  { to: "/competitions", icon: Trophy, label: () => t("nav.competitions") },
-  { to: "/fixtures", icon: CalendarDays, label: () => t("nav.fixtures") },
+  { to: "/squad", also: ["/player", "/u21"], icon: Users, label: () => t("nav.squad") },
+  {
+    to: "/competitions",
+    also: ["/draw", "/youth"],
+    icon: Trophy,
+    label: () => t("nav.competitions"),
+  },
+  {
+    to: "/fixtures",
+    also: ["/match", "/report"],
+    icon: CalendarDays,
+    label: () => t("nav.fixtures"),
+  },
   { to: "/more", icon: Menu, label: () => t("nav.more") },
 ]
 
 /** Tab whose route is open, or -1 on a page the bar does not list. */
-const matchedIndex = computed(() => items.findIndex((i) => isNavActive(i.to)))
+const matchedIndex = computed(() =>
+  items.findIndex((i) => [i.to, ...(i.also ?? [])].some(isNavActive))
+)
 /** Pages the bar does not list are reached through More, so More lights up. */
 const activeIndex = computed(() =>
   matchedIndex.value >= 0 ? matchedIndex.value : items.length - 1
@@ -29,111 +42,68 @@ const activeIndex = computed(() =>
       v-for="(item, i) in items"
       :key="item.to"
       :to="item.to"
-      :aria-label="item.label()"
-      :title="item.label()"
       class="mobile-nav-item"
       :class="{ 'router-link-active': i === activeIndex }"
     >
-      <span class="mobile-nav-pill">
-        <component :is="item.icon" :size="24" class="mobile-nav-icon" />
-      </span>
+      <component :is="item.icon" :size="24" class="mobile-nav-icon" />
+      <span class="mobile-nav-label">{{ item.label() }}</span>
     </RouterLink>
   </nav>
 </template>
 
 <style scoped>
-/* Mobile first: the bottom bar is the navigation on every screen size.
-   An icon-only bar floating above the bottom edge: a solid capsule on the
-   surface colour with a hairline edge and a soft cast shadow. The open tab
-   sits in a round accent-filled wrapper that pops in from the centre —
-   transform and opacity only, no blur, so it stays cheap to paint on
-   Android WebView. */
-@media all {
-  .mobile-nav {
-    display: flex;
-    position: fixed;
-    left: calc(var(--safe-left) + var(--sp-3));
-    right: calc(var(--safe-right) + var(--sp-3));
-    bottom: calc(var(--safe-bottom) + var(--mobile-nav-gap));
-    z-index: var(--z-mobile-nav);
-    height: var(--mobile-nav-height);
-    padding: 0 var(--sp-1);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  }
-
-  .mobile-nav-item {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: color var(--dur-fast) var(--ease);
-  }
-
-  .mobile-nav-item:hover {
-    text-decoration: none;
-  }
-
-  .mobile-nav-pill {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-  }
-
-  .mobile-nav-pill::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
-    opacity: 0;
-    transform: scale(0.5);
-    transition:
-      transform var(--dur) cubic-bezier(0.2, 0.9, 0.3, 1.3),
-      opacity var(--dur-fast) var(--ease);
-  }
-
-  .mobile-nav-item:active .mobile-nav-pill::before {
-    opacity: 0.25;
-    transform: scale(0.85);
-  }
-
-  .mobile-nav-item.router-link-active {
-    color: var(--on-accent);
-  }
-
-  .mobile-nav-item.router-link-active .mobile-nav-pill::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .mobile-nav-icon {
-    position: relative;
-    flex-shrink: 0;
-    stroke-width: 1.9;
-  }
-
-  .mobile-nav-item.router-link-active .mobile-nav-icon {
-    stroke-width: 2.2;
-  }
-
-  [data-theme="dark"] .mobile-nav {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
+/* Mobile first: the bottom bar is the navigation on every screen size. */
+.mobile-nav {
+  display: flex;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-mobile-nav);
+  justify-content: center;
+  height: var(--mobile-nav-offset);
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  border-top: 1px solid var(--border-light);
+  background: var(--surface);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mobile-nav-pill::before {
-    transition: none;
-  }
+.mobile-nav-item {
+  flex: 1;
+  min-width: 0;
+  max-width: 152px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.mobile-nav-item:hover {
+  text-decoration: none;
+}
+
+.mobile-nav-item.router-link-active {
+  color: var(--accent);
+}
+
+.mobile-nav-icon {
+  flex-shrink: 0;
+  stroke-width: 1.9;
+}
+
+.router-link-active .mobile-nav-icon {
+  fill: currentColor;
+  fill-opacity: 0.18;
+}
+
+.mobile-nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
 }
 </style>

@@ -148,6 +148,7 @@ function next() {
   display: flex;
   gap: var(--sp-2);
   width: 100%;
+  padding: var(--sp-2) var(--sp-4) calc(var(--safe-bottom) + var(--sp-3));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -59,7 +59,7 @@ function next() {
       <AppIcon :icon="ChevronLeft" size="sm" />
     </AppButton>
     <div class="pagination-select">
-      <AppSelect v-model="pageSelectModel" size="sm" :options="pageOptions" />
+      <AppSelect v-model="pageSelectModel" :options="pageOptions" />
     </div>
     <AppButton
       variant="text"

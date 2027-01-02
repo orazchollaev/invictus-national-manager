@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { flagUrl } from "@/shared/lib/flags"
+import FlagImage from "@/features/nations/components/FlagImage.vue"
 import { nationDef } from "@/shared/lib/statics"
 import { isPlaceholder, placeholderText } from "@/domain/competition/placeholders"
 import { nationName, resolveText } from "@/shared/i18n/text"
@@ -40,19 +40,15 @@ const label = computed(() => {
     class="nation"
     :class="{ 'nation--flag': !name }"
   >
-    <img
-      v-if="def"
-      :src="flagUrl(def.flag)"
-      :width="size"
-      :height="size"
-      alt=""
-      class="nation-flag"
-      loading="lazy"
-    />
+    <FlagImage v-if="def" :code="def.flag" :size="size" />
     <span
       v-else
       class="nation-flag nation-flag--empty"
-      :style="{ width: `${size}px`, height: `${size}px`, fontSize: `${Math.round(size * 0.55)}px` }"
+      :style="{
+        width: `${size}px`,
+        height: `${size}px`,
+        fontSize: `${Math.round(size * 0.55)}px`,
+      }"
     >
       {{ pending ? "?" : "" }}
     </span>

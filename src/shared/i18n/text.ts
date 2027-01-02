@@ -1,5 +1,6 @@
 import nations from "@/domain/static/nations.json"
 import { placeholderText, isPlaceholder } from "@/domain/competition/placeholders"
+import type { NationDef } from "@/domain/core/types"
 import { compText, type Msg, type MsgParam, type Text } from "@/domain/core/text"
 import { formatDate } from "./dates"
 import { nationDef } from "@/shared/lib/statics"
@@ -37,7 +38,12 @@ export function nationName(id: string | null | undefined): string {
   if (!id) return ""
   if (isPlaceholder(id)) return resolveText(placeholderText(id))
   const def = nationDef(id)
-  if (!def) return id
+  return def ? nationNameOf(def) : id
+}
+
+/** The same for a nation that is not the one in play: the editors show a mod's own. */
+export function nationNameOf(def: NationDef): string {
+  const id = def.id
   const base = BASE.get(id)
   if (def.name !== base?.name || def.flag !== base.flag) return def.name
   const { t, te } = i18n.global

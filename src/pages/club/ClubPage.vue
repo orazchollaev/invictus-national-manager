@@ -153,7 +153,7 @@ const effect = computed(() => (view.value ? academyEffect(view.value.profile.aca
 .chip-link {
   padding: 2px var(--sp-2);
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--fs-sm);
   color: var(--text);
   text-decoration: none;

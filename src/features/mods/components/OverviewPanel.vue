@@ -37,10 +37,10 @@ function commit() {
     </AppCard>
     <AppCard v-else padding="md" class="info">
       <AppField :label="t('mods.name')" layout="stack">
-        <input v-model="name" class="input" maxlength="40" autocomplete="off" @change="commit" />
+        <input v-model="name" maxlength="40" autocomplete="off" @change="commit" />
       </AppField>
       <AppField :label="t('mods.author')" layout="stack">
-        <input v-model="author" class="input" maxlength="40" autocomplete="off" @change="commit" />
+        <input v-model="author" maxlength="40" autocomplete="off" @change="commit" />
       </AppField>
       <p class="hint">{{ t("mods.counts", counts) }}</p>
     </AppCard>

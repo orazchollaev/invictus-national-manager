@@ -28,7 +28,7 @@ div:where(.section-header) {
 
 /* Straight on a page the gap below is already there; the room goes above it. */
 :global(.page > .section-header) {
-  margin-top: var(--sp-2);
+  margin-top: var(--sp-3);
   padding-bottom: 0;
 }
 
@@ -39,7 +39,8 @@ div:where(.section-header) {
   min-width: 0;
   margin: 0;
   font-family: var(--font-ui);
-  font-size: var(--fs-md);
+  font-size: 18px;
+  line-height: 1.25;
   font-weight: 700;
   color: var(--text);
 }

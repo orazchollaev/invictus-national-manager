@@ -66,9 +66,9 @@ const width = computed(() => `${Math.max(0, Math.min(100, props.value))}%`)
 .meter-track {
   position: relative;
   height: 8px;
-  border-radius: var(--radius-pill);
   background: var(--bg-hover);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .meter-fill {

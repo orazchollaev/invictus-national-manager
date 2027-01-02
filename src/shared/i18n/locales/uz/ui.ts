@@ -415,7 +415,6 @@ const uz: typeof en = {
       drawReady: "Qur'a tayyor",
       drawReadyHint: "{label} · kim bilan o'ynashimizni bilish uchun ko'ring",
       inbox: "Xabarlar",
-      waiting: "Sizni kutmoqda",
       unread: "{n} ta o'qilmagan",
       all: "Hammasi",
     },
@@ -1236,7 +1235,10 @@ const uz: typeof en = {
     nation: {
       name: "Nomi",
       flag: "Bayroq",
-      color: "Rang",
+      kit: "Forma",
+      kitBase: "Asosiy",
+      kitTrim: "Detallar",
+      kitPattern: "Naqsh",
       confed: "Konfederatsiya",
       confedHint: "Davlatni ko'chirish u qatnashadigan musobaqalarni o'zgartiradi.",
       points: "FIFA ballari",
@@ -1361,6 +1363,8 @@ const uz: typeof en = {
     },
   },
   squad: {
+    room: "Kiyinish xonasi",
+    listView: "Roʻyxat",
     orders: {
       emptyPlan: "{plan} bo'sh. Uni boshqa rejadan boshlang va keragini o'zgartiring.",
       copyFrom: "{plan}dan nusxa",

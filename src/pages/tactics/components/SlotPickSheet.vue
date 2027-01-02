@@ -94,7 +94,6 @@ const sections = computed(() => {
       <AppSubTabBar
         :model-value="group"
         :options="GROUPS"
-        size="sm"
         @update:model-value="(v) => (group = v as PositionGroup | 'ALL')"
       />
     </div>
@@ -298,12 +297,12 @@ const sections = computed(() => {
 
 .tag {
   padding: 1px 6px;
-  border-radius: var(--radius-pill);
   background: var(--accent-subtle);
   color: var(--accent);
   font-size: var(--fs-xs);
   font-weight: 700;
   white-space: nowrap;
+  border-radius: var(--radius-sm);
 }
 
 .chem {

@@ -11,6 +11,7 @@ import {
   type NationDef,
   type Position,
 } from "@/domain/core/types"
+import { tidyKit } from "@/domain/core/kit"
 import type { ClubRow, PlayerRow } from "@/domain/world/create"
 import { sanitizeFaceEdit } from "@/shared/lib/faces"
 import { flagUrl } from "@/shared/lib/flags"
@@ -264,6 +265,7 @@ function tidyAdded(n: NationDef): NationDef {
     confed: n.confed,
     subFeds: [...new Set(n.subFeds)],
     color: isStr(n.color) && /^#[0-9a-fA-F]{6}$/.test(n.color) ? n.color : "#888888",
+    kit: tidyKit(n.kit),
     youthLevel: clamp(n.youthLevel, 1, 100),
     points: clamp(n.points, 0, 3000),
     banned: n.banned ? true : undefined,
@@ -299,6 +301,7 @@ export function normalizeMod(raw: unknown, base: NationDef[]): ModData {
       confed: CONFEDS.includes(n.confed as Confed) ? n.confed : b.confed,
       subFeds: Array.isArray(n.subFeds) ? n.subFeds.filter(isStr) : b.subFeds,
       color: isStr(n.color) && /^#[0-9a-fA-F]{6}$/.test(n.color) ? n.color : b.color,
+      kit: tidyKit(n.kit),
       youthLevel: isNum(n.youthLevel) ? clamp(n.youthLevel, 1, 100) : b.youthLevel,
       points: isNum(n.points) ? clamp(n.points, 0, 3000) : b.points,
       banned: n.banned ? true : undefined,

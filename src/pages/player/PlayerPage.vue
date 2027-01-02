@@ -17,11 +17,14 @@ import {
   AppEmptyState,
   AppSectionHeader,
   AppPageShell,
-  AppProfileHero,
   AppStatTiles,
 } from "@/shared/ui"
 import { badgesOf } from "@/domain/players/style"
 import { relationsOf, signed } from "@/features/squad/utils/chemistry"
+import KitBack from "@/features/kits/components/KitBack.vue"
+import { useSquadNumbers } from "@/features/kits/composables/useSquadNumbers"
+import { kitOf } from "@/features/kits/utils/kits"
+import { backName } from "@/features/kits/utils/lettering"
 import NationFlag from "@/features/nations/components/NationFlag.vue"
 import PersonFace from "@/features/players/components/PersonFace.vue"
 import AskMinutes from "@/pages/player/components/AskMinutes.vue"
@@ -65,6 +68,8 @@ const potential = computed(() =>
     ? potentialRange(p.value, world.date, p.value.nationId === world.me ? scout.value : 0)
     : [0, 0]
 )
+const numbers = useSquadNumbers(() => p.value?.nationId)
+const oneFromBan = world.derive((w) => !!p.value && w.oneFromBan(p.value), false)
 const injured = computed(() => !!p.value?.injury && p.value.injury.until > world.date)
 
 const badges = computed(() => (p.value ? badgesOf(p.value, world.date) : []))
@@ -132,41 +137,37 @@ onBeforeUnmount(() => chart?.destroy())
 </script>
 
 <template>
-  <AppPageShell
-    v-if="p"
-    :title="`${p.first} ${p.last}`"
-    :subtitle="
-      t('squad.player.subtitle', {
-        pos: p.pos,
-        alt: p.alt.length ? ` (${p.alt.join(', ')})` : '',
-        age: age(p, world.date),
-      })
-    "
-    back
-  >
-    <AppProfileHero>
-      <template #face><PersonFace :player="p" :size="72" /></template>
-      <NationFlag :id="p.nationId" :size="22" name link />
-      <div class="chips">
-        <AppChip variant="accent" size="sm">{{ p.pos }}</AppChip>
-        <AppChip v-if="injured" variant="danger" size="sm">{{ t("squad.player.fitness") }}</AppChip>
-        <AppChip v-if="p.banned" variant="danger" size="sm">
-          {{ t("squad.player.suspended") }}
-        </AppChip>
-        <AppChip v-else-if="world.world?.oneFromBan(p)" variant="warning" size="sm">
-          {{ t("squad.callup.oneBooking") }}
-        </AppChip>
-        <!-- A dual national not yet tied: a competitive cap keeps him; none, and he may go. -->
-        <AppChip v-if="otherNation" variant="warning" size="sm">
-          {{ t("heritage.dual", { nation: nationName(otherNation) }) }}
-        </AppChip>
-      </div>
-      <RouterLink v-if="club" :to="`/club/${club.id}`" class="club-link">
-        {{ club.name }}
-      </RouterLink>
-      <span v-else class="muted">—</span>
-    </AppProfileHero>
-
+  <AppPageShell v-if="p">
+    <template #hero>
+      <KitBack :kit="kitOf(p.nationId)" :name="backName(p)" :big="numbers.get(p.id) ?? p.pos">
+        <strong>{{ p.first }} {{ p.last }}</strong>
+        <span>
+          {{
+            t("squad.player.subtitle", {
+              pos: p.pos,
+              alt: p.alt.length ? ` (${p.alt.join(", ")})` : "",
+              age: age(p, world.date),
+            })
+          }}
+        </span>
+        <NationFlag :id="p.nationId" :size="20" name link />
+        <RouterLink v-if="club" :to="`/club/${club.id}`">{{ club.name }}</RouterLink>
+        <template #face><PersonFace :player="p" :size="88" /></template>
+      </KitBack>
+    </template>
+    <div v-if="injured || p.banned || oneFromBan || otherNation" class="slab chips">
+      <AppChip v-if="injured" variant="danger" size="sm">{{ t("squad.status.injured") }}</AppChip>
+      <AppChip v-if="p.banned" variant="danger" size="sm">
+        {{ t("squad.player.suspended") }}
+      </AppChip>
+      <AppChip v-else-if="oneFromBan" variant="warning" size="sm">
+        {{ t("squad.callup.oneBooking") }}
+      </AppChip>
+      <!-- A dual national not yet tied: a competitive cap keeps him; none, and he may go. -->
+      <AppChip v-if="otherNation" variant="warning" size="sm">
+        {{ t("heritage.dual", { nation: nationName(otherNation) }) }}
+      </AppChip>
+    </div>
     <AppStatTiles
       :items="[
         { label: t('squad.player.ability'), value: Math.round(p.ca), tone: abilityTone(p.ca) },

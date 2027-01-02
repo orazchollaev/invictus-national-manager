@@ -32,3 +32,8 @@ export function formatShort(d: ISODate): string {
 export function monthName(m: number): string {
   return format(new Date(Date.UTC(2026, m - 1, 1)), "month", { month: "short" })
 }
+
+/** "Monday" */
+export function weekday(d: ISODate): string {
+  return format(at(d), "weekday", { weekday: "long" })
+}

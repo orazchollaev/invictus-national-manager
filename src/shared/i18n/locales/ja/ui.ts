@@ -402,7 +402,6 @@ const ja: typeof en = {
       drawReady: "抽選の準備ができました",
       drawReadyHint: "{label} · 対戦相手を確認しましょう",
       inbox: "受信箱",
-      waiting: "対応待ち",
       unread: "未読{n}件",
       all: "すべて",
     },
@@ -1222,7 +1221,10 @@ const ja: typeof en = {
     nation: {
       name: "名前",
       flag: "国旗",
-      color: "色",
+      kit: "ユニフォーム",
+      kitBase: "メイン",
+      kitTrim: "アクセント",
+      kitPattern: "柄",
       confed: "連盟",
       confedHint: "国を移すと、参加する大会が変わります。",
       points: "FIFAポイント",
@@ -1344,6 +1346,8 @@ const ja: typeof en = {
     },
   },
   squad: {
+    room: "ロッカールーム",
+    listView: "リスト",
     orders: {
       emptyPlan: "{plan}は空です。別のプランから作り、必要なところを変えましょう。",
       copyFrom: "{plan}をコピー",

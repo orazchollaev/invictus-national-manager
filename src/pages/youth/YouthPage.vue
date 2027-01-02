@@ -108,7 +108,6 @@ const stars = computed(() =>
             { value: 'knockout', label: t('youth.knockout'), disabled: !rounds.length },
             { value: 'players', label: t('youth.players') },
           ]"
-          size="sm"
           @update:model-value="(v) => (tab = v as typeof tab)"
         />
 

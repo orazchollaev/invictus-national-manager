@@ -50,7 +50,7 @@ const rivals = world.derive((w) => {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   font-size: var(--fs-sm);
 }
@@ -61,7 +61,7 @@ const rivals = world.derive((w) => {
 
 .fierce {
   padding: 0 var(--sp-1);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--danger) 14%, var(--surface));
   color: var(--danger);
   font-size: var(--fs-xs);

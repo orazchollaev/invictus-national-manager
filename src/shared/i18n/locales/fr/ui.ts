@@ -414,7 +414,6 @@ const fr: typeof en = {
       drawReady: "Le tirage est prêt",
       drawReadyHint: "{label} · regardez-le pour savoir qui nous affrontons",
       inbox: "Messages",
-      waiting: "En attente",
       unread: "{n} non lus",
       all: "Tous",
     },
@@ -1239,7 +1238,10 @@ const fr: typeof en = {
     nation: {
       name: "Nom",
       flag: "Drapeau",
-      color: "Couleur",
+      kit: "Maillot",
+      kitBase: "Principale",
+      kitTrim: "Détails",
+      kitPattern: "Motif",
       confed: "Confédération",
       confedHint:
         "Changer une nation de confédération modifie les compétitions auxquelles elle participe.",
@@ -1364,6 +1366,8 @@ const fr: typeof en = {
     },
   },
   squad: {
+    room: "Vestiaire",
+    listView: "Liste",
     orders: {
       emptyPlan: "Le {plan} est vide. Partez d'un autre plan, puis changez ce qu'il faut.",
       copyFrom: "Copier le {plan}",

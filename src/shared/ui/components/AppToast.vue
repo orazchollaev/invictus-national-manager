@@ -28,10 +28,9 @@ import { toastState } from "@/shared/composables/useToast"
   gap: var(--sp-2);
   max-width: calc(100% - 2 * var(--sp-4));
   padding: var(--sp-2) var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--text);
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--surface);
   font-size: var(--fs-sm);
   font-weight: 600;
   box-shadow: var(--shadow-lg);
@@ -41,7 +40,6 @@ import { toastState } from "@/shared/composables/useToast"
 
 .toast-icon {
   flex-shrink: 0;
-  color: var(--accent);
 }
 
 .toast-enter-active,

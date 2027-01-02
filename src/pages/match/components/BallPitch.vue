@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Tag } from "@lucide/vue"
 import type { Lane, Side } from "@/domain/match/types"
+import type { Kit } from "@/features/kits/utils/kits"
 import type { Dot, Spot } from "@/pages/match/utils/shape"
 
 const props = defineProps<{
@@ -10,11 +11,8 @@ const props = defineProps<{
   ball: { side: Side; lane: Lane; depth: 1 | 2 | 3 }
   home: string
   away: string
-  /** Each nation's own colour. */
-  homeColor: string
-  awayColor: string
-  /** A goal just scored, shown across the pitch for a moment. */
-  banner?: { key: number; title: string; text: string; color: string } | null
+  /** What each side is wearing. */
+  kits: [Kit, Kit]
   /** Each side's players, in the places their formation gives them. */
   dots?: Record<Side, Dot[]>
   /** The side whose players are bigger on the pitch and can be named. */
@@ -34,8 +32,10 @@ const y = computed(() => {
   return props.ball.side === "home" ? top : 100 - top
 })
 const code = computed(() => (props.ball.side === "home" ? props.home : props.away))
-const team = computed(() => (props.ball.side === "home" ? props.homeColor : props.awayColor))
-const colorOf = (s: Side) => (s === "home" ? props.homeColor : props.awayColor)
+const kitFor = (s: Side) => props.kits[s === "home" ? 0 : 1]
+const team = computed(() => kitFor(props.ball.side))
+/** Side letters and captions are lettered like the shirt. */
+const lettered = (k: Kit) => ({ background: k.base, color: k.ink })
 
 /** In plain words: how far up the pitch the ball is, and down which flank. */
 const ZONE = { 1: "match.pitch.build", 2: "match.pitch.mid", 3: "match.pitch.final" } as const
@@ -98,10 +98,10 @@ const showNames = ref(false)
 <template>
   <!-- Home attacks from the left in every language, as on the timeline and momentum bar. -->
   <div class="pitch" dir="ltr">
-    <div ref="field" class="field" :style="{ '--team': team }">
+    <div ref="field" class="field">
       <!-- Each half in its own side's colour: the left goal is the home side's, the right the away side's. -->
-      <span class="half half--home" :style="{ background: homeColor }"></span>
-      <span class="half half--away" :style="{ background: awayColor }"></span>
+      <span class="half half--home" :style="{ background: kits[0].base }"></span>
+      <span class="half half--away" :style="{ background: kits[1].base }"></span>
       <!-- The markings are the real pitch's, in metres: 105 × 68. -->
       <svg class="lines" viewBox="0 0 105 68" preserveAspectRatio="none" aria-hidden="true">
         <rect x="0.2" y="0.2" width="104.6" height="67.6" />
@@ -125,7 +125,7 @@ const showNames = ref(false)
         :key="`${p.side}-${p.id}`"
         class="dot"
         :class="{ 'dot--mine': mine === p.side }"
-        :style="{ transform: at(p), '--c': colorOf(p.side) }"
+        :style="{ transform: at(p), '--c': kitFor(p.side).base, '--rim': kitFor(p.side).trim }"
       >
         <span
           v-if="showNames && nameOf && mine === p.side"
@@ -147,11 +147,6 @@ const showNames = ref(false)
       >
         <Tag :size="14" />
       </button>
-
-      <div v-if="banner" :key="banner.key" class="banner" :style="{ '--team': banner.color }">
-        <strong>{{ banner.title }}</strong>
-        <span>{{ banner.text }}</span>
-      </div>
       <div v-if="size.w" class="ball" :style="{ transform: at({ x, y }) }">
         <span class="ball-shadow"></span>
         <!-- A football: white, with its black panels. -->
@@ -168,12 +163,12 @@ const showNames = ref(false)
           />
         </svg>
       </div>
-      <span class="tag tag--home" :style="{ background: homeColor }">{{ home }}</span>
-      <span class="tag tag--away" :style="{ background: awayColor }">{{ away }}</span>
+      <span class="tag tag--home" :style="lettered(kits[0])">{{ home }}</span>
+      <span class="tag tag--away" :style="lettered(kits[1])">{{ away }}</span>
     </div>
 
     <p class="caption" aria-live="polite">
-      <b class="caption-team" :style="{ background: team }">{{ code }}</b>
+      <b class="caption-team" :style="lettered(team)">{{ code }}</b>
       {{ caption }}
     </p>
   </div>
@@ -189,7 +184,7 @@ const showNames = ref(false)
 .field {
   position: relative;
   aspect-ratio: 105 / 68;
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   overflow: hidden;
   /* Mown stripes, ten across the length of the pitch. */
   background: repeating-linear-gradient(90deg, var(--pitch-a) 0 10%, var(--pitch-b) 10% 20%);
@@ -239,7 +234,7 @@ const showNames = ref(false)
   stroke: none;
 }
 
-/* A player is a disc in his nation's colour with a white rim; the user's own are larger. */
+/* A player is a disc in his nation's colour with his shirt's trim for a rim; the user's own are larger. */
 .dot {
   position: absolute;
   top: 0;
@@ -252,7 +247,7 @@ const showNames = ref(false)
   border-radius: 50%;
   background: var(--c);
   box-shadow:
-    0 0 0 2px var(--pitch-ink),
+    0 0 0 2px var(--rim),
     0 2px 4px color-mix(in srgb, var(--pitch-token-text) 55%, transparent);
   transition: transform 0.7s var(--ease);
   will-change: transform;
@@ -367,37 +362,8 @@ const showNames = ref(false)
 
 .caption-team {
   padding: 1px var(--sp-2);
-  border-radius: var(--radius-pill);
-  color: var(--pitch-ink);
+  border-radius: 3px;
   font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.banner {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--sp-2);
-  background: var(--team);
-  color: var(--pitch-ink);
-  transform: translateY(-50%);
-  animation: banner 3.2s var(--ease) both;
-}
-
-.banner strong {
-  font-size: var(--fs-2xl);
-  font-weight: 900;
-  letter-spacing: 0.08em;
-}
-
-.banner span {
-  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -407,11 +373,9 @@ const showNames = ref(false)
   bottom: var(--sp-1);
   z-index: 3;
   padding: 1px var(--sp-2);
-  border-radius: var(--radius-pill);
-  color: var(--pitch-ink);
+  border-radius: 3px;
   font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 700;
 }
 
 .tag--home {
@@ -432,35 +396,10 @@ const showNames = ref(false)
   font-weight: 600;
 }
 
-@keyframes banner {
-  0% {
-    opacity: 0;
-    transform: translateY(-50%) scaleY(0);
-  }
-  10% {
-    opacity: 1;
-    transform: translateY(-50%) scaleY(1.15);
-  }
-  15%,
-  85% {
-    opacity: 1;
-    transform: translateY(-50%) scaleY(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-50%) scaleY(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ball,
   .dot {
     transition: none;
-  }
-
-  .banner {
-    animation: none;
-    opacity: 0;
   }
 }
 </style>

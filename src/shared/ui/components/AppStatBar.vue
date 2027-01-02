@@ -6,6 +6,8 @@
  *
  * The track fills from the outside in, so the meeting point *is* the
  * ratio — the reader compares positions, not lengths.
+ *
+ * A parent names the sides' colours with --stat-home and --stat-away.
  */
 import { computed } from "vue"
 
@@ -16,8 +18,6 @@ const props = withDefaults(
     away: number
     /** Appended to both values, e.g. "%". */
     unit?: string
-    homeColor?: string
-    awayColor?: string
   }>(),
   { unit: "" }
 )
@@ -46,15 +46,9 @@ const leads = computed<"home" | "away" | "level">(() => {
         {{ away }}{{ unit }}
       </span>
     </div>
-    <div class="stat-track">
-      <span
-        class="stat-fill stat-fill--home"
-        :style="{ width: `${homeShare}%`, '--fill': homeColor ?? 'var(--accent)' }"
-      />
-      <span
-        class="stat-fill stat-fill--away"
-        :style="{ width: `${100 - homeShare}%`, '--fill': awayColor ?? 'var(--text-muted)' }"
-      />
+    <div class="stat-track" :class="{ 'stat-track--none': home + away <= 0 }">
+      <span class="stat-fill stat-fill--home" :style="{ width: `${homeShare}%` }" />
+      <span class="stat-fill stat-fill--away" :style="{ width: `${100 - homeShare}%` }" />
     </div>
   </div>
 </template>
@@ -74,8 +68,8 @@ const leads = computed<"home" | "away" | "level">(() => {
 }
 
 .stat-value {
-  font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-family: var(--font-num);
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -102,17 +96,23 @@ const leads = computed<"home" | "away" | "level">(() => {
 }
 
 .stat-fill {
-  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--kit-edge);
   transition: width var(--dur) var(--ease);
 }
 .stat-fill--home {
-  border-start-start-radius: var(--radius-pill);
-  border-end-start-radius: var(--radius-pill);
+  background: var(--stat-home, var(--accent));
+  border-start-start-radius: 2px;
+  border-end-start-radius: 2px;
 }
 .stat-fill--away {
-  border-start-end-radius: var(--radius-pill);
-  border-end-end-radius: var(--radius-pill);
-  opacity: 0.75;
+  background: var(--stat-away, var(--text-muted));
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
+}
+
+/* Nothing on either side is not an even split. */
+.stat-track--none .stat-fill {
+  background: var(--border);
 }
 
 @media (prefers-reduced-motion: reduce) {

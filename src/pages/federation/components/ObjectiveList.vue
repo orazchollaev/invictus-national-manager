@@ -41,8 +41,7 @@ const statusTone = (s: string) =>
 
 <style scoped>
 .list {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }

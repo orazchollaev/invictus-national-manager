@@ -43,7 +43,7 @@ withDefaults(
   align-items: center;
   gap: var(--sp-1);
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: 4px;
   font-family: var(--font-ui);
   font-weight: 600;
   line-height: 1.5;
@@ -102,7 +102,7 @@ withDefaults(
 }
 
 .chip--solid {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--act);
+  color: var(--act-ink);
 }
 </style>

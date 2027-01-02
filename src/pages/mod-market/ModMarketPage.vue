@@ -108,20 +108,22 @@ async function removeAccount() {
   <AppPageShell back :title="t('mods.market.title')" :subtitle="t('mods.market.subtitle')">
     <AppButtonGroup :model-value="tab" :options="tabs" block @update:model-value="openTab" />
 
-    <AppListItem
-      v-for="m in mods"
-      :key="m.id"
-      :title="m.name"
-      :subtitle="m.description || t('mods.market.by', { name: m.authorName })"
-      @open="selected = m"
-    >
-      <template #trail>
-        <span class="downloads">
-          <AppIcon :icon="Download" size="xs" />
-          {{ formatNumber(m.downloads) }}
-        </span>
-      </template>
-    </AppListItem>
+    <div v-if="mods.length" class="group-list">
+      <AppListItem
+        v-for="m in mods"
+        :key="m.id"
+        :title="m.name"
+        :subtitle="m.description || t('mods.market.by', { name: m.authorName })"
+        @open="selected = m"
+      >
+        <template #trail>
+          <span class="downloads">
+            <AppIcon :icon="Download" size="xs" />
+            {{ formatNumber(m.downloads) }}
+          </span>
+        </template>
+      </AppListItem>
+    </div>
 
     <p v-if="loading" class="note">{{ t("mods.working") }}</p>
     <AppEmptyState v-else-if="failed" :description="t('mods.market.networkError')">

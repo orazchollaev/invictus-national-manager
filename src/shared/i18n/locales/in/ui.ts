@@ -403,7 +403,6 @@ const hi: typeof en = {
       drawReady: "ड्रॉ तैयार है",
       drawReadyHint: "{label} · देखें कि हमारा सामना किससे होगा",
       inbox: "इनबॉक्स",
-      waiting: "आपका इंतज़ार",
       unread: "{n} अपठित",
       all: "सभी",
     },
@@ -1214,7 +1213,10 @@ const hi: typeof en = {
     nation: {
       name: "नाम",
       flag: "झंडा",
-      color: "रंग",
+      kit: "जर्सी",
+      kitBase: "मुख्य",
+      kitTrim: "किनारा",
+      kitPattern: "पैटर्न",
       confed: "कॉन्फ़ेडरेशन",
       confedHint: "देश को दूसरे कॉन्फ़ेडरेशन में ले जाने से उसकी प्रतियोगिताएँ बदल जाती हैं।",
       points: "फ़ीफ़ा अंक",
@@ -1336,6 +1338,8 @@ const hi: typeof en = {
     },
   },
   squad: {
+    room: "ड्रेसिंग रूम",
+    listView: "सूची",
     orders: {
       emptyPlan: "{plan} खाली है। इसे किसी दूसरी योजना से शुरू करें, फिर ज़रूरी बदलाव करें।",
       copyFrom: "{plan} कॉपी करें",

@@ -6,6 +6,7 @@ import PitchView from "@/features/squad/components/PitchView.vue"
 import type { Player } from "@/domain/core/types"
 import type { LiveSide } from "@/domain/match/engine"
 import type { LaneShares } from "@/domain/match/lanes"
+import type { Kit } from "@/features/kits/utils/kits"
 import type { TeamStats } from "@/domain/match/types"
 import { matchRatingTone } from "@/features/players/utils/format"
 import StatsPanel from "@/features/match/components/StatsPanel.vue"
@@ -14,6 +15,7 @@ const props = defineProps<{
   home: TeamStats
   away: TeamStats
   lanes: LaneShares
+  kits: [Kit, Kit]
   /** The user's side: its eleven and their stamina. */
   side: LiveSide
   slots: (string | null)[]
@@ -63,10 +65,9 @@ const top = computed(() => {
           { value: 'ratings', label: t('match.live.ratings') },
           { value: 'team', label: t('match.centre.myTeam') },
         ]"
-        size="sm"
         @update:model-value="(v) => (tab = v)"
       />
-      <StatsPanel v-if="tab === 'stats'" :home="home" :away="away" :lanes="lanes" />
+      <StatsPanel v-if="tab === 'stats'" :home="home" :away="away" :lanes="lanes" :kits="kits" />
       <div v-else-if="tab === 'ratings'" class="ratings">
         <section v-for="col in table" :key="col.team">
           <h3 class="zones">{{ col.team }}</h3>
@@ -184,9 +185,9 @@ const top = computed(() => {
 .bar {
   width: 90px;
   height: 6px;
-  border-radius: var(--radius-pill);
   background: var(--border-light);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .bar span {

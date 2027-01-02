@@ -14,6 +14,7 @@ import ReviewMeters from "@/pages/review/components/ReviewMeters.vue"
 import ReviewObjectives from "@/pages/review/components/ReviewObjectives.vue"
 import ReviewPlayers from "@/pages/review/components/ReviewPlayers.vue"
 import { useWorldStore } from "@/data/world/store"
+import { JOB_FOR_LIFE } from "@/domain/career/career"
 import { formatDate } from "@/shared/i18n/dates"
 import { useAdMoments } from "@/features/ads/composables/useAdMoments"
 import { logEvent } from "@/shared/lib/analytics"
@@ -61,7 +62,7 @@ const contract = computed(() => {
   const r = review.value
   if (!r?.contract) return ""
   const until =
-    r.contract !== "expired" && r.contractUntil
+    r.contract !== "expired" && r.contractUntil && r.contractUntil !== JOB_FOR_LIFE
       ? t("career.review.contractNowUntil", { date: formatDate(r.contractUntil) })
       : ""
   return t("career.review.contractLine", { text: t(CONTRACT[r.contract]), until })
@@ -124,7 +125,7 @@ function done() {
 
 .contract {
   margin: 0;
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border-radius: var(--radius);
   font-weight: 600;
   background: color-mix(in srgb, var(--success) 12%, var(--surface));

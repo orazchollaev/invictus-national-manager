@@ -25,7 +25,7 @@ const lastOf = (name: string) => name.split(" ").slice(1).join(" ")
 
 <style scoped>
 .players {
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -35,7 +35,7 @@ const lastOf = (name: string) => name.split(" ").slice(1).join(" ")
   align-items: center;
   gap: var(--sp-2);
   min-height: var(--tap-min);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;

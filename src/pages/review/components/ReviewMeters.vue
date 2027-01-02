@@ -57,8 +57,7 @@ const tone = (d: number) =>
   flex-direction: column;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -84,9 +83,9 @@ const tone = (d: number) =>
 .bar {
   position: relative;
   height: 8px;
-  border-radius: var(--radius-pill);
   background: var(--border-light);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .bar span {

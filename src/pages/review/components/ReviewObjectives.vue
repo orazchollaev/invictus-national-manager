@@ -28,8 +28,7 @@ const { t } = useI18n()
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 

@@ -413,7 +413,6 @@ const fa: typeof en = {
       drawReady: "قرعه‌کشی آماده است",
       drawReadyHint: "{label} · ببینید با چه کسی روبه‌رو می‌شویم",
       inbox: "صندوق پیام",
-      waiting: "منتظر شماست",
       unread: "{n} خوانده‌نشده",
       all: "همه",
     },
@@ -1231,7 +1230,10 @@ const fa: typeof en = {
     nation: {
       name: "نام",
       flag: "پرچم",
-      color: "رنگ",
+      kit: "پیراهن",
+      kitBase: "اصلی",
+      kitTrim: "جزئیات",
+      kitPattern: "طرح",
       confed: "کنفدراسیون",
       confedHint: "جابه‌جا کردن کشور، رقابت‌هایی را که در آن شرکت می‌کند تغییر می‌دهد.",
       points: "امتیاز فیفا",
@@ -1353,6 +1355,8 @@ const fa: typeof en = {
     },
   },
   squad: {
+    room: "رختکن",
+    listView: "فهرست",
     orders: {
       emptyPlan: "{plan} خالی است. آن را از نقشه‌ای دیگر شروع کنید و هرچه لازم است تغییر دهید.",
       copyFrom: "کپی {plan}",

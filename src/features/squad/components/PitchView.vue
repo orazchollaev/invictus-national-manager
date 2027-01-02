@@ -8,7 +8,9 @@ import type { Formation } from "@/domain/match/types"
 import { positionFit } from "@/domain/players/ability"
 import { FORMATIONS } from "@/domain/match/formations"
 import { slotPositions, type LiveToken } from "@/features/squad/utils/pitch"
-import PersonFace from "@/features/players/components/PersonFace.vue"
+import KitShirt from "@/features/kits/components/KitShirt.vue"
+import { useSquadNumbers } from "@/features/kits/composables/useSquadNumbers"
+import { keeperKit, kitOf } from "@/features/kits/utils/kits"
 
 const props = defineProps<{
   formation: Formation
@@ -34,6 +36,14 @@ const { t } = useI18n()
 const world = useWorldStore()
 const coords = computed(() => slotPositions(props.formation))
 const roles = computed(() => FORMATIONS[props.formation])
+/** The side on the pitch is one nation's: its shirt, and its squad's numbers. */
+const nation = computed(() => {
+  const id = props.slots.find(Boolean)
+  return id ? props.player(id)?.nationId : world.me
+})
+const kit = computed(() => kitOf(nation.value))
+const keeper = computed(() => keeperKit(kit.value))
+const numbers = useSquadNumbers(nation)
 
 /** Why the player in a slot cannot play today, for the badge on his token. */
 function status(i: number) {
@@ -59,7 +69,7 @@ function fitClass(i: number) {
 }
 
 function staminaTone(s: number) {
-  return s >= 70 ? "var(--fit-good)" : s >= 45 ? "var(--fit-near)" : "var(--fit-off)"
+  return s >= 70 ? "var(--live)" : s >= 45 ? "var(--fit-near)" : "var(--fit-off)"
 }
 
 // ── Drag to swap ────────────────────────────────────────────────────────────
@@ -166,21 +176,13 @@ function place(i: number) {
       @pointercancel="up"
       @click="click(i)"
     >
-      <span class="slot-dot" :class="{ 'slot-dot--face': slots[i] && player(slots[i]!) }">
-        <PersonFace
+      <span class="slot-dot">
+        <KitShirt
           v-if="slots[i] && player(slots[i]!)"
-          :player="player(slots[i]!)"
-          :size="compact ? 42 : 36"
-          round
-          class="slot-face"
+          :kit="roles[i] === 'GK' ? keeper : kit"
+          :no="numbers.get(slots[i]!) ?? ''"
         />
-        <template v-else>+</template>
-        <span v-if="slots[i] && player(slots[i]!)" class="slot-value">
-          <template v-if="ratings?.[slots[i]!] !== undefined">
-            {{ ratings[slots[i]!].toFixed(1) }}
-          </template>
-          <template v-else>{{ Math.round(player(slots[i]!)?.ca ?? 0) }}</template>
-        </span>
+        <span v-else class="slot-empty">+</span>
         <span v-if="status(i).injured || status(i).banned || status(i).yellow" class="slot-badges">
           <span
             v-if="status(i).injured"
@@ -205,6 +207,16 @@ function place(i: number) {
         </span>
       </span>
       <span class="slot-name">{{ slots[i] ? player(slots[i]!)?.last : roles[i] }}</span>
+      <span class="slot-value">
+        {{ roles[i] }}
+        <template v-if="slots[i] && player(slots[i]!)">
+          {{
+            ratings?.[slots[i]!] !== undefined
+              ? ratings[slots[i]!].toFixed(1)
+              : Math.round(player(slots[i]!)?.ca ?? 0)
+          }}
+        </template>
+      </span>
       <span
         v-if="live && slots[i] && live[slots[i]!]"
         class="slot-stamina"
@@ -218,7 +230,6 @@ function place(i: number) {
           }"
         ></span>
       </span>
-      <span v-else class="slot-role">{{ roles[i] }}</span>
     </button>
   </div>
 </template>
@@ -230,7 +241,6 @@ function place(i: number) {
   aspect-ratio: 68 / 88;
   max-height: 62vh;
   margin: 0 auto;
-  border-radius: var(--radius);
   background: repeating-linear-gradient(0deg, var(--pitch-a) 0 10%, var(--pitch-b) 10% 20%);
   overflow: hidden;
   user-select: none;
@@ -311,8 +321,7 @@ function place(i: number) {
 }
 
 .slot--drag .slot-dot {
-  transform: scale(1.12);
-  box-shadow: 0 6px 14px var(--pitch-shadow);
+  transform: scale(1.14);
 }
 
 .slot--target .slot-dot {
@@ -322,35 +331,24 @@ function place(i: number) {
 
 .slot-dot {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--pitch-token);
-  color: var(--pitch-token-text);
-  font-weight: 800;
-  font-size: var(--fs-sm);
-  box-shadow: 0 2px 6px var(--pitch-shadow);
-  border: 3px solid transparent;
+  display: block;
+  width: 46px;
+  border-radius: var(--radius-sm);
+  filter: drop-shadow(0 2px 3px var(--pitch-shadow));
 }
 
-.slot-dot--face {
-  width: 42px;
+.slot-empty {
+  display: grid;
+  place-items: center;
   height: 42px;
-  background: var(--surface);
+  border: 2px dashed var(--pitch-line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-lg);
+  font-weight: 700;
 }
 
-.pitch--compact .slot-dot--face {
-  width: 48px;
-  height: 48px;
-}
-
-.pitch--compact .slot-value {
-  min-width: 26px;
-  font-size: var(--fs-sm);
-  line-height: 18px;
+.pitch--compact .slot-dot {
+  width: 52px;
 }
 
 .pitch--compact .slot-name {
@@ -363,54 +361,48 @@ function place(i: number) {
   height: 5px;
 }
 
-/* Ability (or the live rating), top right of the token. */
+/* His place and his ability (or the live rating) in it, coloured by how well they fit. */
 .slot-value {
-  position: absolute;
-  right: -10px;
-  top: -6px;
-  min-width: 22px;
-  padding: 0 4px;
-  border-radius: var(--radius-pill);
-  background: var(--pitch-token);
-  color: var(--pitch-token-text);
-  font-size: var(--fs-xs);
-  line-height: 16px;
-  box-shadow: 0 1px 3px var(--pitch-shadow);
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--fit-good);
+  color: var(--fit-good-ink);
+  font: 700 14px/16px var(--font-num);
 }
 
-.fit .slot-dot {
-  border-color: var(--fit-good);
+.near .slot-value {
+  background: var(--fit-near);
+  color: var(--fit-near-ink);
 }
 
-.near .slot-dot {
-  border-color: var(--fit-near);
+.off .slot-value {
+  background: var(--fit-off);
+  color: var(--fit-off-ink);
 }
 
-.off .slot-dot {
-  border-color: var(--fit-off);
-}
-
-.empty .slot-dot {
-  background: color-mix(in srgb, var(--pitch-token) 25%, transparent);
-  color: var(--pitch-ink);
+.empty .slot-value {
+  display: none;
 }
 
 .slot--on .slot-dot {
-  outline: 3px solid var(--pitch-ink);
-  outline-offset: 2px;
+  transform: translateY(-4px) scale(1.14);
+}
+
+.slot--on .slot-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 /* Changes waiting to be made: who comes on, who moves, who is picked to come off. */
 .slot--in .slot-dot {
-  box-shadow:
-    0 0 0 3px var(--pitch-a),
-    0 0 0 5px var(--fit-good);
+  outline: 2px solid var(--fit-good);
+  outline-offset: 2px;
 }
 
 .slot--moved .slot-dot {
-  box-shadow:
-    0 0 0 3px var(--pitch-a),
-    0 0 0 5px var(--pitch-ink);
+  outline: 2px dashed var(--pitch-ink);
+  outline-offset: 2px;
 }
 
 .slot--out {
@@ -420,8 +412,8 @@ function place(i: number) {
 /* Unavailable: a hospital for an injury, a red card for a suspension, bottom left. */
 .slot-badges {
   position: absolute;
-  left: -8px;
-  bottom: -6px;
+  left: -4px;
+  bottom: -2px;
   display: flex;
   gap: 2px;
 }
@@ -442,13 +434,13 @@ function place(i: number) {
   width: 11px;
   height: 15px;
   border-radius: 2px;
-  background: var(--danger);
+  background: var(--card-red);
   border: 1px solid var(--surface);
   box-shadow: 0 1px 3px var(--pitch-shadow);
 }
 
 .badge-card--yellow {
-  background: var(--fit-near);
+  background: var(--card-yellow);
 }
 
 .slot-name {
@@ -458,16 +450,6 @@ function place(i: number) {
   white-space: nowrap;
   font-size: var(--fs-xs);
   font-weight: 700;
-  text-shadow: 0 1px 2px var(--pitch-shadow);
-}
-
-.slot-role {
-  max-width: 72px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--fs-xs);
-  opacity: 0.8;
   text-shadow: 0 1px 2px var(--pitch-shadow);
 }
 

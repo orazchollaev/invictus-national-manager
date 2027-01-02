@@ -245,7 +245,6 @@ function advance(tie: Tie) {
         v-if="inst.stages.length > 1"
         :model-value="stageKey"
         :options="inst.stages.map((s) => ({ value: s.key, label: stageLabel(s.name) }))"
-        size="sm"
         @update:model-value="(v) => (stageKey = v)"
       />
 
@@ -426,7 +425,7 @@ function advance(tie: Tie) {
 }
 
 .fixtures {
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -435,7 +434,7 @@ function advance(tie: Tie) {
   display: flex;
   align-items: center;
   gap: var(--sp-1);
-  padding: var(--sp-1) var(--sp-3);
+  padding: var(--sp-1) var(--sp-4);
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--success);
@@ -443,7 +442,7 @@ function advance(tie: Tie) {
 }
 
 .bye {
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   font-size: var(--fs-sm);
   color: var(--text-muted);
   border-bottom: 1px solid var(--border-light);

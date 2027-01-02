@@ -1,4 +1,5 @@
-@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/sofia-sans-extra-condensed";
 @import "./variables.css";
 @import "./base.css";
 @import "./elements.css";

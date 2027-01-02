@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * "On your desk": what the manager can do now between matches — the backroom,
+ * "On your desk": first what waits for an answer, then what the manager can do now
+ * between matches — the backroom,
  * a word with a player, dual nationals to win over. The game never stops for
  * these, so without this panel they were easy never to find. A player coming from an
  * older version also finds what is new here, until he has read it.
@@ -9,13 +10,19 @@ import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
 import {
+  Briefcase,
   ChevronRight,
   Globe,
   GraduationCap,
   Handshake,
+  Landmark,
   MessageCircle,
+  Mic,
   RotateCcw,
   Sparkles,
+  Sprout,
+  Target,
+  Trophy,
   UserCog,
 } from "@lucide/vue"
 import { AppSectionHeader } from "@/shared/ui"
@@ -23,6 +30,7 @@ import { useWorldStore } from "@/data/world/store"
 import { useSettingsStore } from "@/data/settings/store"
 import { deskItems, type DeskItem, type DeskKind } from "@/pages/home/utils/desk"
 import { WHATS_NEW_RELEASE, whatsNewDue } from "@/pages/home/utils/whatsNew"
+import { useNotices } from "@/features/notices/composables/useNotices"
 import WhatsNewSheet from "@/pages/home/components/WhatsNewSheet.vue"
 import { resolveText } from "@/shared/i18n/text"
 
@@ -31,7 +39,25 @@ const router = useRouter()
 const world = useWorldStore()
 const settings = useSettingsStore()
 
-const items = world.derive((w) => deskItems(w), [] as DeskItem[])
+/** What he can do is only his while he has a team. */
+const items = world.derive((w) => (w.state.career.nationId ? deskItems(w) : []), [] as DeskItem[])
+
+/** News and choices that can wait: everything with quiet notices on, and the post-match press always. */
+const notices = useNotices()
+const afterPress = world.derive((w) => !!w.state.pendingPress?.after, false)
+const waiting = computed(() =>
+  settings.quietNotices
+    ? notices.items.value
+    : notices.items.value.filter((n) => n.kind === "press" && afterPress.value)
+)
+const NOTICE_ICONS = {
+  offer: Briefcase,
+  hosting: Landmark,
+  press: Mic,
+  board: Target,
+  intake: Sprout,
+  invite: Trophy,
+} as const
 
 const whatsNew = computed(() => whatsNewDue(settings.guideSeen, settings.whatsNewSeen))
 const whatsNewOpen = ref(false)
@@ -59,8 +85,21 @@ function paramsOf(item: DeskItem) {
 </script>
 
 <template>
-  <section v-if="items.length || whatsNew" class="desk">
+  <section v-if="waiting.length || items.length || whatsNew" class="desk">
     <AppSectionHeader :title="t('core.desk.title')" />
+    <button
+      v-for="n in waiting"
+      :key="n.key"
+      type="button"
+      class="desk-row"
+      @click="notices.open(n)"
+    >
+      <span class="desk-icon"><component :is="NOTICE_ICONS[n.kind]" :size="18" /></span>
+      <span class="desk-text">
+        <span class="desk-title">{{ t(n.title) }}</span>
+      </span>
+      <ChevronRight :size="18" class="desk-chevron" />
+    </button>
     <button v-if="whatsNew" type="button" class="desk-row" @click="whatsNewOpen = true">
       <span class="desk-icon"><Sparkles :size="18" /></span>
       <span class="desk-text">
@@ -92,8 +131,7 @@ function paramsOf(item: DeskItem) {
 <style scoped>
 .desk {
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -115,13 +153,7 @@ function paramsOf(item: DeskItem) {
 
 .desk-icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
   color: var(--accent);
 }
 

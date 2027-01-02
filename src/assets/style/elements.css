@@ -41,16 +41,16 @@ button:disabled {
 
 /* Legacy variants — superseded by AppButton's `variant` prop. */
 button.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--act);
+  color: var(--act-ink);
+  border-color: var(--act);
   box-shadow: var(--elev-1);
 }
 
 button.primary:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
-  border-color: var(--accent-hover);
+  background: var(--act);
+  color: var(--act-ink);
+  border-color: var(--act);
   box-shadow: var(--elev-2);
   transform: translateY(-1px);
 }
@@ -72,42 +72,46 @@ button.danger:hover {
 }
 
 /* ── Form controls ───────────────────────────────────────────── */
+/* The one look of a field. AppSelect's trigger and AppNumberInput's box repeat these
+   values, so a form reads as one set. 16px text also keeps iOS from zooming in. */
 input,
-select {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-h);
+  box-sizing: border-box;
+  padding: 0 var(--sp-3);
   border: 1px solid var(--border);
-  padding: var(--sp-2) var(--sp-3);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
   transition:
     border-color var(--dur-fast) var(--ease),
     box-shadow var(--dur-fast) var(--ease);
 }
 
+textarea {
+  height: auto;
+  padding-block: var(--sp-2);
+  line-height: 1.4;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: var(--focus-ring);
-}
-
-/* Text fields are filled, with no visible border until focused. The
-   :not() qualifiers also lift these above a component's own field rule,
-   so every field in the app reads the same. */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-select,
-textarea {
-  background: var(--fill-1);
-  border-color: transparent;
-}
-
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
-select:focus,
-textarea:focus {
-  background: var(--surface);
-  border-color: var(--accent);
 }
 
 input[type="number"]::-webkit-outer-spin-button,
@@ -137,12 +141,6 @@ th {
 }
 
 @media (max-width: 600px) {
-  input,
-  select {
-    /* 16px is the iOS zoom-on-focus threshold — deliberately off-scale. */
-    font-size: var(--fs-md);
-  }
-
   th,
   td {
     padding: var(--sp-1) var(--sp-2);

@@ -17,9 +17,14 @@ html {
   padding-inline-end: var(--safe-right);
 }
 
-/* The sticky header carries the status-bar inset itself. */
-html.header-pads {
-  padding-top: 0;
+/* The strip behind the status bar is the top edge of the shirt. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-overlay);
+  height: var(--safe-top);
+  background: var(--kit);
 }
 
 body {
@@ -28,7 +33,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

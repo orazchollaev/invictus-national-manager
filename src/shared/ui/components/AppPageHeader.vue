@@ -73,7 +73,6 @@ const { t } = useI18n()
   white-space: nowrap;
   font-size: var(--fs-md);
   font-weight: 800;
-  letter-spacing: -0.01em;
   line-height: 1.25;
 }
 

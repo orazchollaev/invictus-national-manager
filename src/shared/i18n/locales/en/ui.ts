@@ -404,7 +404,6 @@ export default {
       drawReady: "The draw is ready",
       drawReadyHint: "{label} · watch it to see who we face",
       inbox: "Inbox",
-      waiting: "Waiting for you",
       unread: "{n} unread",
       all: "All",
     },
@@ -1221,7 +1220,10 @@ export default {
     nation: {
       name: "Name",
       flag: "Flag",
-      color: "Colour",
+      kit: "Shirt",
+      kitBase: "Main",
+      kitTrim: "Trim",
+      kitPattern: "Pattern",
       confed: "Confederation",
       confedHint: "Moving a nation changes which competitions it enters.",
       points: "FIFA points",
@@ -1343,6 +1345,8 @@ export default {
     },
   },
   squad: {
+    room: "Dressing room",
+    listView: "List",
     orders: {
       emptyPlan: "{plan} is empty. Start it from another plan, then change what you need.",
       copyFrom: "Copy {plan}",

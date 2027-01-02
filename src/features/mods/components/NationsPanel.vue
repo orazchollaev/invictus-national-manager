@@ -6,6 +6,7 @@ import { AppButton, AppSearchInput, AppSubTabBar } from "@/shared/ui"
 import { CONFEDS, type Confed, type NationDef } from "@/domain/core/types"
 import { useModsStore } from "@/data/mods/store"
 import { rankings } from "@/data/mods/format"
+import { nationNameOf } from "@/shared/i18n/text"
 import ModNation from "./ModNation.vue"
 import NationSheet from "./NationSheet.vue"
 
@@ -49,7 +50,9 @@ const ranks = store.derive((m) => rankings(m.nations), new Map<string, number>()
 const list = computed(() => {
   const q = query.value.trim().toLowerCase()
   return byPoints.value.filter((n) =>
-    q ? n.name.toLowerCase().includes(q) || n.id.toLowerCase() === q : n.confed === confed.value
+    q
+      ? [n.name, nationNameOf(n), n.id].some((x) => x.toLowerCase().includes(q))
+      : n.confed === confed.value
   )
 })
 </script>
@@ -57,7 +60,7 @@ const list = computed(() => {
 <template>
   <div class="panel">
     <AppSearchInput v-model="query" :placeholder="t('mods.search')" />
-    <AppButton v-if="!store.live" size="sm" variant="outlined" @click="open(null)">
+    <AppButton variant="outlined" @click="open(null)">
       <Plus :size="14" />
       {{ t("mods.nation.add") }}
     </AppButton>
@@ -65,7 +68,6 @@ const list = computed(() => {
       v-if="!query"
       :model-value="confed"
       :options="CONFEDS.map((c) => ({ value: c, label: c }))"
-      size="sm"
       @update:model-value="(v) => (confed = v as Confed)"
     />
     <div class="list">

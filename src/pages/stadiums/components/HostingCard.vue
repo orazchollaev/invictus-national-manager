@@ -108,8 +108,7 @@ const status = computed(() =>
   flex-direction: column;
   gap: var(--sp-2);
   padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -143,9 +142,9 @@ const status = computed(() =>
 .bar {
   position: relative;
   height: 8px;
-  border-radius: var(--radius-pill);
   background: var(--border-light);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .bar span {
@@ -205,7 +204,7 @@ const status = computed(() =>
 
 .hosting-chip {
   padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--gold-soft);
   color: var(--gold-text);
   font-size: var(--fs-xs);

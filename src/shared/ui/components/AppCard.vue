@@ -55,15 +55,14 @@ withDefaults(
 
 <style scoped>
 .card {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
   min-width: 0;
 }
 
-/* A grouped list, not a stack of floating cards: the fill separates the
-   card from the grey page, so there is no shadow and nothing lifts. */
+/* A section of the page, edge to edge: the strip of ground above and below separates
+   it from the next one, so there is no outline, no shadow and nothing lifts. */
 .card--elevated {
   box-shadow: none;
 }
@@ -76,21 +75,16 @@ withDefaults(
 }
 
 .card--interactive {
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    box-shadow var(--dur) var(--ease),
-    transform var(--dur) var(--ease),
-    background var(--dur-fast) var(--ease);
+  transition: background var(--dur-fast) var(--ease);
 }
 .card--interactive:hover {
-  border-color: var(--border);
   background: color-mix(in srgb, var(--rail-color, var(--accent)) 5%, var(--surface));
 }
 .card--interactive:active {
   background: var(--bg-hover);
 }
 .card-header {
-  padding: var(--sp-3) var(--sp-3) 0;
+  padding: var(--sp-4) var(--sp-4) 0;
 }
 
 .card-body--none {
@@ -100,7 +94,7 @@ withDefaults(
   padding: var(--sp-2);
 }
 .card-body--md {
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
 }
 .card-body--lg {
   padding: var(--sp-4);
@@ -121,10 +115,6 @@ withDefaults(
 }
 
 @media (max-width: 600px) {
-  .card-body--md,
-  .card-body--lg {
-    padding: var(--sp-3);
-  }
   .card-footer {
     padding: var(--sp-2) var(--sp-3);
   }

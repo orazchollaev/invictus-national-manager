@@ -411,7 +411,6 @@ const id: typeof en = {
       drawReady: "Undian sudah siap",
       drawReadyHint: "{label} · tonton untuk tahu siapa lawan kita",
       inbox: "Kotak masuk",
-      waiting: "Menunggu Anda",
       unread: "{n} belum dibaca",
       all: "Semua",
     },
@@ -1231,7 +1230,10 @@ const id: typeof en = {
     nation: {
       name: "Nama",
       flag: "Bendera",
-      color: "Warna",
+      kit: "Jersei",
+      kitBase: "Utama",
+      kitTrim: "Aksen",
+      kitPattern: "Motif",
       confed: "Konfederasi",
       confedHint: "Memindahkan negara mengubah kompetisi yang diikutinya.",
       points: "Poin FIFA",
@@ -1354,6 +1356,8 @@ const id: typeof en = {
     },
   },
   squad: {
+    room: "Ruang ganti",
+    listView: "Daftar",
     orders: {
       emptyPlan: "{plan} masih kosong. Mulai dari rencana lain, lalu ubah yang perlu.",
       copyFrom: "Salin {plan}",

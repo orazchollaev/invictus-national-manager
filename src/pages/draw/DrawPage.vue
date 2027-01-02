@@ -215,7 +215,7 @@ function finish() {
       <section class="stage">
         <div :key="spinning ? 'spin' : shown" class="ball" :class="spinning ? 'spin' : 'reveal'">
           <template v-if="ballTeam">
-            <NationFlag :id="ballTeam" :size="56" class="ball-flag" />
+            <NationFlag :id="ballTeam" :size="80" class="ball-flag" />
             <div class="ball-name">{{ spinning ? "…" : $nation(ballTeam) }}</div>
             <div class="ball-to">
               <template v-if="spinning">{{ t("competitions.draw.drawing") }}</template>
@@ -335,14 +335,12 @@ function finish() {
 </template>
 
 <style scoped>
+/* The bowl, in the colours he manages. */
 .stage {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  background: var(--surface);
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 20px var(--sp-4);
+  background: var(--kit);
+  color: var(--kit-ink);
 }
 
 .ball {
@@ -350,8 +348,14 @@ function finish() {
   flex-direction: column;
   align-items: center;
   gap: var(--sp-1);
-  min-height: 128px;
+  min-height: 166px;
   justify-content: center;
+}
+
+/* On the kit's own colour a flag would lose its edge. */
+.ball :deep(.flag-image) {
+  margin-block: 3px;
+  box-shadow: 0 0 0 3px var(--kit-ink);
 }
 
 .ball.reveal {
@@ -363,25 +367,16 @@ function finish() {
   filter: blur(0.6px);
 }
 
-.ball.spin .ball-name,
-.ball.spin .ball-to {
-  color: var(--text-muted);
-}
-
 .pots {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: 1px;
+  margin-inline: calc(-1 * var(--bleed));
 }
 
 .pot {
-  padding: var(--sp-2);
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
-  background: var(--surface-2);
-  transition:
-    border-color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
 }
 
 .intro {
@@ -391,7 +386,7 @@ function finish() {
 }
 
 .intro-text {
-  margin: 0;
+  margin: var(--sp-3) 0 0;
   text-align: center;
   color: var(--text-muted);
 }
@@ -456,18 +451,17 @@ function finish() {
 }
 
 .ball-name {
-  font-size: var(--fs-lg);
-  font-weight: 800;
+  font: 800 46px/0.95 var(--font-num);
+  text-align: center;
 }
 
 .ball-to {
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--accent);
 }
 
 .ball-wait {
-  color: var(--text-muted);
+  text-align: center;
 }
 
 .pot-title {
@@ -486,29 +480,25 @@ function finish() {
 .groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-2);
+  gap: 1px;
+  margin-inline: calc(-1 * var(--bleed));
+  background: var(--border-light);
 }
 
 .group {
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
   background: var(--surface);
-  overflow: hidden;
 }
 
 .group-name {
-  padding: var(--sp-1-5) var(--sp-2);
-  font-size: var(--fs-xs);
   font-weight: 700;
-  background: var(--surface-2);
 }
 
 .group-slot {
   display: flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 var(--sp-2);
-  border-top: 1px solid var(--border-light);
   font-size: var(--fs-sm);
   transition: background var(--dur) var(--ease);
 }
@@ -527,8 +517,7 @@ function finish() {
 }
 
 .ties {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }

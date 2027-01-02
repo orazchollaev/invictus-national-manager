@@ -46,7 +46,7 @@ async function remove() {
   >
     <div class="form">
       <AppField :label="t('mods.club.name')" layout="stack">
-        <input v-model="draft.name" class="input" maxlength="40" autocomplete="off" />
+        <input v-model="draft.name" maxlength="40" autocomplete="off" />
       </AppField>
       <AppField :label="t('mods.club.nation')" layout="stack">
         <span v-if="store.live && !isNew" class="fixed">

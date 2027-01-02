@@ -57,9 +57,9 @@ const rows = computed(() =>
 
 .bar {
   height: 8px;
-  border-radius: var(--radius-pill);
   background: var(--surface-2);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .bar.small {
@@ -74,7 +74,7 @@ const rows = computed(() =>
 }
 
 .list {
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -83,7 +83,7 @@ const rows = computed(() =>
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text-muted);
 }

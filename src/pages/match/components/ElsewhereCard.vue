@@ -43,7 +43,7 @@ const shown = computed(() => (all.value ? props.rows : props.rows.slice(0, SHOWN
 
 <style scoped>
 .elsewhere {
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   padding: var(--sp-2) var(--sp-3);
 }

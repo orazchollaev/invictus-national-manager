@@ -13,7 +13,7 @@ import {
 } from "@/shared/ui"
 import SettingsAboutModal from "@/pages/settings/components/SettingsAboutModal.vue"
 import { LOCALES, type Locale } from "@/shared/i18n"
-import { flagUrl } from "@/shared/lib/flags"
+import FlagImage from "@/features/nations/components/FlagImage.vue"
 import { openSupport } from "@/features/support/composables/useSupport"
 import { useWinter } from "@/features/winter/composables/useWinter"
 import {
@@ -56,13 +56,13 @@ const { inSeason } = useWinter()
         >
           <template #value="{ option }">
             <span v-if="option" class="lang-row">
-              <img :src="flagUrl(option.flag)" alt="" class="lang-flag" />
+              <FlagImage :code="option.flag" :size="20" />
               {{ option.label }}
             </span>
           </template>
           <template #option="{ option }">
             <span class="lang-row">
-              <img :src="flagUrl(option.flag)" alt="" class="lang-flag" />
+              <FlagImage :code="option.flag" :size="20" />
               {{ option.label }}
             </span>
           </template>
@@ -258,12 +258,6 @@ const { inSeason } = useWinter()
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-}
-.lang-flag {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  flex-shrink: 0;
 }
 .group :deep(.card-body) {
   display: flex;

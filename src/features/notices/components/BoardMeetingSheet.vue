@@ -124,11 +124,11 @@ function onClose() {
   align-items: center;
   gap: var(--sp-1);
   padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
   background: var(--accent-subtle);
   color: var(--accent);
   font-size: var(--fs-xs);
   font-weight: 700;
+  border-radius: var(--radius-sm);
 }
 
 .lead,

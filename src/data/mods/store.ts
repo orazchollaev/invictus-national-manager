@@ -6,6 +6,7 @@ import { shiftAttrs } from "@/domain/players/attributes"
 import { START_DATE } from "@/domain/static/start"
 import type { EditData } from "@/domain/world/edit"
 import { NATION_DEFS } from "@/shared/lib/statics"
+import { nationNameOf } from "@/shared/i18n/text"
 import { loadMod, saveMod } from "./mods"
 import {
   MOD_FORMAT,
@@ -275,8 +276,8 @@ export const useModsStore = defineStore(
     const nationOptions = derive(
       (m) =>
         [...m.nations]
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .map((n) => ({ value: n.id, label: n.name })),
+          .map((n) => ({ value: n.id, label: nationNameOf(n) }))
+          .sort((a, b) => a.label.localeCompare(b.label)),
       []
     )
 

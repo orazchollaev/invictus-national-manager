@@ -1,15 +1,13 @@
 .form-card {
   background: var(--surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
   padding: var(--sp-4);
+  margin-inline: calc(-1 * var(--bleed));
   margin-bottom: var(--sp-4);
 }
 
 .form-section-title {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-md);
   font-weight: 700;
-  color: var(--text-muted);
   margin-bottom: var(--sp-3);
 }
 

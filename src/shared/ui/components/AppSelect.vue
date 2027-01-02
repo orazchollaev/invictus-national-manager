@@ -40,21 +40,15 @@ import { playSfx } from "@/shared/lib/audio/sfx"
 import AppIcon from "./AppIcon.vue"
 import AppSearchInput from "./AppSearchInput.vue"
 
-const props = withDefaults(
-  defineProps<{
-    options: O[]
-    placeholder?: string
-    /** Adds a search box inside the popup that filters options by label. */
-    searchable?: boolean
-    searchPlaceholder?: string
-    /** Shown when a search matches nothing. */
-    emptyText?: string
-    /** "sm" trims the trigger and every popup row — a tab-strip-style picker
-     *  (round/matchday select) rather than a form field. */
-    size?: "sm" | "md"
-  }>(),
-  { size: "md" }
-)
+const props = defineProps<{
+  options: O[]
+  placeholder?: string
+  /** Adds a search box inside the popup that filters options by label. */
+  searchable?: boolean
+  searchPlaceholder?: string
+  /** Shown when a search matches nothing. */
+  emptyText?: string
+}>()
 
 const model = defineModel<T>({ required: true })
 
@@ -78,7 +72,7 @@ function onOpenChange(open: boolean) {
 
 <template>
   <SelectRoot v-model="model" @update:open="onOpenChange" @update:model-value="playSfx('select')">
-    <SelectTrigger class="asel-trigger" :class="{ 'asel-trigger--sm': size === 'sm' }">
+    <SelectTrigger class="asel-trigger">
       <SelectValue class="asel-value" :placeholder="placeholder">
         <slot v-if="$slots.value" name="value" :option="selectedOption" />
       </SelectValue>
@@ -89,12 +83,12 @@ function onOpenChange(open: boolean) {
     <SelectPortal>
       <SelectContent
         class="asel-content"
-        :class="{ 'asel-content--searchable': searchable, 'asel-content--sm': size === 'sm' }"
+        :class="{ 'asel-content--searchable': searchable }"
         :side-offset="4"
         position="popper"
       >
         <div v-if="searchable" class="asel-search-wrap" @keydown.stop @pointerdown.stop>
-          <AppSearchInput v-model="search" size="sm" :placeholder="searchPlaceholder" />
+          <AppSearchInput v-model="search" :placeholder="searchPlaceholder" />
         </div>
         <SelectViewport class="asel-viewport">
           <SelectItem
@@ -123,15 +117,16 @@ function onOpenChange(open: boolean) {
 <style scoped>
 .asel-trigger {
   display: flex;
-  min-height: var(--control-h);
+  height: var(--control-h);
   align-items: center;
   width: 100%;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid transparent;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--fill-1);
-  font-size: var(--fs-md);
+  background: var(--surface);
+  box-shadow: none;
+  font-size: var(--fs-base);
   font-weight: 400;
   font-family: var(--font-ui);
   color: var(--text);
@@ -140,17 +135,15 @@ function onOpenChange(open: boolean) {
     border-color var(--dur-fast) var(--ease),
     box-shadow var(--dur-fast) var(--ease);
 }
-.asel-trigger:focus-visible {
+.asel-trigger:focus-visible,
+.asel-trigger[data-state="open"] {
   outline: none;
   border-color: var(--accent);
-  background: var(--surface);
   box-shadow: var(--focus-ring);
 }
 
-.asel-trigger--sm {
-  min-height: 0;
-  padding: var(--sp-1-5) var(--sp-2);
-  font-size: var(--fs-sm);
+.asel-trigger[data-placeholder] {
+  color: var(--text-muted);
 }
 
 .asel-value {
@@ -162,6 +155,11 @@ function onOpenChange(open: boolean) {
   white-space: nowrap;
 }
 
+/* An inline flag-and-name would sit on the text's baseline, above the middle of the box. */
+.asel-trigger .asel-value :deep(> *) {
+  display: flex;
+}
+
 .asel-icon {
   display: flex;
   flex-shrink: 0;
@@ -171,7 +169,7 @@ function onOpenChange(open: boolean) {
 
 <!-- Unscoped: SelectPortal teleports content to <body>, past scoped-attr propagation. -->
 <style>
-/* A floating menu: no outline, heavy blur, tight rows. */
+/* The floating menus (this, AppMenu, AppSortFilterMenu) share one card. */
 .asel-content {
   /* Above any sheet/modal layer (AppSheet/AppModal top out around
      var(--z-modal) + a few dozen) — a dropdown always opens on top of
@@ -180,9 +178,9 @@ function onOpenChange(open: boolean) {
   width: var(--reka-select-trigger-width);
   max-height: 280px;
   padding: var(--sp-1);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  border: 1px solid transparent;
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
   box-shadow: var(--elev-3);
   overflow: hidden;
 }
@@ -206,7 +204,7 @@ function onOpenChange(open: boolean) {
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: var(--fs-base);
   font-weight: 400;
   color: var(--text);
@@ -229,12 +227,6 @@ function onOpenChange(open: boolean) {
   display: flex;
   color: var(--accent);
   flex-shrink: 0;
-}
-
-/* size="sm" — a tab-strip-style picker, not a form field. */
-.asel-content--sm .asel-item {
-  padding: var(--sp-1) var(--sp-2);
-  font-size: var(--fs-xs);
 }
 
 .asel-content[data-state="open"] {

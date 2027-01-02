@@ -76,16 +76,16 @@ function pick(f: Formation) {
   align-items: center;
   gap: 4px;
   padding: 6px;
-  border: 2px solid var(--border-light);
+  border: 0;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--fill-1);
   color: var(--text);
   scroll-snap-align: center;
 }
 
 .shape--on {
-  border-color: var(--accent);
-  background: var(--accent-subtle);
+  background: var(--act);
+  color: var(--act-ink);
 }
 
 .mini {
@@ -93,8 +93,6 @@ function pick(f: Formation) {
   display: block;
   width: 48px;
   height: 60px;
-  border-radius: 4px;
-  background: var(--pitch-a);
 }
 
 .dot {
@@ -102,17 +100,15 @@ function pick(f: Formation) {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--pitch-token);
+  background: currentColor;
   transform: translate(-50%, -50%);
 }
 
 .label {
-  font-size: var(--fs-xs);
+  font-family: var(--font-num);
+  font-size: 17px;
   font-weight: 700;
-}
-
-.shape--on .label {
-  color: var(--accent);
+  line-height: 1;
 }
 
 .mark {
@@ -122,6 +118,6 @@ function pick(f: Formation) {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: currentColor;
 }
 </style>

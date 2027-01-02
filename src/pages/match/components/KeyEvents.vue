@@ -114,7 +114,7 @@ const rows = computed<Row[]>((last) => {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: var(--radius);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -192,10 +192,10 @@ const rows = computed<Row[]>((last) => {
 }
 
 .card--yellow {
-  background: var(--warning);
+  background: var(--card-yellow);
 }
 
 .card--red {
-  background: var(--danger);
+  background: var(--card-red);
 }
 </style>

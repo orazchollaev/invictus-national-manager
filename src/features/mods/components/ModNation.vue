@@ -1,28 +1,22 @@
 <script setup lang="ts">
-/** A nation as the mod has it: its own flag and name, not the game's. */
+/** A nation as the mod has it: its own flag and name, in the language played while unchanged. */
 import type { NationDef } from "@/domain/core/types"
+import FlagImage from "@/features/nations/components/FlagImage.vue"
 import { flagUrl } from "@/shared/lib/flags"
+import { nationNameOf } from "@/shared/i18n/text"
 
 withDefaults(defineProps<{ nation: NationDef | undefined; size?: number }>(), { size: 22 })
 </script>
 
 <template>
   <span class="mod-nation">
-    <img
-      v-if="nation && flagUrl(nation.flag)"
-      :src="flagUrl(nation.flag)"
-      :width="size"
-      :height="size"
-      alt=""
-      class="mod-nation-flag"
-      loading="lazy"
-    />
+    <FlagImage v-if="nation && flagUrl(nation.flag)" :code="nation.flag" :size="size" />
     <span
       v-else
       class="mod-nation-flag mod-nation-flag--empty"
       :style="{ width: `${size}px`, height: `${size}px` }"
     />
-    <span class="mod-nation-name">{{ nation?.name ?? "" }}</span>
+    <span class="mod-nation-name">{{ nation ? nationNameOf(nation) : "" }}</span>
   </span>
 </template>
 

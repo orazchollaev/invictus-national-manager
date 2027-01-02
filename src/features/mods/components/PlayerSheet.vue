@@ -151,10 +151,10 @@ async function remove() {
     <div class="form">
       <div class="grid2">
         <AppField :label="t('mods.player.first')" layout="stack">
-          <input v-model="draft.first" class="input" maxlength="30" autocomplete="off" />
+          <input v-model="draft.first" maxlength="30" autocomplete="off" />
         </AppField>
         <AppField :label="t('mods.player.last')" layout="stack">
-          <input v-model="draft.last" class="input" maxlength="30" autocomplete="off" />
+          <input v-model="draft.last" maxlength="30" autocomplete="off" />
         </AppField>
       </div>
       <AppField
@@ -162,7 +162,7 @@ async function remove() {
         :hint="age !== null ? t('mods.player.age', { n: age }) : undefined"
         layout="stack"
       >
-        <input v-model="draft.born" class="input" type="date" />
+        <input v-model="draft.born" type="date" />
       </AppField>
       <AppField :label="t('mods.player.nation')" layout="stack">
         <span v-if="store.live && !isNew" class="fixed">
@@ -214,6 +214,7 @@ async function remove() {
       <AppField
         :label="t('mods.player.ca')"
         :hint="draft.attrs ? t('mods.player.caFromAttrs') : undefined"
+        layout="split"
       >
         <AppNumberInput
           v-if="store.live"
@@ -232,17 +233,21 @@ async function remove() {
           editable
         />
       </AppField>
-      <AppField :label="t('mods.player.pa')">
+      <AppField :label="t('mods.player.pa')" layout="split">
         <AppNumberInput v-model="draft.pa" :min="1" :max="99" editable />
       </AppField>
 
       <h3 class="section">{{ t("mods.player.attributes") }}</h3>
-      <AppField v-for="key in attrList" :key="key" :label="t(`squad.player.attr.${key}`)">
+      <AppField
+        v-for="key in attrList"
+        :key="key"
+        :label="t(`squad.player.attr.${key}`)"
+        layout="split"
+      >
         <AppNumberInput
           :model-value="Math.round(shownAttrs[key] ?? 1)"
           :min="1"
           :max="99"
-          size="sm"
           editable
           @update:model-value="(v) => setAttr(key, v)"
         />
@@ -252,8 +257,13 @@ async function remove() {
       </AppButton>
 
       <h3 class="section">{{ t("mods.player.personality") }}</h3>
-      <AppField v-for="(key, i) in PERSONALITY" :key="key" :label="t(`mods.player.pers.${key}`)">
-        <AppNumberInput v-model="draft.pers[i]" :min="1" :max="20" size="sm" editable />
+      <AppField
+        v-for="(key, i) in PERSONALITY"
+        :key="key"
+        :label="t(`mods.player.pers.${key}`)"
+        layout="split"
+      >
+        <AppNumberInput v-model="draft.pers[i]" :min="1" :max="20" editable />
       </AppField>
 
       <h3 class="section">{{ t("mods.player.face") }}</h3>

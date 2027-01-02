@@ -3,12 +3,15 @@ import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { Award, FolderOpen, Heart, LogOut, Play, Plus, Settings, Wrench } from "@lucide/vue"
-import AppLogo from "@/pages/main-menu/components/AppLogo.vue"
+import KitCollar from "@/features/kits/components/KitCollar.vue"
+import KitHem from "@/features/kits/components/KitHem.vue"
+import { actVars, HOUSE_KIT, kitOf, kitVars } from "@/features/kits/utils/kits"
+import { useSettingsStore } from "@/data/settings/store"
+import FlagImage from "@/features/nations/components/FlagImage.vue"
 import NationFlag from "@/features/nations/components/NationFlag.vue"
 import { activeSlot, listSlots, type SlotMeta } from "@/data/world/saves"
 import { useWorldStore } from "@/data/world/store"
 import { nationDef } from "@/shared/lib/statics"
-import { flagUrl } from "@/shared/lib/flags"
 import { formatDate } from "@/shared/i18n/dates"
 import { openSupport } from "@/features/support/composables/useSupport"
 import { confirmExit } from "@/features/saves/composables/useExitApp"
@@ -29,6 +32,10 @@ async function refresh() {
 onMounted(refresh)
 
 const lastNation = computed(() => nationDef(last.value?.nationId))
+/** The menu wears the shirt of the career waiting to be continued. */
+const settings = useSettingsStore()
+const kit = computed(() => (lastNation.value ? kitOf(lastNation.value.id) : HOUSE_KIT))
+const look = computed(() => ({ ...kitVars(kit.value), ...actVars(kit.value, settings.theme) }))
 
 async function resume() {
   if (!last.value) return
@@ -40,11 +47,14 @@ async function resume() {
 </script>
 
 <template>
-  <div class="menu">
+  <div class="menu" :style="look">
+    <KitCollar class="collar" />
     <span class="version">v{{ version }}</span>
     <div class="brand">
-      <AppLogo class="brand-logo" />
-      <h1 class="brand-title">{{ t("app.name") }}</h1>
+      <img src="/logo.webp" alt="" class="brand-logo" />
+      <!-- A name, not a Turkish word: capitals must not dot its i. -->
+      <h1 class="brand-title" lang="en">{{ t("app.name") }}</h1>
+      <KitHem :pattern="kit.pat" class="brand-hem" />
       <p class="brand-sub">{{ t("app.subtitle") }}</p>
     </div>
 
@@ -54,15 +64,8 @@ async function resume() {
         <span class="item-text">
           <span class="item-label">{{ t("career.menu.continue") }}</span>
           <span v-if="last" class="item-hint">
-            <img
-              v-if="last.nation && flagUrl(last.nation.flag)"
-              :src="flagUrl(last.nation.flag)"
-              :width="16"
-              :height="16"
-              alt=""
-              class="menu-flag"
-            />
-            <NationFlag v-else-if="lastNation" :id="lastNation.id" :size="16" />
+            <FlagImage v-if="last.nation" :code="last.nation.flag" :size="18" />
+            <NationFlag v-else-if="lastNation" :id="lastNation.id" :size="18" />
             {{ last.managerName }} ·
             {{
               last.nation?.name ??
@@ -106,64 +109,78 @@ async function resume() {
 </template>
 
 <style scoped>
-.menu-flag {
-  vertical-align: middle;
-  border-radius: 50%;
+/* On the kit's own colour a flag would lose its edge. */
+.item--primary :deep(.flag-image) {
+  margin-inline: 2px;
+  box-shadow: 0 0 0 1.5px var(--act-ink);
 }
 
 .menu {
   position: relative;
-  min-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
-  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
-  max-width: 480px;
-  margin: 0 auto;
-  padding: calc(var(--safe-top) + var(--sp-5)) var(--sp-4) calc(var(--safe-bottom) + var(--sp-5));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--sp-6);
+  min-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
+  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+  background: var(--kit);
+  color: var(--kit-ink);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.menu .collar {
+  width: 236px;
 }
 
 .version {
   position: absolute;
-  top: calc(var(--safe-top) + var(--sp-3));
+  top: var(--sp-3);
   inset-inline-start: var(--sp-4);
   font-size: var(--fs-xs);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 0 28px;
   text-align: center;
 }
 
+/* Gives way on a short screen, so the buttons stay in sight. */
 .brand-logo {
-  display: block;
-  width: 88px;
-  height: 88px;
-  margin: 0 auto;
-  border-radius: 22%;
+  align-self: center;
+  width: clamp(56px, 22dvh - 76px, 120px);
+  margin-bottom: var(--sp-4);
 }
 
 .brand-title {
-  margin: var(--sp-3) 0 0;
-  font-size: var(--fs-2xl);
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  padding: 0.14em 0 0.04em;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 850 min(112px, 27cqw) / 0.82 var(--font-num);
+  text-transform: uppercase;
+}
+
+.brand-hem {
+  margin-top: var(--sp-3);
 }
 
 .brand-sub {
-  margin: var(--sp-1) 0 0;
-  color: var(--text-muted);
-  font-size: var(--fs-base);
+  margin-top: var(--sp-3);
+  font-size: 19px;
 }
 
-/* One grid: every button is the same height; the wide ones span both columns. */
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 60px;
-  gap: var(--sp-2);
+  column-gap: 20px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .item {
@@ -171,10 +188,12 @@ async function resume() {
   align-items: center;
   gap: var(--sp-3);
   min-width: 0;
-  padding: 0 var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  min-height: 54px;
+  padding: var(--sp-2) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
+  background: none;
   color: var(--text);
   text-align: start;
 }
@@ -183,24 +202,27 @@ async function resume() {
   grid-column: 1 / -1;
 }
 
+.item--wide:last-child {
+  border-bottom: 0;
+}
+
 .item:disabled {
   opacity: 0.5;
 }
 
 .item-icon {
   flex-shrink: 0;
-  color: var(--accent);
-}
-
-.item-icon--support,
-.item-icon--exit {
-  color: var(--danger);
+  color: var(--text-muted);
 }
 
 .item--primary {
-  border-color: transparent;
-  background: var(--accent);
-  color: var(--on-accent);
+  min-height: 66px;
+  margin-bottom: var(--sp-1);
+  padding: var(--sp-3) var(--sp-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--act);
+  color: var(--act-ink);
 }
 
 .item--primary .item-icon {
@@ -218,19 +240,23 @@ async function resume() {
   min-width: 0;
   overflow: hidden;
   font-size: var(--fs-base);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   overflow-wrap: break-word;
+}
+
+.item--primary .item-label {
+  font-size: 19px;
+  font-weight: 700;
 }
 
 .item-hint {
   display: flex;
   align-items: center;
   gap: var(--sp-1);
-  font-size: var(--fs-sm);
-  opacity: 0.8;
   overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 400;
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 </style>

@@ -224,8 +224,9 @@ defineExpose({ close })
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--bg);
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--surface);
   border-bottom: 1px solid var(--border-light);
   flex-shrink: 0;
   position: sticky;
@@ -243,11 +244,12 @@ defineExpose({ close })
 
 .sheet-title {
   font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
   display: flex;
-  align-items: baseline;
-  gap: var(--sp-2);
+  flex-direction: column;
+  gap: 2px;
 }
 
 .sheet-subtitle {
@@ -260,10 +262,10 @@ defineExpose({ close })
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  margin-inline-start: auto;
+  margin-inline: auto -10px;
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -289,8 +291,7 @@ defineExpose({ close })
     max-width: 100vw;
     max-height: var(--sheet-max-height-mobile, calc(100vh - var(--safe-top) - var(--sp-4)));
     border: none;
-    border-top: 1px solid var(--border);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: 16px 16px 0 0;
     animation: sheet-slide-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .sheet.closing {

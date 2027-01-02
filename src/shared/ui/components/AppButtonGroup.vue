@@ -2,15 +2,11 @@
 import { onMounted, onBeforeUnmount, ref, type Component } from "vue"
 import { ToggleGroupItem, ToggleGroupRoot } from "reka-ui"
 
-withDefaults(
-  defineProps<{
-    options: { value: string; label: string; icon?: Component; disabled?: boolean }[]
-    modelValue: string
-    size?: "xs" | "sm" | "md"
-    block?: boolean
-  }>(),
-  { size: "sm" }
-)
+defineProps<{
+  options: { value: string; label: string; icon?: Component; disabled?: boolean }[]
+  modelValue: string
+  block?: boolean
+}>()
 
 const emit = defineEmits<{ "update:modelValue": [value: string] }>()
 
@@ -53,10 +49,7 @@ onBeforeUnmount(() => ro?.disconnect())
     ref="root"
     type="single"
     class="btn-group"
-    :class="[
-      `btn-group--${size}`,
-      { 'btn-group--block': block, 'fade-start': fadeStart, 'fade-end': fadeEnd },
-    ]"
+    :class="[{ 'btn-group--block': block, 'fade-start': fadeStart, 'fade-end': fadeEnd }]"
     :model-value="modelValue"
     @update:model-value="onUpdate"
     @scroll.passive="measure"
@@ -81,34 +74,37 @@ onBeforeUnmount(() => ro?.disconnect())
    The accent never fills a segment. */
 .btn-group {
   display: inline-flex;
+  height: var(--control-h);
+  box-sizing: border-box;
   gap: 0;
-  padding: 2px;
+  padding: 3px;
   background: var(--fill-1);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius);
 }
 
 .btn-group--block {
   display: flex;
   width: 100%;
-  min-height: var(--control-h);
 }
 .btn-group.btn-group--block button {
   flex: 1;
   justify-content: center;
-  height: auto;
 }
 
 .btn-group button {
   display: flex;
   align-items: center;
+  height: 100%;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-sm);
   gap: var(--sp-1);
   border: none;
   background: none;
   box-shadow: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-family: var(--font-ui);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
   cursor: pointer;
@@ -118,22 +114,6 @@ onBeforeUnmount(() => ro?.disconnect())
     box-shadow var(--dur-fast) var(--ease);
 }
 
-.btn-group--sm button {
-  height: 28px;
-  font-size: var(--fs-sm);
-  padding: 0 var(--sp-3);
-}
-.btn-group--xs button {
-  font-size: var(--fs-xs);
-  padding: 2px var(--sp-2);
-}
-
-.btn-group--md button {
-  height: 26px;
-  font-size: var(--fs-xs);
-  padding: 0 var(--sp-2);
-}
-
 .btn-group button:hover:not(.active):not(:disabled) {
   color: var(--text);
   background: var(--bg-hover);
@@ -141,10 +121,9 @@ onBeforeUnmount(() => ro?.disconnect())
 
 .btn-group button.active,
 .btn-group button.active:hover {
-  background: var(--surface);
+  background: var(--picked);
   color: var(--text);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .btn-group button:disabled {
@@ -159,20 +138,8 @@ onBeforeUnmount(() => ro?.disconnect())
 
 .btn-group button.icon-only {
   padding: 0;
+  width: 36px;
   justify-content: center;
-}
-.btn-group--sm button.icon-only {
-  width: 24px;
-  height: 24px;
-}
-/* 24px is the floor a tap target may be painted at (WCAG 2.5.8). */
-.btn-group--xs button.icon-only {
-  width: 24px;
-  height: 24px;
-}
-.btn-group--md button.icon-only {
-  width: 26px;
-  height: 26px;
 }
 
 /* A long strip of options scrolls sideways instead of wrapping onto a second

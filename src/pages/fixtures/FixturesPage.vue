@@ -82,11 +82,11 @@ const link = (f: Fixture) => (f.result ? `/report/${f.id}` : `/match/${f.id}`)
           <span class="teams">
             <span class="meta">{{ formatShort(f.date) }} · {{ comp(f) }}</span>
             <span class="team" :class="{ 'team--me': f.home === world.me }">
-              <NationFlag :id="f.home" :size="22" name="short" />
+              <NationFlag :id="f.home" :size="22" name />
               <b v-if="f.result" class="goals">{{ f.result.h }}</b>
             </span>
             <span class="team" :class="{ 'team--me': f.away === world.me }">
-              <NationFlag :id="f.away" :size="22" name="short" />
+              <NationFlag :id="f.away" :size="22" name />
               <b v-if="f.result" class="goals">{{ f.result.a }}</b>
             </span>
           </span>

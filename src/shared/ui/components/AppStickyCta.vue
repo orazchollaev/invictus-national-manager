@@ -2,13 +2,15 @@
 defineProps<{
   /** Sit above the bottom navigation (screens that show it). */
   aboveNav?: boolean
+  /** The action is a bar of its own, drawn to the edges. */
+  flush?: boolean
 }>()
 </script>
 
 <template>
   <!-- The spacer keeps the last card clear of the bar instead of hiding under it. -->
   <div class="cta-spacer" :class="{ 'cta-spacer--tall': $slots.top }" aria-hidden="true"></div>
-  <div class="cta-bar" :class="{ 'cta-bar--nav': aboveNav }">
+  <div class="cta-bar" :class="{ 'cta-bar--nav': aboveNav, 'cta-bar--flush': flush }">
     <!-- An optional row above the action: a setting that shapes what it does. -->
     <div v-if="$slots.top" class="cta-top"><slot name="top" /></div>
     <div class="cta-inner"><slot /></div>
@@ -17,11 +19,11 @@ defineProps<{
 
 <style scoped>
 .cta-spacer {
-  height: 64px;
+  height: 68px;
   flex-shrink: 0;
 }
 .cta-spacer--tall {
-  height: 108px;
+  height: 116px;
 }
 
 .cta-bar {
@@ -31,13 +33,23 @@ defineProps<{
   bottom: 0;
   z-index: var(--z-bottom-bar);
   padding: var(--sp-2) var(--sp-4) calc(var(--safe-bottom) + var(--sp-2));
-  background: var(--bg);
+  background: var(--surface);
   border-top: 1px solid var(--border-light);
 }
 
-/* Runs on behind the floating bottom bar, so no content shows between the two. */
+/* Sits right on the bottom navigation. */
 .cta-bar--nav {
-  padding-bottom: calc(var(--mobile-nav-offset) + var(--sp-2));
+  bottom: var(--mobile-nav-offset);
+  padding-bottom: var(--sp-2);
+}
+
+.cta-bar--flush {
+  padding: 0;
+}
+
+.cta-bar--flush .cta-top {
+  margin-bottom: 0;
+  padding: var(--sp-2) var(--sp-4);
 }
 
 .cta-top {

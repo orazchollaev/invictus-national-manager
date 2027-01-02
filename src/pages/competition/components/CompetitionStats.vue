@@ -156,11 +156,10 @@ function toggle(kind: string) {
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--gold-text) 40%, transparent);
   background: color-mix(in srgb, var(--gold-soft) 60%, var(--surface));
   color: var(--text);
   text-decoration: none;
+  margin-inline: calc(-1 * var(--bleed));
 }
 
 .hero-text {
@@ -189,7 +188,7 @@ function toggle(kind: string) {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;
@@ -228,7 +227,7 @@ function toggle(kind: string) {
 }
 
 .group {
-  padding: var(--sp-1) var(--sp-3);
+  padding: var(--sp-1) var(--sp-4);
   background: var(--surface-2);
   color: var(--text-muted);
   font-size: var(--fs-xs);

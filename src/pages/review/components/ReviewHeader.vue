@@ -55,26 +55,20 @@ const champion = computed(() =>
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--verdict) 45%, transparent);
-  background:
-    radial-gradient(
-      circle at 50% 0,
-      color-mix(in srgb, var(--verdict) 22%, transparent),
-      transparent 70%
-    ),
-    var(--surface);
   text-align: center;
+  margin-inline: calc(-1 * var(--bleed));
+  background: var(--surface);
+  border-top: 5px solid var(--verdict);
 }
 
 .verdict {
   padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--verdict) 18%, transparent);
   color: var(--verdict);
   font-size: var(--fs-xs);
   font-weight: 800;
   animation: pop 0.5s var(--ease) both;
+  border-radius: var(--radius-sm);
 }
 
 .comp {
@@ -84,9 +78,10 @@ const champion = computed(() =>
 }
 
 .reached {
-  font-size: var(--fs-xl);
   font-weight: 800;
-  line-height: 1.15;
+  font-family: var(--font-num);
+  font-size: 34px;
+  line-height: 1;
 }
 
 .record {

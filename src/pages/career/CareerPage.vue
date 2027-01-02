@@ -15,6 +15,7 @@ import NationFlag from "@/features/nations/components/NationFlag.vue"
 import PersonFace from "@/features/players/components/PersonFace.vue"
 import { nationName } from "@/shared/i18n/text"
 import { useWorldStore } from "@/data/world/store"
+import { JOB_FOR_LIFE } from "@/domain/career/career"
 import { formatDate } from "@/shared/i18n/dates"
 import { showConfirm } from "@/shared/composables/useDialog"
 import { verdictKey, verdictTone } from "@/features/career/utils/verdict"
@@ -131,7 +132,9 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
     <AppCard v-if="career" padding="md">
       <AppSectionHeader :title="t('career.numbers.title')" />
       <dl class="fact-list">
-        <template v-if="career.nationId && career.contractUntil">
+        <template
+          v-if="career.nationId && career.contractUntil && career.contractUntil !== JOB_FOR_LIFE"
+        >
           <dt>{{ t("career.contractUntil") }}</dt>
           <dd>{{ formatDate(career.contractUntil) }}</dd>
         </template>
@@ -233,8 +236,7 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
   align-items: center;
   gap: var(--sp-4);
   padding: var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -259,7 +261,7 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: var(--sp-4) var(--sp-3);
+  padding: var(--sp-4) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;
@@ -284,12 +286,11 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
 }
 
 .item-count {
-  padding: 1px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
-  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text-muted);
+  font-family: var(--font-num);
+  font-size: var(--fs-lg);
+  line-height: 1;
 }
 
 .item-chevron {
@@ -303,10 +304,10 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
 
 .warning {
   padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--danger);
   background: color-mix(in srgb, var(--danger) 12%, var(--surface));
   font-size: var(--fs-sm);
+  margin-inline: calc(-1 * var(--bleed));
+  border-inline-start: 5px solid var(--danger);
 }
 
 .warning strong {
@@ -315,8 +316,7 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
 }
 
 .list {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   overflow: hidden;
 }
@@ -378,7 +378,8 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
 .cabinet {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--bleed));
+  background: var(--surface);
 }
 
 .trophy {
@@ -387,10 +388,8 @@ const leftTone = (l: string) => (l === "moved" ? "var(--text-muted)" : "var(--da
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-3) var(--sp-2);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, var(--gold-faint), var(--surface));
-  border: 1px solid var(--gold-soft);
   text-align: center;
+  background: var(--surface);
 }
 
 .trophy-icon {

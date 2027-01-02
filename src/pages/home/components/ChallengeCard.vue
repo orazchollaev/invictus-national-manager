@@ -61,13 +61,8 @@ const variant = computed(() =>
   flex-direction: column;
   gap: var(--sp-2);
   padding: var(--sp-4);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
-}
-
-.challenge--open {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-light));
 }
 
 .head {

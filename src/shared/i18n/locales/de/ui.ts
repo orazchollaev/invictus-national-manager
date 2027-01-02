@@ -411,7 +411,6 @@ const de: typeof en = {
       drawReady: "Die Auslosung steht bereit",
       drawReadyHint: "{label} · sieh sie dir an, um unsere Gegner zu erfahren",
       inbox: "Posteingang",
-      waiting: "Wartet auf dich",
       unread: "{n} ungelesen",
       all: "Alle",
     },
@@ -1241,7 +1240,10 @@ const de: typeof en = {
     nation: {
       name: "Name",
       flag: "Flagge",
-      color: "Farbe",
+      kit: "Trikot",
+      kitBase: "Grundfarbe",
+      kitTrim: "Akzent",
+      kitPattern: "Muster",
       confed: "Konföderation",
       confedHint: "Wechselt eine Nation die Konföderation, ändern sich ihre Wettbewerbe.",
       points: "FIFA-Punkte",
@@ -1365,6 +1367,8 @@ const de: typeof en = {
     },
   },
   squad: {
+    room: "Kabine",
+    listView: "Liste",
     orders: {
       emptyPlan:
         "{plan} ist leer. Starte ihn aus einem anderen Plan und ändere dann, was nötig ist.",

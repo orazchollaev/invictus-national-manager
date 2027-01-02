@@ -11,18 +11,21 @@ export function rating(v: number): string {
   return String(Math.round(v))
 }
 
-/** Colour band for an ability or match rating, as a CSS token name. */
+/**
+ * Colour band for an ability or match rating, as a CSS token name. Never the accent:
+ * that is the shirt's colour, and a red one would make a good mark look bad.
+ */
 export function abilityTone(v: number): string {
   if (v >= 82) return "var(--gold)"
   if (v >= 74) return "var(--success)"
-  if (v >= 64) return "var(--accent)"
+  if (v >= 64) return "var(--pos-2)"
   if (v >= 52) return "var(--warning)"
   return "var(--text-muted)"
 }
 
 export function matchRatingTone(v: number): string {
   if (v >= 8) return "var(--success)"
-  if (v >= 7) return "var(--accent)"
+  if (v >= 7) return "var(--pos-2)"
   if (v >= 6) return "var(--text)"
   return "var(--danger)"
 }

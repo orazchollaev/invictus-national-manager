@@ -399,7 +399,6 @@ const ar: typeof en = {
       drawReady: "القرعة جاهزة",
       drawReadyHint: "{label} · شاهدها لتعرف من سنواجه",
       inbox: "البريد",
-      waiting: "بانتظارك",
       unread: "{n} غير مقروءة",
       all: "الكل",
     },
@@ -1216,7 +1215,10 @@ const ar: typeof en = {
     nation: {
       name: "الاسم",
       flag: "العلم",
-      color: "اللون",
+      kit: "القميص",
+      kitBase: "الأساسي",
+      kitTrim: "التفاصيل",
+      kitPattern: "النقش",
       confed: "الاتحاد القاري",
       confedHint: "نقل منتخب يغيّر البطولات التي يشارك فيها.",
       points: "نقاط الفيفا",
@@ -1338,6 +1340,8 @@ const ar: typeof en = {
     },
   },
   squad: {
+    room: "غرفة الملابس",
+    listView: "قائمة",
     orders: {
       emptyPlan: "{plan} فارغة. ابدأها من خطة أخرى ثم غيّر ما تحتاجه.",
       copyFrom: "انسخ {plan}",

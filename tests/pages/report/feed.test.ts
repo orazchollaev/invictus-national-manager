@@ -7,6 +7,7 @@ import { laneCounts } from "@/domain/match/lanes"
 import type { Lane, MatchEvent, TeamStats } from "@/domain/match/types"
 import CommentaryFeed from "@/pages/report/components/CommentaryFeed.vue"
 import StatsPanel from "@/features/match/components/StatsPanel.vue"
+import { duelKits } from "@/features/kits/utils/kits"
 
 const names = {
   player: (id?: string) => (id ? `Player ${id}` : "—"),
@@ -89,6 +90,7 @@ describe("CommentaryFeed", () => {
 })
 
 describe("StatsPanel attack zones", () => {
+  const kits = duelKits("BRA", "ITA")
   const stats: TeamStats = {
     possession: 50,
     shots: 1,
@@ -104,7 +106,7 @@ describe("StatsPanel attack zones", () => {
 
   it("lists attacks by side when it has the events", async () => {
     const lanes = laneCounts([attack("left"), attack("left"), attack("right", "away")])
-    const html = await render(StatsPanel, { home: stats, away: stats, lanes })
+    const html = await render(StatsPanel, { home: stats, away: stats, lanes, kits })
     expect(html).toContain("Down the left")
     expect(html).toContain("Through the middle")
     expect(html).toContain("Down the right")
@@ -112,7 +114,7 @@ describe("StatsPanel attack zones", () => {
   })
 
   it("leaves the section out when it does not", async () => {
-    const html = await render(StatsPanel, { home: stats, away: stats })
+    const html = await render(StatsPanel, { home: stats, away: stats, kits })
     expect(html).not.toContain("Down the left")
   })
 })

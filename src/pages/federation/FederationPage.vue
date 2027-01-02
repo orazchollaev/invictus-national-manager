@@ -7,6 +7,7 @@ import NationFlag from "@/features/nations/components/NationFlag.vue"
 import { nationName } from "@/shared/i18n/text"
 import { formatDate } from "@/shared/i18n/dates"
 import { useWorldStore } from "@/data/world/store"
+import { JOB_FOR_LIFE } from "@/domain/career/career"
 import { SUPPORT_TUNING } from "@/domain/career/support"
 import { rivalsOf } from "@/domain/world/rivals"
 
@@ -74,7 +75,13 @@ const rivals = computed(() => (career.value?.nationId ? rivalsOf(career.value.na
         </div>
         <div class="fact">
           <span class="muted">{{ t("career.contractUntil") }}</span>
-          <strong>{{ career.contractUntil ? formatDate(career.contractUntil) : "—" }}</strong>
+          <strong>
+            {{
+              career.contractUntil && career.contractUntil !== JOB_FOR_LIFE
+                ? formatDate(career.contractUntil)
+                : "—"
+            }}
+          </strong>
         </div>
       </div>
     </section>
@@ -95,8 +102,7 @@ const rivals = computed(() => (career.value?.nationId ? rivalsOf(career.value.na
   flex-direction: column;
   gap: var(--sp-3);
   padding: var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -122,9 +128,9 @@ const rivals = computed(() => (career.value?.nationId ? rivalsOf(career.value.na
 
 .bar {
   height: 8px;
-  border-radius: var(--radius-pill);
   background: var(--border-light);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .mood {
@@ -167,11 +173,11 @@ const rivals = computed(() => (career.value?.nationId ? rivalsOf(career.value.na
 }
 
 .warning {
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--radius);
-  border: 1px solid var(--danger);
   background: color-mix(in srgb, var(--danger) 12%, var(--surface));
   font-size: var(--fs-sm);
+  margin-inline: calc(-1 * var(--bleed));
+  padding: var(--sp-3) var(--sp-4);
+  border-inline-start: 5px solid var(--danger);
 }
 
 .warning strong {

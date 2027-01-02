@@ -26,7 +26,6 @@ import {
   AppStatPill,
   AppStickyCta,
 } from "@/shared/ui"
-import NationFlag from "@/features/nations/components/NationFlag.vue"
 import OppositionCard from "@/features/match/components/OppositionCard.vue"
 import ScoutReportCard from "@/pages/match/components/ScoutReportCard.vue"
 import BallPitch from "@/pages/match/components/BallPitch.vue"
@@ -40,6 +39,10 @@ import Scoreboard from "@/pages/match/components/Scoreboard.vue"
 import StatsSheet from "@/pages/match/components/StatsSheet.vue"
 import SubSheet from "@/pages/match/components/SubSheet.vue"
 import { compName as compNameOf, nationName, resolveText } from "@/shared/i18n/text"
+import KitDuel from "@/features/kits/components/KitDuel.vue"
+import { useSquadNumbers } from "@/features/kits/composables/useSquadNumbers"
+import { duelKits } from "@/features/kits/utils/kits"
+import { backName } from "@/features/kits/utils/lettering"
 import { useWorldStore } from "@/data/world/store"
 import { useSettingsStore, type LiveMatchSpeed } from "@/data/settings/store"
 import {
@@ -629,30 +632,10 @@ const aggregate = computed<[number, number] | undefined>(() => {
   return agg ? [agg[0] + score.value[0], agg[1] + score.value[1]] : undefined
 })
 
-/** How far apart two #rrggbb colours look, on a 0–441 scale; 441 when either is not a hex. */
-function colorGap(a: string, b: string): number {
-  const rgb = (c: string) => {
-    const m = /^#([0-9a-f]{6})$/i.exec(c.trim())
-    if (!m) return null
-    const n = parseInt(m[1], 16)
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
-  }
-  const x = rgb(a)
-  const y = rgb(b)
-  if (!x || !y) return a.toLowerCase() === b.toLowerCase() ? 0 : 441
-  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2])
-}
-
-/** Each nation's colour; when the two are too alike the away side wears white (dark against a pale home side). */
-const colors = computed<[string, string]>(() => {
-  const f = fixture.value
-  const w = world.world
-  if (!f || !w) return ["var(--accent)", "var(--pitch-ink)"]
-  const h = w.def(f.home).color
-  const a = w.def(f.away).color
-  if (colorGap(h, a) >= 110) return [h, a]
-  return [h, colorGap(h, "#ffffff") < 140 ? "var(--pitch-token-text)" : "var(--pitch-ink)"]
-})
+/** The shirts on the pitch. */
+const kits = computed(() => duelKits(fixture.value?.home ?? "", fixture.value?.away ?? ""))
+const homeNumbers = useSquadNumbers(() => fixture.value?.home)
+const awayNumbers = useSquadNumbers(() => fixture.value?.away)
 
 const GOAL_KINDS = new Set<MatchEventKind>(["goal", "pen-goal", "own-goal"])
 
@@ -666,8 +649,8 @@ const pitchDots = computed(() => {
       }
     : undefined
 })
-/** The strip across the pitch when the latest event is a goal. */
-const banner = computed(() => {
+/** The latest event when it is a goal: the scoreboard floods with the scorer's shirt. */
+const goal = computed(() => {
   const evs = match.value?.events
   const last = evs?.[evs.length - 1]
   if (!evs || !last?.side || !GOAL_KINDS.has(last.kind)) return null
@@ -677,11 +660,17 @@ const banner = computed(() => {
       : last.kind === "pen-goal"
         ? t("match.banner.penalty")
         : t("match.banner.goal")
+  // An own goal counts for the side that did not score it, so the shirt has no name.
+  const scorer =
+    last.kind === "own-goal" ? undefined : world.world?.state.players[last.playerId ?? ""]
+  const numbers = last.side === "home" ? homeNumbers : awayNumbers
   return {
     key: evs.length,
+    side: last.side === "home" ? (0 as const) : (1 as const),
     title,
     text: `${clock(last)} ${names.player(last.playerId)}`,
-    color: colors.value[last.side === "home" ? 0 : 1],
+    name: scorer ? backName(scorer) : "",
+    no: scorer && numbers.value.get(scorer.id),
   }
 })
 
@@ -775,20 +764,41 @@ const pitchSlots = computed(() => {
     :title="compName"
     :subtitle="t('match.subtitle', { label: $tx(fixture.label), date: formatDate(fixture.date) })"
   >
-    <AppCard padding="md">
-      <div class="teams">
-        <div class="team">
-          <NationFlag :id="fixture.home" :size="52" />
-          <strong>{{ $nation(fixture.home) }}</strong>
-          <span class="muted">#{{ rankOf(fixture.home) || "-" }}</span>
-        </div>
-        <span class="vs">{{ t("match.page.vs") }}</span>
-        <div class="team">
-          <NationFlag :id="fixture.away" :size="52" />
-          <strong>{{ $nation(fixture.away) }}</strong>
-          <span class="muted">#{{ rankOf(fixture.away) || "-" }}</span>
-        </div>
+    <div v-if="!due" class="notice">
+      <CalendarClock :size="20" class="notice-icon" />
+      <span>
+        {{ t("match.page.matchDay", { date: formatDate(fixture.date) }) }}
+      </span>
+    </div>
+    <div v-else-if="needsSetup" class="notice notice--bad">
+      <TriangleAlert :size="20" class="notice-icon" />
+      <div>
+        <strong>{{ t("match.page.setupTitle") }}</strong>
+        <p class="setup-text">{{ t("match.page.setupText") }}</p>
+        <AppButton variant="filled" size="sm" @click="router.push('/squad/tactics')">
+          {{ t("match.page.setup") }}
+        </AppButton>
       </div>
+    </div>
+    <div v-else-if="problems.length" class="notice notice--bad">
+      <TriangleAlert :size="20" class="notice-icon" />
+      <div>
+        <strong>{{ t("match.page.notReady") }}</strong>
+        <ul class="problems">
+          <li v-for="(p, i) in problems" :key="i">{{ $tx(p) }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <AppCard padding="md">
+      <KitDuel
+        :home="fixture.home"
+        :away="fixture.away"
+        :home-rank="rankOf(fixture.home)"
+        :away-rank="rankOf(fixture.away)"
+      >
+        <span class="vs">{{ t("match.page.vs") }}</span>
+      </KitDuel>
       <p class="muted venue">
         {{
           fixture.atHome
@@ -859,34 +869,11 @@ const pitchSlots = computed(() => {
       @change="setOpposition"
     />
 
-    <div v-if="!due" class="notice">
-      <CalendarClock :size="20" class="notice-icon" />
-      <span>
-        {{ t("match.page.matchDay", { date: formatDate(fixture.date) }) }}
-      </span>
-    </div>
-    <div v-else-if="needsSetup" class="notice notice--bad">
-      <TriangleAlert :size="20" class="notice-icon" />
-      <div>
-        <strong>{{ t("match.page.setupTitle") }}</strong>
-        <p class="setup-text">{{ t("match.page.setupText") }}</p>
-        <AppButton variant="filled" size="sm" @click="router.push('/squad/tactics')">
-          {{ t("match.page.setup") }}
-        </AppButton>
-      </div>
-    </div>
-    <div v-else-if="problems.length" class="notice notice--bad">
-      <TriangleAlert :size="20" class="notice-icon" />
-      <div>
-        <strong>{{ t("match.page.notReady") }}</strong>
-        <ul class="problems">
-          <li v-for="(p, i) in problems" :key="i">{{ $tx(p) }}</li>
-        </ul>
-      </div>
-    </div>
-
     <AppStickyCta>
-      <AppButton variant="tonal" @click="router.push('/squad/tactics')">
+      <AppButton
+        :variant="due && blocked ? 'filled' : 'tonal'"
+        @click="router.push('/squad/tactics')"
+      >
         <ClipboardList :size="16" />
         {{ t("match.page.tactics") }}
       </AppButton>
@@ -895,7 +882,7 @@ const pitchSlots = computed(() => {
           <SkipForward :size="16" />
           {{ t("match.page.instant") }}
         </AppButton>
-        <AppButton variant="filled" :disabled="blocked" @click="kickOff">
+        <AppButton :variant="blocked ? 'outlined' : 'filled'" :disabled="blocked" @click="kickOff">
           <Play :size="16" />
           {{ t("match.page.kickOff") }}
         </AppButton>
@@ -907,6 +894,8 @@ const pitchSlots = computed(() => {
     <Scoreboard
       :home="fixture.home"
       :away="fixture.away"
+      :kits="kits"
+      :goal="goal"
       :score="score"
       :clock="clockLabel"
       :label="`${compName} · ${$tx(fixture.label)}`"
@@ -948,9 +937,7 @@ const pitchSlots = computed(() => {
         :ball="match.ball"
         :home="fixture.home"
         :away="fixture.away"
-        :home-color="colors[0]"
-        :away-color="colors[1]"
-        :banner="banner"
+        :kits="kits"
         :dots="pitchDots"
         :mine="mine"
         :name-of="names.player"
@@ -959,10 +946,10 @@ const pitchSlots = computed(() => {
         :home="fixture.home"
         :away="fixture.away"
         :share="livePossession"
-        :home-color="colors[0]"
-        :away-color="colors[1]"
+        :home-color="kits[0].base"
+        :away-color="kits[1].base"
       />
-      <MomentumBar :value="swing" :home-color="colors[0]" :away-color="colors[1]" />
+      <MomentumBar :value="swing" :home-color="kits[0].base" :away-color="kits[1].base" />
       <KeyEvents :events="liveEvents" :names="names" />
       <ElsewhereCard v-if="elsewhereRows.length" :rows="elsewhereRows" />
     </div>
@@ -1058,6 +1045,7 @@ const pitchSlots = computed(() => {
       :home="{ ...match.home.stats, possession: livePossession[0] }"
       :away="{ ...match.away.stats, possession: livePossession[1] }"
       :lanes="laneCounts(match.events)"
+      :kits="kits"
       :side="{ ...mySide }"
       :slots="pitchSlots"
       :player="(id) => world.world?.state.players[id]"
@@ -1081,24 +1069,9 @@ const pitchSlots = computed(() => {
 </template>
 
 <style scoped>
-.teams {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-1);
-  text-align: center;
-}
-
 .vs {
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .muted {
@@ -1133,9 +1106,9 @@ const pitchSlots = computed(() => {
   display: flex;
   align-items: flex-start;
   gap: var(--sp-2);
-  padding: var(--sp-3);
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
+  margin: 0 calc(-1 * var(--bleed));
+  padding: var(--sp-4);
+  border-radius: 0;
   background: var(--surface);
   font-size: var(--fs-sm);
   color: var(--text-muted);
@@ -1152,7 +1125,6 @@ const pitchSlots = computed(() => {
 }
 
 .notice--bad {
-  border-color: var(--danger);
   background: color-mix(in srgb, var(--danger) 10%, var(--surface));
   color: var(--text);
 }
@@ -1184,10 +1156,12 @@ const pitchSlots = computed(() => {
   max-width: 760px;
   width: 100%;
   margin: 0 auto;
-  padding: var(--sp-3) var(--sp-4) calc(96px + var(--safe-bottom));
+  padding: 0 var(--sp-4) calc(80px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
+
+  --bleed: var(--sp-4);
 }
 
 .break :deep(.card-body) {
@@ -1217,7 +1191,7 @@ const pitchSlots = computed(() => {
   z-index: var(--z-bottom-bar);
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  padding: var(--sp-1) var(--sp-2) calc(var(--safe-bottom) + var(--sp-1));
+  padding-bottom: var(--safe-bottom);
   background: var(--surface);
   border-top: 1px solid var(--border-light);
 }
@@ -1228,16 +1202,23 @@ const pitchSlots = computed(() => {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: 52px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 2px;
   border: none;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: none;
   color: var(--text);
   font-size: var(--fs-xs);
   font-weight: 600;
 }
 
-.control:active {
+.control:first-child {
+  background: var(--act);
+  color: var(--act-ink);
+}
+
+.control:active:not(:first-child) {
   background: var(--accent-subtle);
 }
 
@@ -1249,10 +1230,10 @@ const pitchSlots = computed(() => {
   transform: translateX(-50%);
   max-width: calc(100% - 2 * var(--sp-4));
   padding: var(--sp-2) var(--sp-4);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
   font-size: var(--fs-sm);
   font-weight: 700;
   white-space: nowrap;

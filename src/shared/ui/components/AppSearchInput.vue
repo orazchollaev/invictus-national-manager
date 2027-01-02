@@ -7,21 +7,13 @@
 import { Search } from "@lucide/vue"
 import AppIcon from "./AppIcon.vue"
 
-withDefaults(
-  defineProps<{
-    placeholder?: string
-    disabled?: boolean
-    /** Shorter field for dense panels. */
-    size?: "sm" | "md"
-  }>(),
-  { size: "md" }
-)
+defineProps<{ placeholder?: string; disabled?: boolean }>()
 
 const model = defineModel<string>({ required: true })
 </script>
 
 <template>
-  <div class="search-field" :class="`search-field--${size}`">
+  <div class="search-field">
     <AppIcon :icon="Search" size="sm" class="search-field-icon" />
     <input
       v-model="model"
@@ -49,32 +41,12 @@ const model = defineModel<string>({ required: true })
   pointer-events: none;
 }
 
+/* Everything but the room for the icon comes from the global field rule. */
 .search-field-input {
-  width: 100%;
-  padding-block: var(--sp-2);
-  padding-inline: var(--sp-6) var(--sp-3);
-  font-size: var(--fs-base);
-  font-family: var(--font-ui);
-  /* A capsule; the fill and focus state come from the global field rule. */
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  box-sizing: border-box;
-  transition: border-color var(--dur-fast) var(--ease);
-}
-/* Same 32px outer box as an icon AppButton and an AppButtonGroup — the three
-   share every search row. */
-.search-field--md .search-field-input {
-  height: 32px;
-}
-.search-field-input:focus {
-  outline: none;
+  padding-inline-start: calc(var(--sp-3) * 2 + 16px);
 }
 .search-field-input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-.search-field-input::placeholder {
-  color: var(--text-muted);
 }
 </style>

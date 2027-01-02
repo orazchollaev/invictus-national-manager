@@ -10,12 +10,25 @@
   /* 1 left to right, -1 right to left: multiplies sideways motion so it follows the
      reading direction (slide-ins, drawers, the toggle knob). */
   --dir: 1;
-  /* One height for every field-like control (input, select, segmented group). */
-  --control-h: 40px;
-  --accent: #0b7264;
-  --accent-hover: #095c51;
+  /* One height for everything that stands in a form or a toolbar: field, select,
+     number, segmented group, button. */
+  --control-h: 42px;
+  /* The shirt the app wears. app/composables/useKitTheme writes the managed nation's
+     colours over all of these; the values here are the brand's own. --kit* are the
+     shirt itself, --act* fill buttons, --accent is the same colour as readable text. */
+  --kit: #0b5f55;
+  --kit-trim: #f2c45a;
+  --kit-ink: #ffffff;
+  --kit-extra: #f2c45a;
+  --plate: transparent;
+  --plate-ink: #ffffff;
+  --kit-edge: rgba(0, 0, 0, 0.22);
+  --act: #0b5f55;
+  --act-ink: #ffffff;
+  --accent: #0b5f55;
+  --accent-hover: color-mix(in srgb, var(--accent) 82%, var(--text));
   --accent-subtle: color-mix(in srgb, var(--accent) 10%, transparent);
-  --accent-2: #e08b1f;
+  --accent-2: #9a5b00;
   --on-accent: #ffffff;
   /* Winter season: snowfall (pale blue so it shows on white) and the nav's lights. */
   --snow: #c3d8ec;
@@ -28,9 +41,10 @@
   --knob: #ffffff;
 
   /* ── Status ──────────────────────────────────────────────────── */
-  --danger: #d93a30;
-  --success: #0f8f6f;
-  --warning: #e08b1f;
+  /* Losing is magenta, not red: half the shirts are red. */
+  --danger: #a3265e;
+  --success: #15803d;
+  --warning: #9a5b00;
   --live: #2eb85c;
   --draw: var(--text-muted);
 
@@ -55,25 +69,34 @@
   --paper-text: #1a2234;
   --paper-border: #c2c7d4;
 
-  /* ── Pitch ─────────────────────────────────────────────────────
-     Grass is grass in light and dark alike, so these are not redefined
-     in the dark theme. */
-  --pitch-a: #2f7d3b;
-  --pitch-b: #2a7336;
-  --pitch-line: rgba(255, 255, 255, 0.35);
+  /* ── Pitch ───────────────────────────────────────────────────── */
+  --pitch-a: #2e7a48;
+  --pitch-b: #297142;
+  --pitch-line: rgba(255, 255, 255, 0.5);
   --pitch-ink: #ffffff;
   --pitch-token: #ffffff;
   --pitch-token-text: #1c2a1f;
   --pitch-shadow: rgba(0, 0, 0, 0.35);
-  --fit-good: #4cd07d;
-  --fit-near: #f2c14e;
-  --fit-off: #ef5b4c;
+  --fit-good: #ffffff;
+  --fit-near: #ffd166;
+  --fit-off: #ffb3c7;
+  --fit-good-ink: #14532d;
+  --fit-near-ink: #4a3200;
+  --fit-off-ink: #6b0f33;
+  --card-yellow: #f2c200;
+  --card-red: #d7141a;
+
+  /* ── Dressing room: the wall, and the rail the shirts hang on ── */
+  --wall: #dde4e8;
+  --rail: #93a2ad;
 
   --scrim: rgba(18, 21, 19, 0.45);
   --scrim-strong: rgba(18, 21, 19, 0.62);
 
-  --font: "IBM Plex Sans Variable", sans-serif;
-  --font-ui: "IBM Plex Sans Variable", sans-serif;
+  --font: "Sofia Sans Variable", system-ui, sans-serif;
+  --font-ui: "Sofia Sans Variable", system-ui, sans-serif;
+  /* Shirt numbers: every figure worth reading at a glance, and the big names. */
+  --font-num: "Sofia Sans Extra Condensed Variable", "Arial Narrow", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
 
   --fs-xs: 11px;
@@ -134,20 +157,21 @@
   --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 
   /* ── Layout ──────────────────────────────────────────────────── */
-  --header-height: 52px;
-  --sticky-top: calc(var(--header-height) + var(--safe-top));
+  --sticky-top: var(--safe-top);
+  /* Side padding of a page. A section pulls itself out by it to run edge to edge
+     (margin-inline: calc(-1 * var(--bleed))); zero wherever there is no page around. */
+  --page-pad: var(--sp-4);
+  --bleed: 0px;
 
-  /* Floating mobile bottom nav. --mobile-nav-offset is the height any
-     bottom-anchored element must clear to sit above it: the bar, the gap
-     under it, and the system navigation bar. */
-  --mobile-nav-height: 56px;
-  --mobile-nav-gap: var(--sp-2);
-  --mobile-nav-offset: calc(var(--mobile-nav-height) + var(--mobile-nav-gap) + var(--safe-bottom));
+  /* Bottom nav. --mobile-nav-offset is the height any bottom-anchored element must
+     clear to sit above it: the bar and the system navigation bar. */
+  --mobile-nav-height: 62px;
+  --mobile-nav-offset: calc(var(--mobile-nav-height) + var(--safe-bottom));
 
   /* ── Stacking order ──────────────────────────────────────────── */
   --z-sticky: 9;
   --z-header: 10;
-  /* Fixed bottom bars sit above the header but below the floating nav. */
+  /* Fixed bottom bars sit above the header but below the nav. */
   --z-bottom-bar: 90;
   --z-mobile-nav: 95;
   --z-dropdown: 200;
@@ -161,17 +185,23 @@
 }
 
 [data-theme="dark"] {
-  --accent: #2fb5a1;
-  --accent-hover: #4ecbb8;
-  --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
-  --accent-2: #f0aa46;
+  --accent: #5fc4b5;
+  --kit-edge: rgba(255, 255, 255, 0.3);
+  --accent-subtle: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-2: #f0b35a;
   --on-accent: #12141a;
   --snow: #f2f6fc;
   --xmas-wire: #8d9a92;
 
-  --danger: #f0736a;
-  --success: #34c39c;
-  --warning: #f0aa46;
+  --danger: #ee7fb0;
+  --success: #4cc07a;
+  --warning: #f0b35a;
+
+  --pitch-a: #24613a;
+  --pitch-b: #205835;
+  --wall: #1f2d38;
+  --rail: #5d6f7d;
+
   --live: #4ecb78;
 
   --gold: #d9b843;

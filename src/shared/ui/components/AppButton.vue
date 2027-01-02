@@ -14,7 +14,7 @@ const props = withDefaults(
   }>(),
   {
     variant: "outlined",
-    size: "sm",
+    size: "md",
     type: "button",
   }
 )
@@ -79,10 +79,12 @@ function onPointerDown() {
   padding: var(--sp-1) var(--sp-2);
 }
 .btn--sm {
+  min-height: 34px;
   font-size: var(--fs-sm);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-1) var(--sp-3);
 }
 .btn--md {
+  min-height: var(--control-h);
   font-size: var(--fs-base);
   padding: var(--sp-2) var(--sp-4);
 }
@@ -96,15 +98,13 @@ function onPointerDown() {
   height: 24px;
 }
 .btn--icon.btn--sm {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
 }
-/* 30px painted + the 1px border on each side = a 32px outer box, which
-   is exactly what an AppButtonGroup comes out at. The two stand side by side in
-   every search row, so they have to agree. */
+/* As tall as an AppButtonGroup or a search field: they stand side by side. */
 .btn--icon.btn--md {
-  width: 30px;
-  height: 30px;
+  width: var(--control-h);
+  height: var(--control-h);
 }
 
 .btn--pill {
@@ -128,23 +128,21 @@ function onPointerDown() {
 }
 
 .btn--filled {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--act);
+  border-color: var(--act);
+  color: var(--act-ink);
 }
 .btn--filled:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  filter: brightness(0.94);
 }
 
 .btn--tonal {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: var(--fill-1);
   border-color: transparent;
-  color: var(--accent);
+  color: var(--text);
 }
 .btn--tonal:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
-  border-color: var(--accent);
+  background: var(--fill-2);
 }
 
 .btn--text {

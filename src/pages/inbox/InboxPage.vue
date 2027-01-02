@@ -38,7 +38,6 @@ onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) 
         { value: 'mine', label: t('inbox.forYou') },
         { value: 'all', label: t('inbox.world') },
       ]"
-      size="sm"
       @update:model-value="(v) => ((tab = v), (kind = null))"
     />
     <div v-if="kinds.length > 1" class="kinds">
@@ -89,7 +88,7 @@ onBeforeUnmount(() => world.markRead(shown.value.filter((n) => !n.read).map((n) 
 
 .item {
   display: block;
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   content-visibility: auto;
   contain-intrinsic-size: auto 72px;

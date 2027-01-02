@@ -34,7 +34,7 @@ const suspended = computed(
     class="prow"
   >
     <span class="prow-pos" :style="{ color: positionTone(player.pos) }">{{ player.pos }}</span>
-    <PersonFace :player="player" :size="36" head />
+    <slot name="lead"><PersonFace :player="player" :size="36" head /></slot>
     <div class="prow-main">
       <div class="prow-name">
         {{ player.first }}
@@ -64,7 +64,7 @@ const suspended = computed(
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border-bottom: 1px solid var(--border-light);
   color: var(--text);
   text-decoration: none;
@@ -77,8 +77,9 @@ const suspended = computed(
 .prow-pos {
   width: 28px;
   flex-shrink: 0;
-  font-size: var(--fs-xs);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .prow-main {
@@ -88,6 +89,8 @@ const suspended = computed(
 
 .prow-name {
   overflow: hidden;
+  font-weight: 600;
+  line-height: 1.3;
   white-space: nowrap;
   text-overflow: ellipsis;
 }

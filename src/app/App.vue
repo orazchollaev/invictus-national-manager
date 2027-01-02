@@ -2,13 +2,12 @@
 import { computed, defineAsyncComponent, onMounted, onUnmounted, watch } from "vue"
 import { useRouter } from "vue-router"
 import { App } from "@capacitor/app"
-import AppHeader from "@/app/layout/AppHeader.vue"
 import AppMobileBottomNav from "@/app/layout/AppMobileBottomNav.vue"
 import ErrorBoundary from "@/app/layout/ErrorBoundary.vue"
 import { AppDialog, AppDirection, AppToast } from "@/shared/ui"
 import { useSettingsStore } from "@/data/settings/store"
 import { useWorldStore } from "@/data/world/store"
-import { useStatusBar } from "@/app/composables/useStatusBar"
+import { useKitTheme } from "@/app/composables/useKitTheme"
 import { handleBackPress } from "@/shared/composables/useBackButton"
 import { confirmExit } from "@/features/saves/composables/useExitApp"
 import { scheduleSupportPrompt, supportOpen } from "@/features/support/composables/useSupport"
@@ -33,8 +32,7 @@ const WinterLights = defineAsyncComponent(
 const settings = useSettingsStore()
 const { active: winter } = useWinter()
 const world = useWorldStore()
-const { setTheme } = useStatusBar()
-watch(() => settings.theme, setTheme, { immediate: true })
+useKitTheme()
 
 const router = useRouter()
 const ROOT_PATHS = ["/home", "/squad", "/competitions", "/fixtures", "/more", "/menu"]
@@ -49,7 +47,7 @@ const FULLSCREEN = [
   /^\/squad\/callup$/,
   /^\/draw\//,
 ]
-// Without a game loaded there is nothing for the header or the tabs to open.
+// Without a game loaded there is nothing for the tabs to open.
 const hideNav = computed(
   () => !world.world || FULLSCREEN.some((p) => p.test(router.currentRoute.value.path))
 )
@@ -62,12 +60,6 @@ watch(
   (on) => setMusicDucked(on),
   { immediate: true }
 )
-
-// With the header showing, it pads the status bar itself (so it is painted
-// under it from the start); <html> pads it only on header-less screens.
-watch(hideNav, (hidden) => document.documentElement.classList.toggle("header-pads", !hidden), {
-  immediate: true,
-})
 
 let backButtonListener: (() => void) | null = null
 
@@ -103,9 +95,8 @@ onUnmounted(() => backButtonListener?.())
 <template>
   <AppDirection>
     <div class="app-root">
-      <!-- No route, header or tab-bar animations: screens swap in place, without sliding
+      <!-- No route or tab-bar animations: screens swap in place, without sliding
            or fading, so nothing on screen moves under the user's eyes. -->
-      <AppHeader v-if="!hideNav" />
       <main class="app-main" :class="{ 'app-main--no-nav': hideNav }">
         <ErrorBoundary>
           <RouterView />

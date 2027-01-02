@@ -48,9 +48,10 @@ const { t } = useI18n()
 .bar {
   position: relative;
   height: 10px;
-  border-radius: var(--radius-pill);
+  border-radius: 2px;
   overflow: hidden;
-  background: var(--border-light);
+  background: var(--border);
+  box-shadow: 0 0 0 1px var(--kit-edge);
 }
 
 /* Each side's strip is as long as the bar and slid out of it: no frame needs a layout. */

@@ -200,7 +200,7 @@ const sizeOptions = computed(() => [
 
       <template v-if="chosen">
         <AppSectionHeader :title="t('invitational.step.teams')" />
-        <AppButtonGroup v-model="size" :options="sizeOptions" block size="sm" />
+        <AppButtonGroup v-model="size" :options="sizeOptions" block />
         <p class="muted count">
           {{ t("invitational.picked", { n: picked.length, of: needed }) }}
         </p>
@@ -297,7 +297,7 @@ const sizeOptions = computed(() => [
   align-items: center;
   gap: var(--sp-2);
   width: 100%;
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border: none;
   border-bottom: 1px solid var(--border-light);
   background: none;

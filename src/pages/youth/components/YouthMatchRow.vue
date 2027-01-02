@@ -36,7 +36,7 @@ const scorers = computed(() => !!(home.value || away.value))
     >
       <span class="ym-date">{{ formatShort(match.d) }}</span>
       <span class="ym-team ym-team--home">
-        <NationFlag :id="match.h" :size="18" name="short" />
+        <NationFlag :id="match.h" :size="18" name />
       </span>
       <span class="ym-score" dir="ltr">
         <template v-if="match.r">
@@ -47,7 +47,7 @@ const scorers = computed(() => !!(home.value || away.value))
         </template>
         <template v-else>{{ t("competitions.fixture.vs") }}</template>
       </span>
-      <span class="ym-team"><NationFlag :id="match.a" :size="18" name="short" /></span>
+      <span class="ym-team"><NationFlag :id="match.a" :size="18" name /></span>
     </button>
     <div v-if="open && scorers" class="ym-scorers">
       <span class="ym-side ym-side--home">{{ home }}</span>
@@ -71,7 +71,7 @@ const scorers = computed(() => !!(home.value || away.value))
   gap: var(--sp-2);
   width: 100%;
   min-height: 44px;
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
   border: 0;
   background: none;
   color: var(--text);
@@ -109,12 +109,12 @@ const scorers = computed(() => !!(home.value || away.value))
 
 .ym-score {
   min-width: 52px;
-  padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
   text-align: center;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  font-family: var(--font-num);
+  font-size: var(--fs-lg);
+  line-height: 1;
 }
 
 .ym-scorers {

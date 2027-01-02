@@ -19,12 +19,24 @@
   color: var(--text-muted);
 }
 
-/* A grouped list: one card, its rows split by hairlines. */
+/* Figures in the shirt-number face. */
+.num {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A section of a page: edge to edge on the surface colour. */
+.slab {
+  margin-inline: calc(-1 * var(--bleed));
+  padding: var(--sp-4);
+  background: var(--surface);
+}
+
+/* A grouped list: one section, its rows split by hairlines. */
 .group-list {
-  margin: 0;
+  margin: 0 calc(-1 * var(--bleed));
   padding: 0;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
   background: var(--surface);
   list-style: none;
   overflow: hidden;

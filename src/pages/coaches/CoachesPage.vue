@@ -60,7 +60,6 @@ const shown = computed(() => list.value.slice((page.value - 1) * PAGE_SIZE, page
         { value: 'free', label: t('coaches.free') },
         { value: 'retired', label: t('coaches.retired') },
       ]"
-      size="sm"
       @update:model-value="(v) => (tab = v as typeof tab)"
     />
 
@@ -126,6 +125,6 @@ const shown = computed(() => list.value.slice((page.value - 1) * PAGE_SIZE, page
 }
 
 .empty {
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
 }
 </style>

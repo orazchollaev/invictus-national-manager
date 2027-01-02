@@ -154,7 +154,7 @@ async function saveAndExit() {
   align-items: center;
   gap: var(--sp-3);
   width: 100%;
-  padding: var(--sp-4) var(--sp-3);
+  padding: var(--sp-4) var(--sp-4);
   border: none;
   border-bottom: 1px solid var(--border-light);
   background: none;

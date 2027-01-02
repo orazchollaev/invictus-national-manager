@@ -157,11 +157,11 @@ function stadiums() {
   align-items: center;
   gap: var(--sp-1);
   padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
   background: var(--gold-soft);
   color: var(--gold-text);
   font-size: var(--fs-xs);
   font-weight: 800;
+  border-radius: var(--radius-sm);
 }
 
 .title {

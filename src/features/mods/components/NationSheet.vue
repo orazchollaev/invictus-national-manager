@@ -3,17 +3,13 @@ import { formatSigned } from "@/shared/i18n/numbers"
 import { computed, reactive, ref, toRaw } from "vue"
 import { useI18n } from "vue-i18n"
 import { Minus, Plus, Trash2, X } from "@lucide/vue"
-import {
-  AppButton,
-  AppColorPicker,
-  AppField,
-  AppNumberInput,
-  AppSelect,
-  AppSheet,
-  AppToggle,
-} from "@/shared/ui"
+import { AppButton, AppField, AppNumberInput, AppSelect, AppSheet, AppToggle } from "@/shared/ui"
+import { nationNameOf } from "@/shared/i18n/text"
 import { CONFEDS, type NationDef } from "@/domain/core/types"
-import { flagCodes, flagUrl } from "@/shared/lib/flags"
+import type { NationKit } from "@/domain/core/kit"
+import KitEditor from "@/features/kits/components/KitEditor.vue"
+import FlagImage from "@/features/nations/components/FlagImage.vue"
+import { flagCodes } from "@/shared/lib/flags"
 import { NATION_DEFS } from "@/shared/lib/statics"
 import { useModsStore } from "@/data/mods/store"
 import { CULTURES, isAdded, nationProblem, rankings } from "@/data/mods/format"
@@ -67,6 +63,11 @@ function upper() {
     .toUpperCase()
     .replace(/[^A-Z]/g, "")
     .slice(0, 3)
+}
+
+function setKit(color: string, kit: NationKit) {
+  draft.color = color
+  draft.kit = kit
 }
 
 const status = computed<string>({
@@ -166,7 +167,7 @@ function save() {
 <template>
   <AppSheet
     ref="sheet"
-    :title="isNew ? t('mods.nation.new') : nation.name"
+    :title="isNew ? t('mods.nation.new') : nationNameOf(nation)"
     :subtitle="isNew ? '' : nation.id"
     max-height="90dvh"
     max-height-mobile="92dvh"
@@ -182,7 +183,6 @@ function save() {
       >
         <input
           v-model="draft.id"
-          class="input"
           maxlength="3"
           autocomplete="off"
           autocapitalize="characters"
@@ -191,26 +191,19 @@ function save() {
       </AppField>
       <div class="grid2">
         <AppField :label="t('mods.nation.name')" layout="stack">
-          <input v-model="draft.name" class="input" maxlength="40" autocomplete="off" />
+          <input v-model="draft.name" maxlength="40" autocomplete="off" />
         </AppField>
         <AppField :label="t('mods.nation.flag')" layout="stack">
           <AppSelect v-model="draft.flag" :options="FLAGS" searchable>
             <template #value="{ option }">
               <span v-if="option" class="flag-option">
-                <img :src="flagUrl(option.value)" width="18" height="18" alt="" class="flag" />
+                <FlagImage :code="option.value" :size="18" />
                 {{ option.value }}
               </span>
             </template>
             <template #option="{ option }">
               <span class="flag-option">
-                <img
-                  :src="flagUrl(option.value)"
-                  width="18"
-                  height="18"
-                  alt=""
-                  class="flag"
-                  loading="lazy"
-                />
+                <FlagImage :code="option.value" :size="18" />
                 {{ option.value }}
               </span>
             </template>
@@ -218,15 +211,14 @@ function save() {
         </AppField>
       </div>
 
-      <AppField :label="t('mods.nation.color')" layout="stack">
-        <AppColorPicker v-model="draft.color" />
+      <AppField :label="t('mods.nation.kit')" layout="stack">
+        <KitEditor :nation="draft" @change="setKit" />
       </AppField>
 
       <div class="grid2">
         <AppField :label="t('mods.nation.points')" layout="stack">
           <input
             v-model.number="draft.points"
-            class="input"
             type="number"
             inputmode="decimal"
             step="0.01"
@@ -243,7 +235,7 @@ function save() {
         <template v-if="draft.confed !== nation.confed">{{ t("mods.nation.confedHint") }}</template>
       </p>
 
-      <AppField :label="t('mods.nation.youth')" :hint="t('mods.nation.youthHint')">
+      <AppField :label="t('mods.nation.youth')" :hint="t('mods.nation.youthHint')" layout="split">
         <AppNumberInput v-model="draft.youthLevel" :min="1" :max="100" editable />
       </AppField>
 
@@ -263,7 +255,6 @@ function save() {
           <AppField :label="t('mods.nation.latitude')" layout="stack">
             <input
               v-model.number="lat"
-              class="input"
               type="number"
               inputmode="decimal"
               step="0.1"
@@ -274,7 +265,6 @@ function save() {
           <AppField :label="t('mods.nation.longitude')" layout="stack">
             <input
               v-model.number="lon"
-              class="input"
               type="number"
               inputmode="decimal"
               step="0.1"
@@ -312,7 +302,6 @@ function save() {
           />
           <input
             v-model.number="c[1]"
-            class="input"
             type="number"
             inputmode="numeric"
             min="1"
@@ -365,14 +354,12 @@ function save() {
           />
           <input
             v-model="g.city"
-            class="input"
             :placeholder="t('mods.nation.city')"
             :aria-label="t('mods.nation.city')"
             maxlength="40"
           />
           <input
             v-model.number="g.capacity"
-            class="input"
             type="number"
             inputmode="numeric"
             min="500"
@@ -412,7 +399,6 @@ function save() {
         <div class="add-city">
           <input
             v-model="newCity"
-            class="input"
             maxlength="40"
             :placeholder="t('mods.nation.cityPlaceholder')"
             @keydown.enter="addCity"

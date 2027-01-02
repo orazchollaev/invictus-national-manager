@@ -42,9 +42,9 @@ const fill = computed(() => `scaleX(${Math.round(Math.abs(props.value) * 50) / 5
 
 .track {
   position: relative;
-  height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--border-light);
+  height: 10px;
+  border-radius: 2px;
+  background: var(--border);
   overflow: hidden;
 }
 

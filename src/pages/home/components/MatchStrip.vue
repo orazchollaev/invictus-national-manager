@@ -82,8 +82,7 @@ const strip = world.derive<Cell[]>((w) => {
   grid-auto-columns: minmax(64px, 1fr);
   overflow-x: auto;
   scrollbar-width: none;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
 }
 
@@ -101,10 +100,6 @@ const strip = world.derive<Cell[]>((w) => {
   color: var(--text);
   text-decoration: none;
   font-size: var(--fs-xs);
-}
-
-.cell + .cell {
-  border-inline-start: 1px solid var(--border-light);
 }
 
 .cell:hover {
@@ -133,18 +128,16 @@ const strip = world.derive<Cell[]>((w) => {
 }
 
 .pill {
-  padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
   color: var(--text-muted);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .pill.score {
-  background: color-mix(in srgb, var(--tone) 14%, transparent);
   color: var(--tone);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-num);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
 }
 </style>

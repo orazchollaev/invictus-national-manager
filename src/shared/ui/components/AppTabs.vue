@@ -47,9 +47,9 @@ defineEmits<{ "update:modelValue": [value: string] }>()
 .tabs {
   display: flex;
   gap: 2px;
-  padding: 2px;
+  padding: 3px;
   margin-bottom: var(--sp-3);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   background: var(--fill-1);
 }
 
@@ -68,9 +68,6 @@ defineEmits<{ "update:modelValue": [value: string] }>()
   }
   .tabs::-webkit-scrollbar {
     display: none;
-  }
-  .tabs--sticky {
-    top: var(--safe-top);
   }
 }
 </style>

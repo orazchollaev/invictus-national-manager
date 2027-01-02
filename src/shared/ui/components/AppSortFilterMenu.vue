@@ -164,9 +164,9 @@ function onDirSelect(dir: unknown) {
   z-index: 1000;
   min-width: 168px;
   padding: var(--sp-1);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  border: 1px solid transparent;
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
   box-shadow: var(--elev-3);
 }
 
@@ -190,7 +190,7 @@ function onDirSelect(dir: unknown) {
   width: 100%;
   padding: var(--sp-2) var(--sp-3);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: transparent;
   font-size: var(--fs-base);
   font-weight: 400;

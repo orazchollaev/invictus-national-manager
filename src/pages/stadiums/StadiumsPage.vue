@@ -196,7 +196,8 @@ function setBid(level: HostLevel, on: boolean) {
 .tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--bleed));
+  background: var(--surface);
 }
 
 .tile {
@@ -205,16 +206,15 @@ function setBid(level: HostLevel, on: boolean) {
   align-items: center;
   gap: 2px;
   padding: var(--sp-3) var(--sp-1);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  background: var(--surface);
   text-align: center;
 }
 
 .tile-value {
-  font-size: var(--fs-md);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  font-family: var(--font-num);
+  font-size: var(--fs-xl);
+  line-height: 1.1;
 }
 
 .tile-label {
@@ -251,9 +251,8 @@ function setBid(level: HostLevel, on: boolean) {
   display: flex;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px dashed color-mix(in srgb, var(--warning) 60%, transparent);
   background: color-mix(in srgb, var(--warning) 6%, var(--surface));
+  margin-inline: calc(-1 * var(--bleed));
 }
 
 .work-icon {
@@ -298,7 +297,7 @@ function setBid(level: HostLevel, on: boolean) {
 .work-bar,
 .ground-bar {
   height: 6px;
-  border-radius: var(--radius-pill);
+  border-radius: 2px;
   background: var(--border-light);
   overflow: hidden;
 }
@@ -320,8 +319,7 @@ function setBid(level: HostLevel, on: boolean) {
 
 .city {
   padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
+  margin-inline: calc(-1 * var(--bleed));
   background: var(--surface);
   display: flex;
   flex-direction: column;

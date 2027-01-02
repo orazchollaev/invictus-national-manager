@@ -29,13 +29,14 @@
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  padding: 6px var(--sp-3);
+  min-height: calc(var(--control-h) - 6px);
+  padding: 0 var(--sp-3);
   font-size: var(--fs-sm);
   font-weight: 600;
   font-family: var(--font-ui);
   background: transparent;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--text-muted);
   transition:
@@ -45,7 +46,7 @@
 
 .phase-tab[data-state="active"] {
   color: var(--text);
-  background-color: var(--surface);
+  background-color: var(--picked);
   box-shadow: var(--shadow-sm);
 }
 

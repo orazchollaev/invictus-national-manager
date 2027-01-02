@@ -197,11 +197,11 @@ function onClose() {
   align-items: center;
   gap: var(--sp-1);
   padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
   background: var(--accent-subtle);
   color: var(--accent);
   font-size: var(--fs-xs);
   font-weight: 700;
+  border-radius: var(--radius-sm);
 }
 
 .head {
@@ -328,7 +328,7 @@ function onClose() {
   align-items: center;
   gap: var(--sp-1);
   padding: 2px var(--sp-2);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--chip) 14%, transparent);
   color: var(--chip);
   font-size: var(--fs-xs);

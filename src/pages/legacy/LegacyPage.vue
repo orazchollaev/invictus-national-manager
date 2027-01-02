@@ -194,9 +194,9 @@ const challenges = CHALLENGES.map((def) => ({
 .bar {
   height: 8px;
   margin-top: var(--sp-3);
-  border-radius: var(--radius-pill);
   background: var(--fill-1, var(--border-light));
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .fill {
@@ -212,7 +212,8 @@ const challenges = CHALLENGES.map((def) => ({
 .cabinet {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--bleed));
+  background: var(--surface);
 }
 
 .cup {
@@ -222,15 +223,11 @@ const challenges = CHALLENGES.map((def) => ({
   gap: var(--sp-1);
   min-width: 0;
   padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
   text-align: center;
 }
 
 .cup--big {
-  border-color: var(--gold-glow);
-  background: linear-gradient(var(--gold-faint), transparent), var(--surface);
+  background: var(--gold-faint);
 }
 
 .cup-icon {

@@ -407,7 +407,6 @@ const tr: typeof en = {
       drawReady: "Kura hazır",
       drawReadyHint: "{label} · kimle eşleştiğimizi görmek için izle",
       inbox: "Gelen kutusu",
-      waiting: "Seni bekleyenler",
       unread: "{n} okunmamış",
       all: "Tümü",
     },
@@ -1226,7 +1225,10 @@ const tr: typeof en = {
     nation: {
       name: "Ad",
       flag: "Bayrak",
-      color: "Renk",
+      kit: "Forma",
+      kitBase: "Ana renk",
+      kitTrim: "Detay",
+      kitPattern: "Desen",
       confed: "Konfederasyon",
       confedHint: "Bir ülkeyi taşımak, katıldığı turnuvaları değiştirir.",
       points: "FIFA puanı",
@@ -1350,6 +1352,8 @@ const tr: typeof en = {
     },
   },
   squad: {
+    room: "Soyunma odası",
+    listView: "Liste",
     orders: {
       emptyPlan: "{plan} boş. Başka bir plandan başlatın, sonra gerekeni değiştirin.",
       copyFrom: "{plan} kopyala",

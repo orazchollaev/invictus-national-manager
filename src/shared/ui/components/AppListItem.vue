@@ -82,9 +82,9 @@ function onKey(e: KeyboardEvent) {
   gap: var(--sp-3);
   min-width: 0;
   padding-block: var(--sp-2);
-  padding-inline: var(--sp-3) var(--sp-1);
+  padding-inline: var(--sp-4) var(--sp-2);
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease);

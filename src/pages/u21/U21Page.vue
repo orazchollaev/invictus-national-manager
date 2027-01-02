@@ -135,7 +135,6 @@ function callUp(p: Player) {
           { value: 'matches', label: t('u21.matches') },
           { value: 'players', label: t('u21.players', { n: data.players.length }) },
         ]"
-        size="sm"
         @update:model-value="(v) => (tab = v as typeof tab)"
       />
 

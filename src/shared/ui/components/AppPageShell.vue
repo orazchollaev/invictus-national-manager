@@ -27,14 +27,16 @@ useBackButton(() => {
 
 <template>
   <div class="page">
-    <div v-if="title || $slots.actions" class="page-head">
+    <!-- A page that wears the shirt draws its own top, back button included. -->
+    <slot v-if="$slots.hero" name="hero" />
+    <div v-else-if="title || $slots.actions" class="page-head" :class="{ 'page-head--back': back }">
       <button
         v-if="back"
         class="page-back"
         :aria-label="t('common.back')"
         @click="onBack ? onBack() : router.back()"
       >
-        <ChevronLeft :size="30" />
+        <ChevronLeft :size="28" />
       </button>
       <div class="page-titles">
         <h1 v-if="title" class="page-title">{{ title }}</h1>
@@ -50,23 +52,37 @@ useBackButton(() => {
 .page {
   max-width: 760px;
   margin: 0 auto;
-  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  padding: 0 var(--page-pad) var(--sp-4);
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
+
+  /* Sections inside run to both edges (see variables.css). */
+  --bleed: var(--page-pad);
 }
 
 .page-head {
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
-  min-height: 40px;
+  gap: var(--sp-1);
+  min-height: 60px;
+  margin-inline: calc(-1 * var(--bleed));
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--page-pad);
+  border-top: 5px solid var(--kit);
+  background: linear-gradient(var(--kit-trim) 2px, var(--surface) 2px);
+}
+
+.page-head--back {
+  padding-inline-start: var(--sp-1);
 }
 
 .page-back {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   border: none;
   border-radius: var(--radius);
   background: none;
@@ -91,7 +107,7 @@ useBackButton(() => {
 }
 
 .page-subtitle {
-  margin: 2px 0 0;
+  margin: 0;
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }

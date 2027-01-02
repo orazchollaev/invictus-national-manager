@@ -146,9 +146,9 @@ async function release(role: StaffRole) {
 
 .meter {
   height: 8px;
-  border-radius: var(--radius-pill);
   background: var(--fill-1);
   overflow: hidden;
+  border-radius: 2px;
 }
 
 .meter-fill {

@@ -410,7 +410,6 @@ const ru: typeof en = {
       drawReady: "Жеребьёвка готова",
       drawReadyHint: "{label} · посмотрите, с кем нам играть",
       inbox: "Входящие",
-      waiting: "Ждёт вас",
       unread: "Непрочитанных: {n}",
       all: "Все",
     },
@@ -1235,7 +1234,10 @@ const ru: typeof en = {
     nation: {
       name: "Название",
       flag: "Флаг",
-      color: "Цвет",
+      kit: "Футболка",
+      kitBase: "Основной",
+      kitTrim: "Детали",
+      kitPattern: "Узор",
       confed: "Конфедерация",
       confedHint: "Перенос сборной меняет набор турниров, в которых она играет.",
       points: "Очки ФИФА",
@@ -1358,6 +1360,8 @@ const ru: typeof en = {
     },
   },
   squad: {
+    room: "Раздевалка",
+    listView: "Список",
     orders: {
       emptyPlan: "{plan} пуст. Начните его с другого плана и измените что нужно.",
       copyFrom: "Копировать: {plan}",

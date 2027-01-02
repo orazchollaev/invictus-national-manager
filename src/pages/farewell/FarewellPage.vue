@@ -95,7 +95,7 @@ function next() {
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-5) var(--sp-4);
-  border-radius: var(--radius-lg);
+  margin-inline: calc(-1 * var(--bleed));
   border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
   background: var(--surface);
   text-align: center;
