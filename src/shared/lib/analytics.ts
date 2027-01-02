@@ -12,14 +12,16 @@ type Params = Record<string, string | number | boolean | undefined>
 
 const native = Capacitor.isNativePlatform()
 
-function plugin() {
-  return import("@capacitor-firebase/analytics").then((m) => m.FirebaseAnalytics)
-}
+/**
+ * The module, never the plugin itself: a promise that resolves to a Capacitor plugin calls
+ * its `.then`, which Android rejects, and logging that rejection would come back here.
+ */
+const load = () => import("@capacitor-firebase/analytics")
 
 export async function initAnalytics(): Promise<void> {
   if (!native) return
   try {
-    await (await plugin()).setEnabled({ enabled: true })
+    await (await load()).FirebaseAnalytics.setEnabled({ enabled: true })
   } catch {
     // best-effort
   }
@@ -35,7 +37,7 @@ export async function logEvent(name: string, params?: Params): Promise<void> {
     return
   }
   try {
-    await (await plugin()).logEvent({ name, params: clean })
+    await (await load()).FirebaseAnalytics.logEvent({ name, params: clean })
   } catch {
     // best-effort
   }
@@ -45,7 +47,7 @@ export async function logEvent(name: string, params?: Params): Promise<void> {
 export async function logScreen(screenName: string): Promise<void> {
   if (!native) return
   try {
-    await (await plugin()).setCurrentScreen({ screenName })
+    await (await load()).FirebaseAnalytics.setCurrentScreen({ screenName })
   } catch {
     // best-effort
   }
@@ -55,7 +57,7 @@ export async function logScreen(screenName: string): Promise<void> {
 export async function setUserProperty(key: string, value: string): Promise<void> {
   if (!native) return
   try {
-    await (await plugin()).setUserProperty({ key, value })
+    await (await load()).FirebaseAnalytics.setUserProperty({ key, value })
   } catch {
     // best-effort
   }
