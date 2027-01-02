@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.6.0...v0.7.0) (2027-01-02)
+
+### 🚀 New Features
+
+- add the new logo and fix Uzbek and Korean names ([1ffd790](https://github.com/orazchollaev/invictus-national-manager/commit/1ffd790555909d05c84444e41a0b1b358e99489f))
+- **ui:** redesign the app around the nation's kit and add a shirt editor to mods ([ad72e69](https://github.com/orazchollaev/invictus-national-manager/commit/ad72e698dc1d4af8e66356d92ea293dde60b4a8b))
+- **mods:** add online mod market ([bd7897d](https://github.com/orazchollaev/invictus-national-manager/commit/bd7897d8a7bf32d732ab71212fc14235bbbc4fda))
+- **settings:** show Oraz Chollaev and the bear logo in About ([e88963a](https://github.com/orazchollaev/invictus-national-manager/commit/e88963af67d2bd1310f77c8177dafd9434c018ed))
+
+### 🔧 Maintenance
+
+- **deps:** update dependencies ([8e0aaa4](https://github.com/orazchollaev/invictus-national-manager/commit/8e0aaa445541b664b3faa00aab5b8368e1ff41a8))
+
+### 📚 Documentation
+
+- update README ([8596bde](https://github.com/orazchollaev/invictus-national-manager/commit/8596bde26e8443cb869e3d41efcbf6363c31b1dc))
+
 ## [0.6.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.5.1...v0.6.0) (2026-12-29)
 
 ### 🚀 New Features
