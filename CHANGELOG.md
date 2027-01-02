@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.1](https://github.com/orazchollaev/invictus-national-manager/compare/v0.7.0...v0.7.1) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- **analytics:** stop the endless error loop on Android ([9ffb313](https://github.com/orazchollaev/invictus-national-manager/commit/9ffb3137819c11a251efe0cb34b0abad5162de29))
+
 ## [0.7.0](https://github.com/orazchollaev/invictus-national-manager/compare/v0.6.0...v0.7.0) (2027-01-02)
 
 ### 🚀 New Features
