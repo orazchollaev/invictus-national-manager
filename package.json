@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "gen:world": "tsx scripts/generate-world.ts",
+    "gen:icons": "node scripts/generate-icons.mjs",
     "release": "shipeasy",
     "release:patch": "shipeasy patch",
     "release:minor": "shipeasy minor",

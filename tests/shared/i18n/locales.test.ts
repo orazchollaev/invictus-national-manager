@@ -8,7 +8,7 @@ import type { NationDef } from "@/domain/core/types"
 import { clubsFromRows, createWorld, type ClubRow, type PlayerRow } from "@/domain/world/create"
 import { numText, type Msg, type Text } from "@/domain/core/text"
 import { i18n, loadLocale, LOCALES, setLocale } from "@/shared/i18n"
-import { formatDate } from "@/shared/i18n/dates"
+import { formatDate, weekday } from "@/shared/i18n/dates"
 import { formatNumber, formatSigned } from "@/shared/i18n/numbers"
 import { nationName, resolveText } from "@/shared/i18n/text"
 import enUi from "@/shared/i18n/locales/en/ui"
@@ -180,6 +180,15 @@ describe("Intl formatting", () => {
       expect(nationName("NIR")).toBe("Kuzey İrlanda")
     })
     expect(nationName("ENG")).toBe("England")
+  })
+
+  it("has its own Uzbek names, which phones lack", async () => {
+    await within("uz", () => {
+      expect(formatDate("2026-09-01")).toBe("1 sen 2026")
+      expect(weekday("2026-09-01")).toBe("seshanba")
+      expect(nationName("JPN")).toBe("Yaponiya")
+      expect(nationName("ENG")).toBe("Angliya")
+    })
   })
 
   it("groups and signs numbers", async () => {

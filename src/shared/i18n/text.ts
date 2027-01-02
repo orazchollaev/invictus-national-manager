@@ -4,7 +4,7 @@ import type { NationDef } from "@/domain/core/types"
 import { compText, type Msg, type MsgParam, type Text } from "@/domain/core/text"
 import { formatDate } from "./dates"
 import { nationDef } from "@/shared/lib/statics"
-import { i18n, intlTag } from "./setup"
+import { i18n, intlTag, ownIntl } from "./setup"
 
 const slug = (s: string) =>
   s
@@ -52,6 +52,8 @@ export function nationNameOf(def: NationDef): string {
   if (te(key)) return t(key)
   const locale = intlTag()
   if (locale === "en" || !/^[a-z]{2}$/.test(def.flag)) return def.name
+  const own = ownIntl()?.regions
+  if (own) return own[def.flag.toUpperCase()] ?? def.name
   let names = displayNames.get(locale)
   if (!names)
     displayNames.set(locale, (names = new Intl.DisplayNames([locale], { type: "region" })))

@@ -1,7 +1,7 @@
 import { createI18n } from "vue-i18n"
 import type { CommentaryText } from "@/domain/match/commentary"
 import en from "./locales/en"
-import type { LocaleMeta, LocaleModule } from "./locales/types"
+import type { LocaleIntl, LocaleMeta, LocaleModule } from "./locales/types"
 
 /**
  * Every folder under `locales/` is a language: drop a new `<code>/meta.ts` and
@@ -100,6 +100,11 @@ export function loadLocale(locale: Locale): Promise<void> {
 /** The live commentary for the current language; undefined keeps the engine's English. */
 export function commentaryText(): CommentaryText | undefined {
   return modules[i18n.global.locale.value]?.commentary
+}
+
+/** The current language's own date and country names, where `Intl` has none. */
+export function ownIntl(): LocaleIntl | undefined {
+  return modules[i18n.global.locale.value]?.intl
 }
 
 /** Arabic and Persian read right to left: the whole page mirrors for them. */

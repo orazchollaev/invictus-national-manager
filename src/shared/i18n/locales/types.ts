@@ -10,10 +10,20 @@ export interface LocaleMeta {
   rtl?: boolean
 }
 
+/** Names for a language the phone's `Intl` does not know. */
+export interface LocaleIntl {
+  /** Short months and weekdays, by their English name. */
+  dates: Record<string, string>
+  /** Countries, by region code. */
+  regions: Record<string, string>
+}
+
 /** What a language folder under `locales/<code>/index.ts` exports. */
 export interface LocaleModule extends LocaleMeta {
   /** Every message of the app: the screens and the text the engine produces. */
   messages: object
   /** Live match commentary; without it the engine's English set is used. */
   commentary?: CommentaryText
+  /** Only where `Intl` lacks the language. */
+  intl?: LocaleIntl
 }

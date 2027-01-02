@@ -3,6 +3,7 @@ import { contrast, distance } from "@/shared/lib/colors"
 import { NATION_DEFS, setActiveNations } from "@/shared/lib/statics"
 import { actVars, duelKits, kitOf } from "@/features/kits/utils/kits"
 import { KIT_TABLE } from "@/features/kits/utils/kitTable"
+import { fitSize } from "@/features/kits/utils/lettering"
 import { squadNumbers } from "@/features/kits/utils/numbers"
 import { tidyKit } from "@/domain/core/kit"
 import type { Position } from "@/domain/core/types"
@@ -55,9 +56,7 @@ describe("kits", () => {
 
   it("wears a shirt designed in the editor, with a number that can be read", () => {
     const kit = { pat: "check", trim: "#ffffff", extra: "#ffffff" } as const
-    setActiveNations(
-      NATION_DEFS.map((n) => (n.id === "TUR" ? { ...n, color: "#ffffff", kit } : n))
-    )
+    setActiveNations(NATION_DEFS.map((n) => (n.id === "TUR" ? { ...n, color: "#ffffff", kit } : n)))
     const got = kitOf("TUR")
     setActiveNations(null)
     expect(got).toMatchObject({ base: "#ffffff", ...kit })
@@ -70,6 +69,12 @@ describe("kits", () => {
     expect(tidyKit({ ...kit, pat: "zigzag" })).toBeUndefined()
     expect(tidyKit({ ...kit, trim: "red;}" })).toBeUndefined()
     expect(tidyKit(undefined)).toBeUndefined()
+  })
+})
+
+describe("fitSize", () => {
+  it("keeps Korean letters, each as wide as it is high, inside the shirt", () => {
+    expect(fitSize("대한민국", 92, 128)).toBe("min(128px, 23.0cqw)")
   })
 })
 
